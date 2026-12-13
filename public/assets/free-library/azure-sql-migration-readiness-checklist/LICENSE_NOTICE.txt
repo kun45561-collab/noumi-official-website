@@ -1,0 +1,9 @@
+Azure SQL migration readiness checklist
+
+Upstream publisher: Microsoft FastTrack / Azure
+License: MIT
+Source: https://github.com/Azure/review-checklists/blob/main/spreadsheet/macrofree/sql_checklist.en.xlsx
+
+Commercial Use & Redistribution Status: Permitted under MIT.
+This notice is bundled inside the downloadable package to fulfill upstream attribution
+and license preservation requirements.

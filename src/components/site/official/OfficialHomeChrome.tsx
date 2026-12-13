@@ -1,9 +1,11 @@
 import footerDefaults from '@/lib/site/footer-defaults.json'
+import { USECASE_LIBRARY_PATH } from '@/lib/site/usecase-library-routes'
 import { headerDefaults } from '@/lib/site/header-defaults'
 import { OfficialFooterContact, OfficialFooterLanguage } from './OfficialFooterControls'
 import type { MenuSetting } from '@/payload-types'
 import { safeHref } from '@/lib/site/managed-routing'
 import Link from 'next/link'
+import type { PointerEvent } from 'react'
 
 import { HOME_ASSETS } from '@/lib/site/homepage-assets'
 import {
@@ -12,8 +14,34 @@ import {
 } from '@/lib/site/official-site'
 
 import { OfficialBetaBanner } from './OfficialBetaBanner'
+import { UseCaseNavIcon } from './UseCaseNavIcon'
 
 type HeaderItem = NonNullable<MenuSetting['header']>[number]
+
+// Use Cases has a direct link beside its disclosure. Treat the whole item
+// (including the space between them and the dropdown) as one hover target.
+function disclosureFor(target: HTMLElement) {
+  return target instanceof HTMLDetailsElement ? target : target.querySelector('details')
+}
+
+const desktopHover = {
+  onPointerEnter(event: PointerEvent<HTMLElement>) {
+    if (event.pointerType !== 'mouse') return
+    const group = disclosureFor(event.currentTarget)
+    if (!group || group.open) return
+    group.dataset.preview = 'true'
+    group.open = true
+  },
+  onPointerLeave(event: PointerEvent<HTMLElement>) {
+    if (event.pointerType !== 'mouse') return
+    const group = disclosureFor(event.currentTarget)
+    if (!group?.dataset.preview) return
+    const active = document.activeElement
+    if (group.contains(active) && active?.matches(':focus-visible')) return
+    group.open = false
+    delete group.dataset.preview
+  },
+}
 
 /** 官网导航可高亮项。 */
 export type ActiveNavItem = (typeof headerDefaults)[number]['href'] | '/compare'
@@ -36,13 +64,15 @@ export function OfficialHomeHeader(props: {
   const visibleHeaderItems = headerItems.filter((item) => !item.hidden && safeHref(item.href))
   const renderNavigation = (mobile: boolean) =>
     visibleHeaderItems.map((item) => {
+      const isUseCaseMenu = item.href === USECASE_LIBRARY_PATH
       const children = (item.children || []).filter(
-        (child) => !child.hidden && safeHref(child.href),
+        (child) => !child.hidden && safeHref(child.href) && (!isUseCaseMenu || child.href !== USECASE_LIBRARY_PATH),
       )
       const isComparison = (href: string) => href === '/compare' || href.startsWith('/compare/')
+      const isFreeLibrary = (href: string) => href === '/resources' || href.startsWith('/resources/')
       const resourceColumns =
-        (item.href === '/blog' || item.label === 'Resources') &&
-        children.some((child) => isComparison(child.href))
+        (item.href === '/blog' || item.label.toLowerCase() === 'resources') &&
+        children.some((child) => isComparison(child.href) || isFreeLibrary(child.href))
       const categoryHref =
         pathname === '/blog' && category ? `/blog?category=${encodeURIComponent(category)}` : null
       const currentChild =
@@ -63,7 +93,7 @@ export function OfficialHomeHeader(props: {
                   .filter(Boolean)
                   .join(' ') || undefined
           }
-          aria-current={active ? 'page' : undefined}
+          aria-current={active ? (pathname === item.href ? 'page' : 'location') : undefined}
           href={item.href}
         >
           {item.label}
@@ -86,13 +116,22 @@ export function OfficialHomeHeader(props: {
           }}
           className={mobile ? 'mobile-nav__link' : undefined}
         >
-          {child.label}
+          {isUseCaseMenu ? (
+            <>
+              <UseCaseNavIcon href={child.href} />
+              <span>{child.label}</span>
+            </>
+          ) : (
+            child.label
+          )}
         </Link>
       )
-      return children.length ? (
+      if (!children.length) return <span key={item.id || item.href}>{link}</span>
+      const disclosure = (
         <details
           className={[
             'managed-nav-group',
+            isUseCaseMenu && 'managed-nav-group--use-cases',
             active && 'is-active',
             resourceColumns && 'managed-nav-group--resources',
           ]
@@ -107,28 +146,17 @@ export function OfficialHomeHeader(props: {
             }
           }}
           onBlur={(event) => {
-            if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+            if (!mobile && !event.currentTarget.contains(event.relatedTarget as Node | null)) {
               event.currentTarget.open = false
             }
           }}
-          onPointerEnter={(event) => {
-            const group = event.currentTarget
-            if (!mobile && event.pointerType === 'mouse' && !group.open) {
-              group.dataset.preview = 'true'
-              group.open = true
-            }
+          onToggle={(event) => {
+            if (!event.currentTarget.open) delete event.currentTarget.dataset.preview
           }}
-          onPointerLeave={(event) => {
-            const group = event.currentTarget
-            const active = document.activeElement
-            const hasKeyboardFocus = group.contains(active) && active?.matches(':focus-visible')
-            if (event.pointerType === 'mouse' && group.dataset.preview && !hasKeyboardFocus) {
-              group.open = false
-              delete group.dataset.preview
-            }
-          }}
+          {...(!mobile && !isUseCaseMenu ? desktopHover : {})}
         >
           <summary
+            aria-label={isUseCaseMenu ? 'Use Cases categories' : undefined}
             onClick={(event) => {
               const group = event.currentTarget.parentElement as HTMLDetailsElement
               if (group.open && group.dataset.preview) {
@@ -137,22 +165,27 @@ export function OfficialHomeHeader(props: {
               }
             }}
           >
-            {item.label}
+            {!isUseCaseMenu && item.label}
           </summary>
           <div className="managed-nav-children">
             {resourceColumns ? (
               <>
-                <div>{children.filter((child) => !isComparison(child.href)).map(renderChild)}</div>
-                <div>{children.filter((child) => isComparison(child.href)).map(renderChild)}</div>
+                <div data-resource-nav-group="blog">{children.filter((child) => !isComparison(child.href) && !isFreeLibrary(child.href)).map(renderChild)}</div>
+                <div data-resource-nav-group="comparisons">{children.filter((child) => isComparison(child.href)).map(renderChild)}</div>
+                <div data-resource-nav-group="free-library">{children.filter((child) => isFreeLibrary(child.href)).map(renderChild)}</div>
               </>
             ) : (
               children.map(renderChild)
             )}
           </div>
         </details>
-      ) : (
-        <span key={item.id || item.href}>{link}</span>
       )
+      return isUseCaseMenu ? (
+        <div className="use-cases-nav" key={item.id || item.href} {...(mobile ? {} : desktopHover)}>
+          {link}
+          {disclosure}
+        </div>
+      ) : disclosure
     })
 
   return (
@@ -184,7 +217,23 @@ export function OfficialHomeHeader(props: {
           {ctaLabel}
         </Link>
 
-        <div className="mobile-nav">
+        <div
+          className="mobile-nav"
+          onKeyDown={(event) => {
+            if (event.key !== 'Escape') return
+            const toggle = event.currentTarget.querySelector<HTMLInputElement>('.mobile-nav__toggle')
+            if (toggle?.checked) {
+              toggle.checked = false
+              toggle.focus()
+            }
+          }}
+          onBlur={(event) => {
+            if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
+              const toggle = event.currentTarget.querySelector<HTMLInputElement>('.mobile-nav__toggle')
+              if (toggle) toggle.checked = false
+            }
+          }}
+        >
           <input
             aria-label="Toggle menu"
             className="mobile-nav__toggle"
@@ -237,9 +286,11 @@ export function OfficialHomeFooter({ menu }: { menu?: MenuSetting | null } = {})
     !menu?.copyright || oldCopyright.includes(menu.copyright.trim())
       ? footerDefaults.copyright
       : menu.copyright
-  const columns: NonNullable<MenuSetting['footer']> = menu
-    ? (menu.footer ?? [])
-    : footerDefaults.footer
+  const savedColumns: NonNullable<MenuSetting['footer']> = menu?.footer ?? footerDefaults.footer
+  const columns = savedColumns.map((column) => {
+    if (column.title !== 'Company' || column.links?.some((link) => link.href === '/open-source-notices')) return column
+    return { ...column, links: [...(column.links ?? []), { label: 'Open Source Notices', href: '/open-source-notices', hidden: false }] }
+  })
   return (
     <footer className="site-footer" id="footer">
       <div className="container footer-grid">

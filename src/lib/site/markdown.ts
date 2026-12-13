@@ -14,12 +14,20 @@ import rehypeStringify from 'rehype-stringify'
  * 在 rehype-sanitize 默认 schema(GitHub 风格)之上补充 GFM 任务列表复选框。
  * 默认已禁止 script/iframe/style/表单、事件属性与非 http(s) 协议链接。
  */
-const sanitizeSchema = {
+const sanitizeSchema: typeof defaultSchema = {
   ...defaultSchema,
-  tagNames: [...(defaultSchema.tagNames ?? []), 'input'],
+  tagNames: [...(defaultSchema.tagNames ?? []), 'input', 'caption', 'figure', 'figcaption'],
   attributes: {
     ...defaultSchema.attributes,
     input: ['type', 'checked', 'disabled'],
+    div: [
+      ...(defaultSchema.attributes?.div ?? []),
+      ['className', 'case-table'],
+      ['role', 'region'],
+      ['tabIndex', 0],
+      'ariaLabel',
+    ],
+    th: [...(defaultSchema.attributes?.th ?? []), ['scope', 'col', 'row']],
   },
 }
 

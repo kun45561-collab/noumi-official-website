@@ -1,4 +1,5 @@
 import { resolveOfficialShortLink } from '@/lib/site/short-links'
+import { normalizeSiteHref } from '@/lib/site/url'
 
 /** 短链按请求解析 slug，不能在构建期静态化。 */
 export const dynamic = 'force-dynamic'
@@ -30,8 +31,10 @@ export async function GET(
     return new Response('Not Found', { status: 404, headers: NO_INDEX_HEADERS })
   }
 
+  const location = process.env.APP_ENV === 'local' ? normalizeSiteHref(target) : target
+
   return new Response(null, {
     status: 302,
-    headers: { ...NO_INDEX_HEADERS, location: target },
+    headers: { ...NO_INDEX_HEADERS, location },
   })
 }

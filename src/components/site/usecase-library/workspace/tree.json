@@ -1,0 +1,198 @@
+{
+  "mine": [
+    {
+      "name": "AsterVale",
+      "children": [
+        {
+          "name": "01_Procurement",
+          "children": [
+            "AsterVale_RFP.docx",
+            "AsterVale_Specifications_Checklist.xlsx",
+            "AsterVale_Official_QA.pdf",
+            "AsterVale_Service_Agreement.docx"
+          ]
+        },
+        {
+          "name": "02_Opportunity",
+          "children": [
+            "AsterVale_Opportunity_Brief.md",
+            "AsterVale_Quote.xlsx",
+            "Org_Chart_Notes.md"
+          ]
+        },
+        {
+          "name": "03_Deliverables",
+          "children": [
+            {
+              "name": "Contract_Review",
+              "children": ["AsterVale_Clause_Review.xlsx"]
+            },
+            {
+              "name": "RFP_Response",
+              "children": [
+                "AsterVale_Specifications_Checklist_Response_v1.1.xlsx",
+                "AsterVale_Specifications_Checklist_Response_v1.2_Controlled_Draft.xlsx",
+                "AsterVale_RFP_Response.docx",
+                "AsterVale_RFP_Response_v1.1_Controlled_Draft.docx",
+                "AsterVale_RFP_Response_v1.2_Controlled_Draft.docx"
+              ]
+            },
+            {
+              "name": "RFP Analysis",
+              "children": [
+                "AsterVale_Go_No_Go_Recommendation.docx",
+                "AsterVale_Questions_for_Customer.docx",
+                "AsterVale_Requirements_Matrix.xlsx"
+              ]
+            },
+            {
+              "name": "Proposal",
+              "children": [
+                "AsterVale_Noumi_Customer_Evaluation.pdf",
+                "AsterVale_Noumi_Customer_Evaluation_Refined.pptx"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "03_Meetings",
+          "children": [
+            "AsterVale_Meeting_Transcript.md",
+            "Kickoff_Notes_0912.md",
+            "AsterVale_Evaluation_Meeting_Agenda_and_Talk_Track.docx",
+            "AsterVale_Evaluation_Meeting_Agenda_and_Talk_Track_v1.1.docx",
+            "AsterVale_Follow-up_Email_Draft.docx",
+            "AsterVale_Meeting_Minutes.docx"
+          ]
+        },
+        {
+          "name": "04_Response_Analysis",
+          "children": [
+            "AsterVale_CRM_Win_Loss_and_Competitive_Analysis.html",
+            "AsterVale_Competitive_Battlecard.md",
+            "AsterVale_Internal_Stakeholder_Brief.docx",
+            "AsterVale_Mutual_Action_Plan.xlsx",
+            "AsterVale_Mutual_Action_Plan_updated.xlsx",
+            "AsterVale_Product_Comparison_Noumi_vs_Crestline.xlsx",
+            "AsterVale_Requirements_Matrix_v1.2_Controlled_Draft.xlsx"
+          ]
+        },
+        {
+          "name": "05_Business_Case",
+          "children": ["AsterVale_ROI_Model.xlsx", "AsterVale_ROI_One_Pager.html"]
+        }
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "name": "01 Noumi_Library",
+      "children": [
+        {
+          "name": "Product",
+          "children": [
+            "Noumi_Product_Capabilities.md",
+            "Noumi_Release_Notes_2026.3.md",
+            "Noumi_Roadmap_Public_H2.pdf",
+            "Feature_Matrix_Enterprise.xlsx",
+            "Connector_Catalog.md",
+            "Model_Routing_Overview.pdf"
+          ]
+        },
+        {
+          "name": "Legal",
+          "children": [
+            "Noumi_Standard_Service_Agreement.docx",
+            "Noumi_Contract_Acceptance_Guidelines.md",
+            "DPA_Template_v4.docx",
+            "Subprocessor_Register.xlsx"
+          ]
+        },
+        {
+          "name": "Security",
+          "children": [
+            "Noumi_Security_and_Data_Handling.md",
+            "Pen_Test_Summary_2026.pdf",
+            "Incident_Response_Policy.pdf",
+            "Access_Control_Standard.md"
+          ]
+        },
+        {
+          "name": "Commercial",
+          "children": [
+            "Noumi_Pricing_and_Service_Scope.xlsx",
+            "Discount_Approval_Matrix.xlsx",
+            "Partner_Price_List_Q3.xlsx"
+          ]
+        },
+        {
+          "name": "Case_Studies",
+          "children": [
+            "Harbor_Legal_Proposal_Workflow.pdf",
+            "Linden_Consulting_Pilot.pdf",
+            "Case_Study_Template.docx"
+          ]
+        },
+        {
+          "name": "Archive_2025",
+          "children": [
+            "Pricing_2025_v2.xlsx",
+            "Security_Whitepaper_2025.pdf",
+            "Old_Capabilities_v0.9.md"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "02 Templates",
+      "children": [
+        {
+          "name": "Proposals",
+          "children": [
+            "Noumi_Customer_Evaluation_Template.pptx",
+            "Executive_Summary_Template.docx",
+            "RFP_Response_Template.docx",
+            "Noumi_Customer_Presentation_Template.pptx"
+          ]
+        },
+        {
+          "name": "Internal",
+          "children": [
+            "Go_No_Go_Memo_Template.docx",
+            "Deal_Review_Checklist.xlsx",
+            "Win_Loss_Interview_Guide.md",
+            "Competitive_Battlecard_Template.md",
+            "Meeting_Minutes_Template.docx",
+            "Mutual_Action_Plan_Template.xlsx",
+            "ROI_Calculation_Template.xlsx"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "03 Market_and_History",
+      "children": [
+        {
+          "name": "CRM_Exports",
+          "children": [
+            "CRM_Opportunity_History.csv",
+            "Pipeline_Snapshot_Sep.csv",
+            "Lost_Reasons_2025.csv"
+          ]
+        },
+        {
+          "name": "Competitors",
+          "children": [
+            "Crestline_Product_Documentation.pdf",
+            "Crestline_Pricing_Notes.md",
+            "Vantor_Battlecard_2025.md"
+          ]
+        },
+        {
+          "name": "Analyst_Reports",
+          "children": ["AI_Workspace_Market_2026.pdf", "Buyer_Survey_Proposal_Teams.pdf"]
+        }
+      ]
+    }
+  ]
+}

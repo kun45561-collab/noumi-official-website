@@ -18,11 +18,11 @@ function getActivePrimaryNavItem(pathname: string): ActiveNavItem | undefined {
     return '/features'
   }
 
-  if (pathname === '/use-cases' || pathname.startsWith('/use-cases/')) {
-    return '/use-cases'
+  if (/^\/(?:use-?cases?|use-cases-library)(?:\/|$)/.test(pathname)) {
+    return '/use-cases-library'
   }
 
-  if (pathname === '/blog' || pathname.startsWith('/blog/')) {
+  if (/^\/(?:blog|resources)(?:\/|$)/.test(pathname)) {
     return '/blog'
   }
 
@@ -55,6 +55,12 @@ export function OfficialPersistentHeader({ menu }: { menu?: MenuSetting | null }
     const shell = wrapper?.parentElement
     if (!wrapper || !shell) return
 
+    // Keep the top edge clear. Do not trigger React renders on scroll.
+    const updateScroll = () => {
+      wrapper.toggleAttribute('data-scrolled', window.scrollY > 0)
+    }
+    updateScroll()
+    window.addEventListener('scroll', updateScroll, { passive: true })
     const updateHeight = () => {
       shell.style.setProperty(
         '--official-header-height',
@@ -67,13 +73,27 @@ export function OfficialPersistentHeader({ menu }: { menu?: MenuSetting | null }
     const closeOutside = (event: PointerEvent) => {
       const target = event.target
       if (!(target instanceof Node)) return
+      // Mobile groups are in the document flow. Closing on pointerdown moves the
+      // next summary out from under the finger before its click can fire.
+      if (wrapper.querySelector('.mobile-nav__panel')?.contains(target)) return
+      const toggle = wrapper.querySelector<HTMLInputElement>('.mobile-nav__toggle')
+      if (toggle?.checked && !toggle.closest('.mobile-nav')?.contains(target)) toggle.checked = false
       for (const group of wrapper.querySelectorAll<HTMLDetailsElement>('details[open]')) {
         if (!group.contains(target)) group.open = false
       }
     }
+    // Hovering a link doesn't move keyboard focus into its disclosure.
+    const closePreview = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape' || event.defaultPrevented) return
+      const group = wrapper.querySelector<HTMLDetailsElement>('.site-nav details[open][data-preview]')
+      if (group) group.open = false
+    }
+    document.addEventListener('keydown', closePreview)
     document.addEventListener('pointerdown', closeOutside)
     return () => {
+      document.removeEventListener('keydown', closePreview)
       document.removeEventListener('pointerdown', closeOutside)
+      window.removeEventListener('scroll', updateScroll)
       observer.disconnect()
       shell.style.removeProperty('--official-header-height')
     }

@@ -17,7 +17,7 @@
         },
         {
           "label": "Use Cases",
-          "href": "/use-cases"
+          "href": "/usecase"
         },
         {
           "label": "Pricing",
@@ -101,6 +101,10 @@
         {
           "label": "Privacy",
           "href": "/privacy"
+        },
+        {
+          "label": "Open Source Notices",
+          "href": "/open-source-notices"
         }
       ]
     }

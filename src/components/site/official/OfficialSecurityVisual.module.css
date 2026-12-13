@@ -97,6 +97,7 @@
   box-shadow:
     0 0 5px 1px #eee6ff,
     2px 0 15px 3px #ad94ffb3;
+  /* Move the beam with the sheet's clip edge without laying out each frame. */
   animation: scan 8s ease-in-out infinite;
 }
 .filename {
@@ -121,11 +122,11 @@
   0%,
   18%,
   100% {
-    left: 59%;
+    transform: translateX(0);
   }
   57%,
   67% {
-    left: 42%;
+    transform: translateX(-17cqw);
   }
 }
 @media (max-width: 900px) {

@@ -75,6 +75,7 @@ export interface Config {
     'blog-posts': BlogPost;
     'feature-pages': FeaturePage;
     'compare-pages': ComparePage;
+    'use-case-library-entries': UseCaseLibraryEntry;
     'use-case-pages': UseCasePage;
     'faq-items': FaqItem;
     'friendly-links': FriendlyLink;
@@ -95,6 +96,7 @@ export interface Config {
     'blog-posts': BlogPostsSelect<false> | BlogPostsSelect<true>;
     'feature-pages': FeaturePagesSelect<false> | FeaturePagesSelect<true>;
     'compare-pages': ComparePagesSelect<false> | ComparePagesSelect<true>;
+    'use-case-library-entries': UseCaseLibraryEntriesSelect<false> | UseCaseLibraryEntriesSelect<true>;
     'use-case-pages': UseCasePagesSelect<false> | UseCasePagesSelect<true>;
     'faq-items': FaqItemsSelect<false> | FaqItemsSelect<true>;
     'friendly-links': FriendlyLinksSelect<false> | FriendlyLinksSelect<true>;
@@ -688,6 +690,93 @@ export interface ComparePage {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "use-case-library-entries".
+ */
+export interface UseCaseLibraryEntry {
+  id: number;
+  slug:
+    | 'all'
+    | 'rp'
+    | 'proposals-documents'
+    | 'diagrams'
+    | 'presentations'
+    | 'quotes-spreadsheets'
+    | 'research-business-cases'
+    | 'app-prototype'
+    | 'rfp-compliance-matrix'
+    | 'contract-review-bid-conditions'
+    | 'buyer-priority-competitive-comparison'
+    | 'historical-win-loss-analysis'
+    | 'go-no-go-recommendation'
+    | 'solution-proposal'
+    | 'stakeholder-brief-mutual-action-plan'
+    | 'evaluation-meeting-agenda-talk-track'
+    | 'presales-roi-model'
+    | 'competitive-battlecard'
+    | 'customer-evaluation-deck'
+    | 'meeting-follow-up-action-plan'
+    | 'requirements-document-package'
+    | 'customer-discovery-research'
+    | 'translate-documents-preserve-formatting'
+    | 'documents-from-company-template'
+    | 'requirements-consistency-check'
+    | 'requirement-change-impact'
+    | 'bpmn-swimlane-diagram'
+    | 'hand-sketch-to-flowchart'
+    | 'database-entity-relationship-diagram'
+    | 'architecture-deployment-diagrams'
+    | 'project-gantt-chart-timeline'
+    | 'complex-solution-visualization'
+    | 'polish-technical-diagrams'
+    | 'translate-diagram-text'
+    | 'interactive-prototype-from-frd'
+    | 'use-cases-gallery-website';
+  heading: string;
+  intro: string;
+  primaryCategory?:
+    | (
+        | 'rp'
+        | 'proposals-documents'
+        | 'diagrams'
+        | 'presentations'
+        | 'quotes-spreadsheets'
+        | 'research-business-cases'
+        | 'app-prototype'
+      )
+    | null;
+  secondaryCategory?:
+    | (
+        | 'rp'
+        | 'proposals-documents'
+        | 'diagrams'
+        | 'presentations'
+        | 'quotes-spreadsheets'
+        | 'research-business-cases'
+        | 'app-prototype'
+      )
+    | null;
+  displayOrder?: number | null;
+  /**
+   * Up to three comma-separated reader-facing tags on the case card.
+   */
+  editorialTags?: string | null;
+  cardTitle?: string | null;
+  summary?: string | null;
+  coverAlt?: string | null;
+  /**
+   * Start headings at H2. Use evidence from this example and link to real resources.
+   */
+  body: string;
+  title: string;
+  description: string;
+  shareTitle: string;
+  shareDescription: string;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "use-case-pages".
  */
 export interface UseCasePage {
@@ -1206,6 +1295,10 @@ export interface PayloadLockedDocument {
         value: number | ComparePage;
       } | null)
     | ({
+        relationTo: 'use-case-library-entries';
+        value: number | UseCaseLibraryEntry;
+      } | null)
+    | ({
         relationTo: 'use-case-pages';
         value: number | UseCasePage;
       } | null)
@@ -1606,6 +1699,30 @@ export interface ComparePagesSelect<T extends boolean = true> {
   logo?: T;
   title?: T;
   description?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "use-case-library-entries_select".
+ */
+export interface UseCaseLibraryEntriesSelect<T extends boolean = true> {
+  slug?: T;
+  heading?: T;
+  intro?: T;
+  primaryCategory?: T;
+  secondaryCategory?: T;
+  displayOrder?: T;
+  editorialTags?: T;
+  cardTitle?: T;
+  summary?: T;
+  coverAlt?: T;
+  body?: T;
+  title?: T;
+  description?: T;
+  shareTitle?: T;
+  shareDescription?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
@@ -3415,6 +3532,10 @@ export interface TaskSchedulePublish {
       | ({
           relationTo: 'compare-pages';
           value: number | ComparePage;
+        } | null)
+      | ({
+          relationTo: 'use-case-library-entries';
+          value: number | UseCaseLibraryEntry;
         } | null)
       | ({
           relationTo: 'use-case-pages';

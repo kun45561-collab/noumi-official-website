@@ -3,7 +3,7 @@
   color: #20211f;
   background: var(--noumi-paper, #faf9f6);
 }
-.page :global(.regular-section) {
+.page :global(.regular-section.bottom-space) {
   box-sizing: border-box;
   width: 100%;
   max-width: 1120px;
@@ -19,16 +19,23 @@
 }
 .page :global(.section-title-area) {
   display: block;
+  padding: 0;
   margin: 0 0 52px;
   text-align: center;
 }
-.page :global(.section-title-wrap) {
+.page :global(.section-title-wrap.medium) {
+  padding: 0;
   width: 100%;
   max-width: none;
   margin: 0;
 }
 .page :global(h1.section-title) {
+  /* The mobile prototype reserves a single 40px line even if the title wraps. */
+  width: 100%;
+  height: auto;
   margin: 0;
+  padding: 0;
+  text-align: center;
   color: #20211f;
   font:
     600 clamp(36px, 4vw, 58px)/1.2 'Noto Serif SC',
@@ -148,8 +155,8 @@
   text-decoration: underline;
 }
 @media (max-width: 600px) {
-  .page :global(.regular-section) {
-    padding: 56px 20px 64px;
+  .page :global(.regular-section.bottom-space) {
+    padding: 40px 20px 64px;
   }
   .page :global(.section-title-area) {
     margin-bottom: 36px;

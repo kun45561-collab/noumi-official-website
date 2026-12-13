@@ -1,0 +1,9 @@
+UK ICO data protection impact assessment template
+
+Upstream publisher: UK Information Commissioner’s Office
+License: UK Open Government Licence v3.0
+Source: https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/accountability-and-governance/data-protection-impact-assessments-dpias/
+
+Commercial Use & Redistribution Status: Permitted under UK Open Government Licence v3.0.
+This notice is bundled inside the downloadable package to fulfill upstream attribution
+and license preservation requirements.

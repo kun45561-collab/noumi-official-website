@@ -75,6 +75,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
   return (
     <main className="noumi-blog blog-article">
+      <link rel="preload" href="/assets/fonts/font-8.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
       {seo}
       <article className="blog-frame">
         <header className="blog-article-header">

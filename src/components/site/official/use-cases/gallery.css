@@ -1651,26 +1651,7 @@
   outline-offset: 1px;
 }
 
-@font-face {
-  font-family: 'Noto Sans SC';
-  font-style: normal;
-  font-weight: 300 700;
-  font-display: swap;
-  src: url(/assets/se-use-cases/assets/fonts/font-109.woff2) format('woff2');
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: 'Noto Serif SC';
-  font-style: normal;
-  font-weight: 300 700;
-  font-display: swap;
-  src: url(/assets/se-use-cases/assets/fonts/font-210.woff2) format('woff2');
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
+/* Both Noto Latin ranges are embedded by the shared site stylesheet. */
 .se-gallery {
   --font-serif: 'Noto Serif SC', serif;
   --font-sans: 'Noto Sans SC', sans-serif;
@@ -2187,4 +2168,10 @@ body:has(.se-gallery dialog:modal) {
   text-align: center;
   font-size: 18px;
   line-height: 1.5;
+}
+.se-gallery .showcase-section-title {
+  margin: 0 auto 20px;
+  text-align: center;
+  font-size: clamp(20px, 2.5vw, 28px);
+  line-height: 1.35;
 }

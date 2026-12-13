@@ -5,6 +5,10 @@
   color: #3b3f43;
   min-width: 0;
 }
+/* Keep the gutters around the inset banner continuous with the clear header. */
+main.prototype-page:is(.body-3, .body-12) {
+  background-color: #faf9f6;
+}
 .prototype-page .section-title {
   /* Headings must not create scrollbars when font metrics exceed the line box. */
   overflow: visible;
@@ -83,6 +87,99 @@
 .prototype-page .prototype-video-play:hover {
   background: #4d72c2;
 }
+/* The imported hover effect writes transparent inline text even on touchscreens.
+   Keep all three summaries and links legible between interactions. */
+.prototype-page[data-prototype-source='features.html'] .features-card.small {
+  box-sizing: border-box;
+  max-width: 100%;
+  --feature-ink: #30343c;
+  --feature-copy: #555b64;
+  --feature-action: #385da9;
+  height: auto;
+  background-color: #fcfaf3 !important;
+}
+.prototype-page[data-prototype-source='features.html'] .features-card.small:is(:hover, :focus-within) {
+  --feature-ink: white;
+  --feature-copy: white;
+  --feature-action: white;
+  background-color: #4266b2 !important;
+}
+.prototype-page[data-prototype-source='features.html'] .features-card-title {
+  color: var(--feature-ink) !important;
+  font-size: clamp(17px, 1.35vw, 19px);
+  line-height: 1.35;
+}
+.prototype-page[data-prototype-source='features.html'] .features-card-title-wrap {
+  width: 100%;
+  margin-top: 20px;
+  gap: 8px;
+}
+.prototype-page[data-prototype-source='features.html'] .features-card .section-content {
+  height: auto;
+  color: var(--feature-copy) !important;
+  font-size: 15px;
+  line-height: 1.55;
+  margin: 0;
+}
+.prototype-page[data-prototype-source='features.html'] .features-card .process-link-wrap {
+  margin-top: auto;
+  padding: 16px 0 0;
+  opacity: 1 !important;
+}
+.prototype-page[data-prototype-source='features.html'] .features-card .process-link {
+  position: static;
+  align-items: center;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--feature-action);
+  outline-color: currentColor;
+}
+.prototype-page[data-prototype-source='features.html'] .process-link .text-block-57 {
+  color: inherit;
+  font-size: inherit;
+}
+.prototype-page[data-prototype-source='features.html'] .features-card .process-arrow {
+  filter: brightness(0) saturate(100%) invert(36%) sepia(33%) saturate(1257%) hue-rotate(180deg);
+}
+.prototype-page[data-prototype-source='features.html'] .features-card:is(:hover, :focus-within) .process-arrow {
+  filter: brightness(0) invert(1);
+}
+@media (max-width: 767px) {
+  .prototype-page[data-prototype-source='features.html'] .banner-title {
+    font-size: clamp(24px, 6vw, 32px);
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+  .prototype-page[data-prototype-source='features.html'] .banner-content.banner-content-twist {
+    display: block;
+    font-size: 15px;
+    line-height: 1.5;
+    text-wrap: balance;
+    text-align: center;
+  }
+  .prototype-page[data-prototype-source='features.html'] .banner-button-wrap .primary-button {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 22px;
+  }
+  .prototype-page[data-prototype-source='features.html'] .banner-button-wrap .button-text {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .prototype-page[data-prototype-source='features.html'] .banner-title-area.large {
+    padding-bottom: 32px;
+  }
+  .prototype-page[data-prototype-source='features.html'] .features-card.small {
+    width: 100%;
+    padding: 20px;
+  }
+  .prototype-page[data-prototype-source='features.html'] .features-card .process-link {
+    min-height: 44px;
+    margin-block: -8px;
+  }
+}
+
 /* Source content must stay available on keyboard/touch even before a hover event. */
 @media (hover: none) {
   .prototype-page .process-link-wrap {
@@ -120,4 +217,25 @@
   margin: 0;
   color: inherit;
   font: inherit;
+}
+
+
+.prototype-page .legal-document-title {
+  margin: 28px 0 18px;
+  font-size: clamp(28px, 4vw, 40px);
+  line-height: 1.2;
+  font-weight: 600;
+}
+.prototype-page .legal-section-heading {
+  margin: 20px 0 6px;
+  line-height: 1.45;
+  color: inherit;
+}
+.prototype-page .legal-h2 {
+  font-size: 20px;
+  font-weight: 600;
+}
+.prototype-page .legal-h3 {
+  font-size: 16px;
+  font-weight: 600;
 }

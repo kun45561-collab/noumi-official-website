@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 
 import { GET } from '@/app/(frontend)/go/[slug]/route'
 import { OFFICIAL_PRODUCT_AUTH_URL, OFFICIAL_SITE_URL } from '@/lib/site/official-site'
@@ -18,7 +18,7 @@ async function callGoRoute(slug: string): Promise<Response> {
 }
 
 describe('official short links /go/[slug]', () => {
-  it('redirects UTM-07 hook_usecase to /use-cases with full UTM', async () => {
+  it('redirects UTM-07 hook_usecase to the Playbook with full UTM', async () => {
     const response = await callGoRoute('usecases')
     expect(response.status).toBe(302)
     const target = new URL(response.headers.get('location')!)
@@ -28,6 +28,20 @@ describe('official short links /go/[slug]', () => {
     expect(target.searchParams.get('utm_medium')).toBe('outbound')
     expect(target.searchParams.get('utm_campaign')).toBe('se_outreach')
     expect(target.searchParams.get('utm_content')).toBe('hook_usecase')
+  })
+
+  it('keeps Playbook shortcuts on the current host in local previews', async () => {
+    vi.stubEnv('APP_ENV', 'local')
+    try {
+      const response = await callGoRoute('examples')
+      expect(response.headers.get('location')).toBe(
+        '/use-cases?utm_source=x&utm_medium=outbound&utm_campaign=se_outreach&utm_content=x_hook_usecase',
+      )
+      const auth = await callGoRoute('try-now')
+      expect(new URL(auth.headers.get('location')!).origin).toBe(authOrigin)
+    } finally {
+      vi.unstubAllEnvs()
+    }
   })
 
   it('redirects UTM-08 get-started to the product auth URL', async () => {

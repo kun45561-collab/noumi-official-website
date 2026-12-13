@@ -1,3 +1,6 @@
+import { getPublishedUseCaseLibrary, useCaseLibraryIndex as listCasePages } from '@/lib/site/usecase-library-cms'
+import { resourceLastModified, resourcePaths } from '@/lib/site/free-library'
+import { PRESALES_PLAYBOOK_PATH } from '@/lib/site/usecase-library-routes'
 import type { MetadataRoute } from 'next'
 
 import {
@@ -17,11 +20,12 @@ export const dynamic = 'force-dynamic'
  * @returns sitemap 条目
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [blogPosts, features, useCases, comparisons] = await Promise.all([
+  const [blogPosts, features, useCases, comparisons, library] = await Promise.all([
     getOfficialBlogPosts(),
     getOfficialFeatureNavItems({ includeFallback: false }),
     getOfficialUseCaseNavItems(),
     getPublishedComparisonPaths(),
+    getPublishedUseCaseLibrary(),
   ])
 
   return [
@@ -37,11 +41,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/privacy',
     '/security',
     '/terms',
-    '/use-cases',
     ...blogPosts.map((post) => `/blog/${post.slug}`),
     ...features.map((feature) => feature.href),
-    ...useCases.map((useCase) => `/use-cases/${useCase.slug}`),
-  ].map((pathname) => ({
+    ...useCases.filter((page) => page.slug !== 'solutions-engineer').map((useCase) => `/use-cases/${useCase.slug}`),
+  ].map((pathname): MetadataRoute.Sitemap[number] => ({
     url: buildPreferredAbsoluteUrl(pathname || '/', OFFICIAL_SITE_URL),
-  }))
+  })).concat([{
+    url: buildPreferredAbsoluteUrl(PRESALES_PLAYBOOK_PATH, OFFICIAL_SITE_URL),
+    lastModified: '2026-12-12',
+  }]).concat([...resourcePaths, '/open-source-notices'].map((pathname) => ({
+    url: buildPreferredAbsoluteUrl(pathname, OFFICIAL_SITE_URL),
+    lastModified: resourceLastModified,
+  }))).concat(listCasePages(library).map(({ path, updatedAt }) => ({
+    url: buildPreferredAbsoluteUrl(path, OFFICIAL_SITE_URL),
+    lastModified: updatedAt,
+  })))
 }

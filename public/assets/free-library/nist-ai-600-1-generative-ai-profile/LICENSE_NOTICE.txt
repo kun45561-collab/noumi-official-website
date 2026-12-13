@@ -1,0 +1,9 @@
+NIST AI 600-1 generative AI risk profile
+
+Upstream publisher: NIST
+License: U.S. Federal Public Domain
+Source: https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf
+
+Commercial Use & Redistribution Status: Permitted under U.S. Federal Public Domain.
+This notice is bundled inside the downloadable package to fulfill upstream attribution
+and license preservation requirements.

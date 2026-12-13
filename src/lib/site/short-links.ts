@@ -1,3 +1,4 @@
+import { PRESALES_PLAYBOOK_PATH } from './usecase-library-routes'
 import { OFFICIAL_PRODUCT_AUTH_URL, OFFICIAL_SITE_URL } from '@/lib/site/official-site'
 
 /**
@@ -10,7 +11,7 @@ import { OFFICIAL_PRODUCT_AUTH_URL, OFFICIAL_SITE_URL } from '@/lib/site/officia
  */
 const SHORT_LINK_TARGETS = {
   usecases: {
-    pathname: '/use-cases',
+    pathname: PRESALES_PLAYBOOK_PATH,
     utmSource: 'linkedin',
     utmMedium: 'outbound',
     utmCampaign: 'se_outreach',
@@ -24,7 +25,7 @@ const SHORT_LINK_TARGETS = {
     utmContent: 'trial_invitation_signup',
   },
   examples: {
-    pathname: '/use-cases',
+    pathname: PRESALES_PLAYBOOK_PATH,
     utmSource: 'x',
     utmMedium: 'outbound',
     utmCampaign: 'se_outreach',
@@ -38,7 +39,7 @@ const SHORT_LINK_TARGETS = {
     utmContent: 'x_trial_signup',
   },
   workflows: {
-    pathname: '/use-cases',
+    pathname: PRESALES_PLAYBOOK_PATH,
     utmSource: 'slack',
     utmMedium: 'outbound',
     utmCampaign: 'se_outreach',
@@ -52,7 +53,7 @@ const SHORT_LINK_TARGETS = {
     utmContent: 'slack_trial_signup',
   },
   'see-examples': {
-    pathname: '/use-cases',
+    pathname: PRESALES_PLAYBOOK_PATH,
     utmSource: 'reddit',
     utmMedium: 'outbound',
     utmCampaign: 'se_outreach',
@@ -66,7 +67,7 @@ const SHORT_LINK_TARGETS = {
     utmContent: 'reddit_trial_signup',
   },
   explore: {
-    pathname: '/use-cases',
+    pathname: PRESALES_PLAYBOOK_PATH,
     utmSource: 'email',
     utmMedium: 'email',
     utmCampaign: 'email_outreach',
@@ -87,7 +88,7 @@ const SHORT_LINK_TARGETS = {
     utmContent: 'trial_invitation_signup',
   },
   'see-how-it-works': {
-    pathname: '/use-cases',
+    pathname: PRESALES_PLAYBOOK_PATH,
     utmSource: 'email',
     utmMedium: 'email',
     utmCampaign: 'trial_invitation',
@@ -101,7 +102,7 @@ const SHORT_LINK_TARGETS = {
     utmContent: 'trial_followup_1_signup',
   },
   'explore-more': {
-    pathname: '/use-cases',
+    pathname: PRESALES_PLAYBOOK_PATH,
     utmSource: 'email',
     utmMedium: 'email',
     utmCampaign: 'trial_followup',
@@ -115,14 +116,14 @@ const SHORT_LINK_TARGETS = {
     utmContent: 'trial_followup_2_signup',
   },
   'learn-more': {
-    pathname: '/use-cases',
+    pathname: PRESALES_PLAYBOOK_PATH,
     utmSource: 'email',
     utmMedium: 'email',
     utmCampaign: 'trial_followup',
     utmContent: 'trial_followup_2_usecase',
   },
   discover: {
-    pathname: '/use-cases',
+    pathname: PRESALES_PLAYBOOK_PATH,
     utmSource: 'linkedin',
     utmMedium: 'outbound',
     utmCampaign: 'se_outreach',

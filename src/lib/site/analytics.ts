@@ -1,3 +1,9 @@
+import {
+  PRESALES_PLAYBOOK_PATH,
+  USECASE_CATEGORIES,
+  USECASE_LIBRARY_PATH,
+} from './usecase-library-routes'
+
 /** 官网分析配置的默认 PostHog ingest 地址。 */
 export const OFFICIAL_ANALYTICS_DEFAULT_API_HOST = 'https://us.i.posthog.com'
 
@@ -78,6 +84,10 @@ export const OFFICIAL_CLIENT_EVENT_NAMES = [
   'official_page_engagement',
   'official_invite_lookup_completed',
   'official_product_auth_redirected',
+  'free_resource_viewed',
+  'free_resource_copy_completed',
+  'free_resource_download_requested',
+  'free_resource_try_clicked',
 ] as const
 
 /** 只能由服务端在业务成功后上报的官网埋点事件名。 */
@@ -96,6 +106,13 @@ const ANALYTICS_TEXT_KEYS = new Set([
   'device_fp',
   'app_surface',
   'cta_id',
+  'content_cluster',
+  'resource_id',
+  'asset_id',
+  'case_id',
+  'clicked_at',
+  'asset_subtype',
+  'page_type',
   'official_cta_id',
   'outcome',
   'placement',
@@ -115,6 +132,7 @@ const ANALYTICS_TEXT_KEYS = new Set([
 
 const ANALYTICS_PATH_KEYS = new Set([
   'first_touch_landing_page',
+  'landing_page',
   'page_path',
   'source_path',
   'target_path',
@@ -175,11 +193,16 @@ const OFFICIAL_STATIC_PAGE_PATHS = new Set([
   '/links',
   '/pricing',
   '/privacy',
+  '/resources',
+  '/open-source-notices',
   '/terms',
   '/use-cases',
+  USECASE_LIBRARY_PATH,
+  '/usecase',
 ])
 
-const OFFICIAL_DYNAMIC_PAGE_PATH = /^\/(?:blog|features|use-cases)\/[a-z0-9][a-z0-9-]{0,95}$/
+const OFFICIAL_DYNAMIC_PAGE_PATH =
+  /^\/(?:blog|features|resources|use-cases-library|use-cases|usecase)\/[a-z0-9][a-z0-9-]{0,95}$/
 
 /**
  * 规范化官网公开页面路径，拒绝 query/hash、动态私有路径和原型路径。
@@ -216,8 +239,21 @@ export function normalizeOfficialPagePath(value: string): string {
 export function officialPageGroup(value: string): string {
   const pagePath = normalizeOfficialPagePath(value)
   if (pagePath === '/') return 'home'
+  if (pagePath === USECASE_LIBRARY_PATH || pagePath.startsWith(USECASE_LIBRARY_PATH + '/') || pagePath === '/usecase' || pagePath.startsWith('/usecase/')) return 'use-cases'
   if (pagePath === '/privacy' || pagePath === '/terms') return 'legal'
   return pagePath.split('/')[1] || 'other'
+}
+
+export function getOfficialUseCaseAnalyticsContext(pagePath: string) {
+  let pageType: string
+  if (pagePath === USECASE_LIBRARY_PATH) pageType = 'use_case_library'
+  else if (pagePath === PRESALES_PLAYBOOK_PATH) pageType = 'presales_playbook'
+  else if (USECASE_CATEGORIES.some((category) => category.href === pagePath)) {
+    pageType = 'use_case_category'
+  } else if (pagePath.startsWith(`${USECASE_LIBRARY_PATH}/`)) pageType = 'use_case_detail'
+  else return undefined
+
+  return { content_cluster: 'presales_use_cases', page_type: pageType }
 }
 
 /**
@@ -416,7 +452,13 @@ export function buildOfficialOutboundAttributionParams(options: {
     }
 
     // 产品侧 /auth 只认标准 UTM 键，官网渠道因此必须原样带上。
-    for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'] as const) {
+    for (const key of [
+      'utm_source',
+      'utm_medium',
+      'utm_campaign',
+      'utm_content',
+      'utm_term',
+    ] as const) {
       const value = options.firstTouch[key]
       if (value) {
         params.set(key, value)

@@ -1,3 +1,4 @@
+import { readPublishedUseCaseLibrary, getUseCaseLibraryPaths, useCaseLibrarySnapshotKey } from '@/lib/site/usecase-library-cms'
 import { cache } from 'react'
 
 import { unstable_cache } from 'next/cache'
@@ -2757,7 +2758,6 @@ export async function refreshOfficialSiteSnapshots(
     '/pricing',
     '/privacy',
     '/terms',
-    '/use-cases',
   ]
 
   /**
@@ -2783,6 +2783,7 @@ export async function refreshOfficialSiteSnapshots(
     faqCategories,
     privacyPage,
     termsPage,
+    library,
   ] = await Promise.all([
     readOfficialAboutPage(PUBLISHED_CMS_READ_OPTIONS),
     readOfficialFeaturesPage(PUBLISHED_CMS_READ_OPTIONS),
@@ -2797,8 +2798,11 @@ export async function refreshOfficialSiteSnapshots(
     readOfficialFaqCategories(PUBLISHED_CMS_READ_OPTIONS),
     readOfficialPrivacyPage(PUBLISHED_CMS_READ_OPTIONS),
     readOfficialTermsPage(PUBLISHED_CMS_READ_OPTIONS),
+    readPublishedUseCaseLibrary(),
   ])
 
+  routes.push(...getUseCaseLibraryPaths(library))
+  addSnapshot(useCaseLibrarySnapshotKey, library)
   addSnapshot(OFFICIAL_SNAPSHOT_KEYS.aboutPage, aboutPage)
   addSnapshot(OFFICIAL_SNAPSHOT_KEYS.featuresPage, featuresPage)
   addSnapshot(OFFICIAL_SNAPSHOT_KEYS.casesPage, useCasesPage)
@@ -2836,7 +2840,7 @@ export async function refreshOfficialSiteSnapshots(
       continue
     }
 
-    routes.push(`/use-cases/${page.slug}`)
+    if (page.slug !== 'solutions-engineer') routes.push(`/use-cases/${page.slug}`)
     addSnapshot(OFFICIAL_SNAPSHOT_KEYS.casePage(page.slug), page)
   }
 

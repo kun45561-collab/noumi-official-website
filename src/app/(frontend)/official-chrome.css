@@ -6,13 +6,20 @@
   --cream: #faf9f6;
 }
 html,
-body,
-.site-header--home,
-.site-header--home.is-scrolled {
+body {
   background: #faf9f6;
 }
 .page-shell {
-  --official-header-height: 70px;
+  --official-header-height: 68px;
+}
+/* The public header stays in flow. The navigation row provides the glass
+   so the mobile menu and the optional announcement retain their own surfaces. */
+.official-persistent-header .site-header--home {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 .site-header--home .nav-row {
   box-sizing: border-box;
@@ -20,11 +27,68 @@ body,
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: 32px;
-  width: calc(100% - 64px);
+  width: 100%;
   max-width: none;
-  margin-inline: auto;
-  min-height: 70px;
-  padding: 13px 0;
+  margin: 0;
+  min-height: 68px;
+  padding: 12px max(4vw, (100% - 1200px) / 2);
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+  box-shadow: none;
+}
+/* Fade the whole glass surface together. A tint or blur alone would still
+   draw a horizontal edge across the hero when the page is at the top. */
+.site-header--home .nav-row::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    linear-gradient(135deg, rgb(255 255 255 / 64%), rgb(255 255 255 / 26%)),
+    rgb(255 255 255 / 44%);
+  -webkit-backdrop-filter: blur(22px) saturate(200%);
+  backdrop-filter: blur(22px) saturate(200%);
+  box-shadow: inset 0 -1px rgb(255 255 255 / 42%), 0 8px 24px -14px rgb(37 28 72 / 25%), 0 1px 5px rgb(33 26 53 / 5%);
+}
+.official-persistent-header[data-scrolled] .nav-row::before {
+  opacity: 1;
+}
+@supports not ((animation-timeline: scroll(root)) and (animation-range: 0px 24px)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .site-header--home .nav-row::before { transition: opacity 180ms ease; }
+  }
+  @media (scripting: none) {
+    .site-header--home .nav-row::before { opacity: 1; }
+  }
+}
+/* On a cold load the visitor can scroll before the client has hydrated.
+   Read the root scroll position from the first paint on capable browsers. */
+@supports (animation-timeline: scroll(root)) and (animation-range: 0px 24px) {
+  @keyframes official-glass-scroll {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  .site-header--home .nav-row::before {
+    animation: official-glass-scroll linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0px 24px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .site-header--home .nav-row::before { animation-range: 0px 1px; }
+  }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .site-header--home .nav-row::before { background: rgb(250 249 246 / 98%); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .site-header--home .nav-row::before {
+    background: #faf9f6;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }
 .site-header--home .brand {
   position: static;
@@ -368,8 +432,8 @@ body a.noumi-modern-cta:hover {
 
 @media (max-width: 1100px) and (min-width: 901px) {
   .site-header--home .nav-row {
-    gap: 20px;
-    width: calc(100% - 48px);
+    gap: 16px;
+    padding-inline: 24px;
   }
   .site-header--home .site-nav {
     gap: 20px;
@@ -383,15 +447,15 @@ body a.noumi-modern-cta:hover {
 }
 @media (max-width: 900px) {
   .page-shell {
-    --official-header-height: 59px;
+    --official-header-height: 60px;
   }
   .site-header--home .nav-row {
     position: relative;
     display: flex;
     justify-content: space-between;
     gap: 16px;
-    min-height: 59px;
-    padding: 10px 0;
+    min-height: 60px;
+    padding: 8px max(20px, 4vw);
   }
   .site-header--home .site-nav,
   .site-header--home .nav-row > .noumi-modern-cta {
@@ -399,14 +463,6 @@ body a.noumi-modern-cta:hover {
   }
 }
 @media (max-width: 600px) {
-  .page-shell {
-    --official-header-height: 53px;
-  }
-  .site-header--home .nav-row {
-    width: calc(100% - 32px);
-    min-height: 53px;
-    padding: 10px 0;
-  }
   .site-header--home .brand__wordmark {
     font-size: 26px;
   }
@@ -671,7 +727,7 @@ body a.noumi-modern-cta:hover {
   padding: 0;
   margin: 0;
 }
-.native-use-cases-faq .section-title-area {
+.prototype-page.native-use-cases-faq .section-title-area {
   display: block;
   margin: 0 0 40px;
   text-align: center;
@@ -694,6 +750,7 @@ body a.noumi-modern-cta:hover {
   text-transform: uppercase;
 }
 .native-use-cases-faq h2.section-title {
+  height: auto;
   margin: 0;
   color: #20211f;
   font:
@@ -795,6 +852,9 @@ body a.noumi-modern-cta:hover {
 @media (max-width: 600px) {
   .native-use-cases-faq > .regular-section {
     padding: 64px 12px 40px;
+  }
+  .prototype-page.native-use-cases-faq .section-title-area {
+    margin-bottom: 28px;
   }
   .native-use-cases-faq .faq-question {
     padding: 20px;
@@ -906,10 +966,10 @@ body a.noumi-modern-cta:hover {
   }
 }
 
-/* Blog topics and comparison pages share one type scale and separate reading columns. */
+/* Blog, Comparisons, and Free Library are peer resource groups. */
 .managed-nav-group--resources .managed-nav-children {
   display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr) minmax(0, 0.86fr);
   align-items: start;
   gap: 8px;
   padding: 8px;
@@ -917,7 +977,7 @@ body a.noumi-modern-cta:hover {
 .site-nav .managed-nav-group--resources .managed-nav-children,
 .site-nav .managed-nav-group--resources[open]::after {
   left: 50%;
-  width: min(384px, calc(100vw - 32px));
+  width: min(576px, calc(100vw - 36px));
   transform: translateX(-50%);
 }
 .site-header--home :is(.site-nav, .mobile-nav) .managed-nav-group--resources .managed-nav-children a {
@@ -926,8 +986,110 @@ body a.noumi-modern-cta:hover {
   border-radius: 6px;
   font-size: 15px;
 }
+@media (max-width: 900px) {
+  .mobile-nav .managed-nav-group--resources .managed-nav-children {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mobile-nav .managed-nav-group--resources [data-resource-nav-group] + [data-resource-nav-group] {
+    border-top: 1px solid #d8dcd2;
+  }
+}
+.mobile-nav__toggle:not(:checked) ~ .mobile-nav__panel .mobile-nav__panel-inner {
+  visibility: hidden;
+  transition: visibility 0s linear .24s;
+}
 .mobile-nav__panel-inner {
   max-height: calc(100svh - var(--official-header-height, 70px) - 24px);
   overflow-y: auto;
   overscroll-behavior: contain;
+}
+
+.site-header--home .use-cases-nav {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.site-header--home .use-cases-nav .managed-nav-group {
+  position: static;
+}
+.site-header--home .use-cases-nav summary {
+  justify-content: center;
+  min-width: 24px;
+  min-height: 44px;
+}
+.site-nav .managed-nav-group--use-cases .managed-nav-children,
+.site-nav .managed-nav-group--use-cases[open]::after {
+  left: -12px;
+  width: min(296px, calc(100vw - 32px));
+}
+.site-nav .managed-nav-group--use-cases .managed-nav-children {
+  padding: 8px;
+}
+.site-header--home :is(.site-nav, .mobile-nav) .managed-nav-group--use-cases .managed-nav-children a {
+  justify-content: flex-start;
+  gap: 11px;
+  min-height: 44px;
+  padding: 9px 12px;
+  border-radius: 7px;
+  font-size: 15px;
+}
+.managed-nav-group--use-cases .managed-nav-children a > span {
+  flex: 1;
+}
+.use-case-nav-icon {
+  --use-case-icon-tint: #edf0fc;
+  flex: none;
+  color: #43558f;
+}
+.mobile-nav .use-cases-nav {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+}
+.mobile-nav .use-cases-nav summary {
+  min-width: 44px;
+  min-height: 54px;
+}
+.mobile-nav .managed-nav-group--use-cases .managed-nav-children {
+  grid-column: 1 / -1;
+  padding: 6px;
+}
+.mobile-nav .use-cases-nav details {
+  display: contents;
+}
+@supports selector(details::details-content) {
+  /* Only an expanded menu should participate in the split label/chevron grid. */
+  .mobile-nav .use-cases-nav details[open]::details-content { display: contents; }
+  .mobile-nav .use-cases-nav details:not([open])::details-content { display: none; }
+}
+
+.presales-playbook-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px 36px;
+  color: #515956;
+  font-size: 14px;
+}
+
+/* Pair the dark wordmark with one solid primary action on glass. */
+.official-persistent-header .site-header--home a.noumi-modern-cta {
+  border: 0;
+  border-radius: 14px;
+  background: #1d1b24;
+  color: #fff;
+  box-shadow: none;
+}
+.official-persistent-header .site-header--home a.noumi-modern-cta:is(:hover, :focus-visible) {
+  background: #38334d;
+  color: #fff;
+}
+@media (max-width: 900px) {
+  .official-persistent-header .mobile-nav__panel { inset-inline: max(12px, 2.5vw); }
+  .official-persistent-header .mobile-nav__summary { min-height: 44px; }
+  .official-persistent-header .mobile-nav .use-cases-nav summary { justify-content: flex-end; }
+  .official-persistent-header .mobile-nav .use-cases-nav > a { min-height: 54px; }
 }

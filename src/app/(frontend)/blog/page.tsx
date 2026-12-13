@@ -39,6 +39,7 @@ export default async function BlogIndexPage({
 
   return (
     <main className="noumi-blog blog-index">
+      <link rel="preload" href="/assets/fonts/font-8.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
       <StructuredData data={await getManagedJsonLd('/blog', BLOG_PAGE_JSON_LD)} />
 
       <div className="blog-frame">

@@ -1,0 +1,9 @@
+Azure multi-tenant SaaS architecture checklist
+
+Upstream publisher: Microsoft
+License: MIT
+Source: https://github.com/Azure/review-checklists/blob/main/spreadsheet/macrofree/multitenancy_checklist.en.xlsx
+
+Commercial Use & Redistribution Status: Permitted under MIT.
+This notice is bundled inside the downloadable package to fulfill upstream attribution
+and license preservation requirements.

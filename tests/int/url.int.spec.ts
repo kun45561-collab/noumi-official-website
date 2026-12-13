@@ -31,6 +31,8 @@ describe('site URL normalization', () => {
       '/use-cases/solutions-engineer/',
       '/solution',
       '/solution/',
+      '/use-cases/presales-playbook',
+      '/use-cases/',
     ]) {
       for (const method of ['GET', 'HEAD']) {
         expect(getCanonicalRedirectPath({ method, pathname })).toBe('/use-cases')
@@ -38,6 +40,8 @@ describe('site URL normalization', () => {
       expect(getCanonicalRedirectPath({ method: 'POST', pathname })).toBeNull()
     }
     expect(getCanonicalRedirectPath({ method: 'GET', pathname: '/use-cases' })).toBeNull()
+    expect(getCanonicalRedirectPath({ method: 'GET', pathname: '/USECASE/RP/' })).toBe('/use-cases-library/rp')
+    expect(getCanonicalRedirectPath({ method: 'GET', pathname: '/usecases' })).toBe('/use-cases-library')
     expect(
       getCanonicalRedirectPath({ method: 'GET', pathname: '/use-cases/product-manager' }),
     ).toBeNull()

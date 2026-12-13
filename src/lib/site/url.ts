@@ -1,3 +1,4 @@
+import { libraryPath, PRESALES_PLAYBOOK_PATH, USECASE_LIBRARY_PATH } from './usecase-library-routes'
 /** 站点首选访问地址 */
 export const PREFERRED_SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://noumi.ai'
 
@@ -115,12 +116,20 @@ export function getCanonicalRedirectPath(request: {
 
   const pathname = request.pathname
 
-  // Retired solutions URLs now lead directly to the embedded use-cases overview.
-  if (
-    ['/use-cases/solutions-engineer', '/solution'].includes(normalizePreferredPathname(pathname))
-  ) {
-    return '/use-cases'
+  const preferred = normalizePreferredPathname(pathname)
+  const lowercase = preferred.toLowerCase()
+  if (['/usecase', '/usecases', USECASE_LIBRARY_PATH + '/all'].includes(lowercase)) {
+    return USECASE_LIBRARY_PATH
   }
+  if (['/use-cases/presales-playbook', '/use-cases/solutions-engineer', '/solution'].includes(lowercase)) {
+    return PRESALES_PLAYBOOK_PATH
+  }
+  const match = /^\/(?:usecase|usecases|use-cases-library)\/([a-z0-9-]+)$/.exec(lowercase)
+  if (match) {
+    const destination = libraryPath(match[1])
+    if (destination !== pathname) return destination
+  }
+  if (preferred !== lowercase && [USECASE_LIBRARY_PATH, PRESALES_PLAYBOOK_PATH].includes(lowercase)) return lowercase
 
   if (
     pathname === '/' ||

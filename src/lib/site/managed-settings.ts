@@ -1,4 +1,6 @@
 import 'server-only'
+import { freeLibraryMenuLinks } from './header-defaults'
+import { withUseCaseLibraryMenu } from './usecase-library-menu'
 import { cache } from 'react'
 import type { Metadata } from 'next'
 import { createOfficialMetadata as defaults, OFFICIAL_SITE_URL } from './official-site'
@@ -13,7 +15,24 @@ export const getMenuSettings = cache(async (): Promise<MenuSetting | null> => {
     draft: false,
     overrideAccess: false,
   })
-  return menu._status === 'published' && menu.enabled ? menu : null
+  if (menu._status !== 'published' || !menu.enabled) return null
+  const resolved = withUseCaseLibraryMenu(menu)
+  const hasResources = resolved.header.some(item => /^resources$/i.test(item.label.trim()) || item.href === '/blog')
+  const header = resolved.header.map(item => {
+    if (!/^resources$/i.test(item.label.trim()) && item.href !== '/blog') return item
+    const published = item.children ?? []
+    const other = published.filter(link => !freeLibraryMenuLinks.some(free => free.href === link.href))
+    const comparisonIndex = other.findIndex(link => link.href.startsWith('/compare/'))
+    if (!other.some(link => link.href === '/compare') && comparisonIndex >= 0)
+      other.splice(comparisonIndex, 0, { label: 'Comparisons', href: '/compare' })
+    return { ...item, label:'Resources', children:[...other, ...freeLibraryMenuLinks.map(link=>({
+      ...link, ...published.find(existing=>existing.href === link.href),
+    }))] }
+  })
+  if (!hasResources) header.push({ label:'Resources', href:'/blog', children: [
+    {label:'Blog',href:'/blog'}, {label:'Comparisons',href:'/compare'}, ...freeLibraryMenuLinks,
+  ] })
+  return { ...menu, ...resolved, header }
 })
 
 const getSeo = cache(async (path: string): Promise<SeoConfig | undefined> => {

@@ -19,7 +19,14 @@ const topics = [
   '/blog?category=tutorials',
   '/blog?category=ai-tools',
 ]
-const topLinks = [...topics, '/compare', ...products.slice(0, 5)]
+const topLinks = [
+  ...topics,
+  '/compare',
+  ...products.slice(0, 5),
+  '/resources',
+  '/resources/templates',
+  '/resources/ai-skills',
+]
 const footLinks = ['/compare', ...products]
 type Menu = Pick<MenuSetting, 'header' | 'footer'>
 const hrefs = (links: { href: string }[]) => links.map((link) => link.href)

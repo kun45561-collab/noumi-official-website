@@ -1393,7 +1393,7 @@
     {
       "id": 11,
       "title": "Customer evaluation presentation",
-      "html": "<div class=\"page\"><article class=\"showcase\"><div class=\"conversation\"><div class=\"user-label\">User</div><div class=\"prompt\"><p>Build AsterVale’s customer presentation from our PPT template, meeting talk track, RFP response and ROI model. Deliver an <mark class=\"deliverable-mark\">editable PPTX</mark> covering customer goals, the proposed workflow, value and next steps, with presenter notes and a <mark class=\"deliverable-mark\">matching PDF</mark> for sharing.</p></div><div class=\"agent\"><p class=\"agent-label\">Noumi</p><div class=\"completion-reply\"><details class=\"completion-status\"><summary><span aria-hidden=\"true\">✓</span> Completed in ~16m 25s <span aria-hidden=\"true\" class=\"completion-chevron\"></span></summary><div class=\"completion-detail\">Estimated time for this example. 7 source files selected · 2 deliverables shown. Previews below are rendered from the supplied files.</div></details> <p>Ready to present: a <b>14-slide deck</b> with speaker notes and matching PDF, keeping <b>Planning estimate</b> labels on slides 10–11 and the pilot path to 60 users. Confirm open terms and rehearse with the talk track.</p></div></div></div><div class=\"draft-outputs selector\"><div class=\"output-choices output-count-2\"><div class=\"output-card\"><button aria-pressed=\"true\" class=\"output-file\" data-choose=\"0\" title=\"AsterVale_Noumi_Customer_Evaluation_Refined.pptx\"><img alt=\"PPT\" class=\"file-icon\" height=\"20\" src=\"/assets/se-use-cases/assets/icons/ppt.svg\" width=\"20\" loading=\"lazy\" decoding=\"async\"><span><strong>AsterVale_Noumi_Customer_Evaluation_Refined.pptx</strong><small title=\"Editable evaluation deck · 14 slides and presenter notes\"><span>Editable evaluation deck · 14 slides and presenter notes</span></small></span></button><a aria-label=\"Download AsterVale_Noumi_Customer_Evaluation_Refined.pptx\" class=\"output-download\" download=\"\" href=\"/assets/se-use-cases/files/AsterVale_Noumi_Customer_Evaluation_Refined.pptx\" title=\"Download AsterVale_Noumi_Customer_Evaluation_Refined.pptx\"><svg aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" viewBox=\"0 0 24 24\"><path d=\"M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5\"></path></svg></a></div><div class=\"output-card\"><button aria-pressed=\"false\" class=\"output-file\" data-choose=\"1\" title=\"AsterVale_Noumi_Customer_Evaluation.pdf\"><img alt=\"PDF\" class=\"file-icon\" height=\"20\" src=\"/assets/se-use-cases/assets/icons/pdf.svg\" width=\"20\" loading=\"lazy\" decoding=\"async\"><span><strong>AsterVale_Noumi_Customer_Evaluation.pdf</strong><small title=\"Matching shareable PDF · proposal, value and pilot decisions\"><span>Matching shareable PDF · proposal, value and pilot decisions</span></small></span></button><a aria-label=\"Download AsterVale_Noumi_Customer_Evaluation.pdf\" class=\"output-download\" download=\"\" href=\"/assets/se-use-cases/files/AsterVale_Noumi_Customer_Evaluation.pdf\" title=\"Download AsterVale_Noumi_Customer_Evaluation.pdf\"><svg aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" viewBox=\"0 0 24 24\"><path d=\"M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5\"></path></svg></a></div></div><div class=\"preview-carousel\"><div aria-label=\"Output page previews\" class=\"preview-rail\" id=\"se-preview-rail\" role=\"region\" tabindex=\"0\"><figure class=\"preview-page\"><button aria-label=\"Enlarge page 3\" class=\"page-image\" style=\"--page-ratio:1.7777777777777777\" type=\"button\"><img alt=\"PAGE 3 · Monthly workload baseline\" height=\"1620\" src=\"/assets/se-use-cases/assets/previews/pages/case-11-deck-p03.png\" width=\"2880\" loading=\"lazy\" decoding=\"async\"></button><figcaption class=\"page-caption\"><span>PAGE 3 · </span><strong>Monthly workload baseline</strong></figcaption></figure><figure class=\"preview-page\"><button aria-label=\"Enlarge page 7\" class=\"page-image\" style=\"--page-ratio:1.7777777777777777\" type=\"button\"><img alt=\"PAGE 7 · Evidence &amp; acceptance responsibilities\" height=\"1620\" src=\"/assets/se-use-cases/assets/previews/pages/case-11-deck-p07.png\" width=\"2880\" loading=\"lazy\" decoding=\"async\"></button><figcaption class=\"page-caption\"><span>PAGE 7 · </span><strong>Evidence &amp; acceptance responsibilities</strong></figcaption></figure><figure class=\"preview-page\"><button aria-label=\"Enlarge page 10\" class=\"page-image\" style=\"--page-ratio:1.7777777777777777\" type=\"button\"><img alt=\"PAGE 10 · Value &amp; key assumptions\" height=\"1620\" src=\"/assets/se-use-cases/assets/previews/pages/case-11-deck-p10.png\" width=\"2880\" loading=\"lazy\" decoding=\"async\"></button><figcaption class=\"page-caption\"><span>PAGE 10 · </span><strong>Value &amp; key assumptions</strong></figcaption></figure><figure class=\"preview-page\"><button aria-label=\"Enlarge page 11\" class=\"page-image\" style=\"--page-ratio:1.7777777777777777\" type=\"button\"><img alt=\"PAGE 11 · Productive-use sensitivity\" height=\"1620\" src=\"/assets/se-use-cases/assets/previews/pages/case-11-deck-p11.png\" width=\"2880\" loading=\"lazy\" decoding=\"async\"></button><figcaption class=\"page-caption\"><span>PAGE 11 · </span><strong>Productive-use sensitivity</strong></figcaption></figure><figure class=\"preview-page\"><button aria-label=\"Enlarge page 12\" class=\"page-image\" style=\"--page-ratio:1.7777777777777777\" type=\"button\"><img alt=\"PAGE 12 · Pilot-to-rollout sequence\" height=\"1620\" src=\"/assets/se-use-cases/assets/previews/pages/case-11-deck-p12.png\" width=\"2880\" loading=\"lazy\" decoding=\"async\"></button><figcaption class=\"page-caption\"><span>PAGE 12 · </span><strong>Pilot-to-rollout sequence</strong></figcaption></figure></div><button aria-label=\"Previous preview page\" class=\"rail-arrow rail-previous\" disabled=\"\" id=\"se-rail-previous\" type=\"button\"><svg aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" viewBox=\"0 0 24 24\"><path d=\"m14 6-6 6 6 6\"></path></svg></button><button aria-label=\"Next preview page\" class=\"rail-arrow rail-next\" id=\"se-rail-next\" type=\"button\"><svg aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" viewBox=\"0 0 24 24\"><path d=\"m10 6 6 6-6 6\"></path></svg></button></div></div></article></div><dialog aria-labelledby=\"se-modal-title\" id=\"se-preview-dialog\"><div class=\"modal-head\"><div class=\"modal-heading\"><strong id=\"se-modal-title\"></strong><span id=\"se-modal-caption\"></span></div><div class=\"modal-controls\"><button aria-label=\"Previous enlarged page\" id=\"se-modal-previous\" type=\"button\"><svg aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" viewBox=\"0 0 24 24\"><path d=\"m14 6-6 6 6 6\"></path></svg></button><button aria-label=\"Next enlarged page\" id=\"se-modal-next\" type=\"button\"><svg aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" viewBox=\"0 0 24 24\"><path d=\"m10 6 6 6-6 6\"></path></svg></button><button aria-label=\"Close preview\" id=\"se-close-preview\" type=\"button\">×</button></div></div><div class=\"modal-body\"><img alt=\"\" id=\"se-modal-image\"></div><a download=\"\" id=\"se-modal-original\">Download original file</a></dialog>",
+      "html": "<div class=\"page\"><article class=\"showcase\"><div class=\"conversation\"><div class=\"user-label\">User</div><div class=\"prompt\"><p>Build AsterVale’s customer presentation from our PPT template, meeting talk track, RFP response and ROI model. Deliver an <mark class=\"deliverable-mark\">editable PPTX</mark> covering customer goals, the proposed workflow, value and next steps, with presenter notes and a <mark class=\"deliverable-mark\">matching PDF</mark> for sharing.</p></div><div class=\"agent\"><p class=\"agent-label\">Noumi</p><div class=\"completion-reply\"><details class=\"completion-status\"><summary><span aria-hidden=\"true\">✓</span> Completed in ~16m 25s <span aria-hidden=\"true\" class=\"completion-chevron\"></span></summary><div class=\"completion-detail\">Estimated time for this example. 7 source files selected · 2 deliverables shown. Previews below are rendered from the supplied files.</div></details> <p>Prepared a 10-slide editable presentation with speaker notes and a matching PDF. The deck follows two evaluation workflows, compares two first-year value scenarios, and closes with the pilot criteria and decisions needed to proceed.</p></div></div></div><div class=\"draft-outputs selector\"><div class=\"output-choices output-count-2\"><div class=\"output-card\"><button aria-pressed=\"true\" class=\"output-file\" data-choose=\"0\" title=\"AsterVale_Evaluation_Brief.pptx\"><img alt=\"PPT\" class=\"file-icon\" height=\"20\" src=\"/assets/se-use-cases/assets/icons/ppt.svg\" width=\"20\" loading=\"lazy\" decoding=\"async\"><span><strong>AsterVale_Evaluation_Brief.pptx</strong><small title=\"Editable evaluation deck · 10 slides and presenter notes\">Editable evaluation deck · 10 slides and speaker notes</small></span></button><a aria-label=\"Download AsterVale_Evaluation_Brief.pptx\" class=\"output-download\" download=\"\" href=\"/assets/se-use-cases/files/AsterVale_Evaluation_Brief.pptx\" title=\"Download AsterVale_Evaluation_Brief.pptx\"><svg aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" viewBox=\"0 0 24 24\"><path d=\"M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5\"></path></svg></a></div><div class=\"output-card\"><button aria-pressed=\"false\" class=\"output-file\" data-choose=\"1\" title=\"AsterVale_Evaluation_Brief.pdf\"><img alt=\"PDF\" class=\"file-icon\" height=\"20\" src=\"/assets/se-use-cases/assets/icons/pdf.svg\" width=\"20\" loading=\"lazy\" decoding=\"async\"><span><strong>AsterVale_Evaluation_Brief.pdf</strong><small title=\"Matching shareable PDF · proposal, value and pilot decisions\">Matching shareable PDF · 10 pages</small></span></button><a aria-label=\"Download AsterVale_Evaluation_Brief.pdf\" class=\"output-download\" download=\"\" href=\"/assets/se-use-cases/files/AsterVale_Evaluation_Brief.pdf\" title=\"Download AsterVale_Evaluation_Brief.pdf\"><svg aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" viewBox=\"0 0 24 24\"><path d=\"M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5\"></path></svg></a></div></div><div class=\"preview-carousel\"><div aria-label=\"Output page previews\" class=\"preview-rail\" id=\"se-preview-rail\" role=\"region\" tabindex=\"0\"><figure class=\"preview-page\"><button aria-label=\"Enlarge page 1\" class=\"page-image\" style=\"--page-ratio:1.7777777777777777\" type=\"button\"><img alt=\"Evaluation decision brief\" height=\"585\" src=\"/assets/se-use-cases/assets/previews/evaluation/new-slide-01.jpg\" width=\"1040\" loading=\"lazy\" decoding=\"async\"></button><figcaption class=\"page-caption\"><span>PAGE 1 · </span><strong>Evaluation decision brief</strong></figcaption></figure><figure class=\"preview-page\"><button aria-label=\"Enlarge page 2\" class=\"page-image\" style=\"--page-ratio:1.7777777777777777\" type=\"button\"><img alt=\"Customer goals and proposed scope\" height=\"585\" src=\"/assets/se-use-cases/assets/previews/evaluation/new-slide-02.jpg\" width=\"1040\" loading=\"lazy\" decoding=\"async\"></button><figcaption class=\"page-caption\"><span>PAGE 2 · </span><strong>Customer goals and proposed scope</strong></figcaption></figure><figure class=\"preview-page\"><button aria-label=\"Enlarge page 3\" class=\"page-image\" style=\"--page-ratio:1.7777777777777777\" type=\"button\"><img alt=\"Monthly workload baseline\" height=\"585\" src=\"/assets/se-use-cases/assets/previews/evaluation/new-slide-03.jpg\" width=\"1040\" loading=\"lazy\" decoding=\"async\"></button><figcaption class=\"page-caption\"><span>PAGE 3 · </span><strong>Monthly workload baseline</strong></figcaption></figure><figure class=\"preview-page\"><button aria-label=\"Enlarge page 4\" class=\"page-image\" style=\"--page-ratio:1.7777777777777777\" type=\"button\"><img alt=\"Two workflows for the evaluation\" height=\"585\" src=\"/assets/se-use-cases/assets/previews/evaluation/new-slide-04.jpg\" width=\"1040\" loading=\"lazy\" decoding=\"async\"></button><figcaption class=\"page-caption\"><span>PAGE 4 · </span><strong>Two workflows for the evaluation</strong></figcaption></figure><figure class=\"preview-page\"><button aria-label=\"Enlarge page 5\" class=\"page-image\" style=\"--page-ratio:1.7777777777777777\" type=\"button\"><img alt=\"Saved preferences and approved documents\" height=\"585\" src=\"/assets/se-use-cases/assets/previews/evaluation/new-slide-05.jpg\" width=\"1040\" loading=\"lazy\" decoding=\"async\"></button><figcaption class=\"page-caption\"><span>PAGE 5 · </span><strong>Saved preferences and approved documents</strong></figcaption></figure><figure class=\"preview-page\"><button aria-label=\"Enlarge page 6\" class=\"page-image\" style=\"--page-ratio:1.7777777777777777\" type=\"button\"><img alt=\"Singapore data handling and read-only access\" height=\"585\" src=\"/assets/se-use-cases/assets/previews/evaluation/new-slide-06.jpg\" width=\"1040\" loading=\"lazy\" decoding=\"async\"></button><figcaption class=\"page-caption\"><span>PAGE 6 · </span><strong>Singapore data handling and read-only access</strong></figcaption></figure><figure class=\"preview-page\"><button aria-label=\"Enlarge page 7\" class=\"page-image\" style=\"--page-ratio:1.7777777777777777\" type=\"button\"><img alt=\"Product gaps and open contract clauses\" height=\"585\" src=\"/assets/se-use-cases/assets/previews/evaluation/new-slide-07.jpg\" width=\"1040\" loading=\"lazy\" decoding=\"async\"></button><figcaption class=\"page-caption\"><span>PAGE 7 · </span><strong>Product gaps and open contract clauses</strong></figcaption></figure><figure class=\"preview-page\"><button aria-label=\"Enlarge page 8\" class=\"page-image\" style=\"--page-ratio:1.7777777777777777\" type=\"button\"><img alt=\"First-year economics and assumptions\" height=\"585\" src=\"/assets/se-use-cases/assets/previews/evaluation/new-slide-08.jpg\" width=\"1040\" loading=\"lazy\" decoding=\"async\"></button><figcaption class=\"page-caption\"><span>PAGE 8 · </span><strong>First-year economics and assumptions</strong></figcaption></figure><figure class=\"preview-page\"><button aria-label=\"Enlarge page 9\" class=\"page-image\" style=\"--page-ratio:1.7777777777777777\" type=\"button\"><img alt=\"Pilot acceptance criteria\" height=\"585\" src=\"/assets/se-use-cases/assets/previews/evaluation/new-slide-09.jpg\" width=\"1040\" loading=\"lazy\" decoding=\"async\"></button><figcaption class=\"page-caption\"><span>PAGE 9 · </span><strong>Pilot acceptance criteria</strong></figcaption></figure><figure class=\"preview-page\"><button aria-label=\"Enlarge page 10\" class=\"page-image\" style=\"--page-ratio:1.7777777777777777\" type=\"button\"><img alt=\"Decisions and next steps\" height=\"585\" src=\"/assets/se-use-cases/assets/previews/evaluation/new-slide-10.jpg\" width=\"1040\" loading=\"lazy\" decoding=\"async\"></button><figcaption class=\"page-caption\"><span>PAGE 10 · </span><strong>Decisions and next steps</strong></figcaption></figure></div><button aria-label=\"Previous preview page\" class=\"rail-arrow rail-previous\" disabled=\"\" id=\"se-rail-previous\" type=\"button\"><svg aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" viewBox=\"0 0 24 24\"><path d=\"m14 6-6 6 6 6\"></path></svg></button><button aria-label=\"Next preview page\" class=\"rail-arrow rail-next\" id=\"se-rail-next\" type=\"button\"><svg aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" viewBox=\"0 0 24 24\"><path d=\"m10 6 6 6-6 6\"></path></svg></button></div></div></article></div><dialog aria-labelledby=\"se-modal-title\" id=\"se-preview-dialog\"><div class=\"modal-head\"><div class=\"modal-heading\"><strong id=\"se-modal-title\"></strong><span id=\"se-modal-caption\"></span></div><div class=\"modal-controls\"><button aria-label=\"Previous enlarged page\" id=\"se-modal-previous\" type=\"button\"><svg aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" viewBox=\"0 0 24 24\"><path d=\"m14 6-6 6 6 6\"></path></svg></button><button aria-label=\"Next enlarged page\" id=\"se-modal-next\" type=\"button\"><svg aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" viewBox=\"0 0 24 24\"><path d=\"m10 6 6 6-6 6\"></path></svg></button><button aria-label=\"Close preview\" id=\"se-close-preview\" type=\"button\">×</button></div></div><div class=\"modal-body\"><img alt=\"\" id=\"se-modal-image\"></div><a download=\"\" id=\"se-modal-original\">Download original file</a></dialog>",
       "data": {
         "id": 11,
         "title": "Customer evaluation presentation",
@@ -1409,139 +1409,246 @@
         ],
         "outputs": [
           {
-            "path": "AsterVale_Noumi_Customer_Evaluation_Refined.pptx",
-            "preview": "evaluation-10.png",
-            "caption": "Editable PowerPoint · slide 10 keeps ROI assumptions beside the planning estimate",
+            "path": "AsterVale_Evaluation_Brief.pptx",
+            "preview": "new-slide-04.jpg",
+            "caption": "Editable evaluation presentation with speaker notes.",
             "additional_previews": [
-              "evaluation-11.png",
-              "evaluation-12.png",
-              "evaluation-13.png"
+              "new-slide-01.jpg",
+              "new-slide-02.jpg",
+              "new-slide-03.jpg",
+              "new-slide-05.jpg",
+              "new-slide-06.jpg",
+              "new-slide-07.jpg",
+              "new-slide-08.jpg",
+              "new-slide-09.jpg",
+              "new-slide-10.jpg"
             ],
-            "download": "/assets/se-use-cases/files/AsterVale_Noumi_Customer_Evaluation_Refined.pptx",
-            "preview_url": "/assets/se-use-cases/assets/previews/pages/case-11-deck-p03.png",
-            "full_preview_url": "/assets/se-use-cases/assets/previews/pages/case-11-deck-p03.png",
-            "sha256": "bf2cdb93d9e2e4174ad2d825301079bc4be264730b42f60153d82d07b932080c",
+            "download": "/assets/se-use-cases/files/AsterVale_Evaluation_Brief.pptx",
+            "preview_url": "/assets/se-use-cases/assets/previews/evaluation/new-slide-04.jpg",
+            "full_preview_url": "/assets/se-use-cases/assets/previews/evaluation/new-slide-04.jpg",
+            "sha256": "2a57d1bc1d69d7057c9e668387ef33b60de69f9cff28440e895c343891d343ff",
             "preview_pages": [
               {
-                "src": "/assets/se-use-cases/assets/previews/pages/case-11-deck-p03.png",
+                "src": "/assets/se-use-cases/assets/previews/evaluation/new-slide-01.jpg",
+                "page": 1,
+                "source_page": 1,
+                "caption": "Evaluation decision brief",
+                "width": 1040,
+                "height": 585,
+                "original_file": "AsterVale_Evaluation_Brief.pptx"
+              },
+              {
+                "src": "/assets/se-use-cases/assets/previews/evaluation/new-slide-02.jpg",
+                "page": 2,
+                "source_page": 2,
+                "caption": "Customer goals and proposed scope",
+                "width": 1040,
+                "height": 585,
+                "original_file": "AsterVale_Evaluation_Brief.pptx"
+              },
+              {
+                "src": "/assets/se-use-cases/assets/previews/evaluation/new-slide-03.jpg",
                 "page": 3,
-                "caption": "Monthly workload baseline",
                 "source_page": 3,
-                "original_file": "AsterVale_Noumi_Customer_Evaluation_Refined.pptx",
-                "width": 2880,
-                "height": 1620
+                "caption": "Monthly workload baseline",
+                "width": 1040,
+                "height": 585,
+                "original_file": "AsterVale_Evaluation_Brief.pptx"
               },
               {
-                "src": "/assets/se-use-cases/assets/previews/pages/case-11-deck-p07.png",
+                "src": "/assets/se-use-cases/assets/previews/evaluation/new-slide-04.jpg",
+                "page": 4,
+                "source_page": 4,
+                "caption": "Two workflows for the evaluation",
+                "width": 1040,
+                "height": 585,
+                "original_file": "AsterVale_Evaluation_Brief.pptx"
+              },
+              {
+                "src": "/assets/se-use-cases/assets/previews/evaluation/new-slide-05.jpg",
+                "page": 5,
+                "source_page": 5,
+                "caption": "Saved preferences and approved documents",
+                "width": 1040,
+                "height": 585,
+                "original_file": "AsterVale_Evaluation_Brief.pptx"
+              },
+              {
+                "src": "/assets/se-use-cases/assets/previews/evaluation/new-slide-06.jpg",
+                "page": 6,
+                "source_page": 6,
+                "caption": "Singapore data handling and read-only access",
+                "width": 1040,
+                "height": 585,
+                "original_file": "AsterVale_Evaluation_Brief.pptx"
+              },
+              {
+                "src": "/assets/se-use-cases/assets/previews/evaluation/new-slide-07.jpg",
                 "page": 7,
-                "caption": "Evidence & acceptance responsibilities",
                 "source_page": 7,
-                "original_file": "AsterVale_Noumi_Customer_Evaluation_Refined.pptx",
-                "width": 2880,
-                "height": 1620
+                "caption": "Product gaps and open contract clauses",
+                "width": 1040,
+                "height": 585,
+                "original_file": "AsterVale_Evaluation_Brief.pptx"
               },
               {
-                "src": "/assets/se-use-cases/assets/previews/pages/case-11-deck-p10.png",
+                "src": "/assets/se-use-cases/assets/previews/evaluation/new-slide-08.jpg",
+                "page": 8,
+                "source_page": 8,
+                "caption": "First-year economics and assumptions",
+                "width": 1040,
+                "height": 585,
+                "original_file": "AsterVale_Evaluation_Brief.pptx"
+              },
+              {
+                "src": "/assets/se-use-cases/assets/previews/evaluation/new-slide-09.jpg",
+                "page": 9,
+                "source_page": 9,
+                "caption": "Pilot acceptance criteria",
+                "width": 1040,
+                "height": 585,
+                "original_file": "AsterVale_Evaluation_Brief.pptx"
+              },
+              {
+                "src": "/assets/se-use-cases/assets/previews/evaluation/new-slide-10.jpg",
                 "page": 10,
-                "caption": "Value & key assumptions",
                 "source_page": 10,
-                "original_file": "AsterVale_Noumi_Customer_Evaluation_Refined.pptx",
-                "width": 2880,
-                "height": 1620
-              },
-              {
-                "src": "/assets/se-use-cases/assets/previews/pages/case-11-deck-p11.png",
-                "page": 11,
-                "caption": "Productive-use sensitivity",
-                "source_page": 11,
-                "original_file": "AsterVale_Noumi_Customer_Evaluation_Refined.pptx",
-                "width": 2880,
-                "height": 1620
-              },
-              {
-                "src": "/assets/se-use-cases/assets/previews/pages/case-11-deck-p12.png",
-                "page": 12,
-                "caption": "Pilot-to-rollout sequence",
-                "source_page": 12,
-                "original_file": "AsterVale_Noumi_Customer_Evaluation_Refined.pptx",
-                "width": 2880,
-                "height": 1620
+                "caption": "Decisions and next steps",
+                "width": 1040,
+                "height": 585,
+                "original_file": "AsterVale_Evaluation_Brief.pptx"
               }
             ],
-            "purpose": "Editable evaluation deck · 14 slides and presenter notes"
+            "purpose": "Editable evaluation deck · 10 slides and speaker notes"
           },
           {
-            "path": "AsterVale_Noumi_Customer_Evaluation.pdf",
-            "preview": "evaluation-13.png",
-            "caption": "Matching PDF · slide 13 identifies decisions, evidence, owners and next steps",
-            "download": "/assets/se-use-cases/files/AsterVale_Noumi_Customer_Evaluation.pdf",
-            "preview_url": "/assets/se-use-cases/assets/previews/pages/case-11-deck-p03.png",
-            "full_preview_url": "/assets/se-use-cases/assets/previews/pages/case-11-deck-p03.png",
-            "sha256": "3154c94b9057acc4adb6a6d22e74aa763744f8d8a49e046febbbdd29f16aa843",
+            "path": "AsterVale_Evaluation_Brief.pdf",
+            "preview": "new-slide-04.jpg",
+            "caption": "Matching ten-page PDF for sharing.",
+            "download": "/assets/se-use-cases/files/AsterVale_Evaluation_Brief.pdf",
+            "preview_url": "/assets/se-use-cases/assets/previews/evaluation/new-slide-04.jpg",
+            "full_preview_url": "/assets/se-use-cases/assets/previews/evaluation/new-slide-04.jpg",
+            "sha256": "d1cc29464aa774f4c77434c9c48cceddeced72db77c6a4714d8ef55d1bd499a4",
             "preview_pages": [
               {
-                "src": "/assets/se-use-cases/assets/previews/pages/case-11-deck-p03.png",
+                "src": "/assets/se-use-cases/assets/previews/evaluation/new-slide-01.jpg",
+                "page": 1,
+                "source_page": 1,
+                "caption": "Evaluation decision brief",
+                "width": 1040,
+                "height": 585,
+                "original_file": "AsterVale_Evaluation_Brief.pdf"
+              },
+              {
+                "src": "/assets/se-use-cases/assets/previews/evaluation/new-slide-02.jpg",
+                "page": 2,
+                "source_page": 2,
+                "caption": "Customer goals and proposed scope",
+                "width": 1040,
+                "height": 585,
+                "original_file": "AsterVale_Evaluation_Brief.pdf"
+              },
+              {
+                "src": "/assets/se-use-cases/assets/previews/evaluation/new-slide-03.jpg",
                 "page": 3,
-                "caption": "Monthly workload baseline",
                 "source_page": 3,
-                "original_file": "AsterVale_Noumi_Customer_Evaluation_Refined.pptx",
-                "width": 2880,
-                "height": 1620
+                "caption": "Monthly workload baseline",
+                "width": 1040,
+                "height": 585,
+                "original_file": "AsterVale_Evaluation_Brief.pdf"
               },
               {
-                "src": "/assets/se-use-cases/assets/previews/pages/case-11-deck-p07.png",
+                "src": "/assets/se-use-cases/assets/previews/evaluation/new-slide-04.jpg",
+                "page": 4,
+                "source_page": 4,
+                "caption": "Two workflows for the evaluation",
+                "width": 1040,
+                "height": 585,
+                "original_file": "AsterVale_Evaluation_Brief.pdf"
+              },
+              {
+                "src": "/assets/se-use-cases/assets/previews/evaluation/new-slide-05.jpg",
+                "page": 5,
+                "source_page": 5,
+                "caption": "Saved preferences and approved documents",
+                "width": 1040,
+                "height": 585,
+                "original_file": "AsterVale_Evaluation_Brief.pdf"
+              },
+              {
+                "src": "/assets/se-use-cases/assets/previews/evaluation/new-slide-06.jpg",
+                "page": 6,
+                "source_page": 6,
+                "caption": "Singapore data handling and read-only access",
+                "width": 1040,
+                "height": 585,
+                "original_file": "AsterVale_Evaluation_Brief.pdf"
+              },
+              {
+                "src": "/assets/se-use-cases/assets/previews/evaluation/new-slide-07.jpg",
                 "page": 7,
-                "caption": "Evidence & acceptance responsibilities",
                 "source_page": 7,
-                "original_file": "AsterVale_Noumi_Customer_Evaluation_Refined.pptx",
-                "width": 2880,
-                "height": 1620
+                "caption": "Product gaps and open contract clauses",
+                "width": 1040,
+                "height": 585,
+                "original_file": "AsterVale_Evaluation_Brief.pdf"
               },
               {
-                "src": "/assets/se-use-cases/assets/previews/pages/case-11-deck-p10.png",
+                "src": "/assets/se-use-cases/assets/previews/evaluation/new-slide-08.jpg",
+                "page": 8,
+                "source_page": 8,
+                "caption": "First-year economics and assumptions",
+                "width": 1040,
+                "height": 585,
+                "original_file": "AsterVale_Evaluation_Brief.pdf"
+              },
+              {
+                "src": "/assets/se-use-cases/assets/previews/evaluation/new-slide-09.jpg",
+                "page": 9,
+                "source_page": 9,
+                "caption": "Pilot acceptance criteria",
+                "width": 1040,
+                "height": 585,
+                "original_file": "AsterVale_Evaluation_Brief.pdf"
+              },
+              {
+                "src": "/assets/se-use-cases/assets/previews/evaluation/new-slide-10.jpg",
                 "page": 10,
-                "caption": "Value & key assumptions",
                 "source_page": 10,
-                "original_file": "AsterVale_Noumi_Customer_Evaluation_Refined.pptx",
-                "width": 2880,
-                "height": 1620
-              },
-              {
-                "src": "/assets/se-use-cases/assets/previews/pages/case-11-deck-p11.png",
-                "page": 11,
-                "caption": "Productive-use sensitivity",
-                "source_page": 11,
-                "original_file": "AsterVale_Noumi_Customer_Evaluation_Refined.pptx",
-                "width": 2880,
-                "height": 1620
-              },
-              {
-                "src": "/assets/se-use-cases/assets/previews/pages/case-11-deck-p12.png",
-                "page": 12,
-                "caption": "Pilot-to-rollout sequence",
-                "source_page": 12,
-                "original_file": "AsterVale_Noumi_Customer_Evaluation_Refined.pptx",
-                "width": 2880,
-                "height": 1620
+                "caption": "Decisions and next steps",
+                "width": 1040,
+                "height": 585,
+                "original_file": "AsterVale_Evaluation_Brief.pdf"
               }
             ],
-            "purpose": "Matching shareable PDF · proposal, value and pilot decisions"
+            "purpose": "Matching shareable PDF · 10 pages",
+            "additional_previews": [
+              "new-slide-01.jpg",
+              "new-slide-02.jpg",
+              "new-slide-03.jpg",
+              "new-slide-05.jpg",
+              "new-slide-06.jpg",
+              "new-slide-07.jpg",
+              "new-slide-08.jpg",
+              "new-slide-09.jpg",
+              "new-slide-10.jpg"
+            ]
           }
         ],
         "memory": {
           "mode": "recall",
           "source_case": 9,
           "text": "Keep the assumptions close to value figures and retain the “Planning estimate” label in customer slides.",
-          "evidence": "PPT/PDF slide 10 states Planning estimate, the 35%/70%/100% assumptions and $85/hour beside the economic value; slide 11 presents the 76.7% productive-use break-even. All 14 PPT slide texts match their corresponding PDF pages; all 14 have substantive presenter notes.",
+          "evidence": "Slide 8 shows the assumptions alongside the two first-year economic scenarios.",
           "scope": "Customer presentations containing ROI estimates",
           "verification": "Case 9 → 11 learning plan and actual slide evidence; no persistent-memory execution log supplied"
         },
-        "result": "Prepared a 14-slide editable evaluation deck with presenter notes and a matching PDF, covering goals, workflow, planning value and the decisions needed to proceed.",
+        "result": "Prepared a 10-slide editable presentation with speaker notes and a matching PDF. The deck follows two evaluation workflows, compares two first-year value scenarios, and closes with the pilot criteria and decisions needed to proceed.",
         "memory_preview": {
           "output_index": 0,
-          "image": "/assets/se-use-cases/assets/previews/case-11-memory.png",
-          "caption": "Slide 10 keeps “Planning estimate”, value and the 35% / 70% / 100% assumptions on the same page.",
-          "alt": "Actual evaluation slide 10 excerpt: Planning estimate subtitle, $33,622 net value on the chart and the 35%, 70%, 100% and 8.5-month ramp assumptions immediately below it."
+          "image": "/assets/se-use-cases/assets/previews/evaluation/new-slide-08.jpg",
+          "caption": "Slide 8 shows the assumptions alongside the two first-year economic scenarios.",
+          "alt": "Slide 8 places the first-year cost, budget and two illustrative value scenarios together."
         },
         "workspace": {
           "case": 11,
@@ -1553,8 +1660,8 @@
           ],
           "total": 328,
           "new_files": [
-            "AsterVale_Noumi_Customer_Evaluation_Refined.pptx",
-            "AsterVale_Noumi_Customer_Evaluation.pdf"
+            "AsterVale_Evaluation_Brief.pptx",
+            "AsterVale_Evaluation_Brief.pdf"
           ],
           "selected": 7
         },
@@ -1604,10 +1711,7 @@
           }
         ],
         "completion_reply": [
-          "Prepared a <b>14-slide editable PPTX</b> with presenter notes and a <b>matching PDF</b> for the joint customer evaluation.",
-          "<b>Focus:</b> slide 10 keeps the <b>Planning estimate</b> label and assumptions beside the value; slide 11 shows productive-use sensitivity.",
-          "The closing slides set out the proposed pilot, evidence requirements and approval owners before expansion to 60 users.",
-          "<b>Next:</b> rehearse with the meeting talk track, confirm the open terms and use the deck to agree pilot readiness with the customer."
+          "Prepared a 10-slide editable presentation with speaker notes and a matching PDF. The deck follows two evaluation workflows, compares two first-year value scenarios, and closes with the pilot criteria and decisions needed to proceed."
         ],
         "prompt_highlights": [
           "editable PPTX",

@@ -1,5 +1,20 @@
+// Rail thumbnails only. The full-screen viewer keeps the original file and fallback.
+export function railPreview(src) {
+  const match = /^(.*\/case01-case06-versions\/(case01-requirements-matrix-v2|initial-questions))\.(?:png|webp)$/.exec(src)
+  if (!match) return null
+  const [, base, file] = match
+  return {
+    sizes: '(max-width: 780px) 75vw, (max-width: 1150px) 58vw, 660px',
+    srcset: base + '-720.webp 720w, ' + base + '-1440.webp 1440w',
+    first: file === 'case01-requirements-matrix-v2',
+  }
+}
+
 /** Scoped controller for reviewed local case markup; no iframe/global page mutations. */
 export function initializeCaseLayout(root, data) {
+  const bindings = new AbortController()
+  const listen = (node, event, handler, options) =>
+    node.addEventListener(event, handler, { ...options, signal: bindings.signal })
   const dialog = root.querySelector('#se-preview-dialog')
   const modalImage = root.querySelector('#se-modal-image')
   const rail = root.querySelector('#se-preview-rail')
@@ -31,12 +46,13 @@ export function initializeCaseLayout(root, data) {
   const setImageSource = (image, src) => {
     if (!src) return
     const webp = optimizedSrc(src)
-    if (webp === src) {
+    if (data.useProvidedPreviewSources || webp === src) {
       image.src = src
       return
     }
     image.onerror = () => {
       image.onerror = null
+      image.removeAttribute('srcset')
       image.src = src
     }
     image.src = webp
@@ -79,9 +95,16 @@ export function initializeCaseLayout(root, data) {
   function openPreview(output, from, i) {
     opener = from
     modalPages = pages(output)
-    root.querySelector('#se-modal-title').textContent = basename(output)
-    root.querySelector('#se-modal-title').title = basename(output)
-    root.querySelector('#se-modal-original').href = output.download
+    const title = output.title ?? basename(output)
+    root.querySelector('#se-modal-title').textContent = title
+    root.querySelector('#se-modal-title').title = title
+    const original = root.querySelector('#se-modal-original')
+    original.hidden = Boolean(output.previewOnly)
+    original.href = output.download
+    if (typeof output.downloadable === 'boolean') {
+      original.toggleAttribute('download', output.downloadable)
+      original.textContent = output.downloadable ? 'Download original file' : 'Open original file'
+    }
     showModalPage(i)
     dialog.showModal()
     root.querySelector('#se-close-preview').focus({ preventScroll: true })
@@ -107,8 +130,16 @@ export function initializeCaseLayout(root, data) {
       button.className = 'page-image'
       button.setAttribute('aria-label', `Enlarge page ${page.page} · ${page.caption}`)
       const image = document.createElement('img')
-      image.dataset.previewSrc = page.src
-      image.loading = 'lazy'
+      const preview = !data.useProvidedPreviewSources && railPreview(page.src)
+      image.loading = preview && preview.first ? 'eager' : 'lazy'
+      if (preview) {
+        image.sizes = preview.sizes
+        image.srcset = preview.srcset
+        image.fetchPriority = preview.first ? 'high' : 'low'
+        setImageSource(image, page.src)
+      } else {
+        image.dataset.previewSrc = page.src
+      }
       image.decoding = 'async'
       image.alt = figure.getAttribute('aria-label')
       image.draggable = false
@@ -149,7 +180,8 @@ export function initializeCaseLayout(root, data) {
       })
     })
   }
-  rail.addEventListener(
+  listen(
+    rail,
     'scroll',
     () => {
       sync()
@@ -160,16 +192,16 @@ export function initializeCaseLayout(root, data) {
     },
     { passive: true },
   )
-  prev.addEventListener('click', () => moveTo(active - 1))
-  next.addEventListener('click', () => moveTo(active + 1))
-  rail.addEventListener('keydown', (e) => {
+  listen(prev, 'click', () => moveTo(active - 1))
+  listen(next, 'click', () => moveTo(active + 1))
+  listen(rail, 'keydown', (e) => {
     if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
       e.preventDefault()
       moveTo(active + (e.key === 'ArrowRight' ? 1 : -1))
     }
   })
-  rail.addEventListener('dragstart', (e) => e.preventDefault())
-  rail.addEventListener('pointerdown', (e) => {
+  listen(rail, 'dragstart', (e) => e.preventDefault())
+  listen(rail, 'pointerdown', (e) => {
     if ((e.pointerType === 'mouse' && e.button !== 0) || figures().length < 2) return
     pointer = {
       id: e.pointerId,
@@ -181,7 +213,7 @@ export function initializeCaseLayout(root, data) {
       dragged: false,
     }
   })
-  rail.addEventListener('pointermove', (e) => {
+  listen(rail, 'pointermove', (e) => {
     if (!pointer || pointer.id !== e.pointerId) return
     const delta = e.clientX - pointer.x,
       dy = e.clientY - pointer.y
@@ -216,9 +248,10 @@ export function initializeCaseLayout(root, data) {
     } else rail.classList.remove('dragging')
     if (rail.hasPointerCapture(e.pointerId)) rail.releasePointerCapture(e.pointerId)
   }
-  rail.addEventListener('pointerup', release)
-  rail.addEventListener('pointercancel', release)
-  rail.addEventListener(
+  listen(rail, 'pointerup', release)
+  listen(rail, 'pointercancel', release)
+  listen(
+    rail,
     'click',
     (e) => {
       if (Date.now() < suppressClickUntil) {
@@ -226,12 +259,14 @@ export function initializeCaseLayout(root, data) {
         e.stopImmediatePropagation()
       }
     },
-    true,
+    { capture: true },
   )
   const railObserver = new ResizeObserver(() => moveTo(active, true))
   railObserver.observe(rail)
   const cleanRail = () => {
     disposed = true
+    bindings.abort()
+    rail.classList.remove('dragging')
     if (dialog.open) dialog.close()
     cancelAnimationFrame(mediaFrame)
     clearTimeout(scrollTimer)
@@ -239,18 +274,18 @@ export function initializeCaseLayout(root, data) {
   }
   root
     .querySelectorAll('[data-choose]')
-    .forEach((b) => b.addEventListener('click', () => selectOutput(+b.dataset.choose)))
-  modalPrev.addEventListener('click', () => {
+    .forEach((b) => listen(b, 'click', () => selectOutput(+b.dataset.choose)))
+  listen(modalPrev, 'click', () => {
     if (modalPage > 0) showModalPage(modalPage - 1)
   })
-  modalNext.addEventListener('click', () => {
+  listen(modalNext, 'click', () => {
     if (modalPage < modalPages.length - 1) showModalPage(modalPage + 1)
   })
-  root.querySelector('#se-close-preview').addEventListener('click', () => dialog.close())
-  dialog.addEventListener('close', () => {
+  listen(root.querySelector('#se-close-preview'), 'click', () => dialog.close())
+  listen(dialog, 'close', () => {
     if (!disposed && opener?.isConnected) opener.focus({ preventScroll: true })
   })
-  dialog.addEventListener('click', (event) => {
+  listen(dialog, 'click', (event) => {
     if (event.target !== dialog) return
     const rect = dialog.getBoundingClientRect()
     if (
@@ -261,7 +296,7 @@ export function initializeCaseLayout(root, data) {
     )
       dialog.close()
   })
-  dialog.addEventListener('keydown', (e) => {
+  listen(dialog, 'keydown', (e) => {
     if (e.key === 'ArrowRight' && modalPage < modalPages.length - 1) {
       e.preventDefault()
       showModalPage(modalPage + 1)

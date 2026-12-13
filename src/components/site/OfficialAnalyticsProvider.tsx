@@ -16,6 +16,7 @@ import {
   buildOfficialGoogleTagConsentPayload,
   buildOfficialGoogleTagPageViewPayload,
   buildOfficialOutboundAttributionParams,
+  getOfficialUseCaseAnalyticsContext,
   isOfficialClientEventName,
   normalizeOfficialPagePath,
   officialPageGroup,
@@ -33,6 +34,19 @@ import { readDeviceFingerprint } from '@/lib/site/device-fingerprint'
 import { trackOfficialReplay } from '@/lib/site/replay/recorder'
 import { getTryFreeClickPayload } from '@/lib/site/try-free-tracking'
 import { OFFICIAL_PRODUCT_AUTH_URL } from '@/lib/site/official-site'
+
+// Read the public page's own identifiers, never ship the catalogue to the tracker.
+export function libraryAnalyticsContext(pagePath: string) {
+  const useCase = getOfficialUseCaseAnalyticsContext(pagePath)
+  if (useCase) return useCase
+  if (pagePath !== '/resources' && !pagePath.startsWith('/resources/')) return undefined
+  const main = document.querySelector<HTMLElement>('main[data-free-library]')
+  const stage = main?.dataset.scenario
+  return {
+    content_cluster: stage || 'free_library',
+    page_type: main?.dataset.resourceSlug ? 'free_resource' : stage ? 'free_resource_stage' : 'free_library',
+  }
+}
 
 /** Landing page 视图仅在一个会话内记一次。 */
 const LANDING_PAGE_VIEWED_SESSION_KEY = 'noumi:official:landing_page_viewed'
@@ -154,6 +168,15 @@ function buildAttributedOutboundUrl(
     firstTouch: input.firstTouch,
   })
 
+  // The shared header and sign-up band also lead from a library into the product.
+  const pagePath = normalizeOfficialPagePath(window.location.pathname)
+  const library = libraryAnalyticsContext(pagePath)
+  if (library) {
+    params.set('content_cluster', library.content_cluster)
+    params.set('page_type', library.page_type)
+    params.set('landing_page', input.firstTouch?.landing_page || pagePath)
+  }
+
   for (const [key, value] of params) {
     if (!url.searchParams.has(key)) {
       url.searchParams.set(key, value)
@@ -257,9 +280,12 @@ export function OfficialAnalyticsProvider(props: {
   }, [pathname])
 
   useEffect(() => {
-    if (!statisticsEnabled || !analyticsConfig?.enabled) {
+    // The first interaction can precede the config response as well as the SDK.
+    if (!statisticsEnabled || analyticsConfig?.enabled === false) {
+      pendingCapturesRef.current = []
       return
     }
+    if (!analyticsConfig) return
 
     const { apiHost, projectKey, uiHost } = analyticsConfig
     if (!apiHost || !projectKey || !uiHost) {
@@ -322,12 +348,18 @@ export function OfficialAnalyticsProvider(props: {
               // 非法 URL 不构成来源参数。
             }
 
+            const useCase = libraryAnalyticsContext(pagePath)
             const enriched: Record<string, unknown> = {
               ...properties,
               ...buildOfficialAttributionProperties(firstTouchRef.current, {
                 baseUrl: window.location.origin,
                 referrer: document.referrer,
                 search,
+              }),
+              ...(useCase && {
+                content_cluster: properties.content_cluster ?? useCase.content_cluster,
+                page_type: properties.page_type ?? useCase.page_type,
+                landing_page: properties.landing_page || firstTouchRef.current?.landing_page || pagePath,
               }),
               app_source: 'noumi-official',
               page_group: officialPageGroup(pagePath),
@@ -376,7 +408,7 @@ export function OfficialAnalyticsProvider(props: {
       trackOfficialReplay(eventName, properties)
       if (
         !statisticsEnabled ||
-        !analyticsConfig?.enabled ||
+        analyticsConfig?.enabled === false ||
         !isOfficialClientEventName(eventName)
       ) {
         return
@@ -565,13 +597,16 @@ export function OfficialAnalyticsProvider(props: {
       }
 
       const analyticsElement = target.closest<HTMLElement>('[data-analytics-event]')
+      if (analyticsElement?.getAttribute('aria-disabled') === 'true') return
       const analyticsEventName = analyticsElement?.dataset.analyticsEvent || ''
       if (analyticsElement && isOfficialClientEventName(analyticsEventName)) {
         capture(analyticsEventName, {
           action: analyticsElement.dataset.analyticsAction || undefined,
           cta_id: analyticsElement.dataset.analyticsCtaId || undefined,
           placement: analyticsElement.dataset.analyticsPlacement || undefined,
-          source_path: analyticsElement.dataset.analyticsSourcePath || undefined,
+          source_path: analyticsElement.dataset.analyticsSourcePath || window.location.pathname,
+          clicked_at: new Date().toISOString(),
+          case_id: analyticsElement.closest<HTMLElement>('[data-case-slug]')?.dataset.caseSlug,
           target_path: analyticsElement.dataset.analyticsTargetPath || undefined,
         })
       }
@@ -588,6 +623,8 @@ export function OfficialAnalyticsProvider(props: {
         capture('official_cta_clicked', {
           cta_id: analyticsElement?.dataset.analyticsCtaId || undefined,
           placement: resolveProductCtaPlacement(link),
+          clicked_at: new Date().toISOString(),
+          source_path: window.location.pathname,
           target_path: new URL(link.href, window.location.origin).pathname,
         })
       }

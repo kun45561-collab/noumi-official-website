@@ -16,6 +16,8 @@ vi.mock('@/lib/site/device-fingerprint', () => ({
 }))
 
 import { OfficialAnalyticsProvider } from '@/components/site/OfficialAnalyticsProvider'
+import { CaseDemoHeader, CaseTryLink } from '@/components/site/usecase-library/CaseDemoHeader'
+import { ResourceAction } from '@/components/site/free-library/FreeLibraryControls'
 import { clearOfficialFirstTouch } from '@/lib/site/attribution'
 import type { PublicOfficialAnalyticsConfig } from '@/lib/site/analytics'
 
@@ -142,6 +144,21 @@ it('enriches SDK events without dropping SDK-owned fields', async () => {
   const options = sdk.init.mock.calls[0][1]
   await waitFor(() => expect(options.sanitize_properties({}).device_fp).toBe('abcdef012345'))
 
+  const libraryPage = { $pathname: '/resources' }
+  expect(options.sanitize_properties(libraryPage)).toMatchObject({
+    content_cluster: 'free_library',
+    page_type: 'free_library',
+    landing_page: '/',
+  })
+  const download = {
+    content_cluster: 'architecture',
+    page_type: 'free_resource',
+    landing_page: '/resources',
+    resource_id: 'solution-diagram',
+    asset_subtype: 'drawio',
+  }
+  expect(options.sanitize_properties({ ...libraryPage, ...download })).toMatchObject(download)
+
   const enriched = options.sanitize_properties({
     $browser: 'Chrome',
     $browser_language: 'en-US',
@@ -206,6 +223,7 @@ it('adds attribution params with the SDK distinct id', async () => {
   expect(params.get('first_touch_source')).toBe('newsletter')
   expect(params.get('official_cta_id')).toBe('home_hero_try_free')
   expect(params.get('source_surface')).toBe('official')
+  expect(params.has('content_cluster')).toBe(false)
   expect(sdk.capture).toHaveBeenCalledWith(
     'official_cta_clicked',
     expect.objectContaining({ cta_id: 'home_hero_try_free', placement: 'hero' }),
@@ -213,6 +231,45 @@ it('adds attribution params with the SDK distinct id', async () => {
   expect(
     sdk.capture.mock.calls.filter(([eventName]) => eventName === 'official_cta_clicked'),
   ).toHaveLength(1)
+})
+
+it.each([
+  ['/resources', 'free_library', 'free_library'],
+  ['/resources/account-research-brief-for-a-first-sales-call', 'discovery-qualification', 'free_resource'],
+  ['/use-cases-library/battlecard', 'presales_use_cases', 'use_case_detail'],
+  ['/use-cases-library/diagrams', 'presales_use_cases', 'use_case_category'],
+  ['/use-cases', 'presales_use_cases', 'presales_playbook'],
+])('keeps library attribution on a shared product CTA from %s', async (path, cluster, type) => {
+  window.history.replaceState({}, '', path + '?utm_source=partner')
+  stubConfig(ENABLED_CONFIG)
+  render(
+    <OfficialAnalyticsProvider>
+      {type === 'free_resource' && (
+        <main data-free-library="detail" data-scenario={cluster} data-resource-slug="brief" />
+      )}
+      <a
+        href="https://www.noumi.ai/auth?utm_campaign=original"
+        data-analytics-event="official_cta_clicked"
+        data-analytics-cta-id="home_header_try_free"
+        id="shared-cta"
+      >
+        Try Noumi Free
+      </a>
+    </OfficialAnalyticsProvider>,
+  )
+  await waitFor(() => expect(sdk.init).toHaveBeenCalledTimes(1))
+  const link = document.getElementById('shared-cta') as HTMLAnchorElement
+  act(() => {
+    link.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }))
+  })
+  const params = new URL(link.href).searchParams
+  expect(params.get('landing_page')).toBe(path)
+  expect(params.get('content_cluster')).toBe(cluster)
+  expect(params.get('page_type')).toBe(type)
+  expect(params.get('utm_source')).toBe('partner')
+  expect(params.get('utm_campaign')).toBe('original')
+  expect(params.get('official_cta_id')).toBe('home_header_try_free')
+  expect(sdk.capture.mock.calls.filter(([name]) => name === 'official_cta_clicked')).toHaveLength(1)
 })
 
 it('tracks product links that have no analytics markup', async () => {
@@ -236,7 +293,105 @@ it('tracks product links that have no analytics markup', async () => {
 
   expect(sdk.capture).toHaveBeenCalledWith('official_cta_clicked', {
     placement: 'footer',
+    source_path: '/',
+    clicked_at: expect.stringMatching(isoTimestamp),
     target_path: '/auth',
   })
   expect(new URL(link.href).searchParams.get('source_surface')).toBe('official')
+})
+
+const isoTimestamp = /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/
+
+it('labels one event per playable demo or attributed try link, including nested SVG clicks', async () => {
+  window.history.replaceState({}, '', '/use-cases-library/battlecard?utm_source=demo')
+  stubConfig(ENABLED_CONFIG)
+  const tryHref = 'https://www.noumi.ai/auth'
+  const demo = (playing: boolean) => (
+    <OfficialAnalyticsProvider>
+      <main data-case-slug="battlecard">
+        <CaseDemoHeader
+          intro={{ heading: 'Battlecard', introduction: 'Example', tryHref }}
+          demoId="example"
+          onPlay={() => {}}
+          playLabel={playing ? 'Playing…' : 'Play'}
+          playDisabled={playing}
+        />
+        <CaseTryLink placement="workflow" href={tryHref} />
+      </main>
+    </OfficialAnalyticsProvider>
+  )
+  const { container, rerender } = render(demo(false))
+  await waitFor(() => expect(sdk.init).toHaveBeenCalledTimes(1))
+  const click = (element: Element) => {
+    element.addEventListener('click', (event) => event.preventDefault(), { once: true })
+    element.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }))
+  }
+  act(() => click(container.querySelector('button svg')!))
+  rerender(demo(true))
+  act(() => click(container.querySelector('button svg')!))
+  const links = [...container.querySelectorAll<HTMLAnchorElement>('main a')]
+  act(() => links.forEach((link) => click(link.querySelector('path')!)))
+  const events = sdk.capture.mock.calls.filter(([name]) => name === 'official_cta_clicked')
+  expect(events.map(([, e]) => [e.action, e.cta_id, e.placement])).toEqual([
+    ['play', 'usecase_play_hero', 'hero'],
+    ['try_in_noumi', 'usecase_try_in_noumi_hero', 'hero'],
+    ['try_in_noumi', 'usecase_try_in_noumi_workflow', 'workflow'],
+  ])
+  for (const [, e] of events) {
+    expect(e).toMatchObject({
+      case_id: 'battlecard',
+      clicked_at: expect.stringMatching(isoTimestamp),
+      source_path: '/use-cases-library/battlecard',
+    })
+  }
+  links.forEach((link, i) => {
+    const params = new URL(link.href).searchParams
+    expect(params.get('official_cta_id')).toBe(events[i + 1][1].cta_id)
+    expect(params.get('utm_source')).toBe('demo')
+    expect(params.get('visitor_id')).toBe(VISITOR_ID)
+  })
+})
+
+it('keeps early, non-navigating downloads separate by resource, file and button', async () => {
+  window.history.replaceState({}, '', '/resources?q=private')
+  stubConfig(ENABLED_CONFIG)
+  const placements = ['card', 'detail', 'example', 'file', 'workflow'] as const
+  const { container } = render(
+    <OfficialAnalyticsProvider>
+      {placements.map((placement) => (
+        <ResourceAction
+          key={placement}
+          placement={placement}
+          action="download"
+          item={{ slug: 'research', stage: 'discovery', format: 'Skill' }}
+          href={'/assets/free-library/research/' + (placement === 'example' ? 'example.docx' : 'research.zip') + '?test=private'}
+        >
+          <svg />
+        </ResourceAction>
+      ))}
+    </OfficialAnalyticsProvider>,
+  )
+  const links = container.querySelectorAll('a[download]')
+  expect(links).toHaveLength(placements.length)
+  act(() => links.forEach((link) => {
+    link.addEventListener('click', (event) => event.preventDefault(), { once: true })
+    link.querySelector('svg')!.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }))
+  }))
+  expect(sdk.init).not.toHaveBeenCalled()
+  await waitFor(() => expect(sdk.init).toHaveBeenCalledTimes(1))
+  const events = sdk.capture.mock.calls.filter(([name]) => name === 'free_resource_download_requested')
+  expect(events).toHaveLength(placements.length)
+  expect(JSON.stringify(events)).not.toContain('private')
+  placements.forEach((placement, i) => {
+    expect(events[i][1]).toMatchObject({
+      resource_id: 'research',
+      asset_id: placement === 'example' ? 'example.docx' : 'research.zip',
+      clicked_at: expect.stringMatching(isoTimestamp),
+      source_path: '/resources',
+      action: 'download',
+      content_cluster: 'discovery',
+      placement,
+      cta_id: 'free_resource_download_' + placement,
+    })
+  })
 })

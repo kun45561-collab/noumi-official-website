@@ -154,26 +154,34 @@ const NOUMI_SHARED_FAQ_ENTITIES = [
   },
 ] as const
 
+/** 同一组实体 ID 供页面图谱中的发布方和所属站点引用。 */
+export const SITE_ENTITIES = [
+  {
+    '@type': 'WebSite',
+    '@id': OFFICIAL_HOME_URL + '#website',
+    publisher: { '@id': OFFICIAL_HOME_URL + '#organization' },
+    name: 'Noumi',
+    url: OFFICIAL_HOME_URL,
+  },
+  {
+    '@type': 'Organization',
+    '@id': OFFICIAL_HOME_URL + '#organization',
+    name: 'Noumi',
+    url: OFFICIAL_HOME_URL,
+    logo: {
+      '@type': 'ImageObject',
+      url: OFFICIAL_LOGO_URL,
+    },
+    description: NOUMI_PRODUCT_DESCRIPTION,
+    sameAs: OFFICIAL_SOCIAL_PROFILES,
+  },
+] as const
+
 /** 首页 WebSite + Organization + SoftwareApplication 结构化数据。 */
 export const HOME_JSON_LD = {
   '@context': 'https://schema.org',
   '@graph': [
-    {
-      '@type': 'WebSite',
-      name: 'Noumi',
-      url: OFFICIAL_HOME_URL,
-    },
-    {
-      '@type': 'Organization',
-      name: 'Noumi',
-      url: OFFICIAL_HOME_URL,
-      logo: {
-        '@type': 'ImageObject',
-        url: OFFICIAL_LOGO_URL,
-      },
-      description: NOUMI_PRODUCT_DESCRIPTION,
-      sameAs: OFFICIAL_SOCIAL_PROFILES,
-    },
+    ...SITE_ENTITIES,
     NOUMI_SOFTWARE_APPLICATION_NODE,
   ],
 } satisfies JsonLdObject

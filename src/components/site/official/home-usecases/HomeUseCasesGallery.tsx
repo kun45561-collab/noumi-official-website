@@ -61,14 +61,12 @@ const BRAND_ICONS = [
   { match: /gmail/i, src: 'icons/gmail.png', bg: '#ffffff' },
   { match: /google drive/i, src: 'icons/drive.png', bg: '#ffffff' },
 ]
-const DB_ICON_RE = /(postgres|mysql|maria|sqlite|mongo|oracle|redis|database|数据库)/i
 
 function getConnectorIcon(conn: Connector) {
   const name = `${t(conn.name)} ${conn.name?.zh ?? ''}`
   for (const icon of BRAND_ICONS) {
     if (icon.match.test(name)) return { ...icon, bg: icon.bg }
   }
-  if (DB_ICON_RE.test(name)) return { src: 'icons/database.svg', bg: conn.color || '#6e86a4' }
   return null
 }
 
@@ -196,11 +194,13 @@ function HeroOrb() {
 
 function MediaBlock({
   media,
+  standalone,
   blockRef,
   onOpen,
   onPlaceholder,
 }: {
   media: Attachment
+  standalone: boolean
   blockRef: (node: HTMLDivElement | null) => void
   onOpen: (src: string, alt: string) => void
   onPlaceholder: (name: string) => void
@@ -238,7 +238,7 @@ function MediaBlock({
   return (
     <div
       ref={blockRef}
-      className={`media-block${shape === 'loading' ? ' is-loading' : ''}${
+      className={`media-block${!standalone && shape === 'loading' ? ' is-loading' : ''}${
         shape === 'wide' ? ' is-oversized-wide' : ''
       }${shape === 'tall' ? ' is-oversized-tall' : ''}`}
       tabIndex={0}
@@ -256,7 +256,7 @@ function MediaBlock({
         src={src}
         alt={alt}
         sizes="(max-width: 780px) 80vw, 360px"
-        loading="lazy"
+        loading={standalone ? 'eager' : 'lazy'}
         onLoad={(event) => {
           const ratio = event.currentTarget.naturalWidth / event.currentTarget.naturalHeight
           setShape(ratio >= 2 ? 'wide' : ratio <= 0.5 ? 'tall' : 'done')
@@ -270,10 +270,12 @@ function MediaBlock({
 
 function MediaRow({
   list,
+  standalone,
   onOpen,
   onPlaceholder,
 }: {
   list: Attachment[]
+  standalone: boolean
   onOpen: (src: string, alt: string) => void
   onPlaceholder: (name: string) => void
 }) {
@@ -323,6 +325,7 @@ function MediaRow({
           <MediaBlock
             key={index}
             media={media}
+            standalone={standalone}
             blockRef={(node) => void (blocks.current[index] = node)}
             onOpen={onOpen}
             onPlaceholder={onPlaceholder}
@@ -578,7 +581,9 @@ function CaseBody({
   item,
   onOpen,
   onPlaceholder,
+  standalone = false,
 }: {
+  standalone?: boolean
   item: GalleryCase
   onOpen: (src: string, alt: string) => void
   onPlaceholder: (name: string) => void
@@ -612,6 +617,7 @@ function CaseBody({
 
   const prompt = (
     <>
+      {standalone && <span className="example-user-label">User</span>}
       <div
         className={`msg-user${hasSidePanel ? ' is-full-width' : ''}`}
         dangerouslySetInnerHTML={{ __html: formatMessageText(t(item.prompt), folderNames) }}
@@ -638,15 +644,21 @@ function CaseBody({
       ) : (
         prompt
       )}
+      {standalone && <p className="example-agent-label">Noumi</p>}
       <div className={`status-box${hasSidePanel ? ' is-full-width' : ''}`}>
         <div className="status-left">
           <span className="status-check">✓</span>
-          <span className="status-label">DONE</span>
-          <span className="status-duration">Completed in {item.duration ?? ''}</span>
+          {!standalone && <span className="status-label">DONE</span>}
+          <span className="status-duration">
+            {standalone ? 'Estimated demo time: ' : 'Completed in '}
+            {item.duration ?? ''}
+          </span>
         </div>
-        <span className="status-chevron" aria-hidden="true">
-          ⌄
-        </span>
+        {!standalone && (
+          <span className="status-chevron" aria-hidden="true">
+            ⌄
+          </span>
+        )}
       </div>
       <div
         className="ai-text"
@@ -654,7 +666,12 @@ function CaseBody({
       />
       {outOther.length > 0 && <OutputCards list={outOther} onPlaceholder={onPlaceholder} />}
       {outImages.length > 0 && (
-        <MediaRow list={outImages} onOpen={onOpen} onPlaceholder={onPlaceholder} />
+        <MediaRow
+          list={outImages}
+          standalone={standalone}
+          onOpen={onOpen}
+          onPlaceholder={onPlaceholder}
+        />
       )}
     </div>
   )
@@ -879,8 +896,8 @@ export function HomeUseCasesGallery() {
             What you can deliver with Noumi
             <HeroOrb />
           </h2>
-          <Link className="hero-cta" href="/use-cases">
-            <span>More Usecases</span>
+          <Link className="hero-cta" href="/use-cases-library">
+            <span>Explore use cases</span>
           </Link>
         </div>
         <nav
@@ -1035,5 +1052,64 @@ function CaseItem({
         {t(item.title)}
       </button>
     </h2>
+  )
+}
+
+export function HomeUseCaseExample({ caseId }: { caseId: string }) {
+  const item = CATEGORIES.flatMap((category) => category.cases).find(({ id }) => id === caseId)
+  const [preview, setPreview] = useState<LightboxState>(null)
+  const [zoomed, setZoomed] = useState(false)
+  const [notice, setNotice] = useState('')
+  const dialog = useRef<HTMLDialogElement>(null)
+
+  useEffect(() => {
+    if (preview && !dialog.current?.open) dialog.current?.showModal()
+  }, [preview])
+
+  if (!item) return null
+  return (
+    <div className="home-usecases">
+      <CaseBody
+        item={item}
+        standalone
+        onOpen={(src, alt) => setPreview({ src, alt })}
+        onPlaceholder={(name) => setNotice(`${name} is an illustrative input for this example.`)}
+      />
+      {notice && <p role="status">{notice}</p>}
+      <dialog
+        className="example-media-dialog"
+        aria-label="Deliverable preview"
+        ref={dialog}
+        onClose={() => {
+          setPreview(null)
+          setZoomed(false)
+        }}
+      >
+        {preview && (
+          <>
+            <form className="example-media-controls" method="dialog">
+              {caseId === 'bpmn' && (
+                <button type="button" onClick={() => setZoomed(!zoomed)}>
+                  {zoomed ? 'Fit to window' : 'Zoom in'}
+                </button>
+              )}
+              <a href={preview.src} target="_blank" rel="noopener noreferrer">
+                Open original image
+              </a>
+              <button type="submit">Close preview</button>
+            </form>
+            <div
+              className="example-media-viewport"
+              data-zoomed={zoomed || undefined}
+              role="region"
+              aria-label="Deliverable image"
+              tabIndex={zoomed ? 0 : undefined}
+            >
+              <img src={preview.src} alt={preview.alt} />
+            </div>
+          </>
+        )}
+      </dialog>
+    </div>
   )
 }

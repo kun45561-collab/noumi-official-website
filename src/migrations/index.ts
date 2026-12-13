@@ -1,3 +1,12 @@
+import * as structuredUseCaseGuides from './20261211_200000_structure_use_case_guides'
+import * as useCaseViewCounts from './20261211_190000_use_case_view_counts'
+import * as removeOverviewQuickLinks from './20261211_183000_remove_library_overview_quick_links'
+import * as capabilityGuides from './20261211_180000_lead_use_case_guides_with_deliverables'
+import * as reviseLibraryBody from './20261211_160000_refine_use_case_library_body'
+import * as rfpHeading from './20261211_143000_align_rfp_library_heading'
+import * as rfpEditorial from './20261210_211000_refine_rfp_library_entry'
+import * as expandCaseLibrary from './20261210_200000_expand_case_library'
+import * as useCaseLibrary from './20261210_150000_use_case_library'
 import * as backfillAbout from './20261202_170000_backfill_about'
 import * as addLlmsTxt from './20261210_100000_add_llms_txt'
 import * as alignFaqStructuredData from './20261211_100000_align_faq_structured_data'
@@ -139,9 +148,38 @@ export const migrations = [
     name: '20261209_195000_add_mcp_preferences_relation',
   },
   { up: addLlmsTxt.up, down: addLlmsTxt.down, name: '20261210_100000_add_llms_txt' },
+  { up: useCaseLibrary.up, down: useCaseLibrary.down, name: '20261210_150000_use_case_library' },
+  { up: expandCaseLibrary.up, down: expandCaseLibrary.down, name: '20261210_200000_expand_case_library' },
+  { up: rfpEditorial.up, down: rfpEditorial.down, name: '20261210_211000_refine_rfp_library_entry' },
   {
     up: alignFaqStructuredData.up,
     down: alignFaqStructuredData.down,
     name: '20261211_100000_align_faq_structured_data',
+  },
+  { up: rfpHeading.up, down: rfpHeading.down, name: '20261211_143000_align_rfp_library_heading' },
+  {
+    up: reviseLibraryBody.up,
+    down: reviseLibraryBody.down,
+    name: '20261211_160000_refine_use_case_library_body',
+  },
+  {
+    up: capabilityGuides.up,
+    down: capabilityGuides.down,
+    name: '20261211_180000_lead_use_case_guides_with_deliverables',
+  },
+  {
+    up: removeOverviewQuickLinks.up,
+    down: removeOverviewQuickLinks.down,
+    name: '20261211_183000_remove_library_overview_quick_links',
+  },
+  {
+    up: useCaseViewCounts.up,
+    down: useCaseViewCounts.down,
+    name: '20261211_190000_use_case_view_counts',
+  },
+  {
+    up: structuredUseCaseGuides.up,
+    down: structuredUseCaseGuides.down,
+    name: '20261211_200000_structure_use_case_guides',
   },
 ]

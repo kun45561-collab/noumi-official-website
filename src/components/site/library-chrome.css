@@ -1,0 +1,45 @@
+:root { --library-paper:#f7f5f0; }
+
+/* One palette for both libraries. Stage pages can override --tint on the root. */
+.fl-page, [data-case-library] {
+  --bg:var(--library-paper); --surface:#fff; --ink:#1d1b24; --ink-2:#55525e; --ink-3:#8b8894;
+  --accent:#4b3b9a; --select-bg:#ebe6fb; --select-ink:#33267a; --hover:#f1ede7;
+  --dark:#1d1b24; --tint:#e6dff6;
+  --panel:color-mix(in srgb,var(--tint) 62%,#fbfaf7);
+  --sh-control:0 1px 3px rgb(38 30 19 / 7%),0 4px 12px -7px rgb(38 30 19 / 19%);
+  --sh-control-hover:0 2px 6px rgb(38 30 19 / 8%),0 8px 18px -8px rgb(38 30 19 / 24%);
+  --sh-cover:0 1px 4px rgb(38 30 19 / 7%),0 9px 20px -13px rgb(38 30 19 / 25%);
+  --sh-cover-hover:0 3px 8px rgb(38 30 19 / 8%),0 18px 34px -16px rgb(38 30 19 / 32%);
+  --sh-sheet:0 1px 2px rgb(38 30 19 / 8%),0 10px 24px -10px rgb(38 30 19 / 22%);
+  --sh-window:0 2px 6px rgb(38 30 19 / 6%),0 40px 80px -32px rgb(38 30 19 / 35%);
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+
+/* Only the library heroes include space for the header over the artwork. */
+.page-shell:has(.fl-page, [data-case-library], .native-use-cases-page) .official-persistent-header {
+  margin-bottom: calc(-1 * var(--official-header-height, 70px));
+}
+.page-shell:has(.fl-page, [data-case-library]) {
+  --final-cta-paper: var(--library-paper);
+}
+
+.library-connection {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:4px 16px;
+  margin:24px auto 0;
+  max-width:960px;
+  font:400 16px/1.55 var(--ff-body,sans-serif);
+  color:var(--ink-2);
+}
+.library-connection a {
+  display:inline;
+  font-weight:600;
+  color:var(--accent);
+  text-decoration:none;
+  text-underline-offset:4px;
+  text-wrap:balance;
+}
+.library-connection a:is(:hover,:focus-visible) { text-decoration:underline; }
+.library-connection a .fl-icon { display:inline; vertical-align:-.2em; }

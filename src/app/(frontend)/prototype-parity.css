@@ -180,8 +180,8 @@ a:is(:hover, :focus-visible) .prototype-button-content > * {
 .redesign-feature__copy {
   padding: 0;
 }
-.redesign-feature h3,
-.redesign-feature.is-active h3 {
+.redesign-feature h2,
+.redesign-feature.is-active h2 {
   font-size: 18px;
   line-height: 1.4;
   color: var(--feature-title-color, rgba(0, 0, 0, 0.3));
@@ -273,7 +273,7 @@ a:is(:hover, :focus-visible) .prototype-button-content > * {
   .redesign-feature:nth-child(3) {
     top: calc(var(--official-header-height, 136px) + 30px) !important;
   }
-  .redesign-feature h3 {
+  .redesign-feature h2 {
     font-size: 14px;
   }
   .redesign-feature p {
@@ -298,7 +298,7 @@ a:is(:hover, :focus-visible) .prototype-button-content > * {
   .redesign-feature p {
     max-width: 100%;
   }
-  .redesign-feature h3 {
+  .redesign-feature h2 {
     font-size: 16px;
   }
   .redesign-use-cases > .redesign-shell:last-child {

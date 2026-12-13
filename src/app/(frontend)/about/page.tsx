@@ -108,6 +108,8 @@ export default async function AboutPage() {
   const leaders = people?.filter((person) => safeURL(person.portraitSrc)).slice(0, 4) || []
   return (
     <main className={styles.page} data-about-story data-about-direction="b">
+      <link rel="preload" href="/assets/fonts/font-8.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+      <link rel="preload" href="/assets/fonts/font-1.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
       <StructuredData data={await getManagedJsonLd('/about', ABOUT_PAGE_JSON_LD)} />
       <section className={styles.hero} aria-labelledby="about-title">
         <div className={styles.heroCopy}>

@@ -197,6 +197,43 @@ describe('published metadata and menus', () => {
   })
 })
 
+it('keeps the Use Cases link, arrow and submenu in one desktop hover area', () => {
+  const { container, unmount } = render(<OfficialHomeHeader />)
+  const wrapper = container.querySelector('.site-nav .use-cases-nav')!
+  const label = wrapper.querySelector(':scope > a')!
+  const group = wrapper.querySelector('details')!
+  const arrow = group.querySelector('summary')!
+  const child = group.querySelector('.managed-nav-children a')!
+  const move = (from: Element | null, to: Element | null, pointerType = 'mouse') => {
+    const event = new MouseEvent(from ? 'pointerout' : 'pointerover', {
+      bubbles: true,
+      relatedTarget: from ? to : null,
+    })
+    Object.defineProperty(event, 'pointerType', { value: pointerType })
+    fireEvent((from ?? to)!, event)
+  }
+  expect(label.getAttribute('href')).toBe('/use-cases-library')
+  move(null, label, 'touch')
+  expect(group.open).toBe(false)
+  move(null, label)
+  expect(group.open).toBe(true)
+  move(label, arrow)
+  move(arrow, child)
+  expect(group.open).toBe(true)
+  move(child, null)
+  expect(group.open).toBe(false)
+  move(null, arrow)
+  expect(group.open).toBe(true)
+  move(arrow, label)
+  expect(group.open).toBe(true)
+  move(label, null)
+  expect(group.open).toBe(false)
+  const mobile = container.querySelector('.mobile-nav .use-cases-nav')!
+  move(null, mobile.querySelector('a')!)
+  expect(mobile.querySelector('details')!.open).toBe(false)
+  unmount()
+})
+
 it('opens desktop submenus on mouse hover while leaving touch menus click-driven', () => {
   const menu = {
     enabled: true,

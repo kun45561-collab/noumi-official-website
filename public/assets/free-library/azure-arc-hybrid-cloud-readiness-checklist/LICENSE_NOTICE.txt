@@ -1,0 +1,9 @@
+Azure Arc hybrid cloud readiness checklist
+
+Upstream publisher: Microsoft FastTrack / Azure
+License: MIT
+Source: https://github.com/Azure/review-checklists/blob/main/spreadsheet/macrofree/azure_arc_checklist.en.xlsx
+
+Commercial Use & Redistribution Status: Permitted under MIT.
+This notice is bundled inside the downloadable package to fulfill upstream attribution
+and license preservation requirements.

@@ -1,0 +1,68 @@
+{
+  "AsterVale_CRM_Win_Loss_and_Competitive_Analysis.html": [
+    "04 Customer_Projects",
+    "AsterVale",
+    "04_Response_Analysis"
+  ],
+  "AsterVale_Clause_Review.xlsx": ["04 Customer_Projects", "AsterVale", "04_Response_Analysis"],
+  "AsterVale_Evaluation_Meeting_Agenda_and_Talk_Track_v1.1.docx": [
+    "04 Customer_Projects",
+    "AsterVale",
+    "03_Meetings"
+  ],
+  "AsterVale_Go_No_Go_Recommendation.docx": [
+    "04 Customer_Projects",
+    "AsterVale",
+    "04_Response_Analysis"
+  ],
+  "AsterVale_Internal_Stakeholder_Brief.docx": [
+    "04 Customer_Projects",
+    "AsterVale",
+    "04_Response_Analysis"
+  ],
+  "AsterVale_Meeting_Transcript.md": ["04 Customer_Projects", "AsterVale", "03_Meetings"],
+  "AsterVale_Mutual_Action_Plan.xlsx": [
+    "04 Customer_Projects",
+    "AsterVale",
+    "04_Response_Analysis"
+  ],
+  "AsterVale_Noumi_Customer_Evaluation_Refined.pptx": ["04 Customer_Projects", "AsterVale"],
+  "AsterVale_Official_QA.pdf": ["04 Customer_Projects", "AsterVale", "02_Clarifications_and_Quote"],
+  "AsterVale_Opportunity_Brief.md": ["04 Customer_Projects", "AsterVale", "01_Procurement"],
+  "AsterVale_Product_Comparison_Noumi_vs_Crestline.xlsx": [
+    "04 Customer_Projects",
+    "AsterVale",
+    "04_Response_Analysis"
+  ],
+  "AsterVale_Quote.xlsx": ["04 Customer_Projects", "AsterVale", "02_Clarifications_and_Quote"],
+  "AsterVale_RFP.docx": ["04 Customer_Projects", "AsterVale", "01_Procurement"],
+  "AsterVale_RFP_Response_v1.1_Controlled_Draft.docx": [
+    "04 Customer_Projects",
+    "AsterVale",
+    "04_Response_Analysis"
+  ],
+  "AsterVale_ROI_Model.xlsx": ["04 Customer_Projects", "AsterVale", "05_Business_Case"],
+  "AsterVale_Requirements_Matrix.xlsx": [
+    "04 Customer_Projects",
+    "AsterVale",
+    "04_Response_Analysis"
+  ],
+  "AsterVale_Service_Agreement.docx": ["04 Customer_Projects", "AsterVale", "01_Procurement"],
+  "AsterVale_Specifications_Checklist.xlsx": [
+    "04 Customer_Projects",
+    "AsterVale",
+    "01_Procurement"
+  ],
+  "CRM_Opportunity_History.csv": ["03 Market_and_History", "CRM"],
+  "Competitive_Battlecard_Template.md": ["02 Templates"],
+  "Crestline_Product_Documentation.pdf": ["03 Market_and_History", "Competitors"],
+  "Meeting_Minutes_Template.docx": ["02 Templates"],
+  "Mutual_Action_Plan_Template.xlsx": ["02 Templates"],
+  "Noumi_Contract_Acceptance_Guidelines.md": ["01 Noumi_Library", "Legal"],
+  "Noumi_Customer_Presentation_Template.pptx": ["02 Templates"],
+  "Noumi_Pricing_and_Service_Scope.xlsx": ["01 Noumi_Library", "Commercial"],
+  "Noumi_Product_Capabilities.md": ["01 Noumi_Library", "Product"],
+  "Noumi_Security_and_Data_Handling.md": ["01 Noumi_Library", "Security"],
+  "Noumi_Standard_Service_Agreement.docx": ["01 Noumi_Library", "Legal"],
+  "ROI_Calculation_Template.xlsx": ["02 Templates"]
+}

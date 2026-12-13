@@ -15,6 +15,13 @@ import {
 } from '@/lib/site/analytics'
 
 describe('official analytics helpers', () => {
+  it('keeps public Free Library paths and strips search terms before attribution', () => {
+    expect(normalizeOfficialPagePath('/resources?q=private')).toBe('/resources')
+    expect(normalizeOfficialPagePath('/resources/ai-skills?page=2')).toBe('/resources/ai-skills')
+    expect(officialPageGroup('/resources/roi-calculator')).toBe('resources')
+    expect(normalizeOfficialPagePath('/resources/private/123')).toBe('/other')
+  })
+
   it('initializes consent before starting GTM and preserves the shared data layer', () => {
     const existingEvent = { event: 'existing' }
     const browser = { dataLayer: [existingEvent] as unknown[] }

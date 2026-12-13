@@ -1,0 +1,2043 @@
+[
+  {
+    "id": "P01",
+    "slug": "rfp-compliance-matrix",
+    "publicSlug": "rfp-compliance-matrix",
+    "name": "RFP clarification & compliance matrix",
+    "alias": "",
+    "category": "rp",
+    "alsoIn": ["quotes-spreadsheets"],
+    "related": ["P02", "P06", "H05"],
+    "tags": ["Editable matrix", "Customer questions"],
+    "initialViews": 2465,
+    "localViewBaseline": 2463,
+    "summary": "Map an RFP and its checklist to an Excel compliance matrix. Keep the questions that need a customer answer in a separate Word file.",
+    "alt": "The requirements matrix aligns RFP clauses with evidence and compliance status.",
+    "source": {
+      "playbook": 1
+    },
+    "prompt": "Review AsterVale’s RFP and Checklist against Noumi’s product materials. Produce an Excel requirements matrix covering both the RFP body and Checklist, plus a Word list of questions for the customer; distinguish product gaps from points needing clarification.",
+    "result": "Mapped all 77 requirements across the RFP and Checklist, separating product gaps from 12 customer questions (Q-01 to Q-12). Get written answers back before locking the bid position.",
+    "duration": "9m 20s",
+    "inputs": [
+      "AsterVale_RFP.docx",
+      "AsterVale_Specifications_Checklist.xlsx",
+      "Noumi_Product_Capabilities.md",
+      "Noumi_Standard_Service_Agreement.docx",
+      "Noumi_Contract_Acceptance_Guidelines.md",
+      "Noumi_Security_and_Data_Handling.md",
+      "Noumi_Pricing_and_Service_Scope.xlsx"
+    ],
+    "files": [
+      {
+        "label": "AsterVale_Requirements_Matrix_Case01_Initial.xlsx",
+        "url": "/assets/se-use-cases/files/AsterVale_Requirements_Matrix_Case01_Initial.xlsx",
+        "kind": "download",
+        "caption": "Initial requirements analysis · product fit, gaps and Q-01–Q-12 questions",
+        "previews": [
+          {
+            "src": "/assets/se-use-cases/assets/previews/case01-case06-versions/case01-requirements-matrix-v2.png",
+            "caption": "Initial analysis (excerpt)",
+            "page": 1
+          },
+          {
+            "src": "/assets/se-use-cases/assets/previews/case01-case06-versions/initial-questions.png",
+            "caption": "Proposed questions Q-01 to Q-12",
+            "page": 2
+          }
+        ],
+        "preview": "/assets/se-use-cases/assets/previews/case01-case06-versions/case01-requirements-matrix-v2.png"
+      },
+      {
+        "label": "AsterVale_Questions_for_Customer.docx",
+        "url": "/assets/se-use-cases/files/AsterVale_Questions_for_Customer.docx",
+        "kind": "download",
+        "caption": "Customer clarifications, contract questions and product disclosures",
+        "previews": [
+          {
+            "src": "/assets/se-use-cases/assets/previews/pages/astervale_questions_for_customer-page-01.png",
+            "caption": "Question structure & clarifications",
+            "page": 1
+          },
+          {
+            "src": "/assets/se-use-cases/assets/previews/pages/astervale_questions_for_customer-page-02.png",
+            "caption": "Contract clarification table",
+            "page": 2
+          },
+          {
+            "src": "/assets/se-use-cases/assets/previews/pages/astervale_questions_for_customer-page-03.png",
+            "caption": "Product gap disclosures",
+            "page": 3
+          }
+        ],
+        "preview": "/assets/se-use-cases/assets/previews/pages/astervale_questions_for_customer-page-01.png"
+      }
+    ],
+    "groups": [
+      {
+        "name": "01 Noumi_Library",
+        "count": 80
+      },
+      {
+        "name": "02 Templates",
+        "count": 60
+      },
+      {
+        "name": "03 Market_and_History",
+        "count": 44
+      },
+      {
+        "name": "AsterVale",
+        "count": 130
+      }
+    ],
+    "total": 314,
+    "selected": 7,
+    "memory": null
+  },
+  {
+    "id": "P02",
+    "slug": "contract-review-bid-conditions",
+    "publicSlug": "contract-review-checklist",
+    "name": "Contract review & bid conditions",
+    "alias": "",
+    "category": "rp",
+    "alsoIn": ["quotes-spreadsheets"],
+    "related": ["P01", "P05", "P06"],
+    "tags": ["Clause deviations", "Approval owners"],
+    "initialViews": 680,
+    "summary": "Compare a customer draft agreement against standard contract guidelines in an Excel clause review listing business impact, redlines, and approval owners.",
+    "alt": "The bid review sheet lists contract conditions alongside approval decisions.",
+    "source": {
+      "playbook": 2
+    },
+    "prompt": "Compare AsterVale’s draft agreement with Noumi’s standard contract and acceptance guidelines. Prepare an Excel clause review with the differences, business impact, proposed changes and approval requirements, highlighting issues that affect whether we should bid.",
+    "result": "Flagged 30 material issues in the draft agreement, including 12 bid holds and 5 executive exceptions. Review uncapped exposure, incident notice, and payment terms with owners before bidding.",
+    "duration": "8m 15s",
+    "inputs": [
+      "AsterVale_Service_Agreement.docx",
+      "Noumi_Standard_Service_Agreement.docx",
+      "Noumi_Contract_Acceptance_Guidelines.md",
+      "AsterVale_RFP.docx",
+      "Noumi_Product_Capabilities.md",
+      "Noumi_Security_and_Data_Handling.md",
+      "Noumi_Pricing_and_Service_Scope.xlsx"
+    ],
+    "files": [
+      {
+        "label": "AsterVale_Clause_Review.xlsx",
+        "url": "/assets/se-use-cases/files/AsterVale_Clause_Review.xlsx",
+        "kind": "download",
+        "caption": "Clause differences, bid holds, proposed terms and approval owners",
+        "previews": [
+          {
+            "src": "/assets/se-use-cases/assets/previews/pages/astervale_clause_review-page-01.png",
+            "caption": "Bid gates & decision dashboard",
+            "page": 1
+          },
+          {
+            "src": "/assets/se-use-cases/assets/previews/pages/astervale_clause_review-page-02.png",
+            "caption": "Clause deviation register",
+            "page": 2
+          }
+        ],
+        "preview": "/assets/se-use-cases/assets/previews/pages/astervale_clause_review-page-01.png"
+      }
+    ],
+    "groups": [
+      {
+        "name": "01 Noumi_Library",
+        "count": 80
+      },
+      {
+        "name": "02 Templates",
+        "count": 60
+      },
+      {
+        "name": "03 Market_and_History",
+        "count": 44
+      },
+      {
+        "name": "AsterVale",
+        "count": 131
+      }
+    ],
+    "total": 315,
+    "selected": 7,
+    "memory": null
+  },
+  {
+    "id": "P03",
+    "slug": "buyer-priority-competitive-comparison",
+    "publicSlug": "competitor-comparison",
+    "name": "Buyer-priority competitive comparison",
+    "alias": "",
+    "category": "research-business-cases",
+    "alsoIn": ["quotes-spreadsheets"],
+    "related": ["P04", "P10", "H02"],
+    "tags": ["Buyer priorities", "Versioned evidence"],
+    "initialViews": 890,
+    "summary": "Compare product fit and trade-offs against a competitor in Excel by buyer priority, citing versions and flagging unconfirmed items clearly.",
+    "alt": "The comparison sheet records buyer priorities and the evidence for each product.",
+    "source": {
+      "playbook": 3
+    },
+    "prompt": "Use AsterVale’s requirements matrix and both products’ documentation to compare Noumi with Crestline Workbench. Create an Excel comparison focused on the customer’s buying priorities, showing where each product fits, its limitations and the trade-offs that matter.\n\nFor presales competitive analyses and battlecards, I prefer product versions and evidence sources beside each judgment. Mark capabilities as “Unconfirmed” when the materials do not establish them; don’t infer “Unsupported”. Show both products’ strengths, limitations and material trade-offs objectively.",
+    "result": "Compared Noumi’s continuity and editable outputs with Crestline’s governance and provisioning. The comparison marks missing evidence as “Not described.” Test the key workflows and confirm scope with the buyer.",
+    "duration": "4m 35s",
+    "inputs": [
+      "AsterVale_Requirements_Matrix.xlsx",
+      "AsterVale_Opportunity_Brief.md",
+      "Noumi_Product_Capabilities.md",
+      "Crestline_Product_Documentation.pdf"
+    ],
+    "files": [
+      {
+        "label": "AsterVale_Product_Comparison_Noumi_vs_Crestline.xlsx",
+        "url": "/assets/se-use-cases/files/AsterVale_Product_Comparison_Noumi_vs_Crestline.xlsx",
+        "kind": "download",
+        "caption": "Buyer priorities, documented fit, trade-offs and evidence references",
+        "previews": [
+          {
+            "src": "/assets/se-use-cases/assets/previews/pages/astervale_product_comparison_noumi_vs_crestline-page-01.png",
+            "caption": "Buyer priorities & trade-offs",
+            "page": 1
+          },
+          {
+            "src": "/assets/se-use-cases/assets/previews/pages/astervale_product_comparison_noumi_vs_crestline-page-03.png",
+            "caption": "Commercial comparison & scope",
+            "page": 3
+          }
+        ],
+        "preview": "/assets/se-use-cases/assets/previews/pages/astervale_product_comparison_noumi_vs_crestline-page-01.png"
+      }
+    ],
+    "groups": [
+      {
+        "name": "01 Noumi_Library",
+        "count": 80
+      },
+      {
+        "name": "02 Templates",
+        "count": 60
+      },
+      {
+        "name": "03 Market_and_History",
+        "count": 44
+      },
+      {
+        "name": "AsterVale",
+        "count": 132
+      }
+    ],
+    "total": 316,
+    "selected": 4,
+    "memory": {
+      "mode": "record",
+      "text": "Keep product versions and evidence beside competitive judgments. Unconfirmed does not mean Unsupported.",
+      "short": "Product versions and evidence"
+    }
+  },
+  {
+    "id": "P04",
+    "slug": "historical-win-loss-analysis",
+    "publicSlug": "win-loss-analysis",
+    "name": "Historical win/loss & opportunity recommendations",
+    "alias": "",
+    "category": "research-business-cases",
+    "alsoIn": [],
+    "related": ["P03", "P09", "H02"],
+    "tags": ["Comparable deals", "Sample limits"],
+    "initialViews": 412,
+    "summary": "Review comparable historical CRM deals alongside competitive findings in an HTML report with charts, deal records, sample limits, and decision tests.",
+    "alt": "The opportunity dashboard compares past wins and losses with the current deal.",
+    "source": {
+      "playbook": 4
+    },
+    "prompt": "Find historical CRM opportunities comparable to AsterVale and analyze their win/loss patterns alongside our competitive comparison. Produce an HTML report with charts, relevant deal records and recommendations for this opportunity, explaining the sample selection and its limitations.",
+    "result": "Pulled 9 direct comparables and 18 adjacent-risk deals from 40 CRM records, treating win rates as sample patterns rather than a forecast. Prove workflow continuity and close hard gates next.",
+    "duration": "7m 10s",
+    "inputs": [
+      "AsterVale_Opportunity_Brief.md",
+      "AsterVale_Product_Comparison_Noumi_vs_Crestline.xlsx",
+      "CRM_Opportunity_History.csv"
+    ],
+    "files": [
+      {
+        "label": "AsterVale_CRM_Win_Loss_and_Competitive_Analysis.html",
+        "url": "/assets/se-use-cases/files/AsterVale_CRM_Win_Loss_and_Competitive_Analysis.html",
+        "kind": "download",
+        "caption": "Historical deal evidence, sample limits and opportunity decision tests",
+        "previews": [
+          {
+            "src": "/assets/se-use-cases/assets/previews/pages/user-selected-01.png",
+            "caption": "Opportunity overview & decision lens",
+            "page": 1
+          },
+          {
+            "src": "/assets/se-use-cases/assets/previews/pages/user-selected-02.png",
+            "caption": "Win/loss outcomes & seat cohort",
+            "page": 2
+          },
+          {
+            "src": "/assets/se-use-cases/assets/previews/pages/user-selected-03.png",
+            "caption": "Sample selection & interpretation",
+            "page": 3
+          }
+        ],
+        "preview": "/assets/se-use-cases/assets/previews/pages/user-selected-01.png"
+      }
+    ],
+    "groups": [
+      {
+        "name": "01 Noumi_Library",
+        "count": 80
+      },
+      {
+        "name": "02 Templates",
+        "count": 60
+      },
+      {
+        "name": "03 Market_and_History",
+        "count": 44
+      },
+      {
+        "name": "AsterVale",
+        "count": 133
+      }
+    ],
+    "total": 317,
+    "selected": 3,
+    "memory": null
+  },
+  {
+    "id": "P05",
+    "slug": "go-no-go-recommendation",
+    "publicSlug": "go-no-go-decision",
+    "name": "Bid decision template & example",
+    "alias": "",
+    "category": "research-business-cases",
+    "alsoIn": [],
+    "related": ["P02", "P04", "P06"],
+    "tags": ["Decision memo", "Approval gates"],
+    "initialViews": 537,
+    "summary": "Bring requirements, contract review, and competitive findings into an internal Word brief outlining a conditional Go recommendation, risks, and approvers.",
+    "alt": "The decision memo lays out the recommendation and its approval gates.",
+    "source": {
+      "playbook": 5
+    },
+    "prompt": "I’m preparing an internal Go/No Go recommendation for the AsterVale opportunity. Please bring together the requirements, contract review, competitive comparison and win/loss analysis in a Word document. Start with a concise decision summary, then show the supporting evidence, key risks, and the conditions, owners and approvals needed to proceed.\n\nFor this kind of internal brief, I prefer the opening to make the recommendation, evidence and decisions needed easy to scan before the detailed analysis.",
+    "result": "Recommendation: Conditional Go, structured per your brief preference. Safe to prep the bid, but resolve contract exposure, product gaps, and conflicting source dates before submitting.",
+    "duration": "1m 35s",
+    "inputs": [
+      "AsterVale_Opportunity_Brief.md",
+      "AsterVale_Requirements_Matrix.xlsx",
+      "AsterVale_Clause_Review.xlsx",
+      "AsterVale_Product_Comparison_Noumi_vs_Crestline.xlsx",
+      "AsterVale_CRM_Win_Loss_and_Competitive_Analysis.html"
+    ],
+    "files": [
+      {
+        "label": "AsterVale_Go_No_Go_Recommendation.docx",
+        "url": "/assets/se-use-cases/files/AsterVale_Go_No_Go_Recommendation.docx",
+        "kind": "download",
+        "caption": "Internal decision memo · conditional recommendation, evidence and approval gates",
+        "previews": [
+          {
+            "src": "/assets/se-use-cases/assets/previews/pages/astervale_go_no_go_recommendation-page-01.png",
+            "caption": "Recommendation & decision gates",
+            "page": 1
+          },
+          {
+            "src": "/assets/se-use-cases/assets/previews/pages/astervale_go_no_go_recommendation-page-03.png",
+            "caption": "Contract exposure & commercial case",
+            "page": 3
+          },
+          {
+            "src": "/assets/se-use-cases/assets/previews/pages/astervale_go_no_go_recommendation-page-05.png",
+            "caption": "Approval conditions & owners",
+            "page": 5
+          }
+        ],
+        "preview": "/assets/se-use-cases/assets/previews/pages/astervale_go_no_go_recommendation-page-01.png"
+      }
+    ],
+    "groups": [
+      {
+        "name": "01 Noumi_Library",
+        "count": 80
+      },
+      {
+        "name": "02 Templates",
+        "count": 60
+      },
+      {
+        "name": "03 Market_and_History",
+        "count": 44
+      },
+      {
+        "name": "AsterVale",
+        "count": 134
+      }
+    ],
+    "total": 318,
+    "selected": 5,
+    "memory": {
+      "mode": "record",
+      "text": "Internal briefs begin with the recommendation, supporting evidence and decisions needed.",
+      "short": "Recommendation first"
+    }
+  },
+  {
+    "id": "P06",
+    "slug": "solution-proposal",
+    "publicSlug": "solution-proposal",
+    "name": "Solution Proposal",
+    "alias": "Complete RFP response",
+    "category": "proposals-documents",
+    "alsoIn": ["rp"],
+    "related": ["P01", "P07", "P11"],
+    "tags": ["Company template", "Controlled response"],
+    "initialViews": 1737,
+    "localViewBaseline": 1736,
+    "summary": "Draft a technical proposal in the company’s Word template and cross-check it against the customer checklist and response matrix.",
+    "alt": "Supporting on-premises network topology preview for the AsterVale proposal workflow.",
+    "source": {
+      "playbook": 6
+    },
+    "prompt": "Based on the RFP, customer Q&A and our product materials, put together a complete technical proposal for AsterVale. Use our existing Word template, include the necessary architecture diagrams and technical tables, and double-check everything against the customer requirements before finalizing. Make sure it's ready to send to the client.",
+    "result": "Drafted the full response across 77 requirements and all 56 Checklist IDs, keeping disclosed gaps and contract deviations visible. Close the open approvals across all three files before release.",
+    "duration": "24m 40s",
+    "inputs": [
+      "AsterVale_RFP.docx",
+      "AsterVale_Specifications_Checklist.xlsx",
+      "AsterVale_Official_QA.pdf",
+      "AsterVale_Requirements_Matrix_Case01_Initial.xlsx",
+      "AsterVale_Clause_Review.xlsx",
+      "AsterVale_Go_No_Go_Recommendation.docx",
+      "Noumi_Product_Capabilities.md",
+      "Noumi_Security_and_Data_Handling.md",
+      "AsterVale_Quote.xlsx"
+    ],
+    "files": [
+      {
+        "label": "AsterVale_RFP_Response_v1.1_Controlled_Draft.docx",
+        "url": "/assets/se-use-cases/files/AsterVale_RFP_Response_v1.1_Controlled_Draft.docx",
+        "kind": "download",
+        "caption": "Controlled Word response · six required chapters, evidence and disclosed deviations",
+        "previews": [
+          {
+            "src": "/assets/se-use-cases/assets/previews/pages/astervale-solution-proposal-page-16.jpg",
+            "caption": "Supporting visual: secure on-premises network topology",
+            "page": 16
+          },
+          {
+            "src": "/assets/se-use-cases/assets/previews/pages/astervale_rfp_response_v1-1_controlled_draft-page-19.png",
+            "caption": "Support & pricing table",
+            "page": 19
+          }
+        ],
+        "preview": "/assets/se-use-cases/assets/previews/pages/astervale-solution-proposal-page-16.jpg"
+      },
+      {
+        "label": "AsterVale_Specifications_Checklist_Response_v1.1.xlsx",
+        "url": "/assets/se-use-cases/files/AsterVale_Specifications_Checklist_Response_v1.1.xlsx",
+        "kind": "download",
+        "caption": "Customer Checklist response · original IDs, supplier explanations and response references",
+        "previews": [
+          {
+            "src": "/assets/se-use-cases/assets/previews/pages/user-selected-06.png",
+            "caption": "Requirements & supplier responses",
+            "page": 1
+          },
+          {
+            "src": "/assets/se-use-cases/assets/previews/pages/user-selected-07.png",
+            "caption": "Supplier response instructions",
+            "page": 2
+          }
+        ],
+        "preview": "/assets/se-use-cases/assets/previews/pages/user-selected-06.png"
+      },
+      {
+        "label": "AsterVale_Requirements_Matrix_Case06_Response_v1.1.xlsx",
+        "url": "/assets/se-use-cases/files/AsterVale_Requirements_Matrix_Case06_Response_v1.1.xlsx",
+        "kind": "download",
+        "caption": "Response update v1.1 · 77 requirements, draft references and open actions",
+        "previews": [
+          {
+            "src": "/assets/se-use-cases/assets/previews/case01-case06-versions/response-tracking.png",
+            "caption": "Draft response locations & actions (excerpt)",
+            "page": 1
+          },
+          {
+            "src": "/assets/se-use-cases/assets/previews/case01-case06-versions/response-open-actions.png",
+            "caption": "Open follow-up after Q&A and response draft",
+            "page": 2
+          }
+        ],
+        "preview": "/assets/se-use-cases/assets/previews/case01-case06-versions/response-tracking.png"
+      }
+    ],
+    "groups": [
+      {
+        "name": "01 Noumi_Library",
+        "count": 80
+      },
+      {
+        "name": "02 Templates",
+        "count": 60
+      },
+      {
+        "name": "03 Market_and_History",
+        "count": 44
+      },
+      {
+        "name": "AsterVale",
+        "count": 136
+      }
+    ],
+    "total": 320,
+    "selected": 9,
+    "memory": null
+  },
+  {
+    "id": "P07",
+    "slug": "stakeholder-brief-mutual-action-plan",
+    "publicSlug": "mutual-action-plan",
+    "name": "Stakeholder brief & mutual action plan",
+    "alias": "",
+    "category": "proposals-documents",
+    "alsoIn": ["quotes-spreadsheets"],
+    "related": ["P08", "H11", "P12"],
+    "tags": ["Decision owners", "Mutual action plan"],
+    "initialViews": 968,
+    "summary": "Create an internal Word stakeholder brief and Excel mutual action plan that separate confirmed responsibilities and dates from proposed steps.",
+    "alt": "The stakeholder brief opens with decisions and owners for the evaluation.",
+    "source": {
+      "playbook": 7
+    },
+    "prompt": "Using AsterVale’s opportunity records and our RFP response, prepare an internal stakeholder brief in Word and a mutual action plan in Excel. Clarify decision roles, priorities and next steps, separating confirmed responsibilities and dates from proposed arrangements.",
+    "result": "Built both docs using your saved brief order (recommendation and decisions first), keeping confirmed owners separate from proposed dates. Verify the stage, owners, and dates before baselining.",
+    "duration": "3m 25s",
+    "inputs": [
+      "AsterVale_Opportunity_Brief.md",
+      "AsterVale_RFP.docx",
+      "AsterVale_Official_QA.pdf",
+      "AsterVale_Go_No_Go_Recommendation.docx",
+      "AsterVale_RFP_Response_v1.1_Controlled_Draft.docx",
+      "Mutual_Action_Plan_Template.xlsx"
+    ],
+    "files": [
+      {
+        "label": "AsterVale_Internal_Stakeholder_Brief.docx",
+        "url": "/assets/se-use-cases/files/AsterVale_Internal_Stakeholder_Brief.docx",
+        "kind": "download",
+        "caption": "Internal stakeholder brief · executive readout, buying priorities and decision authority",
+        "previews": [
+          {
+            "src": "/assets/se-use-cases/assets/previews/pages/astervale_internal_stakeholder_brief-page-01.png",
+            "caption": "Executive readout & decisions",
+            "page": 1
+          },
+          {
+            "src": "/assets/se-use-cases/assets/previews/pages/astervale_internal_stakeholder_brief-page-03.png",
+            "caption": "Buying priorities & decision authority",
+            "page": 3
+          },
+          {
+            "src": "/assets/se-use-cases/assets/previews/pages/astervale_internal_stakeholder_brief-page-05.png",
+            "caption": "Open issues & action owners",
+            "page": 5
+          }
+        ],
+        "preview": "/assets/se-use-cases/assets/previews/pages/astervale_internal_stakeholder_brief-page-01.png"
+      },
+      {
+        "label": "AsterVale_Mutual_Action_Plan.xlsx",
+        "url": "/assets/se-use-cases/files/AsterVale_Mutual_Action_Plan.xlsx",
+        "kind": "download",
+        "caption": "Mutual action plan · milestones, owners, dependencies and confirmation fields",
+        "previews": [
+          {
+            "src": "/assets/se-use-cases/assets/previews/pages/astervale_mutual_action_plan-page-01.png",
+            "caption": "Milestones, owners & dependencies",
+            "page": 1
+          }
+        ],
+        "preview": "/assets/se-use-cases/assets/previews/pages/astervale_mutual_action_plan-page-01.png"
+      }
+    ],
+    "groups": [
+      {
+        "name": "01 Noumi_Library",
+        "count": 80
+      },
+      {
+        "name": "02 Templates",
+        "count": 60
+      },
+      {
+        "name": "03 Market_and_History",
+        "count": 44
+      },
+      {
+        "name": "AsterVale",
+        "count": 138
+      }
+    ],
+    "total": 322,
+    "selected": 6,
+    "memory": {
+      "mode": "recall",
+      "text": "Used your internal-brief preference: recommendation, evidence and decisions needed first.",
+      "short": "Recommendation first"
+    }
+  },
+  {
+    "id": "P08",
+    "slug": "evaluation-meeting-agenda-talk-track",
+    "publicSlug": "customer-evaluation-meeting-agenda",
+    "name": "Evaluation meeting agenda & talk track",
+    "alias": "",
+    "category": "presentations",
+    "alsoIn": ["proposals-documents"],
+    "related": ["P10", "P11", "P12"],
+    "tags": ["Timed agenda", "Demo fallbacks"],
+    "initialViews": 326,
+    "summary": "Plan a 60-minute customer evaluation agenda and presenter talk track in Word with timed demonstrations, observable outcomes, and fallback steps.",
+    "alt": "The agenda assigns evaluation time to each demonstration and discussion.",
+    "source": {
+      "playbook": 8
+    },
+    "prompt": "Prepare a Word agenda and presenter talk track for AsterVale’s 60-minute evaluation meeting, following the RFP’s timing. Use the proposed solution and attendee priorities to plan demonstrations of file retrieval, editable deliverables and learned preferences, including observable results and fallback steps.",
+    "result": "Your 60-minute run of show follows the RFP's 5/15/15/10/10/5 split, with proof cues and fallback steps built into each demo block. Confirm your approved test files, then run a timed rehearsal.",
+    "duration": "1m 50s",
+    "inputs": [
+      "AsterVale_Opportunity_Brief.md",
+      "AsterVale_Official_QA.pdf",
+      "Noumi_Product_Capabilities.md",
+      "AsterVale_RFP_Response_v1.1_Controlled_Draft.docx",
+      "AsterVale_Internal_Stakeholder_Brief.docx",
+      "AsterVale_Mutual_Action_Plan.xlsx"
+    ],
+    "files": [
+      {
+        "label": "AsterVale_Evaluation_Meeting_Agenda_and_Talk_Track_v1.1.docx",
+        "url": "/assets/se-use-cases/files/AsterVale_Evaluation_Meeting_Agenda_and_Talk_Track_v1.1.docx",
+        "kind": "download",
+        "caption": "Facilitator run of show · timed agenda, audience proof cues, talk track and fallback steps",
+        "previews": [
+          {
+            "src": "/assets/se-use-cases/assets/previews/pages/astervale_evaluation_meeting_agenda_and_talk_track_v1-1-page-01.png",
+            "caption": "Timed agenda & proof plan",
+            "page": 1
+          },
+          {
+            "src": "/assets/se-use-cases/assets/previews/pages/astervale_evaluation_meeting_agenda_and_talk_track_v1-1-page-04.png",
+            "caption": "Editable output demonstration",
+            "page": 4
+          },
+          {
+            "src": "/assets/se-use-cases/assets/previews/pages/astervale_evaluation_meeting_agenda_and_talk_track_v1-1-page-07.png",
+            "caption": "Acceptance cues & presenter preflight",
+            "page": 7
+          }
+        ],
+        "preview": "/assets/se-use-cases/assets/previews/pages/astervale_evaluation_meeting_agenda_and_talk_track_v1-1-page-01.png"
+      }
+    ],
+    "groups": [
+      {
+        "name": "01 Noumi_Library",
+        "count": 80
+      },
+      {
+        "name": "02 Templates",
+        "count": 60
+      },
+      {
+        "name": "03 Market_and_History",
+        "count": 44
+      },
+      {
+        "name": "AsterVale",
+        "count": 139
+      }
+    ],
+    "total": 323,
+    "selected": 6,
+    "memory": null
+  },
+  {
+    "id": "P09",
+    "slug": "presales-roi-model",
+    "publicSlug": "roi-calculator",
+    "name": "ROI model & customer one-pager",
+    "alias": "",
+    "category": "quotes-spreadsheets",
+    "alsoIn": ["research-business-cases"],
+    "related": ["P06", "P11", "P05"],
+    "tags": ["Editable ROI model", "Sensitivity analysis"],
+    "initialViews": 1374,
+    "summary": "Build a linked Excel ROI model and HTML one-pager from an issued quote, separating released capacity value from cash savings.",
+    "alt": "The ROI one-pager presents value estimates alongside their assumptions.",
+    "source": {
+      "playbook": 9
+    },
+    "prompt": "Use AsterVale’s business baseline, issued quote and our ROI template to build an Excel ROI model and a customer-facing HTML one-pager. Show expected value, costs and sensitivity, distinguishing the value of released working time from actual cash savings.\n\nFor value estimates, I prefer to keep the key assumptions beside the figures and label results based on assumptions as “Planning estimate”.",
+    "result": "Planning estimate: $33,622 Year 1 net value, 30.3% ROI, and $0 cash savings, with key assumptions labeled beside the numbers. Validate adoption in the 12-user pilot before rollout.",
+    "duration": "7m 45s",
+    "inputs": [
+      "AsterVale_Opportunity_Brief.md",
+      "AsterVale_Quote.xlsx",
+      "Noumi_Product_Capabilities.md",
+      "ROI_Calculation_Template.xlsx"
+    ],
+    "files": [
+      {
+        "label": "AsterVale_ROI_One_Pager.html",
+        "url": "/assets/se-use-cases/files/AsterVale_ROI_One_Pager.html",
+        "kind": "download",
+        "caption": "Customer brief · value, assumptions and investment conditions",
+        "previews": [
+          {
+            "src": "/assets/se-use-cases/assets/previews/pages/case-09-1-full.jpg",
+            "caption": "Value & key assumptions",
+            "page": 1
+          }
+        ],
+        "preview": "/assets/se-use-cases/assets/previews/pages/case-09-1-full.jpg"
+      },
+      {
+        "label": "AsterVale_ROI_Model.xlsx",
+        "url": "/assets/se-use-cases/files/AsterVale_ROI_Model.xlsx",
+        "kind": "download",
+        "caption": "Calculation model · inputs, costs and sensitivity",
+        "previews": [
+          {
+            "src": "/assets/se-use-cases/assets/previews/pages/case-09-0-roi.png",
+            "caption": "ROI decision summary",
+            "page": 1
+          }
+        ],
+        "preview": "/assets/se-use-cases/assets/previews/pages/case-09-0-roi.png"
+      }
+    ],
+    "groups": [
+      {
+        "name": "01 Noumi_Library",
+        "count": 80
+      },
+      {
+        "name": "02 Templates",
+        "count": 60
+      },
+      {
+        "name": "03 Market_and_History",
+        "count": 44
+      },
+      {
+        "name": "AsterVale",
+        "count": 141
+      }
+    ],
+    "total": 325,
+    "selected": 4,
+    "memory": {
+      "mode": "record",
+      "text": "Keep key assumptions beside the figures and label assumption-based results “Planning estimate”.",
+      "short": "Assumptions beside estimates"
+    }
+  },
+  {
+    "id": "P10",
+    "slug": "competitive-battlecard",
+    "publicSlug": "battlecard",
+    "name": "Competitive battlecard",
+    "alias": "",
+    "category": "research-business-cases",
+    "alsoIn": ["proposals-documents"],
+    "related": ["P03", "P08", "P11"],
+    "tags": ["Reusable battlecard", "Evidence checks"],
+    "initialViews": 845,
+    "summary": "Convert competitive comparison findings into a Markdown battlecard answering five buyer-decisive questions with demo checks, follow-ups, and promise boundaries.",
+    "alt": "The battlecard pairs competitive responses with evidence to check.",
+    "source": {
+      "playbook": 10
+    },
+    "prompt": "Turn AsterVale’s competitive comparison into an internal Markdown battlecard using our template. Cover the five questions most likely to influence the customer’s decision, with concise answers, demonstration points, follow-up questions and boundaries on what we can promise.",
+    "result": "Framed the battlecard around the 5 key decision questions, with source versions, Unconfirmed tags, and Crestline's SCIM strengths kept visible. Verify open claims and pricing before the call.",
+    "duration": "2m 35s",
+    "inputs": [
+      "AsterVale_Opportunity_Brief.md",
+      "AsterVale_Product_Comparison_Noumi_vs_Crestline.xlsx",
+      "Noumi_Product_Capabilities.md",
+      "Crestline_Product_Documentation.pdf",
+      "Competitive_Battlecard_Template.md"
+    ],
+    "files": [
+      {
+        "label": "AsterVale_Competitive_Battlecard.md",
+        "url": "/assets/se-use-cases/files/AsterVale_Competitive_Battlecard.md",
+        "kind": "download",
+        "caption": "Internal response card · five objections, proof checks and claim boundaries",
+        "previews": [
+          {
+            "src": "/assets/se-use-cases/assets/previews/pages/case-10-0-battlecard.png",
+            "caption": "Competitive response & proof checks",
+            "page": 1
+          }
+        ],
+        "preview": "/assets/se-use-cases/assets/previews/pages/case-10-0-battlecard.png"
+      }
+    ],
+    "groups": [
+      {
+        "name": "01 Noumi_Library",
+        "count": 80
+      },
+      {
+        "name": "02 Templates",
+        "count": 60
+      },
+      {
+        "name": "03 Market_and_History",
+        "count": 44
+      },
+      {
+        "name": "AsterVale",
+        "count": 142
+      }
+    ],
+    "total": 326,
+    "selected": 5,
+    "memory": {
+      "mode": "recall",
+      "text": "Keep the source and product version beside each claim; mark capabilities not established by the documentation as “Unconfirmed”.",
+      "short": "Versions and supporting evidence"
+    }
+  },
+  {
+    "id": "P11",
+    "slug": "customer-evaluation-deck",
+    "publicSlug": "sales-presentation",
+    "name": "Customer evaluation presentation",
+    "alias": "",
+    "category": "presentations",
+    "alsoIn": [],
+    "related": ["P08", "P09", "P12"],
+    "tags": ["Editable PowerPoint", "Speaker notes"],
+    "initialViews": 1572,
+    "localViewBaseline": 1571,
+    "summary": "Turn the proposal, talk track, and ROI model into an editable customer evaluation deck with speaker notes and a matching PDF.",
+    "alt": "Slide 4 of the AsterVale evaluation deck compares the proposal response and meeting pack workflows.",
+    "source": {
+      "playbook": 11
+    },
+    "prompt": "Build AsterVale’s customer presentation from our PPT template, meeting talk track, RFP response and ROI model. Deliver an editable PPTX covering customer goals, the proposed workflow, value and next steps, with presenter notes and a matching PDF for sharing.",
+    "result": "Prepared a 10-slide editable presentation with speaker notes and a matching PDF. The deck follows two evaluation workflows, compares two first-year value scenarios, and closes with the pilot criteria and decisions needed to proceed.",
+    "duration": "16m 25s",
+    "inputs": [
+      "Noumi_Customer_Presentation_Template.pptx",
+      "AsterVale_Opportunity_Brief.md",
+      "Noumi_Product_Capabilities.md",
+      "AsterVale_RFP_Response_v1.1_Controlled_Draft.docx",
+      "AsterVale_Evaluation_Meeting_Agenda_and_Talk_Track_v1.1.docx",
+      "AsterVale_ROI_Model.xlsx",
+      "AsterVale_Mutual_Action_Plan.xlsx"
+    ],
+    "files": [
+      {
+        "label": "AsterVale_Evaluation_Brief.pptx",
+        "url": "/assets/se-use-cases/files/AsterVale_Evaluation_Brief.pptx",
+        "kind": "download",
+        "caption": "Editable evaluation deck · 10 slides and speaker notes",
+        "previews": [
+          {
+            "src": "/assets/se-use-cases/assets/previews/evaluation/new-slide-01.jpg",
+            "caption": "Evaluation decision brief",
+            "page": 1
+          },
+          {
+            "src": "/assets/se-use-cases/assets/previews/evaluation/new-slide-02.jpg",
+            "caption": "Customer goals and proposed scope",
+            "page": 2
+          },
+          {
+            "src": "/assets/se-use-cases/assets/previews/evaluation/new-slide-03.jpg",
+            "caption": "Monthly workload baseline",
+            "page": 3
+          },
+          {
+            "src": "/assets/se-use-cases/assets/previews/evaluation/new-slide-04.jpg",
+            "caption": "Two workflows for the evaluation",
+            "page": 4
+          },
+          {
+            "src": "/assets/se-use-cases/assets/previews/evaluation/new-slide-05.jpg",
+            "caption": "Saved preferences and approved documents",
+            "page": 5
+          },
+          {
+            "src": "/assets/se-use-cases/assets/previews/evaluation/new-slide-06.jpg",
+            "caption": "Singapore data handling and read-only access",
+            "page": 6
+          },
+          {
+            "src": "/assets/se-use-cases/assets/previews/evaluation/new-slide-07.jpg",
+            "caption": "Product gaps and open contract clauses",
+            "page": 7
+          },
+          {
+            "src": "/assets/se-use-cases/assets/previews/evaluation/new-slide-08.jpg",
+            "caption": "First-year economics and assumptions",
+            "page": 8
+          },
+          {
+            "src": "/assets/se-use-cases/assets/previews/evaluation/new-slide-09.jpg",
+            "caption": "Pilot acceptance criteria",
+            "page": 9
+          },
+          {
+            "src": "/assets/se-use-cases/assets/previews/evaluation/new-slide-10.jpg",
+            "caption": "Decisions and next steps",
+            "page": 10
+          }
+        ],
+        "preview": "/assets/se-use-cases/assets/previews/evaluation/new-slide-04.jpg"
+      },
+      {
+        "label": "AsterVale_Evaluation_Brief.pdf",
+        "url": "/assets/se-use-cases/files/AsterVale_Evaluation_Brief.pdf",
+        "kind": "download",
+        "caption": "Matching shareable PDF · 10 pages",
+        "previews": [
+          {
+            "src": "/assets/se-use-cases/assets/previews/evaluation/new-slide-01.jpg",
+            "caption": "Evaluation decision brief",
+            "page": 1
+          },
+          {
+            "src": "/assets/se-use-cases/assets/previews/evaluation/new-slide-02.jpg",
+            "caption": "Customer goals and proposed scope",
+            "page": 2
+          },
+          {
+            "src": "/assets/se-use-cases/assets/previews/evaluation/new-slide-03.jpg",
+            "caption": "Monthly workload baseline",
+            "page": 3
+          },
+          {
+            "src": "/assets/se-use-cases/assets/previews/evaluation/new-slide-04.jpg",
+            "caption": "Two workflows for the evaluation",
+            "page": 4
+          },
+          {
+            "src": "/assets/se-use-cases/assets/previews/evaluation/new-slide-05.jpg",
+            "caption": "Saved preferences and approved documents",
+            "page": 5
+          },
+          {
+            "src": "/assets/se-use-cases/assets/previews/evaluation/new-slide-06.jpg",
+            "caption": "Singapore data handling and read-only access",
+            "page": 6
+          },
+          {
+            "src": "/assets/se-use-cases/assets/previews/evaluation/new-slide-07.jpg",
+            "caption": "Product gaps and open contract clauses",
+            "page": 7
+          },
+          {
+            "src": "/assets/se-use-cases/assets/previews/evaluation/new-slide-08.jpg",
+            "caption": "First-year economics and assumptions",
+            "page": 8
+          },
+          {
+            "src": "/assets/se-use-cases/assets/previews/evaluation/new-slide-09.jpg",
+            "caption": "Pilot acceptance criteria",
+            "page": 9
+          },
+          {
+            "src": "/assets/se-use-cases/assets/previews/evaluation/new-slide-10.jpg",
+            "caption": "Decisions and next steps",
+            "page": 10
+          }
+        ],
+        "preview": "/assets/se-use-cases/assets/previews/evaluation/new-slide-04.jpg"
+      }
+    ],
+    "groups": [
+      {
+        "name": "01 Noumi_Library",
+        "count": 80
+      },
+      {
+        "name": "02 Templates",
+        "count": 60
+      },
+      {
+        "name": "03 Market_and_History",
+        "count": 44
+      },
+      {
+        "name": "AsterVale",
+        "count": 144
+      }
+    ],
+    "total": 328,
+    "selected": 7,
+    "memory": {
+      "mode": "recall",
+      "text": "Keep the assumptions beside the value figures and identify the figures as a planning case.",
+      "short": "Assumptions beside value figures"
+    }
+  },
+  {
+    "id": "P12",
+    "slug": "meeting-follow-up-action-plan",
+    "publicSlug": "meeting-follow-up-email",
+    "name": "Meeting follow-up & action plan",
+    "alias": "",
+    "category": "proposals-documents",
+    "alsoIn": ["quotes-spreadsheets"],
+    "related": ["P07", "P08", "P11"],
+    "tags": ["Email draft", "Updated action plan"],
+    "initialViews": 1134,
+    "summary": "Turn a meeting transcript into Word minutes, an unsent email draft, and an updated Excel action plan tracking open decisions.",
+    "alt": "The meeting record lists decisions and follow-up responsibilities.",
+    "source": {
+      "playbook": 12
+    },
+    "prompt": "Use AsterVale’s meeting transcript to produce Word meeting minutes and a follow-up email draft, and update the existing mutual action plan. Check commitments against our proposal and presented deck, separating agreed actions, conditional decisions and unresolved points; leave the email unsent.",
+    "result": "Minutes, updated action plan, and unsent email draft are ready, keeping pilot steps conditional and security, contract, and Finance sign-offs open. Confirm dates and owners before hitting send.",
+    "duration": "1m 55s",
+    "inputs": [
+      "AsterVale_Meeting_Transcript.md",
+      "Meeting_Minutes_Template.docx",
+      "AsterVale_Mutual_Action_Plan.xlsx",
+      "AsterVale_RFP_Response_v1.1_Controlled_Draft.docx",
+      "AsterVale_Noumi_Customer_Evaluation_Refined.pptx"
+    ],
+    "files": [
+      {
+        "label": "AsterVale_Meeting_Minutes.docx",
+        "url": "/assets/se-use-cases/files/AsterVale_Meeting_Minutes.docx",
+        "kind": "download",
+        "caption": "Meeting record · reported decisions, conditions and open questions",
+        "previews": [
+          {
+            "src": "/assets/se-use-cases/assets/previews/pages/case-12-0-p01.png",
+            "caption": "Meeting overview & decision summary",
+            "page": 1
+          },
+          {
+            "src": "/assets/se-use-cases/assets/previews/pages/case-12-0-p02.png",
+            "caption": "Participants & decision responsibilities",
+            "page": 2
+          },
+          {
+            "src": "/assets/se-use-cases/assets/previews/pages/case-12-0-p04.png",
+            "caption": "Reported actions & conditional pilot",
+            "page": 4
+          }
+        ],
+        "preview": "/assets/se-use-cases/assets/previews/pages/case-12-0-p01.png"
+      },
+      {
+        "label": "AsterVale_Follow-up_Email_Draft.docx",
+        "url": "/assets/se-use-cases/files/AsterVale_Follow-up_Email_Draft.docx",
+        "kind": "download",
+        "caption": "Unsent email draft · request confirmation of the record and next actions",
+        "previews": [
+          {
+            "src": "/assets/se-use-cases/assets/previews/pages/case-12-1-p01.png",
+            "caption": "Follow-up email for confirmation",
+            "page": 1
+          }
+        ],
+        "preview": "/assets/se-use-cases/assets/previews/pages/case-12-1-p01.png"
+      },
+      {
+        "label": "AsterVale_Mutual_Action_Plan_updated.xlsx",
+        "url": "/assets/se-use-cases/files/AsterVale_Mutual_Action_Plan_updated.xlsx",
+        "kind": "download",
+        "caption": "Updated action plan · existing IDs, owners, dates and confirmation status",
+        "previews": [
+          {
+            "src": "/assets/se-use-cases/assets/previews/pages/case-12-2-action.png",
+            "caption": "Actions, owners & dependencies",
+            "page": 1
+          },
+          {
+            "src": "/assets/se-use-cases/assets/previews/pages/case-12-2-guidance.png",
+            "caption": "Decision gates & working guidance",
+            "page": 2
+          }
+        ],
+        "preview": "/assets/se-use-cases/assets/previews/pages/case-12-2-action.png"
+      }
+    ],
+    "groups": [
+      {
+        "name": "01 Noumi_Library",
+        "count": 80
+      },
+      {
+        "name": "02 Templates",
+        "count": 60
+      },
+      {
+        "name": "03 Market_and_History",
+        "count": 44
+      },
+      {
+        "name": "AsterVale",
+        "count": 147
+      }
+    ],
+    "total": 331,
+    "selected": 5,
+    "memory": null
+  },
+  {
+    "id": "H01",
+    "slug": "requirements-document-package",
+    "publicSlug": "brd",
+    "name": "Build BRD, FRD, User Stories & BPMN",
+    "alias": "",
+    "category": "rp",
+    "alsoIn": ["proposals-documents"],
+    "related": ["H07", "H15", "H16"],
+    "tags": ["Linked requirements", "Acceptance criteria"],
+    "initialViews": 1428,
+    "summary": "Consolidate discovery sources into a coordinated BRD, FRD, user stories, and BPMN process flow while flagging four open clarification questions.",
+    "alt": "A page from the business requirements document in the requirements package.",
+    "source": {
+      "home": "build-brd"
+    },
+    "prompt": "Based on the available project materials @Requirements @Meeting notes, including:\n1. Stakeholder inputs: business brief, meeting notes, plus relevant email conversations retrieved from my Gmail, including threads with [project contact] and [project contact]\n2. Pre-sales handover: project background, proposed solution, and key requirements and current process image captured during pre-sales\n3. My own analysis: initial research, requirement analysis, and working notes\n4. Previous cases: similar past projects retrieved from Google Drive for reference on structure, framework, terminology, and document styling\nPlease consolidate and clarify the requirements, identify gaps or open questions, and generate a complete requirements package including the BRD, FRD, User Stories with acceptance criteria, and an end-to-end business process flow. Ensure all deliverables are consistent.",
+    "result": "Consolidated all sources, flagged 4 open questions, and generated a consistent BRD, FRD, User Stories, and process flow.",
+    "duration": "8m 42s",
+    "inputs": [
+      "current-process.jpg",
+      "executive-business-brief.pdf",
+      "crm-project-handover.docx",
+      "interview-kevin-zhao-it-system-administrator.md",
+      "interview-laura-bennett-legal-counsel.md",
+      "interview-jennifer-walsh-marketing-manager.md",
+      "interview-david-park-sales-director.md",
+      "interview-james-lee-ecosystem-manager.md",
+      "interview-rachel-kim-presales-engineer.md",
+      "interview-alex-martinez-sales-rep.md"
+    ],
+    "files": [
+      {
+        "label": "Requirements Package",
+        "url": "https://www.noumi.ai/s/t2fhv8sqk7",
+        "kind": "link",
+        "caption": "",
+        "previews": []
+      },
+      {
+        "label": "End-to-end business process flow (BPMN)",
+        "url": "/assets/usecases-gallery/assets/cases/BApackage-BPMN.svg",
+        "kind": "preview",
+        "caption": "BPMN preview",
+        "previews": [
+          {
+            "src": "/assets/usecases-gallery/assets/cases/BApackage-BPMN.svg",
+            "caption": "End-to-end business process flow (BPMN)",
+            "width": 5302,
+            "height": 1512
+          }
+        ],
+        "format": "diagram",
+        "filename": "LangHub-CRM-Lead-to-Contract-Process.drawio"
+      },
+      {
+        "label": "BRD draft",
+        "url": "/assets/usecases-gallery/assets/cases/BApackage-BRD.jpg",
+        "kind": "preview",
+        "caption": "Word document preview",
+        "previews": [
+          {
+            "src": "/assets/usecases-gallery/assets/cases/BApackage-BRD.jpg",
+            "caption": "BRD draft",
+            "width": 1428,
+            "height": 1472
+          }
+        ],
+        "format": "word",
+        "filename": "LangHub-CRM-Business-Requirements-Document.docx"
+      },
+      {
+        "label": "Requirements clarification questions",
+        "url": "/assets/usecases-gallery/assets/cases/BApackage-Requirements-Clarification.jpg",
+        "kind": "preview",
+        "caption": "Markdown preview",
+        "previews": [
+          {
+            "src": "/assets/usecases-gallery/assets/cases/BApackage-Requirements-Clarification.jpg",
+            "caption": "Requirements clarification questions",
+            "width": 1426,
+            "height": 1470
+          }
+        ],
+        "format": "md",
+        "filename": "LangHub-CRM-Requirements-Clarification.md"
+      },
+      {
+        "label": "FRD draft",
+        "url": "/assets/usecases-gallery/assets/cases/BApackage-FRD.jpg",
+        "kind": "preview",
+        "caption": "Word document preview",
+        "previews": [
+          {
+            "src": "/assets/usecases-gallery/assets/cases/BApackage-FRD.jpg",
+            "caption": "FRD draft",
+            "width": 1428,
+            "height": 1462
+          }
+        ],
+        "format": "word",
+        "filename": "LangHub-CRM-Functional-Requirements-Document.docx"
+      }
+    ],
+    "groups": [
+      {
+        "name": "Requirements",
+        "count": 2
+      },
+      {
+        "name": "Meeting notes",
+        "count": 7
+      }
+    ],
+    "total": 10,
+    "selected": 10,
+    "memory": null
+  },
+  {
+    "id": "H02",
+    "slug": "customer-discovery-research",
+    "publicSlug": "account-research",
+    "name": "Client Research",
+    "alias": "",
+    "category": "research-business-cases",
+    "alsoIn": [],
+    "related": ["P01", "P04", "P03"],
+    "tags": ["Account brief", "Discovery agenda"],
+    "initialViews": 1079,
+    "summary": "Research a customer’s business, financial context, and buying priorities, then bring a focused discovery agenda to the first meeting.",
+    "alt": "A customer research page for the Robert Bosch discovery meeting.",
+    "source": {
+      "home": "research"
+    },
+    "prompt": "Research Bosch and prepare me for an upcoming requirement elicitation meeting.",
+    "result": "Completed the research on Robert Bosch GmbH: company background, commercial context, and discovery agenda for the meeting. Click the link below to view the full report.",
+    "duration": "1m 20s",
+    "inputs": [],
+    "files": [
+      {
+        "label": "Robert Bosch GmbH Research Report",
+        "url": "https://www.noumi.ai/s/zz932yasw3",
+        "kind": "link",
+        "caption": "",
+        "previews": [
+          {
+            "src": "/assets/usecases-gallery/assets/cases/client-research-1.jpg",
+            "caption": "Executive assessment and company profile",
+            "width": 1278,
+            "height": 1468
+          },
+          {
+            "src": "/assets/usecases-gallery/assets/cases/client-research-2.jpg",
+            "caption": "Ownership structure and revenue mix",
+            "width": 1272,
+            "height": 1308
+          }
+        ]
+      }
+    ],
+    "groups": [],
+    "total": 0,
+    "selected": 0,
+    "memory": null
+  },
+  {
+    "id": "H03",
+    "slug": "translate-documents-preserve-formatting",
+    "publicSlug": "document-translation",
+    "name": "Translate Docs Without Losing Formatting",
+    "alias": "",
+    "category": "proposals-documents",
+    "alsoIn": ["presentations"],
+    "related": ["H14", "H04", "P06"],
+    "tags": ["Office translation", "Japanese & German"],
+    "initialViews": 1837,
+    "localViewBaseline": 1835,
+    "summary": "Inspect Japanese and German editions of a Word BRD, product deck, and Excel schedule. Review their typography and terminology before sharing.",
+    "alt": "A translated Office document page showing the headings and body text in Japanese.",
+    "source": {
+      "home": "doc-translate"
+    },
+    "prompt": "Translate the full content of the uploaded business documents from English into Japanese and German.\n1. Preserve the original formatting exactly, like layout, headings, fonts, styles, spacing, and alignment, etc.\n2. Keep business and technical terminology consistent throughout the documents. The translated files should be presentation-ready for my clients.",
+    "result": "Translated all three documents into Japanese and German, keeping layout, headings, fonts, and terminology consistent throughout — ready to present to clients. Click the links below to view the translated files.",
+    "duration": "8m 40s",
+    "inputs": [
+      "LangHub-CRM-BRD.docx",
+      "Noumi-Product-Introduction-EN.pptx",
+      "Project Plan Implementation Table.xlsx"
+    ],
+    "files": [
+      {
+        "label": "Docs in Japanese",
+        "url": "https://www.noumi.ai/s/w8m7z8hno8",
+        "kind": "link",
+        "caption": "",
+        "previews": []
+      },
+      {
+        "label": "Docs in German",
+        "url": "https://www.noumi.ai/s/yj9af2ftmv",
+        "kind": "link",
+        "caption": "",
+        "previews": []
+      },
+      {
+        "label": "Translated Word document (Japanese)",
+        "url": "/assets/usecases-gallery/assets/cases/translated-word-en-jp.jpg",
+        "kind": "preview",
+        "caption": "Word document preview",
+        "previews": [
+          {
+            "src": "/assets/usecases-gallery/assets/cases/translated-word-en-jp.jpg",
+            "caption": "Translated Word document (Japanese)",
+            "width": 2386,
+            "height": 1378
+          }
+        ],
+        "format": "word"
+      },
+      {
+        "label": "Translated slide deck (German)",
+        "url": "/assets/usecases-gallery/assets/cases/translated-slides-de.jpg",
+        "kind": "preview",
+        "caption": "PowerPoint preview",
+        "previews": [
+          {
+            "src": "/assets/usecases-gallery/assets/cases/translated-slides-de.jpg",
+            "caption": "Translated slide deck (German)",
+            "width": 1596,
+            "height": 888
+          }
+        ],
+        "format": "ppt"
+      },
+      {
+        "label": "Translated spreadsheet (Japanese)",
+        "url": "/assets/usecases-gallery/assets/cases/translated-excel-jp.jpg",
+        "kind": "preview",
+        "caption": "Excel workbook preview",
+        "previews": [
+          {
+            "src": "/assets/usecases-gallery/assets/cases/translated-excel-jp.jpg",
+            "caption": "Translated spreadsheet (Japanese)",
+            "width": 2868,
+            "height": 1392
+          }
+        ],
+        "format": "excel"
+      }
+    ],
+    "groups": [],
+    "total": 3,
+    "selected": 3,
+    "memory": null
+  },
+  {
+    "id": "H04",
+    "slug": "documents-from-company-template",
+    "publicSlug": "ai-document-generator",
+    "name": "Create Documents from a Template",
+    "alias": "",
+    "category": "proposals-documents",
+    "alsoIn": [],
+    "related": ["P06", "H03", "H01"],
+    "tags": ["Company template", "Editable Word file"],
+    "initialViews": 973,
+    "summary": "Map project blueprint content into an existing Word template to produce a formatted CRM document matching your company styles.",
+    "alt": "The CRM project blueprint follows the structure of the supplied template.",
+    "source": {
+      "home": "build-rfp"
+    },
+    "prompt": "Based on the content of this file @LangHub-CRM-Project-Blueprint_V1.0_20260827.md and related images, generate a Word document that matches the content format of this template Word @Template_Blueprint.docx",
+    "result": "Generated the Word document with content mapped into the template's structure, styles, and formatting.",
+    "duration": "3m 12s",
+    "inputs": ["LangHub-CRM-Project-Blueprint_V1.0_20260827.md", "Template_Blueprint.docx"],
+    "files": [
+      {
+        "label": "LangHub_CRM_Project_Blueprint_V1.0.docx",
+        "url": "/assets/usecases-gallery/assets/files/LangHub_CRM_Project_Blueprint_V1.0.docx",
+        "kind": "download",
+        "caption": "",
+        "previews": [
+          {
+            "src": "/assets/usecases-gallery/assets/cases/template-follow1.png",
+            "caption": "Markdown source and generated Word blueprint",
+            "width": 2192,
+            "height": 1452
+          },
+          {
+            "src": "/assets/usecases-gallery/assets/cases/template-follow2.png",
+            "caption": "Blueprint table of contents",
+            "width": 1296,
+            "height": 1368
+          },
+          {
+            "src": "/assets/usecases-gallery/assets/cases/template-follow3.jpg",
+            "caption": "Project roles and responsibilities",
+            "width": 1008,
+            "height": 1422
+          }
+        ]
+      }
+    ],
+    "groups": [],
+    "total": 2,
+    "selected": 2,
+    "memory": null
+  },
+  {
+    "id": "H05",
+    "slug": "requirements-consistency-check",
+    "publicSlug": "requirements-traceability-matrix",
+    "name": "Consistency Check before Sign-off",
+    "alias": "",
+    "category": "rp",
+    "alsoIn": [],
+    "related": ["H01", "H06", "H09"],
+    "tags": ["Conflicting specs", "Traceability gaps"],
+    "initialViews": 719,
+    "summary": "Audit a requirement package, API specification, and database schema before sign-off to surface contradictions, ambiguities, traceability gaps, and open questions.",
+    "alt": "The review records inconsistent requirements and the questions still open.",
+    "source": {
+      "home": "consistency-check"
+    },
+    "prompt": "Before sign-off, cross-check the @Requirement Package against the project's API documentation and @lcrm-schema-20260818.sql, the PostgreSQL schema export. Flag contradictions, ambiguities, missing requirements, data mismatches, and traceability gaps. Summarize your findings and open questions.",
+    "result": "Found several contradictions, ambiguities, and traceability gaps across the requirement package, API, and database schema — details and open questions below.",
+    "duration": "6m 05s",
+    "inputs": [
+      "LangHub-CRM-Business-Requirements-Document.docx",
+      "LangHub-CRM-Functional-Requirements-Document.docx",
+      "LangHub-CRM-Requirements-Clarification.md",
+      "LangHub-CRM-User-Stories-Backlog.docx",
+      "LangHub-CRM-Lead-to-Contract-Process.drawio",
+      "lcrm-schema-20260818.sql"
+    ],
+    "files": [
+      {
+        "label": "Consistency review report",
+        "url": "/assets/usecases-gallery/assets/cases/consistency-check.png",
+        "kind": "preview",
+        "caption": "Markdown report preview",
+        "previews": [
+          {
+            "src": "/assets/usecases-gallery/assets/cases/consistency-check.png",
+            "caption": "Consistency check findings and open questions",
+            "width": 1692,
+            "height": 1484
+          }
+        ],
+        "format": "md",
+        "filename": "LangHub-CRM-Consistency-Review-Report.md"
+      }
+    ],
+    "groups": [
+      {
+        "name": "Requirement Package",
+        "count": 5
+      }
+    ],
+    "total": 6,
+    "selected": 6,
+    "memory": null
+  },
+  {
+    "id": "H06",
+    "slug": "requirement-change-impact",
+    "publicSlug": "change-impact-analysis",
+    "name": "Requirement Change Impact Analysis",
+    "alias": "",
+    "category": "rp",
+    "alsoIn": [],
+    "related": ["H01", "H05", "P06"],
+    "tags": ["Affected sections", "Change traceability"],
+    "initialViews": 482,
+    "summary": "Trace a requirement clarification across the requirement package to flag affected sections, traceability links, and downstream inconsistencies before changes spread.",
+    "alt": "The impact assessment identifies sections affected by a requirements change.",
+    "source": {
+      "home": "change-impact"
+    },
+    "prompt": "A new requirement clarification has been confirmed in @joint-session-contract-approval-clarification-2026-08-20.md. Analyze its impact across the existing requirements package @Requirement Package\nIdentify what need to be added, updated, or removed, and flag any downstream inconsistencies or traceability impacts.",
+    "result": "Traced the clarification across the requirement package and flagged the affected sections and inconsistencies.",
+    "duration": "2m 47s",
+    "inputs": [
+      "joint-session-contract-approval-clarification-2026-08-20.md",
+      "LangHub-CRM-Business-Requirements-Document.docx",
+      "LangHub-CRM-Functional-Requirements-Document.docx",
+      "LangHub-CRM-Requirements-Clarification.md",
+      "LangHub-CRM-User-Stories-Backlog.docx",
+      "LangHub-CRM-Lead-to-Contract-Process.drawio"
+    ],
+    "files": [
+      {
+        "label": "Contract approval change impact report",
+        "url": "/assets/usecases-gallery/assets/cases/change-analysis.jpg",
+        "kind": "preview",
+        "caption": "Markdown report preview",
+        "previews": [
+          {
+            "src": "/assets/usecases-gallery/assets/cases/change-analysis.jpg",
+            "caption": "Impact analysis summary",
+            "width": 1700,
+            "height": 1480
+          },
+          {
+            "src": "/assets/usecases-gallery/assets/cases/change-analysis2.jpg",
+            "caption": "Affected requirements and traceability detail",
+            "width": 1696,
+            "height": 1482
+          }
+        ],
+        "format": "md",
+        "filename": "LangHub-CRM-Change-Impact-Analysis-2026-08-26-Contract-Approval-Workflow.md"
+      }
+    ],
+    "groups": [
+      {
+        "name": "Requirement Package",
+        "count": 5
+      }
+    ],
+    "total": 6,
+    "selected": 6,
+    "memory": null
+  },
+  {
+    "id": "H07",
+    "slug": "bpmn-swimlane-diagram",
+    "publicSlug": "ai-bpmn-generator",
+    "name": "Turn Notes into a BPMN Diagram",
+    "alias": "",
+    "category": "diagrams",
+    "alsoIn": [],
+    "related": ["H01", "H08", "H06"],
+    "tags": ["Role handoffs", "Decision gateways"],
+    "initialViews": 1216,
+    "summary": "Turn CRM decision notes into a swimlane diagram that shows who owns each handoff and where the process branches.",
+    "alt": "A section of the CRM swimlane diagram follows a decision across role handoffs.",
+    "source": {
+      "home": "bpmn"
+    },
+    "prompt": "Generate an end-to-end process flow diagram based on these raw stakeholder notes, one lane per role, decisions as flow.",
+    "result": "BPMN diagram complete and visually reviewed. Modeled as 5 lanes (split by the participant roles in §2 of the meeting minutes, plus automated system behavior): Marketing Operations, Ecosystem Partnerships, Sales Representative, CRM System (automated), and Sales Director; with 8 decision gateways.",
+    "duration": "3m 40s",
+    "inputs": ["Decision Session Minutes.pdf"],
+    "files": [
+      {
+        "label": "BPMN diagram — CRM Lead Ownership, Visibility & Follow-up Governance Process",
+        "url": "/assets/usecases-gallery/assets/cases/bpmn-lead-governance.png",
+        "kind": "preview",
+        "caption": "",
+        "previews": [
+          {
+            "src": "/assets/usecases-gallery/assets/cases/bpmn-lead-governance.png",
+            "caption": "BPMN diagram — CRM Lead Ownership, Visibility & Follow-up Governance Process",
+            "width": 5522,
+            "height": 1092
+          }
+        ],
+        "format": "diagram",
+        "filename": "CRM-Lead-Ownership-Followup-Governance-BPMN-Swimlane.drawio"
+      }
+    ],
+    "groups": [],
+    "total": 1,
+    "selected": 1,
+    "memory": null
+  },
+  {
+    "id": "H08",
+    "slug": "hand-sketch-to-flowchart",
+    "publicSlug": "ai-flowchart-generator",
+    "name": "Turn Hand Sketch into a Flowchart",
+    "alias": "",
+    "category": "diagrams",
+    "alsoIn": [],
+    "related": ["H07", "H13", "H12"],
+    "tags": ["Sketch to flowchart", "Original sequence"],
+    "initialViews": 1437,
+    "summary": "Redraw a hand sketch into a clean, presentation-ready flowchart that keeps the original three-step structure, labels, and layout intact.",
+    "alt": "The redrawn flowchart retains the process sequence in the hand sketch.",
+    "source": {
+      "home": "handdrawing-flowchart"
+    },
+    "prompt": "@handdrawing-sketches.jpg convert this sketch into a professional business process flowchart, strictly preserving its original content and layout.",
+    "result": "Redrew the hand sketch as a clean, professional flowchart, preserving the original 3-step structure, all labels, and layout.",
+    "duration": "2m 15s",
+    "inputs": ["handdrawing-sketches.jpg"],
+    "files": [
+      {
+        "label": "Professional flowchart redrawn from the hand sketch",
+        "url": "/assets/usecases-gallery/assets/cases/handdrawing-diagram.png",
+        "kind": "preview",
+        "caption": "",
+        "previews": [
+          {
+            "src": "/assets/usecases-gallery/assets/cases/handdrawing-diagram.png",
+            "caption": "Professional flowchart redrawn from the hand sketch",
+            "width": 1703,
+            "height": 1172
+          }
+        ],
+        "format": "diagram",
+        "filename": "Business Process Flowchart.drawio"
+      }
+    ],
+    "groups": [],
+    "total": 1,
+    "selected": 1,
+    "memory": null
+  },
+  {
+    "id": "H09",
+    "slug": "database-entity-relationship-diagram",
+    "publicSlug": "ai-erd-generator",
+    "name": "Generate ERDs from Database",
+    "alias": "",
+    "category": "diagrams",
+    "alsoIn": [],
+    "related": ["H05", "H10", "H12"],
+    "tags": ["Entity relationships", "Primary & foreign keys"],
+    "initialViews": 679,
+    "summary": "Map an ERP database covering CRM, delivery, contracts, subcontractors, and configuration into an ERD with labeled primary and foreign keys.",
+    "alt": "The ERP diagram draws relationships between database tables and their keys.",
+    "source": {
+      "home": "erd"
+    },
+    "prompt": "Generate an entity-relationship diagram from this project’s PostgreSQL schema. Show the tables, primary and foreign keys, and how the tables relate.",
+    "result": "Mapped the sample ERP schema across CRM, project delivery, contracts and payments, subcontractors, and system configuration. Follow the labeled primary and foreign keys to inspect how those areas connect.",
+    "duration": "2m 12s",
+    "inputs": ["lcrm-schema-20260818.sql"],
+    "files": [
+      {
+        "label": "ERP database ERD",
+        "url": "/assets/usecases-gallery/assets/cases/erd-diagram.png",
+        "kind": "preview",
+        "caption": "",
+        "previews": [
+          {
+            "src": "/assets/usecases-gallery/assets/cases/erd-diagram.png",
+            "caption": "ERP database ERD",
+            "width": 4306,
+            "height": 3156
+          }
+        ],
+        "format": "diagram",
+        "filename": "lcrm-erd.drawio"
+      }
+    ],
+    "groups": [],
+    "total": 0,
+    "selected": 0,
+    "memory": null
+  },
+  {
+    "id": "H10",
+    "slug": "architecture-deployment-diagrams",
+    "publicSlug": "ai-architecture-diagram-generator",
+    "name": "Architecture & Deployment Diagrams",
+    "alias": "",
+    "category": "diagrams",
+    "alsoIn": [],
+    "related": ["H09", "H12", "H13"],
+    "tags": ["Network topology", "Backup & recovery"],
+    "initialViews": 1274,
+    "summary": "Create product architecture, on-premises network topology, and backup recovery diagrams from an architecture doc showing DMZ and data zones.",
+    "alt": "The product architecture diagram maps interaction, execution, capabilities, models, tasks and deployment.",
+    "source": {
+      "home": "architecture"
+    },
+    "prompt": "Based on this architecture doc, generate a product architecture diagram, an on-premises deployment network topology diagram, and a backup and recovery architecture diagram.",
+    "result": "Generated all three diagrams from the architecture doc: a layered product architecture diagram (interaction, execution, capability, models/tools, task management, and deployment layers), an on-premises network topology diagram (DMZ, application, and data zones with traffic flows), and a backup & recovery architecture diagram covering scheduled backups and access controls.",
+    "duration": "4m 05s",
+    "inputs": ["Architecture Design Doc.docx"],
+    "files": [
+      {
+        "label": "Product architecture diagram",
+        "url": "/assets/usecases-gallery/assets/cases/architecture-product.svg",
+        "kind": "preview",
+        "caption": "",
+        "previews": [
+          {
+            "src": "/assets/usecases-gallery/assets/cases/architecture-product.svg",
+            "caption": "Product architecture diagram",
+            "width": 1460,
+            "height": 961
+          }
+        ],
+        "format": "diagram"
+      },
+      {
+        "label": "On-premises deployment network topology diagram",
+        "url": "/assets/usecases-gallery/assets/cases/architecture-network-topology.svg",
+        "kind": "preview",
+        "caption": "",
+        "previews": [
+          {
+            "src": "/assets/usecases-gallery/assets/cases/architecture-network-topology.svg",
+            "caption": "On-premises deployment network topology diagram",
+            "width": 1461,
+            "height": 1101
+          }
+        ],
+        "format": "diagram"
+      },
+      {
+        "label": "Backup and recovery architecture diagram",
+        "url": "/assets/usecases-gallery/assets/cases/architecture-backup-recovery.svg",
+        "kind": "preview",
+        "caption": "",
+        "previews": [
+          {
+            "src": "/assets/usecases-gallery/assets/cases/architecture-backup-recovery.svg",
+            "caption": "Backup and recovery architecture diagram",
+            "width": 2242,
+            "height": 1195
+          }
+        ],
+        "format": "diagram"
+      }
+    ],
+    "groups": [],
+    "total": 1,
+    "selected": 1,
+    "memory": null
+  },
+  {
+    "id": "H11",
+    "slug": "project-gantt-chart-timeline",
+    "publicSlug": "implementation-timeline",
+    "name": "Project Gantt Chart & Timeline",
+    "alias": "",
+    "category": "diagrams",
+    "alsoIn": [],
+    "related": ["P07", "H15", "P09"],
+    "tags": ["Task dependencies", "Milestone timeline"],
+    "initialViews": 1683,
+    "summary": "Turn an implementation plan into a 20-task Gantt chart across six phases with dependencies and a ~26.5-week milestone timeline.",
+    "alt": "The project planning example places tasks and milestones on a Gantt timeline.",
+    "source": {
+      "home": "gantt"
+    },
+    "prompt": "Generate a Gantt chart and a timeline for the project based on @Project Implementation Plan.docx",
+    "result": "Generated both views from the implementation plan: a Gantt chart breaking down all 20 tasks across the 6 phases with role assignments and dependencies, and a milestone timeline marking each phase gate along the ~26.5-week schedule.",
+    "duration": "2m 15s",
+    "inputs": ["project-implementation-plan.docx"],
+    "files": [
+      {
+        "label": "Project Gantt chart",
+        "url": "/assets/usecases-gallery/assets/cases/gantt-chart.png",
+        "kind": "preview",
+        "caption": "",
+        "previews": [
+          {
+            "src": "/assets/usecases-gallery/assets/cases/gantt-chart.png",
+            "caption": "Project Gantt chart",
+            "width": 1948,
+            "height": 1086
+          }
+        ],
+        "format": "diagram",
+        "filename": "Intelligent Operations Support System - Gantt Chart.drawio"
+      },
+      {
+        "label": "Project milestone timeline",
+        "url": "/assets/usecases-gallery/assets/cases/project-timeline.png",
+        "kind": "preview",
+        "caption": "",
+        "previews": [
+          {
+            "src": "/assets/usecases-gallery/assets/cases/project-timeline.png",
+            "caption": "Project milestone timeline",
+            "width": 1798,
+            "height": 683
+          }
+        ],
+        "format": "diagram",
+        "filename": "Intelligent Operations Support System - Project Timeline.drawio"
+      }
+    ],
+    "groups": [],
+    "total": 1,
+    "selected": 1,
+    "memory": null
+  },
+  {
+    "id": "H12",
+    "slug": "complex-solution-visualization",
+    "publicSlug": "solution-architecture-diagram",
+    "name": "Visualize a Complex Solution",
+    "alias": "",
+    "category": "diagrams",
+    "alsoIn": [],
+    "related": ["H10", "H13", "H14"],
+    "tags": ["System overview", "End-to-end flow"],
+    "initialViews": 392,
+    "summary": "Turn a solution brief into a single architecture diagram tracing enterprise IM intake, core execution, collaboration, and file delivery.",
+    "alt": "The Langhub architecture diagram connects the parts of the solution.",
+    "source": {
+      "home": "visualize-solution"
+    },
+    "prompt": "Turn this solution into a clear, presentation-ready visual showing the key business processes, system components, data flows, stakeholders, and expected outcomes in one coherent diagram.",
+    "result": "Turned the solution brief into a single architecture diagram: request intake from enterprise IM, routing through the Main Agent, core execution in the Agent Runtime, project/task context management, team collaboration, and delivery through external systems and file outputs — with special capabilities called out on the side.",
+    "duration": "3m 20s",
+    "inputs": ["langhub-enterprise-delivery-solution-brief.docx"],
+    "files": [
+      {
+        "label": "Langhub product architecture diagram",
+        "url": "/assets/usecases-gallery/assets/cases/langhub-product-architecture.jpg",
+        "kind": "preview",
+        "caption": "",
+        "previews": [
+          {
+            "src": "/assets/usecases-gallery/assets/cases/langhub-product-architecture.jpg",
+            "caption": "Langhub product architecture diagram",
+            "width": 1672,
+            "height": 941
+          }
+        ],
+        "format": "diagram"
+      }
+    ],
+    "groups": [],
+    "total": 1,
+    "selected": 1,
+    "memory": null
+  },
+  {
+    "id": "H13",
+    "slug": "polish-technical-diagrams",
+    "publicSlug": "how-to-make-professional-diagrams",
+    "name": "Polish Diagrams",
+    "alias": "",
+    "category": "diagrams",
+    "alsoIn": [],
+    "related": ["H10", "H12", "H08"],
+    "tags": ["Consistent layouts", "Preserved labels"],
+    "initialViews": 568,
+    "summary": "Refine three architecture diagrams with consistent typography and color while preserving their components, connections, and labels.",
+    "alt": "The revised Noumi architecture drawing retains its components and connections.",
+    "source": {
+      "home": "polish-diagrams"
+    },
+    "prompt": "These 3 diagrams were drafted quickly in draw.io and look too plain for a client deck — same for all three: clean up the visual hierarchy, give each zone/layer a clearer color scheme, and make them presentation-ready without changing the underlying logic.",
+    "result": "Polished all 3 diagrams: rebuilt each as a color-coded, presentation-ready visual with consistent typography and clearer zone grouping, while keeping every component, connection, and label unchanged — just the Noumi product architecture, the on-premises deployment network topology, and the backup & recovery architecture.",
+    "duration": "4m 05s",
+    "inputs": [
+      "noumi-product-architecture.svg",
+      "on-premises-deployment-network-topology.svg",
+      "secure-on-premises-deployment-network-topology.svg"
+    ],
+    "files": [
+      {
+        "label": "Polished: Noumi Product Architecture",
+        "url": "/assets/usecases-gallery/assets/cases/polished-noumi-product-architecture.jpg",
+        "kind": "preview",
+        "caption": "",
+        "previews": [
+          {
+            "src": "/assets/usecases-gallery/assets/cases/polished-noumi-product-architecture.jpg",
+            "caption": "Polished: Noumi Product Architecture",
+            "width": 1536,
+            "height": 1024
+          }
+        ],
+        "format": "image"
+      },
+      {
+        "label": "Polished: Backup & Recovery Architecture",
+        "url": "/assets/usecases-gallery/assets/cases/polished-backup-recovery-architecture.jpg",
+        "kind": "preview",
+        "caption": "",
+        "previews": [
+          {
+            "src": "/assets/usecases-gallery/assets/cases/polished-backup-recovery-architecture.jpg",
+            "caption": "Polished: Backup & Recovery Architecture",
+            "width": 1536,
+            "height": 1024
+          }
+        ],
+        "format": "image"
+      },
+      {
+        "label": "Polished: On-Premises Deployment Network Topology",
+        "url": "/assets/usecases-gallery/assets/cases/polished-on-premises-deployment-network.jpg",
+        "kind": "preview",
+        "caption": "",
+        "previews": [
+          {
+            "src": "/assets/usecases-gallery/assets/cases/polished-on-premises-deployment-network.jpg",
+            "caption": "Polished: On-Premises Deployment Network Topology",
+            "width": 1536,
+            "height": 1024
+          }
+        ],
+        "format": "image"
+      }
+    ],
+    "groups": [],
+    "total": 3,
+    "selected": 3,
+    "memory": null
+  },
+  {
+    "id": "H14",
+    "slug": "translate-diagram-text",
+    "publicSlug": "translate-text-in-an-image",
+    "name": "Translate Text in an Image",
+    "alias": "",
+    "category": "diagrams",
+    "alsoIn": [],
+    "related": ["H12", "H03", "H13"],
+    "tags": ["Translated labels", "Layout preserved"],
+    "initialViews": 633,
+    "localViewBaseline": 621,
+    "summary": "Translate diagram text into Chinese and swap IM entry points to Feishu, WeCom, and DingTalk without changing the layout.",
+    "alt": "The architecture diagram uses translated Chinese labels in its original layout.",
+    "source": {
+      "home": "translate-image"
+    },
+    "prompt": "Translate all text in the image into Chinese while preserving the original image structure. Replace \"WhatsApp / Slack / Telegram\" with \"Feishu / WeCom / DingTalk\"",
+    "result": "Translated all text in the diagram into Chinese and swapped the IM entry points to Feishu / WeCom / DingTalk, keeping the exact same layout and structure.",
+    "duration": "1m 40s",
+    "inputs": ["langhub-product-architecture.jpg"],
+    "files": [
+      {
+        "label": "Langhub product architecture diagram (Chinese)",
+        "url": "/assets/usecases-gallery/assets/cases/langhub-product-architecture-zh.jpg",
+        "kind": "preview",
+        "caption": "",
+        "previews": [
+          {
+            "src": "/assets/usecases-gallery/assets/cases/langhub-product-architecture-zh.jpg",
+            "caption": "Langhub product architecture diagram (Chinese)",
+            "width": 3468,
+            "height": 1951
+          }
+        ],
+        "format": "image"
+      }
+    ],
+    "groups": [],
+    "total": 1,
+    "selected": 1,
+    "memory": null
+  },
+  {
+    "id": "H15",
+    "slug": "interactive-prototype-from-frd",
+    "publicSlug": "ai-prototype-generator",
+    "name": "Interactive Prototype from FRD",
+    "alias": "",
+    "category": "app-prototype",
+    "alsoIn": [],
+    "related": ["H01", "H11", "H16"],
+    "tags": ["Clickable prototype", "Dashboard & Gantt"],
+    "initialViews": 1947,
+    "summary": "Turn an FRD and reference UI image into a clickable ProjectHub prototype with real navigation between dashboard and Gantt views.",
+    "alt": "The ProjectHub prototype shows its interactive project dashboard.",
+    "source": {
+      "home": "frd-to-prototype"
+    },
+    "prompt": "Based on this @FRD.docx and referring to the UI design of this image @reference image.png, generate a usable interactive prototype for me.",
+    "result": "Generated a fully interactive prototype from the FRD, matching the reference UI's layout and visual style, with real navigation between pages. Click this link to interact with the prototype: https://www.noumi.ai/light-systems/ls-3c5e953500d4fa932e0e1bd2bac28f01/",
+    "duration": "6m 30s",
+    "inputs": ["FRD.docx", "noumi-crm-reference.jpg"],
+    "files": [
+      {
+        "label": "ProjectHub prototype",
+        "url": "https://www.noumi.ai/light-systems/ls-3c5e953500d4fa932e0e1bd2bac28f01/",
+        "kind": "link",
+        "caption": "",
+        "previews": [
+          {
+            "src": "/assets/usecases-gallery/assets/cases/projecthub-1.jpg",
+            "caption": "Project dashboard",
+            "width": 2930,
+            "height": 1614
+          },
+          {
+            "src": "/assets/usecases-gallery/assets/cases/projecthub-2.jpg",
+            "caption": "Project detail and Gantt chart",
+            "width": 2924,
+            "height": 1616
+          }
+        ]
+      }
+    ],
+    "groups": [],
+    "total": 2,
+    "selected": 2,
+    "memory": null
+  },
+  {
+    "id": "H16",
+    "slug": "use-cases-gallery-website",
+    "publicSlug": "use-cases-gallery-website",
+    "name": "Use Cases Gallery Website",
+    "alias": "",
+    "category": "app-prototype",
+    "alsoIn": [],
+    "related": ["H15", "H04", "H01"],
+    "tags": ["Working website", "Browsable gallery"],
+    "initialViews": 263,
+    "summary": "Build a browsable website from written requirements and visual references, then open the original gallery to explore the result.",
+    "alt": "The delivered gallery website shows the original collection of examples.",
+    "source": {
+      "home": "usecase-gallery-website"
+    },
+    "prompt": "I want to build an interactive Use Cases Gallery.\nPlease use the attached @Use-Cases-Gallery-Design-Brief.docx as the functional and interaction requirements.\n1. For the interaction/layout: @UI-claude-page-reference.png is the interaction/layout reference. I like how the categories are presented as tabs at the top. @Noumi-Main-Agent-Orb.html is the Noumi interactive playful icon.\n2. Screenshots @UI-typography.png @UI-bg-color.png @UI-font-color.png are our existing Noumi UI design references. Please follow their overall visual style, spacing, typography, colors, and component design.\n3. The gallery contains five main categories: Discover & Document, Check & Validate, Diagram, Image, Build. Each category contains multiple use cases.\n4. For now, please focus on building the overall UI framework, components, layout, and interactions. I’ll provide the final use case content and copy later, so please use appropriate placeholders for the content at this stage.\nNote: Users should be able to switch between categories from the top navigation, then browse individual use cases from a catalog on the left. The selected use case should be displayed in the main content area.\nPlease make the overall experience polished, simple, and easy to explore.\nFeel free to improve the interaction or layout if you think there is a better approach.",
+    "result": "Built the full interactive gallery framework, view live result : https://noumi.ai/#use-cases\n\n👀 ✍️ Author's note: Yep, the original website gallery right now was built with Noumi Lightsystem from the requirements prompts and design references above.",
+    "duration": "16m 05s",
+    "inputs": [
+      "use-cases-gallery-design-brief.docx",
+      "ui-claude-page-reference.png",
+      "noumi-main-agent-orb.html",
+      "ui-typography.png",
+      "ui-bg-color.png",
+      "ui-font-color.png"
+    ],
+    "files": [
+      {
+        "label": "Original use cases gallery",
+        "url": "https://noumi.ai/#use-cases",
+        "kind": "link",
+        "caption": "",
+        "previews": [
+          {
+            "src": "/assets/usecases-gallery/assets/cases/gallery-website-live.jpg",
+            "caption": "Original gallery website preview",
+            "width": 2940,
+            "height": 1768
+          }
+        ]
+      }
+    ],
+    "groups": [],
+    "total": 6,
+    "selected": 6,
+    "memory": null
+  }
+]

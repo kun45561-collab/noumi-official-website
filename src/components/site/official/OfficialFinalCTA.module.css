@@ -1,6 +1,6 @@
 .section {
   padding: 40px 32px;
-  background: #faf9f6;
+  background: var(--final-cta-paper, #faf9f6);
   scroll-margin-top: calc(var(--official-header-height, 118px) + 16px);
 }
 .card {

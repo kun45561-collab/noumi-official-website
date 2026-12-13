@@ -394,8 +394,8 @@
           },
           "type": "A",
           "prompt": {
-            "en": "Before sign-off, review the files:\n1. @Requirement Package\n2. API documentation at http://172.16.42.18:8082/langhub-crm/swagger-ui/index.html\n3. connected postgresql database\nPerform a requirements consistency review. Identify contradictions, ambiguities, missing requirements, data mismatches, and traceability gaps.\nSummarize the key findings and open questions requiring clarification",
-            "zh": "签署前，请审阅以下内容：\n1. @Requirement Package\n2. API 文档：http://172.16.42.18:8082/langhub-crm/swagger-ui/index.html\n3. 已连接的 postgresql 数据库\n请做一次需求一致性审查，识别其中的矛盾、歧义、缺失需求、数据不匹配和可追溯性缺口。\n总结关键发现和需要澄清的开放问题"
+            "en": "Before sign-off, cross-check the @Requirement Package against the project's API documentation and @lcrm-schema-20260818.sql, the PostgreSQL schema export. Flag contradictions, ambiguities, missing requirements, data mismatches, and traceability gaps. Summarize your findings and open questions.",
+            "zh": "签署前，请审阅 @Requirement Package、项目 API 文档和 PostgreSQL 结构导出文件 @lcrm-schema-20260818.sql。检查需求是否存在矛盾、歧义、遗漏、数据不匹配或可追溯性缺口，并汇总主要发现和待澄清的问题。"
           },
           "artifacts": [
             {
@@ -440,16 +440,6 @@
                   "ext": "DRAWIO"
                 }
               ]
-            }
-          ],
-          "connectors": [
-            {
-              "name": {
-                "en": "PostgreSQL database",
-                "zh": "PostgreSQL 数据库"
-              },
-              "logo": "▤",
-              "color": "#336791"
             }
           ],
           "inputAttachments": [],
@@ -646,8 +636,8 @@
           },
           "type": "A",
           "prompt": {
-            "en": "Connect to the database, and generate an Entity-Relationship Diagram (ERD) for our ERP database.\nDatabase connection: postgresql://erp_readonly:demo_8f2a1c7d@10.0.4.20:5432/erp_analysis",
-            "zh": "帮我连上数据库，给我们的 ERP 数据库生成一张实体关系图（ERD）。\n数据库连接：postgresql://erp_readonly:demo_8f2a1c7d@10.0.4.20:5432/erp_analysis"
+            "en": "Generate an entity-relationship diagram from this project’s PostgreSQL schema. Show the tables, primary and foreign keys, and how the tables relate.",
+            "zh": "根据此项目的 PostgreSQL 数据库结构生成实体关系图，标出表、主键、外键以及表之间的关系。"
           },
           "reply": {
             "en": "Connected to the ERP database and mapped out the ERD — covering CRM (leads/contacts/opportunities), project delivery, contracts & payments, subcontractor management, and system/user config, with primary and foreign keys labeled.",

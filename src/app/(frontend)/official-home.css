@@ -67,8 +67,9 @@ button {
   border: 0;
 }
 
+/* Keep the footer and final CTA below the fold while the route streams in. */
 .route-loading {
-  min-height: 62vh;
+  min-height: 100vh;
   display: grid;
   place-items: center;
   padding-inline: 24px;
@@ -1985,7 +1986,7 @@ body {
   gap: 10px;
 }
 
-.redesign-feature h3 {
+.redesign-feature h2 {
   margin: 0;
   color: rgba(0, 0, 0, 0.3);
   font-family: 'Noto Sans SC', var(--ff-body);
@@ -2021,7 +2022,7 @@ body {
     box-shadow 500ms ease;
 }
 
-.redesign-feature.is-active h3 {
+.redesign-feature.is-active h2 {
   color: var(--noumi-blue);
 }
 
@@ -2421,7 +2422,7 @@ body {
 }
 
 @media (max-width: 767px) {
-  .redesign-feature.is-active h3 {
+  .redesign-feature.is-active h2 {
     color: rgba(0, 0, 0, 0.3);
   }
 

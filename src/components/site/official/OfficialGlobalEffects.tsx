@@ -20,31 +20,13 @@ export function OfficialGlobalEffects(): null {
         labelObserver.unobserve(entry.target)
       }
     })
-    const scanLabels = () => {
-      document
-        .querySelectorAll<HTMLElement>(
-          '.redesign-kicker, .sec-label, .prototype-page .subtitle-wrap',
-        )
-        .forEach((label) => {
-          if (labels.has(label)) return
-          labels.add(label)
-          label.classList.add('subtitle-motion')
-          labelObserver.observe(label)
-        })
+    const labelSelector = '.redesign-kicker, .sec-label, .prototype-page .subtitle-wrap'
+    const observeLabel = (label: HTMLElement) => {
+      if (labels.has(label)) return
+      labels.add(label)
+      label.classList.add('subtitle-motion')
+      labelObserver.observe(label)
     }
-    scanLabels()
-    const labelMutations = new MutationObserver(scanLabels)
-    labelMutations.observe(document.body, { childList: true, subtree: true })
-    return () => {
-      labelObserver.disconnect()
-      labelMutations.disconnect()
-      labels.forEach((label) =>
-        label.classList.remove('subtitle-motion', 'subtitle-motion--visible'),
-      )
-    }
-  }, [pathname])
-
-  useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -73,28 +55,22 @@ export function OfficialGlobalEffects(): null {
       }
     }
 
-    /**
-     * 扫描节点及其子节点中的 reveal 元素。
-     * @param node 新增 DOM 节点
-     */
-    const observeRevealTree = (node: Node) => {
-      if (!(node instanceof HTMLElement)) {
-        return
-      }
-
-      if (node.matches('.reveal')) {
-        observeRevealItem(node)
-      }
-
-      node.querySelectorAll<HTMLElement>('.reveal').forEach(observeRevealItem)
+    // Streamed segments and CMS updates can add both effects. Ignore text-only
+    // edits (e.g. during a case replay) and visit each added subtree just once.
+    const selector = labelSelector + ', .reveal'
+    const observe = (item: HTMLElement) => {
+      if (item.matches(labelSelector)) observeLabel(item)
+      if (item.classList.contains('reveal')) observeRevealItem(item)
     }
-
-    document.querySelectorAll<HTMLElement>('.reveal').forEach(observeRevealItem)
-
+    document.querySelectorAll<HTMLElement>(selector).forEach(observe)
     const mutationObserver = new MutationObserver((mutations) => {
-      mutations.forEach((mutation) => {
-        mutation.addedNodes.forEach(observeRevealTree)
-      })
+      for (const { addedNodes } of mutations) {
+        addedNodes.forEach((node) => {
+          if (!(node instanceof HTMLElement) || !node.isConnected) return
+          if (node.matches(selector)) observe(node)
+          if (node.childElementCount) node.querySelectorAll<HTMLElement>(selector).forEach(observe)
+        })
+      }
     })
 
     mutationObserver.observe(document.body, {
@@ -105,6 +81,10 @@ export function OfficialGlobalEffects(): null {
     return () => {
       mutationObserver.disconnect()
       observer.disconnect()
+      labelObserver.disconnect()
+      labels.forEach((label) =>
+        label.classList.remove('subtitle-motion', 'subtitle-motion--visible'),
+      )
     }
   }, [pathname])
 

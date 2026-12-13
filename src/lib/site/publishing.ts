@@ -1,3 +1,4 @@
+import { libraryPath } from './usecase-library-routes'
 import type { Access, CollectionConfig, GlobalConfig, PayloadRequest } from 'payload'
 
 import {
@@ -108,6 +109,7 @@ export const LIVE_PREVIEW_COLLECTIONS = [
   'feature-pages',
   'use-case-pages',
   'compare-pages',
+  'use-case-library-entries',
 ] as const
 /** 支持 Payload live preview 的全局配置 slug 列表 */
 export const LIVE_PREVIEW_GLOBALS = [
@@ -222,6 +224,8 @@ export function getCollectionPreviewPath(
       return `/features/${slug}`
     case 'use-case-pages':
       return `/use-cases/${slug}`
+    case 'use-case-library-entries':
+      return libraryPath(slug)
     case 'compare-pages':
       return `/compare/${slug}`
     default:

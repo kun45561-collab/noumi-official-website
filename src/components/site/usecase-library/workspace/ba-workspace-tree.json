@@ -1,0 +1,201 @@
+[
+  {
+    "name": "01 Requirements Intake",
+    "children": [
+      {
+        "name": "company-background-brief",
+        "children": [
+          {
+            "name": "Robert Bosch GmbH",
+            "children": [
+              "Robert Bosch GmbH_briefing_2026-08-20.html",
+              "Robert Bosch GmbH_company-background-brief_2026-08-20.md"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "meeting minutes",
+        "children": [
+          "Norbury_Solution_Review_Meeting_Minutes.md",
+          "Norbury_Solution_Review_Meeting_Transcript.md"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "02 Research and Analysis",
+    "children": [
+      {
+        "name": "Current Business Process",
+        "children": ["CRM-Business-Process-Diagram.png"]
+      },
+      {
+        "name": "Deliverables",
+        "children": [
+          "LangHub-CRM-Business-Requirements-Document.docx",
+          "LangHub-CRM-Functional-Requirements-Document.docx",
+          "LangHub-CRM-Lead-to-Contract-Process.drawio",
+          "LangHub-CRM-Lead-to-Contract-Process.png",
+          "LangHub-CRM-Requirements-Clarification.md",
+          "LangHub-CRM-User-Stories-Backlog.docx"
+        ]
+      },
+      {
+        "name": "History cases",
+        "children": ["Template_Noumi_CRM_Project_Blueprint.docx"]
+      },
+      {
+        "name": "Meeting notes",
+        "children": [
+          "interview-alex-martinez-sales-rep.md",
+          "interview-david-park-sales-director.md",
+          "interview-james-lee-ecosystem-manager.md",
+          "interview-jennifer-walsh-marketing-manager.md",
+          "interview-kevin-zhao-it-system-administrator.md",
+          "interview-laura-bennett-legal-counsel.md",
+          "interview-rachel-kim-presales-engineer.md"
+        ]
+      },
+      "crm-project-handover.docx",
+      "executive-business-brief.pdf"
+    ]
+  },
+  {
+    "name": "03 Diagram organization and prototype generation",
+    "children": [
+      {
+        "name": "Architecture Diagram",
+        "children": [
+          "backup-and-recovery-architecture.png",
+          "business-continuity-and-disaster-recovery-architecture.drawio",
+          "noumi-product-architecture-v2.png",
+          "noumi-product-architecture.drawio",
+          "noumi-product-architecture.png",
+          "on-premises-deployment-network-topology.drawio",
+          "on-premises-deployment-network-topology.png",
+          "product-architecture-and-deployment-architecture-description.md",
+          "secure-on-premises-deployment-network-topology-visual.png",
+          "secure-on-premises-deployment-network-topology.drawio",
+          "secure-on-premises-deployment-network-topology.png"
+        ]
+      },
+      {
+        "name": "BPMN & Flow Charts",
+        "children": [
+          "Business Process Flowchart.drawio",
+          "Business Process Flowchart.png",
+          "CRM-Lead-Ownership-Followup-Governance-BPMN-Swimlane.drawio",
+          "CRM-Lead-Ownership-Followup-Governance-BPMN-Swimlane.png",
+          "GTM-Execution-Success-Factors-Fishbone.drawio",
+          "GTM-Execution-Success-Factors-Fishbone.png",
+          "Hand-Drawn Business Process Diagram.jpeg",
+          "Hand-drawn GTM-Execution-Success-Factors-Fishbone.jpg",
+          "PMF-GTM-3-Step-Roadmap(EN).drawio",
+          "decision-session-lead-ownership-and-followup-governance-2026-08-26.md"
+        ]
+      },
+      {
+        "name": "ERD generation",
+        "children": ["lcrm-erd.drawio", "lcrm-erd.png", "lcrm-schema-20260818.sql"]
+      },
+      {
+        "name": "Prototype",
+        "children": [
+          "DESIGN.md",
+          "Functional Specification Document.md",
+          "colors_and_type.css",
+          {
+            "name": "prototype",
+            "children": [
+              {
+                "name": "css",
+                "children": ["app.css", "tokens.css"]
+              },
+              "index.html",
+              {
+                "name": "js",
+                "children": [
+                  "app.js",
+                  "data.js",
+                  "icons.js",
+                  {
+                    "name": "pages",
+                    "children": [
+                      "my-projects.js",
+                      "my-timesheet.js",
+                      "my-todos.js",
+                      "progress-sharing.js",
+                      "project-dashboard.js",
+                      "project-detail.js",
+                      "project-management.js",
+                      "resource-allocation.js",
+                      "user-management.js"
+                    ]
+                  },
+                  "shell.js"
+                ]
+              }
+            ]
+          },
+          "reference image.png"
+        ]
+      },
+      {
+        "name": "Timeline & Gantt chart",
+        "children": [
+          "Intelligent Operations Support System - Gantt Chart.drawio",
+          "Intelligent Operations Support System - Gantt Chart.png",
+          "Intelligent Operations Support System - Project Timeline.drawio",
+          "Intelligent Operations Support System - Project Timeline.png",
+          "Project Implementation Plan.docx"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "04 Requirements Document Drafting",
+    "children": [
+      "LangHub-CRM-Project-Blueprint_V1.0_20260827.md",
+      "LangHub_CRM_Project_Blueprint_V1.0.docx",
+      "ProjectHub Functional Specification Document.docx",
+      "Template_Noumi_CRM_Project_Blueprint.docx"
+    ]
+  },
+  {
+    "name": "05 Report Document",
+    "children": [
+      "LangHub-CRM-Business-Requirements-Document.docx",
+      "Noumi-Product-Introduction-EN.pptx",
+      "Project Plan Implementation Table.xlsx"
+    ]
+  },
+  {
+    "name": "06 Check and Validate",
+    "children": [
+      {
+        "name": "Change Impact Analysis",
+        "children": [
+          "LangHub-CRM-Change-Impact-Analysis-2026-08-26-Contract-Approval-Workflow.md",
+          {
+            "name": "New Requirement",
+            "children": ["joint-session-contract-approval-clarification-2026-08-20.md"]
+          }
+        ]
+      },
+      {
+        "name": "Consistency Check",
+        "children": ["LangHub-CRM-Consistency-Review-Report.md"]
+      }
+    ]
+  },
+  {
+    "name": "08 Data Analysis",
+    "children": [
+      "customers.csv",
+      "products.csv",
+      "sales-performance-and-data-integrity-review.html",
+      "sales_orders.csv"
+    ]
+  }
+]

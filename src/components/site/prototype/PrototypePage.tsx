@@ -1,6 +1,33 @@
 import { getPageMotion, getPrototypePage } from '@/lib/site/prototype/pages'
+import { exampleBySlug, libraryCover } from '@/lib/site/usecase-library-examples'
+import { cardOutputs } from '../usecase-library/card-outputs'
 import { PrototypeEffects } from './PrototypeEffects'
 import { OfficialUseCasesGallery } from '../official/OfficialUseCasesGallery'
+
+// Send just the three previews to the gallery. The full catalogue stays on the server.
+function playbookPicks() {
+  return [
+    {
+      slug: 'rfp-compliance-matrix',
+      title: 'RFP compliance matrix',
+      task: 'Match each requirement to evidence and list open questions for the buyer.',
+    },
+    {
+      slug: 'solution-proposal',
+      title: 'Solution proposal',
+      task: 'Draft a proposal in your Word template and check it against the RFP.',
+    },
+    {
+      slug: 'roi-calculator',
+      title: 'ROI calculator',
+      task: 'Turn a quote into an ROI model and a one-page summary for the buyer.',
+    },
+  ].map(({ slug, ...copy }) => {
+    const item = exampleBySlug(slug)
+    if (!item) throw new Error('Unknown playbook example ' + slug)
+    return { ...copy, slug: item.slug, cover: libraryCover(item.slug), alt: item.alt, outputs: cardOutputs(item) }
+  })
+}
 
 /** Only build-time reviewed local HTML is accepted, never CMS or request-supplied markup. */
 export function PrototypePage({ route, className }: { route: string; className?: string }) {
@@ -37,7 +64,7 @@ export function PrototypePage({ route, className }: { route: string; className?:
           .join(' ')}
         data-prototype-source={page.file}
       >
-        {route === '/use-cases' && <OfficialUseCasesGallery />}
+        {route === '/use-cases' && <OfficialUseCasesGallery picks={playbookPicks()} />}
         <div
           className={
             nativeUseCases ? `prototype-page native-use-cases-faq ${page.bodyClass}` : undefined

@@ -8,7 +8,7 @@ export const REPLAY_VISIT_KEY = 'noumi:official:replay:visit'
 /** 只录制已知公开页面；预览由服务端 draftMode 额外阻断。 */
 export function replayRoute(pathname: string): string | null {
   if (pathname === '/') return '/'
-  return /^\/(?:features|use-cases|blog|pricing|about|faqs|contact|links|privacy|terms)(?:\/[a-zA-Z0-9_-]+)?\/?$/.test(
+  return /^\/(?:features|use-cases-library|use-cases|usecase|blog|pricing|about|faqs|contact|links|privacy|terms)(?:\/[a-zA-Z0-9_-]+)?\/?$/.test(
     pathname,
   )
     ? pathname

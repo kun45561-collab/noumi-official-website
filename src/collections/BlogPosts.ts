@@ -13,6 +13,7 @@ import {
   HtmlRenderModeSiblingData,
   isCardRenderMode,
   isMarkdownRenderMode,
+  isTemplateOrMarkdownRenderMode,
   isTemplateRenderMode,
   htmlModeWriteAccess,
   withTemplateCondition,
@@ -271,8 +272,8 @@ export const BlogPosts: CollectionConfig = {
       relationTo: 'blog-posts',
       hasMany: true,
       admin: {
-        description: '文章页底部推荐阅读；未填写时前台可自动补一个已发布文章。',
-        condition: isTemplateRenderMode,
+        description: '文章页底部推荐阅读；未填写时前台自动推荐 3 篇同主题已发布文章。',
+        condition: isTemplateOrMarkdownRenderMode,
       },
     },
     {

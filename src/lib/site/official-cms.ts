@@ -2266,15 +2266,116 @@ export async function getOfficialBlogPosts(): Promise<OfficialBlogPostSummary[]>
   )
 }
 
+/** 推荐阅读默认展示条数。 */
+const DEFAULT_BLOG_RELATED_POST_LIMIT = 3
+/** 非核心 ICP（HR / 投资 / 营销 / SEO / 自由职业等）slug 识别模式，仅用于兜底推荐降权排除。 */
+const OFF_ICP_BLOG_SLUG_PATTERN =
+  /(?:^|-)(?:hr|investing|investment|portfolio-company|due-diligence|marketing|content-marketing|content-creation|content-strategy|seo-content|freelancers|performance-reviews|telegram)(?:-|$)/i
+/** 非核心 ICP 分类标签识别模式。 */
+const OFF_ICP_BLOG_TAG_PATTERN =
+  /\b(?:hr|human resources|investing|investment|marketing|seo|content marketing|freelanc)/i
+/** 售前与解决方案核心 ICP 主题识别模式。 */
+const PRESALES_ICP_BLOG_PATTERN =
+  /\b(?:presales|pre-sales|rfp|rfq|rfi|proposal|loopio|solutions? engineer|solution consultant|technical sales|technical discovery|poc|demo script|technical objection|scope of work|requirements?|traceability|compliance matrix|change impact|stakeholder|consultant)\b/i
+
+/**
+ * 判断文章是否属于非核心 ICP 历史主题（HR / 投资 / 营销等）。
+ * @param post 文章摘要
+ * @returns 是否应从自动推荐兜底中排除
+ */
+function isOffIcpBlogPost(post: OfficialBlogPostSummary): boolean {
+  if (OFF_ICP_BLOG_SLUG_PATTERN.test(post.slug)) {
+    return true
+  }
+
+  return post.tags.some((tag) => OFF_ICP_BLOG_TAG_PATTERN.test(tag))
+}
+
+/**
+ * 判断文章是否属于售前 / 解决方案工程核心 ICP 主题。
+ * @param post 文章摘要
+ * @returns 是否匹配售前核心主题
+ */
+function isPresalesIcpBlogPost(post: OfficialBlogPostSummary): boolean {
+  const haystack = `${post.slug.replace(/-/g, ' ')} ${post.title}`
+
+  return PRESALES_ICP_BLOG_PATTERN.test(haystack)
+}
+
+/**
+ * 在文章未手工配置 relatedPosts 时，从已发布文章池挑选最多 3 篇同主题/售前相关文章，
+ * 同时避免自动推荐 HR、投资、营销等非核心 ICP 历史文章。
+ *
+ * @param current 当前文章摘要
+ * @param fallbackPool 按发布时间倒序排列的已发布文章摘要池
+ * @param limit 返回数量上限，默认 3
+ * @returns 推荐阅读文章摘要列表
+ */
+export function selectFallbackBlogRelatedPosts(
+  current: OfficialBlogPostSummary,
+  fallbackPool: OfficialBlogPostSummary[],
+  limit = DEFAULT_BLOG_RELATED_POST_LIMIT,
+): OfficialBlogPostSummary[] {
+  const currentTags = new Set(current.tags.map((tag) => tag.trim().toLowerCase()).filter(Boolean))
+  const seen = new Set<string>([current.slug])
+  const candidates: OfficialBlogPostSummary[] = []
+
+  for (const item of fallbackPool) {
+    if (!item.slug || seen.has(item.slug)) {
+      continue
+    }
+
+    seen.add(item.slug)
+    candidates.push(item)
+  }
+
+  const hasSharedTag = (post: OfficialBlogPostSummary): boolean =>
+    currentTags.size > 0 && post.tags.some((tag) => currentTags.has(tag.trim().toLowerCase()))
+
+  const tiers: OfficialBlogPostSummary[][] = [[], [], [], [], [], []]
+
+  for (const candidate of candidates) {
+    const offIcp = isOffIcpBlogPost(candidate)
+    const sameTag = hasSharedTag(candidate)
+    const presales = isPresalesIcpBlogPost(candidate)
+
+    if (!offIcp && sameTag && presales) {
+      tiers[0].push(candidate)
+    } else if (!offIcp && sameTag) {
+      tiers[1].push(candidate)
+    } else if (!offIcp && presales) {
+      tiers[2].push(candidate)
+    } else if (!offIcp) {
+      tiers[3].push(candidate)
+    } else if (sameTag) {
+      tiers[4].push(candidate)
+    } else {
+      tiers[5].push(candidate)
+    }
+  }
+
+  return tiers.flat().slice(0, limit)
+}
+
 /**
  * 映射文章显式配置的关联文章。
  * @param post 原始文档
  * @returns 关联文章摘要
  */
 function mapBlogRelatedPosts(post: BlogPost): OfficialBlogPostSummary[] {
+  const currentSlug = normalizeText(post.slug)
+  const seen = new Set<string>(currentSlug ? [currentSlug] : [])
+
   return (post.relatedPosts ?? [])
     .map((item) => (item && typeof item === 'object' ? mapBlogPostSummary(item as BlogPost) : null))
-    .filter((item): item is OfficialBlogPostSummary => Boolean(item))
+    .filter((item): item is OfficialBlogPostSummary => {
+      if (!item || seen.has(item.slug)) {
+        return false
+      }
+
+      seen.add(item.slug)
+      return true
+    })
 }
 
 /**
@@ -2298,7 +2399,7 @@ function mapBlogPostView(
   const resolvedRelatedPosts =
     relatedPosts.length > 0
       ? relatedPosts
-      : fallbackPool.filter((item) => item.slug !== summary.slug).slice(0, 1)
+      : selectFallbackBlogRelatedPosts(summary, fallbackPool, DEFAULT_BLOG_RELATED_POST_LIMIT)
 
   return {
     ...summary,

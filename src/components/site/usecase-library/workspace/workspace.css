@@ -372,6 +372,13 @@
   border-radius: 11px;
 }
 
+.case-workspace-transcript #se-case-view .case-workspace-message > .prompt {
+  width: fit-content;
+  max-width: min(100%, 775px);
+  margin-left: auto;
+  overflow-wrap: anywhere;
+}
+
 .case-workspace-attachments {
   display: flex;
   flex-wrap: wrap;
@@ -879,6 +886,10 @@
 }
 
 @media (max-width: 720px) {
+  .case-workspace-transcript #se-case-view .case-workspace-message > .prompt {
+    max-width: 90%;
+  }
+
   .case-workspace-shell {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr);

@@ -1,7 +1,8 @@
 {
   "eyebrow": "Security & Compliance",
   "title": "Secure by design",
-  "intro": "At Noumi, ensuring the security and integrity of user data is paramount. We are SOC 2 Type II compliant, with the audit carried out by an independent firm. We are committed to safeguarding all sensitive information with robust security measures. As part of the SOC 2 process, we were benchmarked against five trust principles: security, availability, processing integrity, confidentiality and privacy.",
+  "intro": "At Noumi, ensuring the security and integrity of user data is paramount. We are SOC 2 Type II compliant, with the audit carried out by an independent firm.",
+  "audit": "We are committed to safeguarding all sensitive information with robust security measures. As part of the SOC 2 process, we were benchmarked against five trust principles: security, availability, processing integrity, confidentiality and privacy.",
   "groups": [
     {
       "id": "infrastructure",
@@ -127,6 +128,23 @@
       ]
     }
   ],
-  "contactText": "For more details or documents are available on request at",
-  "email": "official@noumi.ai"
+  "contactText": "To request more details or documentation, email",
+  "email": "official@noumi.ai",
+  "references": {
+    "datacenters": {
+      "columns": ["Account region", "Data center"],
+      "rows": [
+        ["Asia Pacific", "Singapore"],
+        ["European Union", "Frankfurt, Germany"],
+        ["All other locations", "Los Angeles, United States"]
+      ]
+    },
+    "data-encryption": {
+      "columns": ["Protection", "Standard"],
+      "rows": [
+        ["At rest in Google Cloud", "AES-256"],
+        ["In transit between clients, Google Cloud, and vendors", "TLS 1.2+"]
+      ]
+    }
+  }
 }

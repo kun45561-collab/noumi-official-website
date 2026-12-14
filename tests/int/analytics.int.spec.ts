@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { runInNewContext } from 'node:vm'
 
 import {
+  buildOfficialAttributionProperties,
   buildOfficialGoogleTagBootstrapScript,
   buildOfficialGoogleTagConsentPayload,
   buildOfficialGoogleTagPageViewPayload,
@@ -11,6 +12,7 @@ import {
   officialPageGroup,
   OFFICIAL_GOOGLE_TAG_BOOTSTRAP_FLAG,
   OFFICIAL_GOOGLE_TAG_ID,
+  parseOfficialResourceSource,
   sanitizeOfficialAnalyticsProperties,
 } from '@/lib/site/analytics'
 
@@ -163,5 +165,47 @@ describe('official analytics helpers', () => {
       utm_source: 'newsletter',
       visitor_id: '0193f5e0-1111-4111-8111-aaaaaaaaaaaa',
     })
+  })
+
+  it('recognizes allowlisted Free Library referral sources and strips arbitrary src values', () => {
+    expect(parseOfficialResourceSource('?src=share_link')).toBe('share_link')
+    expect(parseOfficialResourceSource('?src=companion_file&email=test@example.com')).toBe(
+      'companion_file',
+    )
+    expect(parseOfficialResourceSource('?src=untrusted_value')).toBe('')
+
+    expect(
+      buildOfficialAttributionProperties(null, {
+        baseUrl: 'https://noumi.ai',
+        search: '?src=companion_file',
+      }),
+    ).toEqual({
+      resource_source: 'companion_file',
+      utm_medium: 'companion_file',
+      utm_source: 'free_library_share',
+    })
+
+    expect(
+      buildOfficialGoogleTagPageViewPayload({
+        baseUrl: 'https://noumi.ai',
+        pathname: '/resources/azure-api-management-gateway-review-checklist',
+        search: '?src=share_link&email=private@example.com',
+        title: 'Azure API Management Checklist Template (Excel) — Noumi',
+      }),
+    ).toEqual({
+      page_location:
+        'https://noumi.ai/resources/azure-api-management-gateway-review-checklist?src=share_link',
+      page_path: '/resources/azure-api-management-gateway-review-checklist',
+      page_title: 'Azure API Management Checklist Template (Excel) — Noumi',
+    })
+
+    expect(
+      buildOfficialGoogleTagPageViewPayload({
+        baseUrl: 'https://noumi.ai',
+        pathname: '/resources/azure-api-management-gateway-review-checklist',
+        search: '?src=arbitrary_param',
+        title: 'Azure API Management Checklist Template (Excel) — Noumi',
+      }).page_location,
+    ).toBe('https://noumi.ai/resources/azure-api-management-gateway-review-checklist')
   })
 })

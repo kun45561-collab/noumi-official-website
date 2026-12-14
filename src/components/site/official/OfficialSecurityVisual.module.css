@@ -5,129 +5,75 @@
   position: relative;
   isolation: isolate;
   container-type: inline-size;
+  scroll-margin-top: max(90px, 50svh - 187px);
 }
-
-.sheet {
+.demo {
   position: relative;
-  aspect-ratio: 1.62;
-  transform: perspective(1400px) rotateY(-8deg) rotateZ(-4deg);
-  border-radius: 6px;
-  box-shadow:
-    1px 2px 1px #85879a66,
-    0 15px 26px -14px #080b16a6,
-    0 28px 56px -34px #050712;
-}
-.paper,
-.encrypted {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  border-radius: inherit;
-  padding: 6.2%;
-  text-align: left;
-}
-.paper {
-  background: linear-gradient(115deg, #fffefa 0%, #f4f1ec 48%, #e8e6ed 77%, #d6d4e0);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  color: #282936;
-}
-.title {
-  font:
-    400 9.8cqw/0.97 Georgia,
-    serif;
-  letter-spacing: -0.052em;
-}
-.excerpt {
-  width: 33cqw;
-  border-top: 1px solid #35314442;
-  margin-top: 3.6cqw;
-  padding-top: 2.4cqw;
-  font:
-    400 clamp(8px, 2.55cqw, 14px)/1.42 var(--ff-body, Arial),
-    sans-serif;
-  color: #52515b;
-}
-.excerpt strong,
-.excerpt span {
   display: block;
+  width: 100%;
+  /* Preserve the section geometry while the page preview loads. */
+  height: calc(100cqw / 1.62 + clamp(24px, 6.6cqw, 34px) + clamp(16px, 3.68cqw, 19.2px));
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
 }
-.excerpt strong {
-  margin-bottom: 0.28em;
-  color: #30303a;
-  font-weight: 600;
+.demo:disabled {
+  cursor: default;
+  opacity: 1;
 }
-.encrypted {
-  clip-path: inset(0 0 0 59%);
-  background: linear-gradient(113deg, #27253e 20%, #514783 51%, #42396b 72%, #2f2b50);
-  box-shadow: inset 0 0 0 1px #d9d2ff40;
-  animation: encrypt 8s ease-in-out infinite;
+.demo:enabled:focus-visible {
+  outline: none;
 }
-.label,
-.filename,
-.encrypted pre {
-  font-family: ui-monospace, Menlo, Consolas, monospace;
-}
-.label {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 0.55em;
-  color: #e8e8f1;
-  font-size: clamp(9px, 2.35cqw, 12px);
-  line-height: 1.4;
-}
-.encrypted pre {
-  margin: 5% 0 0;
-  color: #d6cef5;
-  font-size: 3.35cqw;
-  line-height: 1.55;
-  font-weight: 400;
-  letter-spacing: 0.04em;
-  white-space: pre;
-}
-.light {
+/* The tilted page extends above and below its layout box. */
+.demo:enabled:focus-visible::after {
+  content: '';
   position: absolute;
-  top: -1.4%;
-  bottom: -1.4%;
-  left: 59%;
-  width: 1.5px;
-  background: linear-gradient(transparent, #fbfaff 8% 92%, transparent);
-  box-shadow:
-    0 0 5px 1px #eee6ff,
-    2px 0 15px 3px #ad94ffb3;
-  /* Move the beam with the sheet's clip edge without laying out each frame. */
-  animation: scan 8s ease-in-out infinite;
+  inset: -11% 14%;
+  border-radius: 16px;
+  outline: 2px solid #b3c3ff;
+  pointer-events: none;
 }
-.filename {
-  margin-top: clamp(24px, 6.6cqw, 34px);
-  text-align: right;
-  color: #c8c8d4;
-  font-size: clamp(10px, 2.3cqw, 12px);
-  letter-spacing: 0.035em;
+.art {
+  position: absolute;
+  --art-width: 144%;
+  inset: 0;
+  pointer-events: none;
 }
-@keyframes encrypt {
-  0%,
-  18%,
-  100% {
-    clip-path: inset(0 0 0 59%);
-  }
-  57%,
-  67% {
-    clip-path: inset(0 0 0 42%);
-  }
+/* Keep the existing grid, copy and button boxes intact. Only the artwork
+   extends into the surrounding space, with the soft tails outside the paper. */
+.art canvas,
+.sheet {
+  display: block;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: var(--art-width);
+  max-width: none;
+  height: auto;
+  aspect-ratio: 16 / 11;
+  background-size: contain;
 }
-@keyframes scan {
-  0%,
-  18%,
-  100% {
-    transform: translateX(0);
-  }
-  57%,
-  67% {
-    transform: translateX(-17cqw);
-  }
+.sheet {
+  width: 55%;
+  aspect-ratio: 1233/1595;
+  transform: translate(-50%, -50%) rotate(-1.3deg);
+}
+.demo[data-renderer='gpu'] .sheet {
+  visibility: hidden;
+}
+.demo:disabled[data-phase='delivered'] .sheet {
+  width: var(--art-width);
+  aspect-ratio: 16 / 11;
+  transform: translate(-50%, -50%);
+}
+.description {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 @media (max-width: 900px) {
   .visual {
@@ -135,9 +81,30 @@
     margin: 20px auto 8px;
   }
 }
+@media (min-width: 600px) and (max-width: 900px) {
+  .visual {
+    scroll-margin-top: 90px;
+  }
+}
+/* Leave an unlit gap between the flow and the last word on narrow desktops. */
+@media (min-width: 901px) and (max-width: 1219px) {
+  .art canvas,
+  .demo:disabled[data-phase='delivered'] .sheet {
+    mask-image: linear-gradient(to right, transparent 7%, #000 18%);
+  }
+}
+@media (max-width: 900px) {
+  .art {
+    --art-width: min(135%, calc(100% + 112px));
+  }
+  .sheet {
+    width: min(51.5%, calc(38.125% + 43px));
+  }
+}
 @media (prefers-reduced-motion: reduce) {
-  .encrypted,
-  .light {
-    animation: none;
+  .demo .sheet {
+    width: var(--art-width);
+    aspect-ratio: 16 / 11;
+    transform: translate(-50%, -50%);
   }
 }

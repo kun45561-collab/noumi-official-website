@@ -969,7 +969,8 @@ body a.noumi-modern-cta:hover {
 /* Blog, Comparisons, and Free Library are peer resource groups. */
 .managed-nav-group--resources .managed-nav-children {
   display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr) minmax(0, 0.86fr);
+  grid-template-columns: repeat(3, minmax(0, max-content));
+  justify-content: space-between;
   align-items: start;
   gap: 8px;
   padding: 8px;
@@ -977,7 +978,7 @@ body a.noumi-modern-cta:hover {
 .site-nav .managed-nav-group--resources .managed-nav-children,
 .site-nav .managed-nav-group--resources[open]::after {
   left: 50%;
-  width: min(576px, calc(100vw - 36px));
+  width: min(460px, calc(100vw - 36px));
   transform: translateX(-50%);
 }
 .site-header--home :is(.site-nav, .mobile-nav) .managed-nav-group--resources .managed-nav-children a {

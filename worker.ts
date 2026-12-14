@@ -2,7 +2,7 @@
 import openNextWorker from './.open-next/worker.js'
 import { resolveManagedRedirect } from './src/lib/site/managed-routing'
 import { allowsHtmlSnapshot } from './src/lib/site/html-snapshot-policy'
-import { getCanonicalRedirectPath } from './src/lib/site/url'
+import { getCanonicalRedirectPath, PREFERRED_SITE_URL } from './src/lib/site/url'
 import { INTRO_VIDEO_PATHS, serveIntroVideo } from './src/lib/site/intro-video-range'
 import { POSTHOG_INGEST_PATH, proxyPostHogIngest } from './src/lib/site/posthog-ingest-proxy'
 
@@ -728,6 +728,30 @@ const handler = {
    */
   async fetch(request: Request, env: SnapshotWorkerEnv, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url)
+    const siteOrigin = new URL(PREFERRED_SITE_URL)
+    const wwwHostname = `www.${siteOrigin.hostname}`
+
+    // www 归官网：页面回首选域名，/auth 回首页；旧产品 webhook 原样代理到产品站。
+    if (url.hostname === wwwHostname) {
+      if (
+        url.pathname.startsWith('/api/im/') ||
+        url.pathname.startsWith('/_api/commercial/webhooks/') ||
+        url.pathname.startsWith('/api/commercial/webhooks/')
+      ) {
+        const target = new URL(request.url)
+        target.protocol = siteOrigin.protocol
+        target.hostname = `app.${siteOrigin.hostname}`
+        return fetch(new Request(target, request))
+      }
+      if (request.method === 'GET' || request.method === 'HEAD') {
+        const isAuthPath = url.pathname === '/auth' || url.pathname === '/auth/'
+        const target = new URL(request.url)
+        target.protocol = siteOrigin.protocol
+        target.host = siteOrigin.host
+        if (isAuthPath) target.pathname = '/'
+        return Response.redirect(target.toString(), isAuthPath ? 302 : 301)
+      }
+    }
 
     // PostHog 同域 ingest 必须先于 canonical redirect：PostHog 的接口路径以 `/` 结尾，
     // 若先归一化尾斜杠会把 `/ingest/e/` 重定向成 `/ingest/e`，capture 直接失效。

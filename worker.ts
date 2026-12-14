@@ -731,7 +731,15 @@ const handler = {
     const siteOrigin = new URL(PREFERRED_SITE_URL)
     const wwwHostname = `www.${siteOrigin.hostname}`
 
-    // www 归官网：页面回首选域名，/auth 回首页；旧产品 webhook 原样代理到产品站。
+    // 产品登录入口只回官网首页；www 的页面级 301 由边缘规则处理后仍会落到这里。
+    if (
+      (url.hostname === siteOrigin.hostname || url.hostname === wwwHostname) &&
+      (url.pathname === '/auth' || url.pathname === '/auth/')
+    ) {
+      return Response.redirect(`${siteOrigin.origin}/`, 302)
+    }
+
+    // www 归官网：页面回首选域名；旧产品 webhook 原样代理到产品站。
     if (url.hostname === wwwHostname) {
       if (
         url.pathname.startsWith('/api/im/') ||

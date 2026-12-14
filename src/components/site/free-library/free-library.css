@@ -451,10 +451,13 @@
 .fl-share-nudge-wrap {
   position: fixed;
   inset: auto 0 0;
-  z-index: 250;
+  /* Above the cookie banner (z-index 260) and lifted by its height so the
+     first-visit panel is never painted underneath the consent prompt. */
+  z-index: 261;
   --nudge-gap: clamp(12px, 2vw, 24px);
   --nudge-bottom: max(var(--nudge-gap), env(safe-area-inset-bottom));
-  padding: 0 max(var(--nudge-gap), env(safe-area-inset-right)) var(--nudge-bottom) max(var(--nudge-gap), env(safe-area-inset-left));
+  padding: 0 max(var(--nudge-gap), env(safe-area-inset-right))
+    calc(var(--nudge-bottom) + var(--consent-height, 0px)) max(var(--nudge-gap), env(safe-area-inset-left));
   pointer-events: none;
   transform: translateY(0);
   opacity: 1;

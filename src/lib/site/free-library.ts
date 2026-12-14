@@ -544,7 +544,7 @@ export function detailSchema(item: Resource) {
         ...(pageParts.length ? { hasPart: pageParts.length === 1 ? pageParts[0] : pageParts } : {}),
         speakable: {
           '@type': 'SpeakableSpecification',
-          cssSelector: ['h1', '.fl-lead', '#fl-what p', '#fl-worked-example > p'],
+          cssSelector: ['h1', '.fl-lead', '#fl-what + p', '#fl-worked-example + p'],
         },
         breadcrumb: { '@id': id + '#breadcrumb' }, mainEntity: { '@id': id + '#resource' }, dateModified: resourceLastModified,
       },

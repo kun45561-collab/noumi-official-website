@@ -9,6 +9,7 @@
 const DEFAULT_ALLOWED_ORIGINS = [
   'https://noumi.ai',
   'https://www.noumi.ai',
+  'https://app.noumi.ai',
   'http://localhost:3000',
   'https://localhost:3000',
   'http://127.0.0.1:3000',

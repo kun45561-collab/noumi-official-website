@@ -52,12 +52,12 @@ it('keeps an in-memory visitor when both storage mechanisms are blocked', () => 
   expect(readSharedVisitorId()).toBe(visitor)
 })
 
-it('shares one visitor cookie across noumi.ai and www.noumi.ai', () => {
+it('shares one visitor cookie across noumi.ai and app.noumi.ai', () => {
   expect(resolveVisitorCookieSettings({ hostname: 'noumi.ai', protocol: 'https:' })).toEqual({
     name: 'noumi_visitor_id',
     attributes: expect.stringContaining('Domain=noumi.ai'),
   })
-  expect(resolveVisitorCookieSettings({ hostname: 'www.noumi.ai', protocol: 'https:' })).toEqual({
+  expect(resolveVisitorCookieSettings({ hostname: 'app.noumi.ai', protocol: 'https:' })).toEqual({
     name: 'noumi_visitor_id',
     attributes: expect.stringContaining('Domain=noumi.ai'),
   })
@@ -66,7 +66,10 @@ it('shares one visitor cookie across noumi.ai and www.noumi.ai', () => {
 it('keeps preview and staging visitors in their own cookie', () => {
   expect(
     resolveVisitorCookieSettings({ hostname: 'preview.staging.noumi.ai', protocol: 'https:' }),
-  ).toEqual({ name: 'noumi_visitor_id_preview', attributes: expect.not.stringContaining('Domain=') })
+  ).toEqual({
+    name: 'noumi_visitor_id_preview',
+    attributes: expect.not.stringContaining('Domain='),
+  })
   expect(
     resolveVisitorCookieSettings({ hostname: 'localhost', protocol: 'http:' }).attributes,
   ).not.toContain('Secure')

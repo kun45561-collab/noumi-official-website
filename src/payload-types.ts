@@ -2076,7 +2076,7 @@ export interface SiteSetting {
    */
   siteName: string;
   /**
-   * 站点完整访问地址，例如 https://www.noumi.ai 。
+   * 站点完整访问地址，例如 https://noumi.ai 。
    */
   siteUrl: string;
   /**

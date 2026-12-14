@@ -9,19 +9,15 @@ let fallbackId = ''
 /**
  * 计算访客 Cookie 的写入门面。
  *
- * `noumi.ai` 与 `www.noumi.ai` 必须落到同一条 Cookie，否则同一访客会被算成
+ * `noumi.ai` 与 `app.noumi.ai` 必须落到同一条 Cookie，否则同一访客会被算成
  * 两个人、官网与产品也无法缝合（断点清单 B1）。因此生产域名统一写
  * `Domain=noumi.ai`；预览域名各存一份，避免污染生产访客。
  *
  * @param location 当前地址
  * @returns Cookie 名称与属性后缀
  */
-export function resolveVisitorCookieSettings(location: {
-  hostname: string
-  protocol: string
-}) {
-  const production =
-    location.hostname === 'noumi.ai' || location.hostname === 'www.noumi.ai'
+export function resolveVisitorCookieSettings(location: { hostname: string; protocol: string }) {
+  const production = location.hostname === 'noumi.ai' || location.hostname === 'app.noumi.ai'
 
   return {
     name: production ? VISITOR_COOKIE : `${VISITOR_COOKIE}_preview`,

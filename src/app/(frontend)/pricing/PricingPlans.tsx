@@ -1,6 +1,7 @@
 'use client'
 import { useState } from 'react'
 import { BASIC_MONTHLY_CREDITS, PRICING_PLANS as prices } from '@/lib/site/pricing-plans'
+import { OFFICIAL_PRODUCT_AUTH_URL } from '@/lib/site/official-site'
 export function PricingPlans() {
   const [period, setPeriod] = useState<'monthly' | 'yearly'>('yearly')
   const yearly = period === 'yearly'
@@ -82,7 +83,7 @@ export function PricingPlans() {
                 data-analytics-event="official_cta_clicked"
                 data-analytics-placement="content"
                 data-analytics-target-path="/auth"
-                href="https://www.noumi.ai/auth"
+                href={OFFICIAL_PRODUCT_AUTH_URL}
               >
                 Get started free
               </a>
@@ -188,7 +189,7 @@ export function PricingPlans() {
                 data-analytics-event="official_cta_clicked"
                 data-analytics-placement="content"
                 data-analytics-target-path="/auth"
-                href="https://www.noumi.ai/auth"
+                href={OFFICIAL_PRODUCT_AUTH_URL}
               >
                 Get started{' '}
                 <svg width="17" height="17" aria-hidden="true">
@@ -281,7 +282,7 @@ export function PricingPlans() {
                 data-analytics-event="official_cta_clicked"
                 data-analytics-placement="content"
                 data-analytics-target-path="/auth"
-                href="https://www.noumi.ai/auth"
+                href={OFFICIAL_PRODUCT_AUTH_URL}
               >
                 Get started
               </a>

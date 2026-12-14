@@ -3,6 +3,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { libraryPath, USECASE_LIBRARY_PATH } from '@/lib/site/usecase-library-routes'
+import { OFFICIAL_PRODUCT_AUTH_URL } from '@/lib/site/official-site'
 import content from './use-cases/content.json'
 import { initializeCaseLayout, railPreview } from './use-cases/controller'
 import { IconArrow } from '../free-library/icons'
@@ -23,7 +24,9 @@ const withLazyImages = (html: string) =>
       if (!preview) return tag
       const attrs = 'sizes="' + preview.sizes + '" srcset="' + preview.srcset + '"'
       const img = tag.replace('<img ', '<img ' + attrs + ' ')
-      return preview.first ? img.replace('loading="lazy"', 'loading="eager" fetchpriority="high"') : img
+      return preview.first
+        ? img.replace('loading="lazy"', 'loading="eager" fetchpriority="high"')
+        : img
     })
 const caseFromLocation = () => {
   const id = Number(new URLSearchParams(window.location.search).get('case'))
@@ -63,7 +66,9 @@ function PlaybookLibrary({ picks }: { picks: PlaybookPick[] }) {
   return (
     <nav className="playbook-related" id="case-library" aria-labelledby="playbook-library-heading">
       <h2 id="playbook-library-heading">
-        <Link href={USECASE_LIBRARY_PATH}>Use Cases Library <IconArrow size={26} /></Link>
+        <Link href={USECASE_LIBRARY_PATH}>
+          Use Cases Library <IconArrow size={26} />
+        </Link>
       </h2>
       <ul>
         {picks.map(({ slug, title, task, cover, alt, outputs }) => (
@@ -79,9 +84,15 @@ function PlaybookLibrary({ picks }: { picks: PlaybookPick[] }) {
                   ref={recoverCover}
                   onError={(event) => recoverCover(event.currentTarget)}
                   src={cover}
-                  srcSet={[360, 640, 880].map((w) =>
-                    (w === 880 ? cover : cover.replace('.webp', '-' + w + '.webp')) + ' ' + w + 'w',
-                  ).join(', ')}
+                  srcSet={[360, 640, 880]
+                    .map(
+                      (w) =>
+                        (w === 880 ? cover : cover.replace('.webp', '-' + w + '.webp')) +
+                        ' ' +
+                        w +
+                        'w',
+                    )
+                    .join(', ')}
                   sizes="(max-width: 739px) min(86vw, 436px), (max-width: 1240px) 27vw, 310px"
                   width={880}
                   height={545}
@@ -96,7 +107,8 @@ function PlaybookLibrary({ picks }: { picks: PlaybookPick[] }) {
                 {outputs.map(({ format, label, count }) => (
                   <span key={format}>
                     <FileIcon name={label} format={format} />
-                    {label}{count > 1 && ' ×' + count}
+                    {label}
+                    {count > 1 && ' ×' + count}
                   </span>
                 ))}
                 <IconArrow size={20} />
@@ -254,7 +266,7 @@ export function OfficialUseCasesGallery({ picks = [] }: { picks?: PlaybookPick[]
           <div className="showcase-actions">
             <a
               className="hero-cta noumi-modern-cta"
-              href="https://www.noumi.ai/auth"
+              href={OFFICIAL_PRODUCT_AUTH_URL}
               id="se-heroCta"
               rel="noopener noreferrer"
               target="_blank"

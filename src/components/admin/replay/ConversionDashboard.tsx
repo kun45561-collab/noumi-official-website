@@ -2,6 +2,8 @@
 
 import Link from 'next/link'
 
+import { OFFICIAL_PRODUCT_AUTH_URL } from '@/lib/site/official-site'
+
 import { useEffect, useState } from 'react'
 import type {
   ConversionDashboard as Dashboard,
@@ -310,8 +312,7 @@ export function ConversionDashboard() {
                     href={
                       new URL(
                         `/system-admin/product-analytics?user=${encodeURIComponent(a.id)}`,
-                        process.env.NEXT_PUBLIC_NOUMI_PRODUCT_AUTH_URL ||
-                          'https://www.noumi.ai/auth',
+                        OFFICIAL_PRODUCT_AUTH_URL,
                       ).href
                     }
                     target="_blank"

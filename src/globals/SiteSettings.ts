@@ -46,7 +46,7 @@ export const SiteSettings: GlobalConfig = {
       label: '站点地址',
       required: true,
       admin: {
-        description: '站点完整访问地址，例如 https://www.noumi.ai 。',
+        description: '站点完整访问地址，例如 https://noumi.ai 。',
       },
     },
     {

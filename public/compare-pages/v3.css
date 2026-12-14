@@ -27,8 +27,8 @@ body:has(.ed-page) .mobile-nav__summary::after{
 .ed-nav-links a,.ed-footer nav a{font-size:16px;text-decoration:none}
 .ed-nav-links a:hover,.ed-footer nav a:hover,.ed-back:hover{text-decoration:underline;text-underline-offset:4px}
 .ed-nav-links [aria-current]{color:var(--accent)}
-.ed-try,.ed-primary{display:inline-flex;align-items:center;justify-content:center;color:#fff;background:#22231f;border-radius:6px;text-decoration:none;padding:12px 21px;font-size:16px;line-height:1.25}
-.ed-try:hover,.ed-primary:hover{background:#46433f}
+.ed-try,.ed-primary{display:inline-flex;align-items:center;justify-content:center;color:#fff;background:#1d1b24;border-radius:14px;text-decoration:none;padding:12px 21px;font-size:16px;line-height:1.25}
+.ed-try:hover,.ed-primary:hover{background:#38334d}
 .ed-menu-btn{display:none}.ed-try{white-space:nowrap}.ed-try-short{display:none}
 .ed-home-intro{display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:clamp(40px,6vw,88px);padding-top:clamp(44px,5.6vw,80px);padding-bottom:42px}
 .ed-home-intro h1,.ed-detail-intro h1,.ed-feature h2,.ed-reading h2,.ed-comparison h2,.ed-template h3{margin:0;font-family:var(--serif);font-weight:400;text-wrap:balance}

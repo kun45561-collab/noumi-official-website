@@ -127,10 +127,10 @@
   min-height: 44px;
   margin-top: 22px;
   padding: 0 20px;
-  border: 1px solid #20211f;
-  border-radius: 5px;
-  background: #20211f;
-  color: #f6f0e7;
+  border: 0;
+  border-radius: 14px;
+  background: #1d1b24;
+  color: #fff;
   font-family: "Noto Sans SC", system-ui, sans-serif;
   font-size: 14px;
   font-weight: 500;
@@ -143,9 +143,8 @@
 }
 
 .home-usecases .hero-cta:hover {
-  background: #2c33e2;
-  border-color: #2c33e2;
-  color: #f6f0e7;
+  background: #38334d;
+  color: #fff;
 }
 
 .home-usecases .hero-cta:focus-visible {
@@ -410,7 +409,7 @@
   background: transparent;
   border: 1px solid var(--ink-25);
   padding: 1px 6px;
-  border-radius: 999px;
+  border-radius: 6px;
   vertical-align: middle;
   font-style: normal;
 }
@@ -423,7 +422,7 @@
 
 .home-usecases .sidebar.degraded .case-item {
   flex: 0 0 auto;
-  border-radius: 999px;
+  border-radius: 12px;
   border: 1px solid var(--ink-12);
   padding: 8px 14px;
   white-space: nowrap;
@@ -1396,7 +1395,7 @@
 
   .home-usecases .case-item {
     flex: 0 0 auto;
-    border-radius: 999px;
+    border-radius: 12px;
     border: 1px solid var(--ink-12);
     padding: 8px 14px;
     white-space: nowrap;

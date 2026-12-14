@@ -12,7 +12,7 @@
     "global_fetch_strictly_public",
   ],
   "vars": {
-    "NOUMI_PRODUCT_API_URL": "https://www.noumi.ai",
+    "NOUMI_PRODUCT_API_URL": "https://app.noumi.ai",
     "NEXT_INC_CACHE_R2_PREFIX": "next-incremental-cache",
     "OFFICIAL_CMS_REVALIDATE_SECONDS": "300",
     "OFFICIAL_SNAPSHOT_R2_PREFIX": "official-site-snapshots",

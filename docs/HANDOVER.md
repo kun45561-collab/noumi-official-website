@@ -33,7 +33,7 @@
 - SEO metadata、JSON-LD、sitemap、robots、GA4、PostHog 和 cookie consent。
 - Cloudflare Worker、Cron、日志和部署配置。
 
-本项目不负责 Noumi 产品站本身。官网 CTA 跳转到 `https://www.noumi.ai/auth`，产品账号、注册、审批和实际应用能力由外部产品服务负责。
+本项目不负责 Noumi 产品站本身。官网 CTA 跳转到 `https://app.noumi.ai/auth`，产品账号、注册、审批和实际应用能力由外部产品服务负责。
 
 ## 3. 演进背景与维护原则
 
@@ -199,7 +199,7 @@ cloudflare-env.d.ts                   Wrangler 生成类型，不是运行时配
 | `/privacy`          | CMS          | `privacy-page` template/raw HTML                                                                                        | 结构化模式复用共享 section 样式                                        |
 | `/terms`            | CMS          | `terms-page` template/raw HTML                                                                                          | 结构化模式复用共享 section 样式                                        |
 | `/links`            | 混合         | 页面框架静态，卡片来自启用的 `friendly-links`                                                                           | `links.module.css`                                                     |
-| `/invite`           | 重定向       | Invite collection 是正式模型，但当前不展示申请页                                                                        | 跳 `https://www.noumi.ai/auth`                                         |
+| `/invite`           | 重定向       | Invite collection 是正式模型，但当前不展示申请页                                                                        | 跳 `https://app.noumi.ai/auth`                                         |
 | `/robots.txt`       | 运行时生成   | 不依赖 CMS                                                                                                              | 当前允许全部 crawler                                                   |
 | `/sitemap.xml`      | 运行时生成   | 动态 Blog/Feature/Use Case 来自 CMS                                                                                     | 当前未包含 `/links` 和 `/invite`                                       |
 
@@ -456,7 +456,7 @@ Invite 不是临时 collection。正式模型为 `invite-requests`，包含邮�
 | 链路                  | 当前行为                                                     |
 | --------------------- | ------------------------------------------------------------ |
 | Beta banner           | 跳外部 Google Form，URL 写在 `OfficialBetaBanner.tsx`        |
-| Try Free 与 `/invite` | 跳 `https://www.noumi.ai/auth`                               |
+| Try Free 与 `/invite` | 跳 `https://app.noumi.ai/auth`                               |
 | D1 Invite 数据        | collection 与服务同步 API 保留，公开提交/lookup 被代码硬关闭 |
 
 API 现状：
@@ -591,9 +591,9 @@ curl -sS -X POST \
 - `/ingest/*` 由 Worker 在重定向与快照之前透明转发到 `us.i.posthog.com`（`/static/*`、`/array/*` 走 `us-assets.i.posthog.com`）。代理不解析事件体、不改属性，只删除 Cookie、删除非 PostHog 的 Authorization，并把 `CF-Connecting-IP` 写入 `X-Forwarded-For`。
 - 浏览器不直接连接 PostHog；不使用 `e.noumi.ai`，也不需要新增 DNS/CNAME。`POSTHOG_PROJECT_KEY` 是公开写 token，会下发浏览器；`POSTHOG_API_HOST` 只用于服务端事实事件。
 - SDK 配置：`autocapture: false`、`capture_pageview: 'history_change'`、`capture_pageleave: true`、`disable_session_recording: true`、`disable_surveys: true`、`capture_performance: false`、`advanced_disable_decide: true`、`person_profiles: 'always'`、`persistence: 'localStorage'`、`persistence_name: 'noumi_website'`。
-- 访客身份：`bootstrap.distinctID` 使用 `noumi_visitor_id`，SDK 的 `distinct_id` 与官网访客编号一致；`noumi_visitor_id` 在 `noumi.ai` 与 `www.noumi.ai` 统一写 `Domain=noumi.ai`，`preview.*` 与本地用 `noumi_visitor_id_preview`。
+- 访客身份：`bootstrap.distinctID` 使用 `noumi_visitor_id`，SDK 的 `distinct_id` 与官网访客编号一致；`noumi_visitor_id` 在 `noumi.ai` 与 `app.noumi.ai` 统一写 `Domain=noumi.ai`，`preview.*` 与本地用 `noumi_visitor_id_preview`。
 - 浏览器自定义事件仍由 Provider 通过 `capture` 发送：`landing_page_viewed`、`official_cta_clicked`、`official_page_engagement`、`official_invite_lookup_completed`、`official_product_auth_redirected`；`$pageview`/`$pageleave` 由 SDK 独占，不再手写。`official_invite_request_submitted` 只由服务端在写入成功后发送。
-- 归因：首触快照（`noumi:analytics:first_touch`，90 天窗口）首次出现渠道信号即写入 localStorage；SDK 的 `sanitize_properties` 为每条事件注入 `first_touch_*`、当前 `utm_*`、`visitor_id`、`device_fp`、`page_path`、`page_group`、`app_source`，并把 `$referrer`/`$initial_referrer` 收窄到 origin。`/invite` 的服务端重定向与站内 CTA 点击仍把 `utm_*` + `first_touch_*` 透传到 `https://www.noumi.ai/auth`，`posthog_anonymous_distinct_id` 取 `posthog.get_distinct_id()`。
+- 归因：首触快照（`noumi:analytics:first_touch`，90 天窗口）首次出现渠道信号即写入 localStorage；SDK 的 `sanitize_properties` 为每条事件注入 `first_touch_*`、当前 `utm_*`、`visitor_id`、`device_fp`、`page_path`、`page_group`、`app_source`，并把 `$referrer`/`$initial_referrer` 收窄到 origin。`/invite` 的服务端重定向与站内 CTA 点击仍把 `utm_*` + `first_touch_*` 透传到 `https://app.noumi.ai/auth`，`posthog_anonymous_distinct_id` 取 `posthog.get_distinct_id()`。
 - `$prev_pageview_*` 的事件位置随 SDK 版本变化：整页跳转时在 `$pageleave`，站内路由切换时在下一条 `$pageview`。报表按两者合并查询，不要只看 `$pageview`。
 - 详细契约见 [POSTHOG-SDK-PROXY.md](POSTHOG-SDK-PROXY.md)。
 
@@ -735,7 +735,7 @@ Secret 值不会从 Cloudflare 读回。离项时通过公司密码管理器安�
 
 | 名称                                | 当前生产配置/默认          | 用途                            |
 | ----------------------------------- | -------------------------- | ------------------------------- |
-| `NOUMI_PRODUCT_API_URL`             | `https://www.noumi.ai`     | 产品 Invite API origin          |
+| `NOUMI_PRODUCT_API_URL`             | `https://app.noumi.ai`     | 产品 Invite API origin          |
 | `NEXT_INC_CACHE_R2_PREFIX`          | `next-incremental-cache`   | OpenNext R2 cache 前缀          |
 | `OFFICIAL_CMS_REVALIDATE_SECONDS`   | `300`                      | 发布态 CMS Next cache 秒数      |
 | `OFFICIAL_SNAPSHOT_R2_PREFIX`       | `official-site-snapshots`  | JSON/HTML snapshot 前缀         |

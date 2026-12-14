@@ -25,7 +25,7 @@ it('forwards UTM to the product auth URL', async () => {
   ).rejects.toThrow('NEXT_REDIRECT')
 
   const target = new URL(redirectTargets[0]!)
-  expect(target.origin).toBe('https://www.noumi.ai')
+  expect(target.origin).toBe('https://app.noumi.ai')
   expect(target.pathname).toBe('/auth')
   expect(target.searchParams.get('utm_source')).toBe('newsletter')
   expect(target.searchParams.get('utm_campaign')).toBe('apollo')

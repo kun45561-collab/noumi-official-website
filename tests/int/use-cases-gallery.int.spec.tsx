@@ -84,7 +84,7 @@ it('switches cases on click without changing the URL or adding browser history',
   expect(push).not.toHaveBeenCalled()
   expect(window.history.length).toBe(initialLength)
   expect(container.querySelector('.hero-cta')?.getAttribute('href')).toBe(
-    'https://www.noumi.ai/auth',
+    'https://app.noumi.ai/auth',
   )
 })
 

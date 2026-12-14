@@ -94,9 +94,9 @@ describe('official analytics helpers', () => {
           page_path: '/invite/?utm_source=ad#top',
           prompt: 'do not send',
           referrer_origin: 'https://example.com/search?q=noumi',
-          target_path: 'https://www.noumi.ai/auth?invite=1',
+          target_path: 'https://app.noumi.ai/auth?invite=1',
         },
-        'https://www.noumi.ai',
+        'https://app.noumi.ai',
       ),
     ).toEqual({
       cta_id: 'home_hero_try_free',
@@ -109,13 +109,13 @@ describe('official analytics helpers', () => {
   it('builds privacy-safe GA4 page view payloads', () => {
     expect(
       buildOfficialGoogleTagPageViewPayload({
-        baseUrl: 'https://www.noumi.ai',
+        baseUrl: 'https://app.noumi.ai',
         pathname: '/invite/?email=user@example.com#top',
         search: '?utm_source=newsletter&utm_medium=email&email=user@example.com',
         title: ' Invite Noumi ',
       }),
     ).toEqual({
-      page_location: 'https://www.noumi.ai/invite?utm_source=newsletter&utm_medium=email',
+      page_location: 'https://app.noumi.ai/invite?utm_source=newsletter&utm_medium=email',
       page_path: '/invite',
       page_title: 'Invite Noumi',
     })
@@ -135,7 +135,7 @@ describe('official analytics helpers', () => {
       Object.fromEntries(
         buildOfficialOutboundAttributionParams({
           anonymousDistinctId: ' 0193f5e0-visitor ',
-          baseUrl: 'https://www.noumi.ai',
+          baseUrl: 'https://app.noumi.ai',
           ctaId: ' invite_register_link ',
           firstTouch: {
             captured_at: '2026-11-19T00:00:00.000Z',

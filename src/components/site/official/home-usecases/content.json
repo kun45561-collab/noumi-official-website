@@ -141,7 +141,7 @@
                 "en": "Requirements Package",
                 "zh": "需求文档包"
               },
-              "url": "https://www.noumi.ai/s/t2fhv8sqk7"
+              "url": "https://app.noumi.ai/s/t2fhv8sqk7"
             },
             {
               "kind": "image",
@@ -201,7 +201,7 @@
                 "en": "Robert Bosch GmbH Research Report",
                 "zh": "Robert Bosch GmbH 调研报告"
               },
-              "url": "https://www.noumi.ai/s/zz932yasw3"
+              "url": "https://app.noumi.ai/s/zz932yasw3"
             },
             {
               "kind": "image",
@@ -276,7 +276,7 @@
                 "en": "Docs in Japanese",
                 "zh": "日语版文档"
               },
-              "url": "https://www.noumi.ai/s/w8m7z8hno8"
+              "url": "https://app.noumi.ai/s/w8m7z8hno8"
             },
             {
               "kind": "link",
@@ -284,7 +284,7 @@
                 "en": "Docs in German",
                 "zh": "德语版文档"
               },
-              "url": "https://www.noumi.ai/s/yj9af2ftmv"
+              "url": "https://app.noumi.ai/s/yj9af2ftmv"
             },
             {
               "kind": "image",
@@ -959,8 +959,8 @@
             }
           ],
           "reply": {
-            "en": "Generated a fully interactive prototype from the FRD, matching the reference UI's layout and visual style, with real navigation between pages. Click this link to interact with the prototype: https://www.noumi.ai/light-systems/ls-3c5e953500d4fa932e0e1bd2bac28f01/",
-            "zh": "已根据 FRD 生成一版可交互原型，页面布局和视觉风格参考了给定的设计图，页面之间可以真实跳转。点击此链接查看完整原型：https://www.noumi.ai/light-systems/ls-3c5e953500d4fa932e0e1bd2bac28f01/"
+            "en": "Generated a fully interactive prototype from the FRD, matching the reference UI's layout and visual style, with real navigation between pages. Click this link to interact with the prototype: https://app.noumi.ai/light-systems/ls-3c5e953500d4fa932e0e1bd2bac28f01/",
+            "zh": "已根据 FRD 生成一版可交互原型，页面布局和视觉风格参考了给定的设计图，页面之间可以真实跳转。点击此链接查看完整原型：https://app.noumi.ai/light-systems/ls-3c5e953500d4fa932e0e1bd2bac28f01/"
           },
           "duration": "6m 30s",
           "outputAttachments": [

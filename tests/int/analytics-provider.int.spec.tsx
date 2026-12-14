@@ -201,7 +201,7 @@ it('adds attribution params with the SDK distinct id', async () => {
         data-analytics-cta-id="home_hero_try_free"
         data-analytics-event="official_cta_clicked"
         data-analytics-placement="hero"
-        href="https://www.noumi.ai/auth"
+        href="https://app.noumi.ai/auth"
         id="cta"
       >
         Try Noumi Free
@@ -248,7 +248,7 @@ it.each([
         <main data-free-library="detail" data-scenario={cluster} data-resource-slug="brief" />
       )}
       <a
-        href="https://www.noumi.ai/auth?utm_campaign=original"
+        href="https://app.noumi.ai/auth?utm_campaign=original"
         data-analytics-event="official_cta_clicked"
         data-analytics-cta-id="home_header_try_free"
         id="shared-cta"
@@ -278,7 +278,7 @@ it('tracks product links that have no analytics markup', async () => {
   render(
     <OfficialAnalyticsProvider>
       <footer>
-        <a href="https://www.noumi.ai/auth" id="plain-cta">
+        <a href="https://app.noumi.ai/auth" id="plain-cta">
           Get started
         </a>
       </footer>
@@ -305,7 +305,7 @@ const isoTimestamp = /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/
 it('labels one event per playable demo or attributed try link, including nested SVG clicks', async () => {
   window.history.replaceState({}, '', '/use-cases-library/battlecard?utm_source=demo')
   stubConfig(ENABLED_CONFIG)
-  const tryHref = 'https://www.noumi.ai/auth'
+  const tryHref = 'https://app.noumi.ai/auth'
   const demo = (playing: boolean) => (
     <OfficialAnalyticsProvider>
       <main data-case-slug="battlecard">

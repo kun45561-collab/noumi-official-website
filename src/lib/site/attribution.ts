@@ -1,6 +1,11 @@
 'use client'
 
-import { OFFICIAL_UTM_KEYS, type OfficialFirstTouch } from './analytics'
+import {
+  OFFICIAL_RESOURCE_SHARE_UTM_SOURCE,
+  OFFICIAL_UTM_KEYS,
+  parseOfficialResourceSource,
+  type OfficialFirstTouch,
+} from './analytics'
 
 /** 首触归因的本地存储键。 */
 const FIRST_TOUCH_STORAGE_KEY = 'noumi:analytics:first_touch'
@@ -71,6 +76,17 @@ function buildFirstTouchCandidate(input: {
       candidate[key] = value
       hasChannelSignal = true
     }
+  }
+
+  const resourceSource = parseOfficialResourceSource(input.search)
+  if (resourceSource) {
+    if (!candidate.utm_source) {
+      candidate.utm_source = OFFICIAL_RESOURCE_SHARE_UTM_SOURCE
+    }
+    if (!candidate.utm_medium) {
+      candidate.utm_medium = resourceSource
+    }
+    hasChannelSignal = true
   }
 
   // 站内跳转不是渠道来源；只记录外部 referrer 的 origin。

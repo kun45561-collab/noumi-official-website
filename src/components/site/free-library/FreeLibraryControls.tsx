@@ -9,14 +9,19 @@ import { resourceMatches, resourceScore, resourceTerms } from '@/lib/site/free-l
 import { resourcePage } from '@/lib/site/free-library-pagination'
 import { fileFormat } from '@/lib/site/free-library-formats'
 import { memo, useEffect, useId, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
 import { useOfficialAnalytics } from '@/components/site/OfficialAnalyticsProvider'
+import { parseOfficialResourceSource } from '@/lib/site/analytics'
 import { IconArrow, IconCheck, IconDownload, IconCopy, IconExternal, IconShare } from './icons'
 
 type ResourceEventData = { slug: string; stage: string; format: string }
 function eventProps(item: ResourceEventData) {
+  const resourceSource =
+    typeof window === 'undefined' ? '' : parseOfficialResourceSource(window.location.search)
   return {
     landing_page: typeof window === 'undefined' ? undefined : window.location.pathname,
     resource_id: item.slug,
+    ...(resourceSource ? { resource_source: resourceSource } : {}),
     content_cluster: item.stage,
     asset_subtype: item.format,
     page_type: 'free_resource',
@@ -33,12 +38,13 @@ export function ResourceViewed({ item }: { item: ResourceEventData }): null {
   return null
 }
 
-export function ResourceAction({ item, href, action, placement, className, children }: {
+export function ResourceAction({ item, href, action, placement, className, onAction, children }: {
   item: ResourceEventData
   href: string
   action: 'download' | 'try'
-  placement: 'card' | 'detail' | 'example' | 'workflow' | 'file'
+  placement: 'card' | 'detail' | 'example' | 'companion' | 'post_download' | 'worked_example' | 'workflow' | 'file'
   className?: string
+  onAction?: () => void
   children: ReactNode
 }) {
   const { capture } = useOfficialAnalytics()
@@ -59,6 +65,7 @@ export function ResourceAction({ item, href, action, placement, className, child
       clicked_at: new Date().toISOString(),
       source_path: window.location.pathname,
     })
+    onAction?.()
   }
   return (
     <a
@@ -66,6 +73,7 @@ export function ResourceAction({ item, href, action, placement, className, child
       href={href}
       download={download || undefined}
       data-resource-action={action}
+      data-resource-placement={placement}
       onClick={trackClick}
     >
       {children}
@@ -264,8 +272,8 @@ export function FilterResources({ children, all, stages, formats, sections, plac
 }
 
 /* ---------- detail gallery: the real file, with page thumbnails ---------- */
-export function Gallery({ item, pages, alts, sizes, files, chrome }: {
-  item: ResourceEventData; pages: string[]; alts: string[]; sizes: [number, number][]; files?: string[]
+export function Gallery({ item, pages, alts, sizes, files, labels, chrome }: {
+  item: ResourceEventData; pages: string[]; alts: string[]; sizes: [number, number][]; files?: string[]; labels?: string[]
   chrome: { file: string; format: string; orient: string; sheets: string[] | null; activeSheet: string | null }
 }) {
   const [index, setIndex] = useState(0)
@@ -273,11 +281,26 @@ export function Gallery({ item, pages, alts, sizes, files, chrome }: {
   const filename = files?.[index] || chrome.file
   const format = files?.[index]?.split('.').pop()?.toUpperCase() || chrome.format
   const sheet = format === 'XLSX'
-  const doc = chrome.orient === 'portrait'
+  const hasLandscape = sizes.some(([w, h]) => w >= h)
+  const hasPortrait = sizes.some(([w, h]) => h > w)
+  const mixed = hasLandscape && hasPortrait
+  const landscapeLabeled = !mixed && hasLandscape && Boolean(labels?.length)
+  const portraitLabeled = !mixed && hasPortrait && Boolean(labels?.length)
+  const currentSize = sizes[index]
+  const currentPortrait = currentSize ? currentSize[1] > currentSize[0] : chrome.orient === 'portrait'
+  const doc = !mixed && !portraitLabeled && chrome.orient === 'portrait'
   return (
     <div className="fl-gallery">
-      <div className="fl-stage-frame">
-        <div className={'fl-window' + (sheet ? ' fl-window-sheet' : '') + (doc ? ' fl-window-doc' : '')}>
+      <div className={'fl-stage-frame' + (mixed ? ' fl-stage-frame-mixed' : landscapeLabeled ? ' fl-stage-frame-landscape' : portraitLabeled ? ' fl-stage-frame-portrait' : '')}>
+        <div
+          className={
+            'fl-window' +
+            (sheet ? ' fl-window-sheet' : '') +
+            (doc ? ' fl-window-doc' : '') +
+            ((mixed && currentPortrait) || portraitLabeled ? ' fl-window-contained' : '') +
+            (landscapeLabeled ? ' fl-window-landscape-fit' : '')
+          }
+        >
           <div className="fl-window-bar">
             <FormatMark format={format} size={16} />
             <span className="fl-window-name">{filename}</span>
@@ -298,11 +321,14 @@ export function Gallery({ item, pages, alts, sizes, files, chrome }: {
         </div>
       </div>
       {pages.length > 1 && (
-        <div className="fl-thumbs" role="tablist" aria-label="Pages">
+        <div className={'fl-thumbs' + (labels?.length ? ' fl-thumbs-labeled' : '') + (landscapeLabeled ? ' fl-thumbs-wide' : '')} role="tablist" aria-label="Document preview pages">
           {pages.map((p, i) => (
-            <button key={p} type="button" role="tab" aria-selected={i === index} aria-label={'Page ' + (i + 1)} onClick={() => setIndex(i)}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={p.replace(/\.webp$/, '-thumb.webp')} alt="" loading="lazy" width={160} height={200} />
+            <button key={p} type="button" role="tab" aria-selected={i === index} aria-label={labels?.[i] || ('Page ' + (i + 1))} onClick={() => setIndex(i)}>
+              <span className="fl-thumb-frame">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={p.replace(/\.webp$/, '-thumb.webp')} alt="" loading="lazy" width={160} height={200} />
+              </span>
+              {labels?.[i] && <span className="fl-thumb-caption">{labels[i]}</span>}
             </button>
           ))}
         </div>
@@ -334,6 +360,7 @@ export type CardData = CoverData & ResourceEventData & {
   author: string
   download: string | null
   downloadLabel: string
+  shareSource?: 'share_link'
 }
 
 export function Cover({ item, priority = false, small = false, animated = false }: {
@@ -391,7 +418,7 @@ export const Card = memo(function Card({ item, priority = false }: { item: CardD
         <span className="fl-sr">{fileFormat(item.format).name}</span>
         <div className="fl-quick" role="group" aria-label={'Get or share ' + item.title}>
           <PrimaryAction item={item} compact />
-          <ShareResource item={item} targetPath={href} compact />
+          <ShareResource item={item} targetPath={href} shareSource={item.shareSource} compact />
         </div>
       </div>
       <h3 className="fl-card-title"><Link href={href}>{item.title}</Link></h3>
@@ -452,20 +479,249 @@ export function CopyResource({ body, item, fallback, compact = false }: { body: 
   )
 }
 
-export function ShareResource({ item, targetPath, compact = false }: { item: ResourceEventData; targetPath?: string; compact?: boolean }) {
+export function ShareResource({
+  item,
+  targetPath,
+  shareSource,
+  placement,
+  label,
+  copiedLabel,
+  className,
+  compact = false,
+  hideIdleIcon = false,
+  copiedOverride,
+  onCopied,
+}: {
+  item: ResourceEventData
+  targetPath?: string
+  shareSource?: 'share_link'
+  placement?: 'card' | 'detail' | 'post_download' | 'worked_example'
+  label?: string
+  copiedLabel?: string
+  className?: string
+  compact?: boolean
+  hideIdleIcon?: boolean
+  copiedOverride?: boolean
+  onCopied?: () => void
+}) {
   const [result, setResult] = useFlash()
   const ready = useHydrated()
   const { capture } = useOfficialAnalytics()
+  const resolvedPlacement = placement ?? (compact ? 'card' : 'detail')
+  const isCopied = copiedOverride || result === 'copied'
   return (
     <>
-      <button className="fl-btn fl-btn-secondary" type="button" title="Copy a link to share this resource" disabled={!ready} data-resource-action="share"
+      <button
+        className={className ?? 'fl-btn fl-btn-secondary'}
+        type="button"
+        title="Copy a link to share this resource"
+        disabled={!ready}
+        data-resource-action="share"
+        data-resource-placement={resolvedPlacement}
+        data-copy-state={isCopied ? 'copied' : result}
         onClick={async () => {
-          const url = new URL(targetPath || window.location.pathname, window.location.origin).href
-          if (await copyText(url)) { setResult('copied'); capture('official_cta_clicked', { ...eventProps(item), action: 'copy_resource_link' }) } else setResult('failed')
-        }}>
-        {result === 'copied' ? <IconCheck /> : <IconShare />}{result === 'copied' ? (compact ? 'Copied' : 'Link copied') : 'Share'}
+          // Always build from clean pathname so prior query params (e.g. ?src=companion_file) never leak into shared links.
+          const shareUrl = new URL(targetPath || window.location.pathname, window.location.origin)
+          if (shareSource) shareUrl.searchParams.set('src', shareSource)
+          if (await copyText(shareUrl.href)) {
+            setResult('copied')
+            onCopied?.()
+            capture('official_cta_clicked', {
+              ...eventProps(item),
+              action: 'copy_resource_link',
+              cta_id: 'free_resource_share_' + resolvedPlacement,
+              placement: resolvedPlacement,
+              source_path: window.location.pathname,
+            })
+          } else {
+            setResult('failed')
+          }
+        }}
+      >
+        {isCopied ? <IconCheck size={hideIdleIcon ? 14 : undefined} /> : !hideIdleIcon ? <IconShare /> : null}
+        {isCopied ? (copiedLabel ?? (compact ? 'Copied' : 'Link copied')) : (label ?? 'Share')}
       </button>
-      <span className="fl-sr" role="status">{result === 'copied' ? 'Link copied.' : ''}</span>
+      <span className="fl-sr" role="status">{isCopied ? 'Link copied.' : ''}</span>
+    </>
+  )
+}
+
+export function DetailActions({
+  item,
+  kind,
+  isThirdPartySkill = false,
+  companion,
+}: {
+  item: CardData
+  kind?: 'template' | 'prompt' | 'skill' | 'guide'
+  isThirdPartySkill?: boolean
+  companion?: {
+    label: string
+    file: string
+    format: string
+    shareParam?: 'share_link'
+    originalLabel?: string
+  }
+}) {
+  const [nudgeOpen, setNudgeOpen] = useState(false)
+  const [nudgeLeaving, setNudgeLeaving] = useState(false)
+  const [sharedFlash, setSharedFlash] = useFlash()
+  useEffect(() => {
+    if (!nudgeLeaving) return
+    const timer = window.setTimeout(() => {
+      setNudgeOpen(false)
+      setNudgeLeaving(false)
+    }, 240)
+    return () => window.clearTimeout(timer)
+  }, [nudgeLeaving])
+  function openNudge() {
+    setNudgeLeaving(false)
+    setNudgeOpen(true)
+  }
+  function closeNudge() {
+    if (nudgeLeaving) return
+    setNudgeLeaving(true)
+  }
+  const hasNudge = Boolean((companion && item.download) || (isThirdPartySkill && item.download))
+  if (!hasNudge || !item.download) {
+    return (
+      <div className="fl-actions" role="group" aria-label="Get or share this resource">
+        <PrimaryAction item={item} />
+        <ShareResource item={item} targetPath={pathFor(item.slug)} shareSource={item.shareSource} placement="detail" />
+      </div>
+    )
+  }
+  const companionEvent: ResourceEventData | null = companion
+    ? { slug: item.slug, stage: item.stage, format: companion.format }
+    : null
+  const isCopied = sharedFlash === 'copied'
+  const shareParam = companion?.shareParam ?? item.shareSource
+  const isChecklist = item.slug.includes('checklist') || item.title.toLowerCase().includes('checklist')
+  const nudgeTitle = isThirdPartySkill
+    ? 'Share this AI skill'
+    : kind === 'guide'
+      ? 'Share this guide'
+      : isChecklist
+        ? 'Share this checklist'
+        : 'Share this template'
+  return (
+    <>
+      <div
+        className="fl-actions"
+        role="group"
+        aria-label={companion ? 'Download original template, worked example, or share' : 'Download AI skill or share'}
+      >
+        <ResourceAction
+          item={item}
+          action="download"
+          placement="detail"
+          href={assetFor(item.download)}
+          onAction={openNudge}
+        >
+          {companion?.originalLabel || item.downloadLabel} <IconDownload />
+        </ResourceAction>
+        {companion && companionEvent && (
+          <ResourceAction
+            item={companionEvent}
+            action="download"
+            placement="companion"
+            className="fl-btn fl-btn-secondary"
+            href={assetFor(companion.file)}
+          >
+            {companion.label} <IconDownload />
+          </ResourceAction>
+        )}
+        <ShareResource
+          item={item}
+          targetPath={pathFor(item.slug)}
+          shareSource={shareParam}
+          placement="detail"
+          copiedOverride={isCopied}
+          onCopied={() => setSharedFlash('copied')}
+        />
+      </div>
+      {nudgeOpen && typeof document !== 'undefined' && createPortal(
+        <section
+          aria-label={nudgeTitle}
+          className="fl-share-nudge-wrap"
+          role="status"
+          aria-live="polite"
+          data-share-nudge="true"
+          data-state={nudgeLeaving ? 'leaving' : 'entering'}
+        >
+          <div className="fl-share-nudge">
+            <div className="fl-share-nudge__copy">
+              <h2>
+                <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M10 14 14 10"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                  />
+                  <path
+                    d="M11.2 8.2 13 6.4a3.6 3.6 0 1 1 5.1 5.1l-1.8 1.8"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M12.8 15.8 11 17.6a3.6 3.6 0 1 1-5.1-5.1l1.8-1.8"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+                {nudgeTitle}
+              </h2>
+              {companion && companionEvent ? (
+                <p>
+                  Your {kind === 'guide' ? 'guide' : 'template'} is downloading. Send the link instead of a file so your team gets the
+                  filled version too.{' '}
+                  <ResourceAction
+                    item={companionEvent}
+                    action="download"
+                    placement="post_download"
+                    className="fl-share-nudge__link"
+                    href={assetFor(companion.file)}
+                  >
+                    Download example
+                  </ResourceAction>
+                </p>
+              ) : (
+                <p>
+                  Your skill pack is downloading. Send the link instead of a ZIP so your team gets
+                  SKILL.md and the worked output too.
+                </p>
+              )}
+            </div>
+            <div className="fl-share-nudge__actions">
+              <button
+                type="button"
+                className="fl-share-nudge__btn fl-share-nudge__btn--ghost"
+                onClick={closeNudge}
+              >
+                Not now
+              </button>
+              <ShareResource
+                item={item}
+                targetPath={pathFor(item.slug)}
+                shareSource={shareParam}
+                placement="post_download"
+                label="Copy link"
+                copiedLabel="Link copied"
+                className="fl-share-nudge__btn fl-share-nudge__btn--solid"
+                hideIdleIcon
+                copiedOverride={isCopied}
+                onCopied={() => setSharedFlash('copied')}
+              />
+            </div>
+          </div>
+        </section>,
+        document.body,
+      )}
     </>
   )
 }

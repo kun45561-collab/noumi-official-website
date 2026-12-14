@@ -395,3 +395,74 @@ it('keeps early, non-navigating downloads separate by resource, file and button'
     })
   })
 })
+
+it('attributes companion_file and share_link visits across PostHog and GA4 without leaking arbitrary params', async () => {
+  window.history.replaceState(
+    {},
+    '',
+    '/resources/azure-api-management-gateway-review-checklist?src=companion_file&email=private@example.com',
+  )
+  stubConfig(ENABLED_CONFIG)
+  const { container } = render(
+    <OfficialAnalyticsProvider>
+      <main
+        data-free-library="detail"
+        data-resource-slug="azure-api-management-gateway-review-checklist"
+        data-scenario="integration-api-migration"
+      >
+        <ResourceAction
+          placement="companion"
+          action="download"
+          item={{
+            slug: 'azure-api-management-gateway-review-checklist',
+            stage: 'integration-api-migration',
+            format: 'XLSX',
+          }}
+          href="/assets/free-library/azure-api-management-gateway-review-checklist/Noumi-Azure-APIM-Readiness-Review-Worked-Example.xlsx"
+        >
+          Noumi example (XLSX)
+        </ResourceAction>
+      </main>
+    </OfficialAnalyticsProvider>,
+  )
+  await waitFor(() => expect(sdk.init).toHaveBeenCalledTimes(1))
+  const link = container.querySelector('a[download]')!
+  link.addEventListener('click', (event) => event.preventDefault(), { once: true })
+  act(() => {
+    link.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }))
+  })
+  const downloadEvent = sdk.capture.mock.calls.find(
+    ([name]) => name === 'free_resource_download_requested',
+  )
+  expect(downloadEvent?.[1]).toMatchObject({
+    resource_id: 'azure-api-management-gateway-review-checklist',
+    resource_source: 'companion_file',
+    asset_subtype: 'XLSX',
+    asset_id: 'Noumi-Azure-APIM-Readiness-Review-Worked-Example.xlsx',
+    placement: 'companion',
+    cta_id: 'free_resource_download_companion',
+  })
+  const sanitize = sdk.init.mock.calls[0][1].sanitize_properties as (
+    props: Record<string, unknown>,
+  ) => Record<string, unknown>
+  const enriched = sanitize({
+    $pathname: '/resources/azure-api-management-gateway-review-checklist',
+    $current_url:
+      'http://localhost/resources/azure-api-management-gateway-review-checklist?src=companion_file&email=private@example.com',
+  })
+  expect(enriched).toMatchObject({
+    first_touch_source: 'free_library_share',
+    first_touch_medium: 'companion_file',
+    first_touch_landing_page: '/resources/azure-api-management-gateway-review-checklist',
+    resource_source: 'companion_file',
+    utm_source: 'free_library_share',
+    utm_medium: 'companion_file',
+  })
+  const dataLayer = (window as unknown as { dataLayer?: unknown[] }).dataLayer || []
+  const ga4PageViews = dataLayer.filter(
+    (entry: unknown) => Array.isArray(entry) && entry[0] === 'event' && entry[1] === 'page_view',
+  ) as unknown[][]
+  const latestPageView = ga4PageViews.at(-1)?.[2] as { page_location?: string } | undefined
+  expect(latestPageView?.page_location).toContain('?src=companion_file')
+  expect(latestPageView?.page_location).not.toContain('private@example.com')
+})

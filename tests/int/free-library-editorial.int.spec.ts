@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import {
   collection, collectionPath, detailSchema, libraryMeta, listingSchema, pathFor,
-  resources, scenarioResources, scenarios, type Collection,
+  resourceMeta, resources, scenarioResources, scenarios, type Collection,
 } from '@/lib/site/free-library'
 import { resourcePage } from '@/lib/site/free-library-pagination'
 
@@ -66,6 +66,62 @@ describe('Free Library public catalogue', () => {
         })
       }
       expect(libraryMeta(kind, { q: 'deck' }).robots).toMatchObject({ index: false, follow: true })
+    }
+  })
+
+  it('supports separate SEO title and share card title with companion worked examples', () => {
+    const apim = resources.find((r) => r.slug === 'azure-api-management-gateway-review-checklist')
+    expect(apim).toBeDefined()
+    expect(apim!.source?.by).toBe('Microsoft')
+    expect(apim!.companion?.file).toBe(
+      'azure-api-management-gateway-review-checklist/Noumi-Azure-APIM-Readiness-Review-Worked-Example.xlsx',
+    )
+    expect(apim!.companion?.format).toBe('XLSX')
+    expect(apim!.companion?.items.length).toBeGreaterThanOrEqual(3)
+    expect(apim!.pageLabels).toHaveLength(apim!.pages.length)
+
+    const meta = resourceMeta(apim!)
+    expect(meta.title).toBe('Azure API Management Checklist Template (Excel) — Noumi')
+    expect(meta.openGraph?.title).toBe('Azure API Management Checklist Template + Filled-In Example')
+    expect(meta.twitter?.title).toBe('Azure API Management Checklist Template + Filled-In Example')
+    expect(String(meta.alternates?.canonical)).toMatch(
+      /\/resources\/azure-api-management-gateway-review-checklist$/,
+    )
+    expect(String(meta.alternates?.canonical)).not.toContain('?')
+  })
+
+  it('covers all 36 third-party templates/guides with worked examples and all 76 third-party skills with SEO/GEO + share tracking', () => {
+    const tpTemplates = resources.filter((r) => r.source && r.kind !== 'skill')
+    const tpSkills = resources.filter((r) => r.source && r.kind === 'skill')
+    const noumiTemplates = resources.filter((r) => !r.source)
+
+    expect(tpTemplates).toHaveLength(36)
+    expect(tpSkills).toHaveLength(76)
+    expect(noumiTemplates).toHaveLength(53)
+
+    for (const r of tpTemplates) {
+      expect(r.companion, `missing companion on ${r.slug}`).toBeDefined()
+      expect(r.companion!.items.length).toBeGreaterThanOrEqual(3)
+      expect(r.shareTitle, `missing shareTitle on ${r.slug}`).toBeTruthy()
+      expect(r.shareParam).toBe('share_link')
+      expect(r.pageLabels).toHaveLength(r.pages.length)
+      const graph = detailSchema(r)['@graph']
+      expect(graph).toContainEqual(expect.objectContaining({ '@type': 'HowTo' }))
+      expect(graph).toContainEqual(
+        expect.objectContaining({ '@type': 'DigitalDocument', author: { '@type': 'Organization', name: 'Noumi' } }),
+      )
+    }
+
+    for (const r of tpSkills) {
+      expect(r.shareParam).toBe('share_link')
+      expect(r.shareTitle, `missing shareTitle on ${r.slug}`).toBeTruthy()
+      expect(r.faq.length).toBeGreaterThanOrEqual(3)
+      expect(detailSchema(r)['@graph']).toContainEqual(expect.objectContaining({ '@type': 'HowTo' }))
+    }
+
+    for (const r of noumiTemplates) {
+      expect(r.shareParam).toBeUndefined()
+      expect(r.companion).toBeUndefined()
     }
   })
 })

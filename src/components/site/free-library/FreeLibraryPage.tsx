@@ -31,8 +31,8 @@ import {
   Card,
   type CardData,
   Cover,
+  DetailActions,
   FormatMark,
-  PrimaryAction,
   CopySkill,
   FilterResources,
   Gallery,
@@ -42,6 +42,7 @@ import {
 } from './FreeLibraryControls'
 import { IconArrow, IconChevron, IconDownload } from './icons'
 import { fileFormat } from '@/lib/site/free-library-formats'
+import { OFFICIAL_PRODUCT_AUTH_URL } from '@/lib/site/official-site'
 import '../library-chrome.css'
 import './free-library.css'
 
@@ -67,6 +68,7 @@ function cardFor(item: Resource): CardData {
     author: credit(item),
     download: item.kind === 'prompt' ? null : item.skill?.zip || item.file,
     downloadLabel: item.skill ? 'Download skill (.zip)' : 'Download ' + fileExt(item),
+    shareSource: item.shareParam ?? item.companion?.shareParam,
   }
 }
 
@@ -320,12 +322,14 @@ export function FreeResourcePage({ item }: { item: Resource }) {
         <div className="fl-shell fl-detail-head">
           <h1>{item.title}</h1>
           <p className="fl-lead">{item.description}</p>
-          <div className="fl-actions" role="group" aria-label="Get or share this resource">
-            <PrimaryAction item={cardFor(item)} />
-            <ShareResource item={ev(item)} />
-          </div>
+          <DetailActions
+            item={cardFor(item)}
+            kind={item.kind}
+            isThirdPartySkill={Boolean(item.source && item.kind === 'skill')}
+            companion={item.companion}
+          />
           <dl className="fl-facts">
-            <div><dt>Format</dt><dd><FormatMark format={item.format} size={16} />{item.kind === 'skill' ? 'AI skill (.zip)' : item.kind === 'prompt' ? 'Copy-ready prompt' : fileFormat(item.format).name}</dd></div>
+            <div><dt>Format</dt><dd><FormatMark format={item.format} size={16} />{item.companion ? (item.companion.format === item.format ? `${fileFormat(item.format).label} (blank + example)` : `${fileFormat(item.format).label} + ${item.companion.author} ${item.companion.format}`) : item.kind === 'skill' ? 'AI skill (.zip)' : item.kind === 'prompt' ? 'Copy-ready prompt' : fileFormat(item.format).name}</dd></div>
             <div><dt>{item.source ? 'Source' : 'Made by'}</dt><dd>{item.source ? item.source.by : 'Noumi'}</dd></div>
             <div><dt>Licence</dt><dd>{item.source ? item.source.license : 'Free to use and adapt'}</dd></div>
             <div><dt>Price</dt><dd>Free, no sign-up</dd></div>
@@ -341,10 +345,10 @@ export function FreeResourcePage({ item }: { item: Resource }) {
             </div>
           ) : (
             <Gallery item={{ slug: item.slug, stage: item.stage, format: item.format }}
-              pages={item.pages.map(assetFor)} alts={item.pageAlts} sizes={item.pageSizes} files={item.pageFiles}
+              pages={item.pages.map(assetFor)} alts={item.pageAlts} sizes={item.pageSizes} files={item.pageFiles} labels={item.pageLabels}
               chrome={{ file: item.previewFile, format: item.previewFormat, orient: item.coverOrient, sheets: item.sheets, activeSheet: item.previewSheet }} />
           )}
-          <figcaption><strong>{item.kind === 'skill' ? 'Real output: ' : item.kind === 'guide' ? 'Preview: ' : 'Worked example: '}</strong>{item.example}</figcaption>
+          <figcaption><strong>{item.companion ? 'Included files: ' : item.kind === 'skill' ? 'Real output: ' : item.kind === 'guide' ? 'Preview: ' : 'Worked example: '}</strong>{item.example}</figcaption>
         </figure>
 
         <article className="fl-article">
@@ -352,6 +356,83 @@ export function FreeResourcePage({ item }: { item: Resource }) {
             <p>{item.intro}</p>
             {item.kind === 'template' && item.body && !item.inside.length && <p>{item.body}</p>}
           </Section>
+          {item.companion && (
+            <Section id="fl-worked-example" title={item.companion.sectionTitle}>
+              <p>{item.companion.summary}</p>
+              <p className="fl-example-scenario">{item.companion.scenario}</p>
+              <div className="fl-example-list">
+                {item.companion.items.map((entry) => {
+                  const statusTone = /fulfilled|agreed|verified|approved|mitigated|accepted|complete/i.test(entry.status)
+                    ? 'fulfilled'
+                    : 'open'
+                  const sevTone = /high|critical/i.test(entry.severity)
+                    ? 'high'
+                    : /low|standard/i.test(entry.severity)
+                      ? 'low'
+                      : 'medium'
+                  const leftLabel = item.companion!.pillLabels?.[0] ?? 'Severity'
+                  const rightLabel = item.companion!.pillLabels?.[1] ?? 'Status'
+                  const fLabels = item.companion!.fieldLabels
+                  return (
+                    <article className="fl-example-card" key={entry.row}>
+                      <header className="fl-example-head">
+                        <span className="fl-example-area">{entry.row} · {entry.area}</span>
+                        <span className="fl-example-pills">
+                          <span className={'fl-pill fl-pill-' + sevTone}>{leftLabel}: {entry.severity}</span>
+                          <span className={'fl-pill fl-pill-' + statusTone}>{rightLabel}: {entry.status}</span>
+                        </span>
+                      </header>
+                      <h3 className="fl-example-check">{entry.check}</h3>
+                      <dl className="fl-example-fields">
+                        <div><dt>{fLabels?.entry ?? 'Comment'}</dt><dd>{entry.entry}</dd></div>
+                        <div><dt>{fLabels?.evidence ?? 'Evidence'}</dt><dd>{entry.evidence}</dd></div>
+                        <div><dt>{fLabels?.owner ?? 'Owner & next step'}</dt><dd><strong>{entry.owner}</strong> — {entry.nextStep}</dd></div>
+                        {entry.blockerCriteria && entry.blockerCriteria.length > 0 && (
+                          <div>
+                            <dt>{fLabels?.criteria ?? 'Evidence to pass'}</dt>
+                            <dd>
+                              <ul className="fl-example-criteria">
+                                {entry.blockerCriteria.map((criterion) => <li key={criterion}>{criterion}</li>)}
+                              </ul>
+                            </dd>
+                          </div>
+                        )}
+                      </dl>
+                    </article>
+                  )
+                })}
+              </div>
+              <div className="fl-skill-actions">
+                <ResourceAction
+                  item={{ ...ev(item), format: item.companion.format }}
+                  action="download"
+                  placement="worked_example"
+                  className="fl-btn fl-btn-secondary"
+                  href={assetFor(item.companion.file)}
+                >
+                  Download {item.companion.label} <IconDownload />
+                </ResourceAction>
+                <ShareResource
+                  item={ev(item)}
+                  targetPath={pathFor(item.slug)}
+                  shareSource={item.companion.shareParam}
+                  placement="worked_example"
+                  label="Copy link with example"
+                />
+              </div>
+              <aside className="library-connection fl-companion-bridge">
+                <span>{item.companion.bridgePrompt ?? 'Preparing a review from customer architecture docs?'}</span>
+                <a
+                  href={OFFICIAL_PRODUCT_AUTH_URL}
+                  data-analytics-cta-id="free_resource_worked_example_try_noumi"
+                  data-analytics-placement="worked_example"
+                >
+                  <span>{item.companion.bridgeCta ?? 'Pre-fill readiness checklists in Noumi'}</span>
+                  <IconArrow size={15} />
+                </a>
+              </aside>
+            </Section>
+          )}
           {item.inside.length > 0 && (
             <Section id="fl-inside" title={cap(item.topic) + (item.kind === 'skill' ? ' files' : ' contents')}>
               <ul className="fl-inside">{item.inside.map((x) => <li key={x}>{x}</li>)}</ul>
@@ -407,14 +488,23 @@ export function FreeResourcePage({ item }: { item: Resource }) {
           )}
           {item.source && (
             <p className="fl-licence">Source: {item.source.label}. Licence: {item.source.license}.{' '}
-              {item.source.note || (item.kind === 'guide' ? 'Shared unmodified.' : item.kind === 'skill' ? 'Packaged with a worked example by Noumi.' : 'The download includes the publisher’s attribution.')}{' '}
+              {item.source.note || (item.kind === 'guide' ? 'Shared unmodified.' : item.kind === 'skill' ? 'Packaged with a worked example by Noumi.' : "The download includes the publisher's attribution.")}{' '}
               <Link href={'/open-source-notices#' + item.stage}>Open source notices</Link></p>
           )}
         </article>
 
         <section className="fl-next" aria-labelledby="fl-next">
           <h2 id="fl-next" className="fl-sr">Next step</h2>
-          <Link href={pathFor(next.slug)} className="fl-next-card" style={tint(next)}>
+          <Link
+            href={pathFor(next.slug)}
+            className="fl-next-card"
+            style={tint(next)}
+            data-analytics-event="official_cta_clicked"
+            data-analytics-action="open_related_resource"
+            data-analytics-cta-id="free_resource_next_step"
+            data-analytics-placement="next_step"
+            data-analytics-target-path={pathFor(next.slug)}
+          >
             <div className="fl-next-copy">
               <span className="fl-next-label">Next step</span>
               <strong>{item.next[0]}</strong>

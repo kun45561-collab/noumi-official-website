@@ -223,6 +223,41 @@ export type SkillEntry =
   | { type: 'folder'; name: string; entries: SkillEntry[] }
   | { type: 'file'; name: string; summary: string; download?: boolean }
 
+export type CompanionExampleItem = {
+  row: string
+  area: string
+  check: string
+  severity: 'High' | 'Medium' | 'Low' | string
+  status: string
+  entry: string
+  evidence: string
+  owner: string
+  nextStep: string
+  blockerCriteria?: string[]
+}
+
+export type ResourceCompanion = {
+  label: string
+  file: string
+  format: string
+  author: string
+  sectionTitle: string
+  scenario: string
+  summary: string
+  shareParam?: 'share_link'
+  originalLabel?: string
+  pillLabels?: [string, string]
+  fieldLabels?: {
+    entry?: string
+    evidence?: string
+    owner?: string
+    criteria?: string
+  }
+  bridgePrompt?: string
+  bridgeCta?: string
+  items: CompanionExampleItem[]
+}
+
 export type Resource = {
   slug: string
   title: string
@@ -253,6 +288,7 @@ export type Resource = {
   pageAlts: string[]
   pageSizes: [number, number][]
   pageFiles?: string[]
+  pageLabels?: string[]
   inside: string[]
   limits: string
   faq: { q: string; a: string }[]
@@ -263,7 +299,11 @@ export type Resource = {
   topic: string
   metaTitle: string
   metaDescription: string
+  shareTitle?: string
+  shareDescription?: string
+  shareParam?: 'share_link'
   share?: string
+  companion?: ResourceCompanion
   skill: {
     zip: string
     skillMd: string
@@ -320,7 +360,7 @@ export const resourcePaths = [
   ...activeScenarios().filter((entry) => scenarioResources(entry.slug).length > 1).map((entry) => scenarioPath(entry.slug)),
   ...resources.map(({ slug }) => pathFor(slug)),
 ]
-export const resourceLastModified = '2026-12-12'
+export const resourceLastModified = '2026-12-14'
 
 /* ---------- metadata: one helper so every page gets a specific share image and alt text ---------- */
 const LIBRARY_SHARE = '_share/library.jpg'
@@ -429,12 +469,27 @@ export const libraryMeta = (kind: Collection, params: LibraryQuery = {}) => {
   const meta = withShare(createOfficialMetadata({ title, description, pathname }), LIBRARY_SHARE, libraryShareAlt)
   return params.q || params.type ? { ...meta, robots: { index: false, follow: true } } : meta
 }
-export const resourceMeta = (item: Resource) =>
-  withShare(
+export const resourceMeta = (item: Resource) => {
+  const base = withShare(
     createOfficialMetadata({ title: item.metaTitle, description: item.metaDescription, pathname: pathFor(item.slug) }),
     item.share || LIBRARY_SHARE,
     item.coverAlt,
   )
+  if (!item.shareTitle && !item.shareDescription) return base
+  return {
+    ...base,
+    openGraph: {
+      ...base.openGraph,
+      ...(item.shareTitle ? { title: item.shareTitle } : {}),
+      ...(item.shareDescription ? { description: item.shareDescription } : {}),
+    },
+    twitter: {
+      ...base.twitter,
+      ...(item.shareTitle ? { title: item.shareTitle } : {}),
+      ...(item.shareDescription ? { description: item.shareDescription } : {}),
+    },
+  }
+}
 
 /* ---------- JSON-LD, same shape as the Use Cases Library: page + breadcrumb (+ list or the resource) ---------- */
 const url = (p: string) => new URL(p, OFFICIAL_SITE_URL).href
@@ -474,25 +529,72 @@ export function detailSchema(item: Resource) {
   const id = url(pathFor(item.slug))
   const scenario = scenarioFor(item)
   const download = item.skill?.zip || item.file
+  const pageParts: { '@id': string }[] = []
+  if (item.companion) pageParts.push({ '@id': id + '#worked-example' })
+  if (item.steps.length) pageParts.push({ '@id': id + '#fl-how' })
+  if (item.faq.length) pageParts.push({ '@id': id + '#fl-faq' })
+  const companionExt = item.companion ? item.companion.file.split('.').pop()! : ''
   return {
     '@context': 'https://schema.org',
     '@graph': [
       ...SITE_ENTITIES,
-      { '@type': 'WebPage', '@id': id + '#webpage', url: id, name: item.title, description: item.metaDescription, ...site(),
+      {
+        '@type': 'WebPage', '@id': id + '#webpage', url: id, name: item.title, description: item.metaDescription, ...site(),
         ...(item.share ? { primaryImageOfPage: { '@type': 'ImageObject', url: url(assetFor(item.share)) } } : {}),
-        ...(item.faq.length ? { hasPart: { '@id': id + '#fl-faq' } } : {}),
-        breadcrumb: { '@id': id + '#breadcrumb' }, mainEntity: { '@id': id + '#resource' }, dateModified: resourceLastModified },
+        ...(pageParts.length ? { hasPart: pageParts.length === 1 ? pageParts[0] : pageParts } : {}),
+        speakable: {
+          '@type': 'SpeakableSpecification',
+          cssSelector: ['h1', '.fl-lead', '#fl-what + p', '#fl-worked-example + p'],
+        },
+        breadcrumb: { '@id': id + '#breadcrumb' }, mainEntity: { '@id': id + '#resource' }, dateModified: resourceLastModified,
+      },
       crumbs(id, [{ name: 'Free Library', path: root }, { name: scenario.label, path: scenarioPath(scenario.slug) }, { name: item.title, path: pathFor(item.slug) }]),
       {
         '@type': schemaType[item.kind], '@id': id + '#resource', name: item.title, description: item.description, url: id, inLanguage: 'en',
+        ...(item.shareTitle ? { alternateName: item.shareTitle } : {}),
         mainEntityOfPage: { '@id': id + '#webpage' }, isPartOf: { '@id': url(scenarioPath(scenario.slug)) + '#webpage' },
         isAccessibleForFree: true, about: item.topic, dateModified: resourceLastModified,
+        keywords: item.searchTerms,
+        learningResourceType: item.kind === 'skill' ? 'AI Skill' : item.kind === 'guide' ? 'Reference Guide' : 'Template',
+        audience: { '@type': 'Audience', audienceType: 'Solutions Engineers, Presales Architects, Cloud and Security Teams' },
         ...(item.cover ? { image: url(assetFor(item.cover)) } : {}),
         author: { '@type': 'Organization', name: credit(item) },
         ...(item.source ? { license: { '@type': 'CreativeWork', name: item.source.license } } : {}),
         ...(item.kind === 'skill' ? { programmingLanguage: 'Markdown' } : {}),
         ...(download ? { encoding: { '@type': 'MediaObject', name: download.split('/').pop(), contentUrl: url(assetFor(download)), encodingFormat: fileFormat(download.split('.').pop()!).mime } } : {}),
+        ...(item.companion ? { hasPart: { '@id': id + '#worked-example' } } : {}),
       },
+      ...(item.companion ? [{
+        '@type': 'DigitalDocument',
+        '@id': id + '#worked-example',
+        name: item.companion.sectionTitle,
+        description: item.companion.summary,
+        url: id + '#fl-worked-example',
+        inLanguage: 'en',
+        isAccessibleForFree: true,
+        isBasedOn: { '@id': id + '#resource' },
+        author: { '@type': 'Organization', name: item.companion.author },
+        encoding: {
+          '@type': 'MediaObject',
+          name: item.companion.file.split('/').pop(),
+          contentUrl: url(assetFor(item.companion.file)),
+          encodingFormat: fileFormat(companionExt).mime,
+        },
+      }] : []),
+      ...(item.steps.length ? [{
+        '@type': 'HowTo',
+        '@id': id + '#fl-how',
+        name: item.howTitle || 'How to use ' + item.topic,
+        description: item.intro,
+        isPartOf: { '@id': id + '#webpage' },
+        ...(item.inputs.length ? { supply: item.inputs.map((name) => ({ '@type': 'HowToSupply', name })) } : {}),
+        step: item.steps.map((text, index) => ({
+          '@type': 'HowToStep',
+          position: index + 1,
+          name: 'Step ' + (index + 1),
+          text,
+        })),
+      }] : []),
       ...(item.faq.length ? [{ '@type': 'FAQPage', '@id': id + '#fl-faq', isPartOf: { '@id': id + '#webpage' }, mainEntity: item.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }] : []),
     ],
   }

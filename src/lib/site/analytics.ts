@@ -49,6 +49,30 @@ export const OFFICIAL_UTM_KEYS = [
   'utm_content',
 ] as const
 
+/** 资源库传播来源白名单；仅接受固定渠道类别，避免透传任意查询串。 */
+export const OFFICIAL_RESOURCE_SOURCES = ['share_link', 'companion_file'] as const
+
+/** 允许的资源传播渠道类别。 */
+export type OfficialResourceSource = (typeof OFFICIAL_RESOURCE_SOURCES)[number]
+
+/** 资源传播归因写入标准 UTM 时使用的固定来源名。 */
+export const OFFICIAL_RESOURCE_SHARE_UTM_SOURCE = 'free_library_share'
+
+/**
+ * 解析资源传播渠道参数（`?src=share_link` 或 `?src=companion_file`）。
+ * 任何非白名单值均忽略。
+ */
+export function parseOfficialResourceSource(search?: string | null): OfficialResourceSource | '' {
+  if (!search) {
+    return ''
+  }
+  const searchParams = new URLSearchParams(search.startsWith('?') ? search.slice(1) : search)
+  const raw = (searchParams.get('src') || '').trim().toLowerCase()
+  return (OFFICIAL_RESOURCE_SOURCES as readonly string[]).includes(raw)
+    ? (raw as OfficialResourceSource)
+    : ''
+}
+
 /**
  * 官网首触归因快照。
  *
@@ -108,6 +132,7 @@ const ANALYTICS_TEXT_KEYS = new Set([
   'cta_id',
   'content_cluster',
   'resource_id',
+  'resource_source',
   'asset_id',
   'case_id',
   'clicked_at',
@@ -405,6 +430,17 @@ export function buildOfficialAttributionProperties(
       }
     }
 
+    const resourceSource = parseOfficialResourceSource(current.search)
+    if (resourceSource) {
+      properties.resource_source = resourceSource
+      if (!properties.utm_source) {
+        properties.utm_source = OFFICIAL_RESOURCE_SHARE_UTM_SOURCE
+      }
+      if (!properties.utm_medium) {
+        properties.utm_medium = resourceSource
+      }
+    }
+
     const trimmedReferrer = current.referrer?.trim()
     if (trimmedReferrer) {
       try {
@@ -510,6 +546,10 @@ export function buildOfficialGoogleTagPageViewPayload(input: {
     if (value) {
       pageLocationUrl.searchParams.set(key, normalizeTextValue(value, TEXT_VALUE_MAX_LENGTH))
     }
+  }
+  const resourceSource = parseOfficialResourceSource(input.search)
+  if (resourceSource) {
+    pageLocationUrl.searchParams.set('src', resourceSource)
   }
   const pageLocation = pageLocationUrl.toString()
   const pageTitle = normalizeTextValue(input.title, PAGE_TITLE_VALUE_MAX_LENGTH)

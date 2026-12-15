@@ -1,5 +1,5 @@
 import * as bannerMetrics from './20261215_110000_banner_metrics'
-import * as banners from './20261215_100000_banners'
+import * as banners from './20261210_160000_banners'
 import * as structuredUseCaseGuides from './20261211_200000_structure_use_case_guides'
 import * as useCaseViewCounts from './20261211_190000_use_case_view_counts'
 import * as removeOverviewQuickLinks from './20261211_183000_remove_library_overview_quick_links'
@@ -151,8 +151,18 @@ export const migrations = [
   },
   { up: addLlmsTxt.up, down: addLlmsTxt.down, name: '20261210_100000_add_llms_txt' },
   { up: useCaseLibrary.up, down: useCaseLibrary.down, name: '20261210_150000_use_case_library' },
-  { up: expandCaseLibrary.up, down: expandCaseLibrary.down, name: '20261210_200000_expand_case_library' },
-  { up: rfpEditorial.up, down: rfpEditorial.down, name: '20261210_211000_refine_rfp_library_entry' },
+  // Ordered before 20261210_200000 so fresh databases have every locked-document relation column.
+  { up: banners.up, down: banners.down, name: '20261210_160000_banners' },
+  {
+    up: expandCaseLibrary.up,
+    down: expandCaseLibrary.down,
+    name: '20261210_200000_expand_case_library',
+  },
+  {
+    up: rfpEditorial.up,
+    down: rfpEditorial.down,
+    name: '20261210_211000_refine_rfp_library_entry',
+  },
   {
     up: alignFaqStructuredData.up,
     down: alignFaqStructuredData.down,
@@ -184,6 +194,5 @@ export const migrations = [
     down: structuredUseCaseGuides.down,
     name: '20261211_200000_structure_use_case_guides',
   },
-  { up: banners.up, down: banners.down, name: '20261215_100000_banners' },
   { up: bannerMetrics.up, down: bannerMetrics.down, name: '20261215_110000_banner_metrics' },
 ]

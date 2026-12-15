@@ -52,7 +52,6 @@ export function PrototypePage({ route, className }: { route: string; className?:
           body:has(> div[hidden] > .page-body > :is(.prototype-page, .native-use-cases-page)) .site-header { order: 1; }
           body > div[hidden]:has(> .page-body > :is(.prototype-page, .native-use-cases-page)) { display: block !important; order: 2; }
           body:has(> div[hidden] > .page-body > :is(.prototype-page, .native-use-cases-page)) .site-footer { order: 3; }
-          body:has(.prototype-page, .native-use-cases-page) .route-loading { display: none !important; }
         `}</style>
       </noscript>
       <main

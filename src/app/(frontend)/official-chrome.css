@@ -254,17 +254,30 @@ body a.noumi-modern-cta:is(:hover, :focus-visible) {
   color: #faf9f5;
 }
 #footer .footer-contact {
-  position: relative;
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 10px;
+  margin-bottom: 14px;
+}
+#footer .footer-contact__link {
+  margin: 0;
+}
+#footer .footer-contact__copy {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  margin-block: -3px;
 }
 #footer .footer-contact__button {
-  margin: 0 0 14px;
-  color: #8a8880;
-  font-size: 14px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  border-radius: 7px;
 }
-#footer .footer-contact__button:hover {
+#footer .footer-contact__button:is(:hover, :focus-visible) {
+  background: #ffffff14;
   color: #faf9f5;
 }
 #footer .footer-social-icons {
@@ -913,25 +926,49 @@ body a.noumi-modern-cta:is(:hover, :focus-visible) {
   line-height: 1;
 }
 .footer-copy-toast {
-  position: fixed;
-  right: 24px;
-  bottom: 24px;
-  z-index: 1000;
-  max-width: calc(100vw - 48px);
-  padding: 14px 20px;
-  border-radius: 12px;
-  border: 1px solid #e4e2dc;
-  background: #fff;
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 50%;
+  translate: -50% 0;
+  z-index: 2;
+  width: max-content;
+  max-width: 116px;
+  padding: 7px 6px;
+  text-align: center;
+  border-radius: 8px;
+  background: #faf9f5;
   color: #141413;
-  box-shadow: 0 4px 20px #0000001a;
-  font: 400 14px/1.5 var(--ff-body);
+  box-shadow: 0 4px 12px #0003;
+  font: 500 12px/1.4 var(--ff-body);
   overflow-wrap: anywhere;
-  animation: footer-toast-enter 180ms ease-out;
+  animation: footer-toast-enter 150ms ease-out;
+}
+.footer-copy-toast::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: calc(50% - 4px);
+  width: 8px;
+  height: 8px;
+  background: inherit;
+  transform: rotate(45deg);
+}
+.footer-copy-toast > span {
+  display: block;
+  font-weight: 600;
+}
+.footer-copy-toast[data-copy-state='manual'] {
+  user-select: all;
+}
+@media (max-width: 360px) {
+  .footer-copy-toast {
+    max-width: 84px;
+  }
 }
 @keyframes footer-toast-enter {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(-3px);
   }
   to {
     opacity: 1;

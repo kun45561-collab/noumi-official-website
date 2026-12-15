@@ -2,6 +2,7 @@ import { retiredUseCaseResponse } from '@/lib/site/retired-use-case'
 import type { NextRequest } from 'next/server'
 import { NextResponse } from 'next/server'
 
+import { lightSystemsRedirectTarget } from '@/lib/site/product-deep-links'
 import { getCanonicalRedirectPath } from '@/lib/site/url'
 
 /**
@@ -10,6 +11,13 @@ import { getCanonicalRedirectPath } from '@/lib/site/url'
  * @returns 继续处理或 301 重定向响应
  */
 export async function middleware(request: NextRequest) {
+  const lightSystemsTarget = lightSystemsRedirectTarget(
+    request.nextUrl.hostname,
+    request.nextUrl.pathname,
+    request.nextUrl.search,
+  )
+  if (lightSystemsTarget) return NextResponse.redirect(lightSystemsTarget, 307)
+
   const gone = retiredUseCaseResponse(request.method, request.nextUrl.pathname)
   if (gone) return gone
 

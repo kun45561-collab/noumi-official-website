@@ -20,6 +20,24 @@ it('redirects before reading stale HTML snapshots or invoking OpenNext', async (
   expect(readSnapshot).not.toHaveBeenCalled()
 })
 
+it('redirects legacy Light Systems deep links to the app before reading snapshots', async () => {
+  const readSnapshot = vi.fn(() => {
+    throw new Error('Snapshot must not be read')
+  })
+  const env = { R2: { get: readSnapshot } } as unknown as Parameters<typeof worker.fetch>[1]
+  const ctx = {} as Parameters<typeof worker.fetch>[2]
+  const response = await worker.fetch(
+    new Request('https://noumi.ai/light-systems/ls-test?from=old'),
+    env,
+    ctx,
+  )
+  expect(response.status).toBe(307)
+  expect(response.headers.get('location')).toBe(
+    'https://app.noumi.ai/light-systems/ls-test?from=old',
+  )
+  expect(readSnapshot).not.toHaveBeenCalled()
+})
+
 it('marks staging redirects noindex without changing the production response', async () => {
   const request = new Request('https://staging.noumi.ai/blog/')
   const env = { APP_ENV: 'staging' } as Parameters<typeof worker.fetch>[1]

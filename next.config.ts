@@ -8,6 +8,9 @@ const nextConfig: NextConfig = {
   ...(process.env.QUICK_BUILD === 'true' ? { typescript: { ignoreBuildErrors: true } } : {}),
   // 重定向状态码由 middleware 控制为 301，避免 Next 内置 trailing slash 跳转返回 308。
   skipTrailingSlashRedirect: true,
+  // 始终在 <head> 内同步输出完整 title/meta/canonical，避免 Next 16 流式 metadata
+  // 让 OAI-SearchBot、GPTBot、PerplexityBot、Googlebot 及 R2 快照预热拿到空 <head>。
+  htmlLimitedBots: /.*/,
   async headers() {
     return ['local', 'staging'].includes(process.env.NEXT_PUBLIC_APP_ENV || '')
       ? [{ source: '/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] }]

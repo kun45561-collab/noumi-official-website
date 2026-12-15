@@ -63,7 +63,7 @@ function createEnv(
 const SNAPSHOT_HTML = '<!doctype html><html><body>Cached snapshot</body></html>'
 const SNAPSHOT_REVISION = 'rev-1'
 /** 旧构建快照：样式表排在前，失效的构建脚本排在资源校验上限之外。 */
-const STALE_SCRIPT_SNAPSHOT_HTML = `<!doctype html><html><head>${Array.from(
+const STALE_SCRIPT_SNAPSHOT_HTML = `<!doctype html><html><head><title>About | Noumi</title>${Array.from(
   { length: 5 },
   (_, index) => `<link rel="stylesheet" href="/_next/static/css/style-${index}.css">`,
 ).join('')}<script src="/_next/static/chunks/old-main-app.js"></script></head><body>Cached snapshot</body></html>`
@@ -268,5 +268,38 @@ describe('HTML snapshot edge cache', () => {
     expect(await response.text()).toBe('Preview build')
     expect(memoryCache.match).not.toHaveBeenCalled()
     expect(memoryCache.put).not.toHaveBeenCalled()
+  })
+
+  it('drops and deletes poisoned skeleton or empty-head snapshots from R2', async () => {
+    for (const poisonedHtml of [
+      '<!doctype html><html><head><title>Blog</title></head><body><main class="page-body route-loading">Loading page content</main></body></html>',
+      '<!doctype html><html><head><meta charset="utf-8"/></head><body><main><h1>Article</h1></main></body></html>',
+    ]) {
+      openNext.fetch.mockResolvedValueOnce(new Response('Fresh SSR'))
+      const r2Delete = vi.fn(async () => undefined)
+      const response = await worker.fetch(
+        new Request('https://noumi.ai/blog/how-to-use-ai-for-rfps'),
+        createEnv(r2WithSnapshot(poisonedHtml), r2Delete),
+        createContext().ctx,
+      )
+
+      expect(await response.text()).toBe('Fresh SSR')
+      expect(r2Delete).toHaveBeenCalledWith(
+        'official-site-snapshots/html/blog/how-to-use-ai-for-rfps/index.html',
+      )
+    }
+  })
+
+  it('sets a non-empty User-Agent when missing so Next.js emits synchronous head metadata', async () => {
+    openNext.fetch.mockResolvedValueOnce(new Response('Fresh SSR'))
+    const env = {
+      ...createEnv(r2WithSnapshot()),
+      NOUMI_DISABLE_SNAPSHOTS: 'true',
+    } as unknown as Env
+
+    await worker.fetch(new Request('https://noumi.ai/blog'), env, createContext().ctx)
+
+    const forwarded = openNext.fetch.mock.calls[0]?.[0] as Request | undefined
+    expect(forwarded?.headers.get('user-agent')).toBe('NoumiSnapshotBot/1.0')
   })
 })

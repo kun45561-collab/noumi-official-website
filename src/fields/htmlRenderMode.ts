@@ -29,6 +29,14 @@ export const isMarkdownRenderMode: Condition<any, HtmlRenderModeSiblingData> = (
   siblingData.renderMode === 'markdown'
 
 /**
+ * 判断字段是否应在结构化文章模式（模板或 Markdown）下显示
+ */
+export const isTemplateOrMarkdownRenderMode: Condition<any, HtmlRenderModeSiblingData> = (
+  _,
+  siblingData,
+) => siblingData.renderMode !== 'html'
+
+/**
  * 判断字段是否应在卡片类模式（HTML/Markdown）下显示
  * 卡片字段（htmlCard*）同时服务于 HTML 与 Markdown 两种模式的列表展示。
  */

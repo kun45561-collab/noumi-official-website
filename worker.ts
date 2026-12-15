@@ -21,6 +21,8 @@ type SnapshotWorkerEnv = Cloudflare.Env & {
 const DEFAULT_OFFICIAL_SNAPSHOT_R2_PREFIX = 'official-site-snapshots'
 /** 跳过 HTML 快照读取的内部请求头。 */
 const OFFICIAL_HTML_SNAPSHOT_BYPASS_HEADER = 'x-official-snapshot-bypass'
+/** 快照预热及空 UA 兜底请求头：确保 Next.js htmlLimitedBots 命中并同步输出完整 <head> metadata。 */
+const OFFICIAL_HTML_SNAPSHOT_USER_AGENT = 'NoumiSnapshotBot/1.0'
 /** HTML 快照命中响应头。 */
 const OFFICIAL_HTML_SNAPSHOT_HEADER = 'x-official-snapshot'
 /** HTML 快照自定义元数据中的内容版本字段。 */
@@ -486,7 +488,11 @@ async function readOfficialHtmlSnapshot(
   }
 
   const html = await object.text()
-  if (!allowsHtmlSnapshot(html)) return null
+  if (!allowsHtmlSnapshot(html)) {
+    await env.R2.delete(snapshotKey)
+
+    return null
+  }
 
   if (!(await isOfficialHtmlSnapshotAssetCompatible(request, env, html))) {
     // 删除旧构建的快照：实时渲染会回填当前构建的 HTML；没有 revision 时也能避免反复校验。
@@ -597,6 +603,7 @@ async function renderOfficialHtmlSnapshotRoute(
     new Request(url, {
       headers: {
         [OFFICIAL_HTML_SNAPSHOT_BYPASS_HEADER]: '1',
+        'user-agent': OFFICIAL_HTML_SNAPSHOT_USER_AGENT,
         'x-noumi-routing-checked': '1',
       },
       method: 'GET',
@@ -787,6 +794,9 @@ const handler = {
     }
     const headers = new Headers(request.headers)
     headers.set('x-noumi-routing-checked', '1')
+    if (!headers.get('user-agent')?.trim()) {
+      headers.set('user-agent', OFFICIAL_HTML_SNAPSHOT_USER_AGENT)
+    }
     request = new Request(request, { headers })
     if (env.NOUMI_DISABLE_SNAPSHOTS === 'true') return openNextWorker.fetch(request, env, ctx)
 

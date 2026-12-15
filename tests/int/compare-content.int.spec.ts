@@ -149,6 +149,9 @@ describe('comparison content catalogue', () => {
     for (const content of comparePageSeeds) {
       const doc = documentFor(content.slug)
       expect(doc.querySelectorAll('h1')).toHaveLength(1)
+      expect(doc.querySelector('h1')?.textContent?.replace(/\s+/g, ' ').trim()).toBe(
+        `Noumi vs ${content.competitor}`,
+      )
       expect(doc.querySelector('.ed-detail-intro')?.nextElementSibling?.id).toBe('comparison')
       for (const selector of [
         '#comparison',

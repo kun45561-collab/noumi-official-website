@@ -112,12 +112,12 @@
 .pf-parsed-fields dd { margin: 3px 0 0; font-size: 17px; line-height: 1.45; }
 .pf-choices { display: flex; flex-wrap: wrap; gap: 8px; }
 .pf-section .pf-choices > button {
-  min-height: 36px; max-width: 100%; padding: 7px 12px; border: 1px solid #d8d0df; border-radius: 18px;
+  min-height: 36px; max-width: 100%; padding: 7px 12px; border: 1px solid #d8d0df; border-radius: 10px;
   background: #fbfaf8; color: #534862; font: 500 14px/1.35 var(--sans); text-align: left;
 }
 .pf-section .pf-choices > button:hover { border-color: #a890bb; background: #f5eff9; }
 .pf-section .pf-choices > button[aria-pressed=true] { background: #4c3d61; border-color: #4c3d61; color: #fff; }
-.pf-file-primary { display: block; width: fit-content; padding: 13px 20px; border-radius: 7px; background: #28262d; text-decoration: none !important; color: #fff !important; font-weight: 530; margin: 27px 0 15px; }
+.pf-file-primary { display: block; width: fit-content; padding: 13px 20px; border-radius: 14px; background: #1d1b24; text-decoration: none !important; color: #fff !important; font-weight: 530; margin: 27px 0 15px; }
 .pf-file-primary:hover { background: #49365e; }
 .pf-sr { position: absolute; overflow: hidden; clip: rect(0,0,0,0); width: 1px; height: 1px; white-space: nowrap; }
 @keyframes pf-appear { from { opacity: .65; transform: translateY(5px); } to {opacity:1; transform:translateY(0);} }

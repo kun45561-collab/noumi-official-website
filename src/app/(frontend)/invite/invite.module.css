@@ -68,7 +68,7 @@
 .inviteInner :global(.invite-input) {
   flex: 1;
   padding: 15px 18px;
-  border-radius: 9px;
+  border-radius: 12px;
   border: 1px solid var(--border-med);
   background: var(--cream-mid);
   font-family: var(--ff-body);
@@ -94,7 +94,7 @@
   background: var(--ink);
   color: var(--cream);
   border: none;
-  border-radius: 9px;
+  border-radius: 12px;
   font-family: var(--ff-body);
   font-size: 15px;
   font-weight: 500;

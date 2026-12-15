@@ -56,6 +56,18 @@ export type OfficialSnapshotDirtyMarker = {
   source?: string
 }
 
+/**
+ * 公开内容代次。
+ * 任意会影响前台输出的 CMS 发布都会刷新它；HTML 快照的 revision 必须包含该值，
+ * 否则不在业务快照集合里的数据（SEO 配置、导航、站点设置、媒体等）改动后旧页面会继续命中。
+ */
+export type OfficialSnapshotGeneration = {
+  /** 内容代次 */
+  generation: string
+  /** 写入时间 */
+  updatedAt: string
+}
+
 /** 全站快照 manifest。 */
 export type OfficialSnapshotManifest = {
   /** 各类内容数量。 */
@@ -364,6 +376,25 @@ export async function writeOfficialSnapshotManifest(
 }
 
 /**
+ * 读取公开内容代次。
+ * @returns 内容代次；不存在时返回 null
+ */
+export async function readOfficialSnapshotGeneration(): Promise<null | string> {
+  const runtime = await getOfficialSnapshotRuntime()
+
+  if (!runtime) {
+    return null
+  }
+
+  const value = await readJsonObject<{ generation?: unknown }>(
+    runtime.bucket,
+    toMetaObjectKey(runtime, 'generation'),
+  )
+
+  return typeof value?.generation === 'string' && value.generation ? value.generation : null
+}
+
+/**
  * 读取快照内容版本。
  * HTML 快照只有在写入时记录的内容版本与当前版本一致时才可复用。
  * @returns 内容版本；不存在时返回 null
@@ -457,6 +488,16 @@ export async function markOfficialSnapshotDirty(input: {
   if (!runtime) {
     return
   }
+
+  // 先写内容代次再写脏标记：刷新任务用代次计算 revision，任何公开写入都必须让旧 HTML 失效。
+  await writeJsonObject<OfficialSnapshotGeneration>(
+    runtime.bucket,
+    toMetaObjectKey(runtime, 'generation'),
+    {
+      generation: `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`,
+      updatedAt: new Date().toISOString(),
+    },
+  )
 
   await writeJsonObject<OfficialSnapshotDirtyMarker>(
     runtime.bucket,

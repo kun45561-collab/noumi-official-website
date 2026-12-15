@@ -13,6 +13,7 @@ import {
   deleteOfficialSnapshot,
   getOfficialSnapshotRefreshState,
   readOfficialSnapshot,
+  readOfficialSnapshotGeneration,
   readOfficialSnapshotManifest,
   releaseOfficialSnapshotRefreshLock,
   runOfficialSnapshotTaskInBackground,
@@ -2832,6 +2833,29 @@ async function createOfficialSnapshotRevision(
 }
 
 /**
+ * 读取所有已发布 SEO 配置覆盖的公开路径。
+ * 其中可能包含不在内容快照路由里的原生页面（如 /security），刷新时需要一并预热 HTML 快照。
+ * @returns 去重后的公开路径
+ */
+async function readPublishedSeoConfigPaths(): Promise<string[]> {
+  const payload = await getSitePayloadClient()
+  const { docs } = await payload.find({
+    collection: 'seo-configs',
+    depth: 0,
+    draft: false,
+    limit: 1000,
+    overrideAccess: false,
+    select: { path: true },
+    where: { _status: { equals: 'published' } },
+  })
+  const paths = docs
+    .map((doc) => doc.path?.trim())
+    .filter((path): path is string => Boolean(path?.startsWith('/')))
+
+  return Array.from(new Set(paths))
+}
+
+/**
  * 从 Payload 生成全站 R2 JSON 快照。
  * 该函数是唯一需要批量读取 Payload/D1 的公开内容刷新入口。
  *
@@ -2843,7 +2867,10 @@ export async function refreshOfficialSiteSnapshots(
 ): Promise<OfficialSnapshotRefreshResult> {
   const startedAt = Date.now()
   const generatedAt = new Date(startedAt).toISOString()
-  const previousManifest = await readOfficialSnapshotManifest()
+  const [previousManifest, contentGeneration] = await Promise.all([
+    readOfficialSnapshotManifest(),
+    readOfficialSnapshotGeneration(),
+  ])
   const snapshotEntries: Array<{ data: unknown; key: string }> = []
   const routes = [
     ...Object.values(prototypeRoutes),
@@ -2885,6 +2912,7 @@ export async function refreshOfficialSiteSnapshots(
     privacyPage,
     termsPage,
     library,
+    seoConfigPaths,
   ] = await Promise.all([
     readOfficialAboutPage(PUBLISHED_CMS_READ_OPTIONS),
     readOfficialFeaturesPage(PUBLISHED_CMS_READ_OPTIONS),
@@ -2900,9 +2928,11 @@ export async function refreshOfficialSiteSnapshots(
     readOfficialPrivacyPage(PUBLISHED_CMS_READ_OPTIONS),
     readOfficialTermsPage(PUBLISHED_CMS_READ_OPTIONS),
     readPublishedUseCaseLibrary(),
+    readPublishedSeoConfigPaths(),
   ])
 
   routes.push(...getUseCaseLibraryPaths(library))
+  routes.push(...seoConfigPaths)
   addSnapshot(useCaseLibrarySnapshotKey, library)
   addSnapshot(OFFICIAL_SNAPSHOT_KEYS.aboutPage, aboutPage)
   addSnapshot(OFFICIAL_SNAPSHOT_KEYS.featuresPage, featuresPage)
@@ -2952,7 +2982,14 @@ export async function refreshOfficialSiteSnapshots(
 
   const keys = snapshotEntries.map((entry) => entry.key)
   const nextKeySet = new Set(keys)
-  const revision = await createOfficialSnapshotRevision(snapshotEntries)
+  // 页面 HTML 还依赖 SEO 配置、导航、站点设置、媒体等不在业务快照里的数据；
+  // 任何公开写入都会刷新内容代次，必须参与 revision，否则旧 HTML 快照会被继续复用。
+  const revision = await createOfficialSnapshotRevision([
+    ...snapshotEntries,
+    ...(contentGeneration
+      ? [{ data: { generation: contentGeneration }, key: 'official-content-generation' }]
+      : []),
+  ])
 
   await Promise.all(
     snapshotEntries.map((entry) => writeOfficialSnapshot(entry.key, entry.data, generatedAt)),

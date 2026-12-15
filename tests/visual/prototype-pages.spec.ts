@@ -36,26 +36,17 @@ for (const width of [390, 768, 1440]) {
   })
 }
 
-test('prototype FAQ, price tabs, feature hover and testimonial navigation work', async ({
-  page,
-}) => {
+test('features links, FAQ, price tabs and testimonial navigation work', async ({page}) => {
   await page.goto('/features')
-  // Next may briefly retain a hidden streamed copy; inspect the visitor-visible page.
-  const main = page.locator('.prototype-page:visible')
-  await expect(main).toHaveCSS('background-color', 'rgb(245, 243, 238)')
-  await expect(main.locator('.faq-area')).toHaveCSS('width', '1000px')
-  await expect(main.locator('.features-icon-area').first()).toHaveCSS(
-    'background-color',
-    'rgb(77, 114, 194)',
-  )
-  const card = main.locator('.features-card').first()
-  await card.scrollIntoViewIfNeeded()
-  await card.hover()
-  await expect(card.locator('.process-link-wrap')).toHaveCSS('opacity', '1')
+  const main = page.locator('main:visible')
+  await expect(main.locator('h1')).toHaveText('Specialized AI agent built for serious work')
+  await expect(main.locator('a[href^="/features/"] h3')).toHaveText([
+    'Autonomous Execution', 'Persistent Memory', 'Self-Evolving Skills',
+  ])
   const faq = main.locator('details').first()
   await faq.locator('summary').click()
   await expect(faq).toHaveAttribute('open', '')
-  await expect(faq.locator('.faq-answer')).toBeVisible()
+  await expect(faq.locator('p')).toBeVisible()
   await faq.locator('summary').press('Enter')
   await expect(faq).not.toHaveAttribute('open', '')
   await page.goto('/pricing')
@@ -68,7 +59,7 @@ test('prototype FAQ, price tabs, feature hover and testimonial navigation work',
   await page.getByRole('tab', { name: 'Yearly', exact: true }).press('Home')
   await expect(page.locator('.w-tab-pane:visible')).toHaveAttribute('data-w-tab', 'One Month')
   await page.goto('/use-cases/solutions-engineer')
-  const slider = main.locator('.w-slider')
+  const slider = page.locator('.prototype-page:visible .w-slider')
   await slider.getByRole('button', { name: 'Next testimonial' }).click()
   await expect(slider.locator('.w-slide').nth(1)).toHaveAttribute('aria-hidden', 'false')
 })
@@ -87,8 +78,8 @@ test('HTML aliases map to canonical pages; unknown routes use the native not-fou
     expect(new URL(page.url()).pathname, html).toBe(route)
   }
   await page.goto('/specialist-level-expertise.html')
-  await expect(page).toHaveURL(/\/features\/specialist-level-expertise$/)
-  await expect(page.locator('h1')).toHaveText('Specialist Level Expertise')
+  await expect(page).toHaveURL(/\/features\/autonomous-execution$/)
+  await expect(page.locator('h1')).toHaveText(/Autonomous execution/i)
   await page.goto('/this-route-does-not-exist')
   // The shared loading boundary streams before Next can set a 404 HTTP status.
   expect(await page.locator('meta[name="robots"][content*="noindex"]').count()).toBeGreaterThan(0)
@@ -99,10 +90,10 @@ test('prototype content and FAQ remain usable without JavaScript', async ({ brow
   const page = await browser.newPage({ javaScriptEnabled: false })
   await page.goto((process.env.VISUAL_BASE_URL || 'http://127.0.0.1:3017') + '/features')
   await expect(page.locator('h1')).toBeVisible()
-  const faq = page.locator('details[data-prototype-faq]').first()
+  const faq = page.locator('main details').first()
   await faq.locator('summary').click()
   await expect(faq).toHaveAttribute('open', '')
-  await expect(faq.locator('.faq-answer')).toBeVisible()
+  await expect(faq.locator('p')).toBeVisible()
   await page.close()
 })
 

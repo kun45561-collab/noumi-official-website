@@ -1,3 +1,5 @@
+import { NextSteps } from '@/components/site/NextSteps'
+import { pageGraph } from '@/lib/site/page-evidence'
 import { createManagedMetadata, getManagedJsonLd } from '@/lib/site/managed-settings'
 import { StructuredData } from '@/components/site/StructuredData'
 import Link from 'next/link'
@@ -25,7 +27,7 @@ export async function generateMetadata() {
 export default async function ContactPage() {
   return (
     <div className="page-body">
-      <StructuredData data={await getManagedJsonLd('/contact', CONTACT_PAGE_JSON_LD)} />
+      <StructuredData data={pageGraph('/contact',await getManagedJsonLd('/contact', CONTACT_PAGE_JSON_LD))!} />
 
       <main>
         <div className={styles.contactWrap}>
@@ -57,6 +59,7 @@ export default async function ContactPage() {
             </p>
           </div>
         </div>
+        <NextSteps page="contact" />
       </main>
     </div>
   )

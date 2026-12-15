@@ -1,3 +1,5 @@
+import { NextSteps } from '@/components/site/NextSteps'
+import { pageGraph } from '@/lib/site/page-evidence'
 import { createManagedMetadata, getManagedJsonLd } from '@/lib/site/managed-settings'
 import Link from 'next/link'
 
@@ -135,7 +137,7 @@ export default async function LinksPage() {
 
   return (
     <div className={`page-body ${styles.linksPage}`}>
-      <StructuredData data={await getManagedJsonLd('/links', createLinksJsonLd(links))} />
+      <StructuredData data={pageGraph('/links',await getManagedJsonLd('/links', createLinksJsonLd(links)))!} />
 
       <main>
         <section aria-labelledby="links-h1" className={styles.hero}>
@@ -186,6 +188,7 @@ export default async function LinksPage() {
           </div>
         </section>
 
+        <NextSteps page="links" />
         <section aria-labelledby="links-cta" className={`${styles.ctaBand} official-cta-band`}>
           <h2 className={getRevealClass()} id="links-cta">
             Across the web.

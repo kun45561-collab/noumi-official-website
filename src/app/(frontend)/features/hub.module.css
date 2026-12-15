@@ -1,0 +1,544 @@
+/* Match the homepage canvas, including the shared closing CTA, only on Features. */
+:global(.page-shell):has(.hub) {
+  --library-paper: var(--noumi-paper);
+}
+
+.hub .hero {
+  padding: calc(var(--head) + clamp(52px, 5vw, 80px)) 0 clamp(64px, 6vw, 96px);
+}
+.intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(40px, 6vw, 96px);
+  align-items: center;
+}
+.intro :global(.fl-hero-copy) {
+  padding: 0;
+}
+.intro :global(.fl-hero-copy) h1 {
+  max-width: 16ch;
+  text-wrap: balance;
+  font-size: clamp(2.8rem, 4.7vw, 4.25rem);
+  margin: 0 0 24px;
+  line-height: 1.05;
+}
+.intro :global(.fl-lead) {
+  max-width: 44ch;
+}
+.actions,
+.how,
+.textLink,
+.heading,
+.card h3,
+.fileTitle,
+.switcher,
+.metrics {
+  display: flex;
+  align-items: center;
+}
+.actions {
+  margin-top: 32px;
+  gap: 12px 24px;
+  flex-wrap: wrap;
+}
+.how,
+.textLink {
+  width: fit-content;
+  min-height: 44px;
+  gap: 6px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+.how svg {
+  transform: rotate(90deg);
+}
+.how:hover,
+.textLink:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* The three file views are native HTML. Their outline stays fixed as the selection changes. */
+.preview {
+  margin: 0 auto;
+  padding: 24px 12px 0;
+  min-width: 0;
+  width: 100%;
+  max-width: 574px;
+  border: none;
+  container-type: inline-size;
+}
+.stack {
+  position: relative;
+  isolation: isolate;
+}
+.stack::before,
+.stack::after {
+  position: absolute;
+  content: '';
+  border-radius: 5cqi;
+  inset: 0;
+  z-index: -1;
+  box-shadow: var(--sh-cover);
+}
+.stack::before {
+  background: #d8cff5;
+  transform: translate(0, -2.5%) rotate(-5deg);
+}
+.stack::after {
+  background: #eee8fc;
+  transform: translate(0, -2%) rotate(3deg);
+}
+.sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border-radius: 4cqi;
+  box-shadow:
+    0 2px 5px #2f215015,
+    0 24px 48px -18px #40315540;
+  background: var(--surface);
+  padding: 5cqi;
+  min-height: 58cqi;
+  font-size: 2.64cqi;
+  line-height: 1.45;
+}
+.sheet > div {
+  grid-area: 1 / 1;
+}
+.fileTitle {
+  font-size: 3.45cqi;
+  line-height: 1.2;
+  font-weight: 600;
+  gap: 2.4cqi;
+  margin-bottom: 3.8cqi;
+  letter-spacing: -0.02em;
+}
+.fileIcon {
+  display: inline-grid;
+  place-items: center;
+  width: 6.2cqi;
+  height: 6.2cqi;
+  border-radius: 1.45cqi;
+  background: #237754;
+  color: white;
+  font: 700 3.4cqi/1 var(--sans);
+}
+.matrix table {
+  width: 100%;
+  border-spacing: 0;
+  border-collapse: separate;
+  text-align: left;
+  font-size: 2.55cqi;
+  color: #302d3a;
+}
+.matrix th,
+.matrix td {
+  padding: 0 1.8cqi;
+  height: 8.35cqi;
+  line-height: 1.35;
+  font-weight: 400;
+}
+.matrix thead th {
+  height: 6.9cqi;
+  background: #f5f5f8;
+  font-weight: 500;
+  color: var(--ink-2);
+  font-size: 2.35cqi;
+}
+.matrix thead th:first-child {
+  border-radius: 1.4cqi 0 0 1.4cqi;
+}
+.matrix thead th:last-child {
+  border-radius: 0 1.4cqi 1.4cqi 0;
+}
+.matrix td:first-child,
+.matrix td:last-child {
+  color: #716e7f;
+  font-size: 2.38cqi;
+}
+.matrix tbody tr + tr :is(th, td) {
+  border-top: 1px solid #eeedf1;
+}
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.95cqi;
+  border-radius: 1.5cqi;
+  font-size: 2.28cqi;
+  font-weight: 500;
+  padding: 0.72cqi 1.45cqi;
+  color: #21684d;
+  background: #e1f5ed;
+}
+.status::before {
+  content: '';
+  width: 1.1cqi;
+  height: 1.1cqi;
+  background: currentColor;
+  border-radius: 50%;
+}
+.status[data-status='Review'] {
+  color: #885408;
+  background: #fff0ce;
+}
+.status[data-status='Open'] {
+  color: #934245;
+  background: #ffe7e8;
+}
+.proposal .fileIcon {
+  background: #3969c0;
+}
+.slides .fileIcon {
+  background: #c95a2f;
+}
+.sheet strong {
+  display: block;
+  font: 500 4.6cqi/1.3 var(--serif);
+  letter-spacing: -0.02em;
+  margin: 2cqi 0;
+}
+.sheet p {
+  font-size: 2.95cqi;
+  line-height: 1.55;
+  margin-top: 2.3cqi;
+  color: var(--ink-2);
+}
+.proposal p:last-child {
+  background: #f1f5fb;
+  padding: 2cqi 3cqi;
+  border-radius: 1.8cqi;
+}
+.proposal b {
+  display: block;
+  color: #304f85;
+}
+.metrics {
+  gap: 2.2cqi;
+  margin: 3cqi 0;
+}
+.metrics div {
+  padding: 2.4cqi 3cqi;
+  background: #e1f5ed;
+  border-radius: 2cqi;
+  flex: 1;
+}
+.metrics div:nth-child(2) {
+  background: #fff0ce;
+}
+.metrics div:last-child {
+  background: #ffe7e8;
+}
+.metrics b {
+  font: 500 6cqi/1.25 var(--serif);
+  display: block;
+}
+.switcher {
+  width: fit-content;
+  padding: 4px;
+  margin: 26px auto 0;
+  border-radius: 15px;
+  background: rgb(43 34 76 / 6%);
+  gap: 2px;
+}
+.switcher label {
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  border-radius: 11px;
+  min-width: 92px;
+  min-height: 40px;
+  color: var(--ink-2);
+  font-weight: 500;
+  font-size: 0.875rem;
+  transition: background 0.18s;
+}
+.switcher label:hover {
+  background: rgb(255 255 255 / 55%);
+}
+.preview input:nth-of-type(1):checked ~ .switcher label:nth-child(1),
+.preview input:nth-of-type(2):checked ~ .switcher label:nth-child(2),
+.preview input:nth-of-type(3):checked ~ .switcher label:nth-child(3) {
+  color: var(--ink);
+  background: white;
+  box-shadow: var(--sh-control);
+}
+.preview input:nth-of-type(1):focus-visible ~ .switcher label:nth-child(1),
+.preview input:nth-of-type(2):focus-visible ~ .switcher label:nth-child(2),
+.preview input:nth-of-type(3):focus-visible ~ .switcher label:nth-child(3) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.preview input:nth-of-type(1):not(:checked) ~ .stack .matrix,
+.preview input:nth-of-type(2):not(:checked) ~ .stack .proposal,
+.preview input:nth-of-type(3):not(:checked) ~ .stack .slides {
+  visibility: hidden;
+}
+
+.hub h2 {
+  font: 400 clamp(2rem, 2.8vw, 2.5rem)/1.16 var(--serif);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.hub h3 {
+  font: 600 1.125rem/1.35 var(--sans);
+  letter-spacing: -0.022em;
+}
+.section {
+  margin-bottom: clamp(64px, 7vw, 104px);
+}
+.cards {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+}
+.card {
+  border-radius: 16px;
+}
+.art {
+  border-radius: 16px;
+  box-shadow: var(--sh-cover);
+  overflow: hidden;
+  background: var(--panel);
+  transition: box-shadow 0.25s;
+}
+.art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.3s var(--ease);
+}
+.card h3 {
+  justify-content: space-between;
+  gap: 8px;
+  margin: 20px 0 8px;
+  font-size: clamp(1.125rem, 1.5vw, 1.28rem);
+}
+.card svg {
+  transition: transform 0.22s;
+  color: var(--accent);
+}
+.card:hover .art {
+  box-shadow: var(--sh-cover-hover);
+}
+.card:hover img {
+  transform: scale(1.035);
+}
+.card:hover svg {
+  transform: translateX(3px);
+}
+.card:hover h3 {
+  color: var(--accent);
+}
+.section p,
+.workflow p {
+  color: var(--ink-2);
+  line-height: 1.65;
+  font-size: 1rem;
+}
+.heading {
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.textLink {
+  color: var(--accent);
+}
+.tasks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 64px;
+  margin-top: 28px;
+}
+.tasks > div {
+  padding: 24px 0;
+  border-top: 1px solid #dedbe2;
+}
+.tasks p,
+.workflow p {
+  margin-top: 8px;
+}
+.workflow,
+.faq {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.25fr);
+  gap: clamp(32px, 5vw, 80px);
+}
+.workflow {
+  scroll-margin-top: calc(var(--head) + 20px);
+  padding: clamp(28px, 4vw, 56px);
+  background: linear-gradient(120deg, #eee7fa, #f2eeea 70%, #e7e8fa);
+  border-radius: 28px;
+}
+.workflow h2 {
+  margin: 0 0 28px;
+  max-width: 16ch;
+}
+.workflow ol {
+  counter-reset: step;
+  display: grid;
+  gap: 28px;
+}
+.workflow li {
+  counter-increment: step;
+  position: relative;
+  padding-left: 52px;
+}
+.workflow li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: -2px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: #fff;
+  box-shadow: var(--sh-control);
+  border-radius: 50%;
+}
+.faq {
+  margin: clamp(64px, 7vw, 104px) auto;
+}
+.faq summary {
+  padding-block: 16px;
+}
+
+@media (max-width: 1000px) {
+  .intro {
+    gap: 28px;
+  }
+  .intro :global(.fl-hero-copy) h1 {
+    font-size: clamp(2.6rem, 5.3vw, 3.4rem);
+  }
+  .cards {
+    gap: 24px;
+  }
+  .tasks {
+    column-gap: 32px;
+  }
+  .actions {
+    gap: 10px 16px;
+  }
+  .how {
+    font-size: 0.875rem;
+  }
+  .switcher label {
+    min-width: 80px;
+  }
+}
+@media (max-width: 760px) {
+  .hub .hero {
+    padding: calc(var(--head) + 44px) 0 56px;
+  }
+  .intro,
+  .cards,
+  .workflow,
+  .faq,
+  .tasks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .intro {
+    gap: 28px;
+  }
+  .intro :global(.fl-hero-copy) h1 {
+    font-size: clamp(2.25rem, 10.5vw, 3.25rem);
+    margin-bottom: 18px;
+  }
+  .actions {
+    margin-top: 24px;
+  }
+  .actions :global(.fl-btn) {
+    padding-inline: 16px;
+  }
+  .preview {
+    padding: 22px 4px 0;
+  }
+  .switcher {
+    margin-top: 20px;
+  }
+  .switcher label {
+    min-width: clamp(76px, 22vw, 98px);
+    min-height: 40px;
+    font-size: 0.8125rem;
+  }
+  .cards {
+    gap: 36px;
+    margin-top: 24px;
+  }
+  .card h3 {
+    margin: 16px 0 8px;
+  }
+  .tasks {
+    margin-top: 14px;
+  }
+  .tasks > div {
+    padding: 20px 0;
+  }
+  .workflow,
+  .faq {
+    gap: 24px;
+  }
+  .workflow h2 {
+    margin-bottom: 16px;
+  }
+  .workflow li {
+    padding-left: 0;
+  }
+  .workflow li::before {
+    display: none;
+  }
+  .workflow li h3::before {
+    content: counter(step) '. ';
+    color: var(--accent);
+  }
+  .faq h2 {
+    margin: 0;
+  }
+  .faq summary {
+    padding: 16px;
+  }
+}
+
+@container (max-width: 410px) {
+  .matrix tr > :first-child {
+    display: none;
+  }
+  .matrix th,
+  .matrix td {
+    font-size: 3.28cqi;
+    height: 9.5cqi;
+    padding-inline: 1cqi;
+  }
+  .matrix td:last-child,
+  .status,
+  .matrix thead th {
+    font-size: 3cqi;
+  }
+  .matrix thead th:nth-child(2) {
+    border-radius: 1.4cqi 0 0 1.4cqi;
+  }
+  .sheet,
+  .sheet p {
+    font-size: 3.35cqi;
+  }
+  .fileTitle {
+    font-size: 4cqi;
+  }
+}
+@media (max-width: 370px) {
+  .actions {
+    gap: 6px 12px;
+  }
+  .how {
+    font-size: 0.8125rem;
+  }
+  .actions :global(.fl-btn) {
+    padding-inline: 12px;
+    font-size: 0.875rem;
+  }
+}

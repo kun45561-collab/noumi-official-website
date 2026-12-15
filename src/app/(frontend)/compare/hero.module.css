@@ -1,0 +1,143 @@
+/* Let the library gradient fade into the existing comparison map. */
+.intro:global(.fl-page) {
+  --bg: var(--paper);
+}
+.intro .grid {
+  align-items: center;
+  padding-block: 12px 52px;
+}
+.grid :global(.fl-hero-copy) {
+  padding: 0;
+}
+.grid :global(.fl-hero-copy) h1 {
+  margin-top: 0;
+  max-width: 14ch;
+}
+.wall {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 1.5vw, 24px);
+  padding: 0 4px 42px;
+}
+.wall .card {
+  display: grid;
+  gap: 16px;
+  padding: 20px 22px;
+  color: var(--ink);
+  border-radius: 18px;
+  background: rgb(255 255 255 / 89%);
+  box-shadow: var(--sh-cover);
+  font-size: clamp(1rem, 1.3vw, 1.1875rem);
+  font-weight: 500;
+  line-height: 1.35;
+  transition:
+    box-shadow 180ms var(--ease),
+    transform 180ms var(--ease);
+}
+.card:nth-child(even) {
+  position: relative;
+  top: 42px;
+}
+.pair {
+  display: flex;
+  align-items: center;
+}
+.pair img {
+  display: block;
+  padding: 9px;
+  border-radius: 50%;
+  object-fit: contain;
+  background: var(--select-bg);
+}
+.pair img + img {
+  margin-left: -7px;
+  background: white;
+  box-shadow: 0 1px 5px #1d1b241f;
+}
+.pair svg {
+  margin-left: auto;
+  color: var(--ink-3);
+}
+.vs {
+  color: var(--ink-2);
+  font-weight: 400;
+}
+.card:is(:hover, :focus-visible) {
+  box-shadow: var(--sh-cover-hover);
+  color: var(--accent);
+}
+.card:is(:hover, :focus-visible) svg {
+  color: currentColor;
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .card:hover {
+    transform: translateY(-3px);
+  }
+}
+@media (min-width: 861px) and (max-width: 1024px) {
+  .intro .grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 32px;
+  }
+  .wall .card {
+    padding: 16px;
+    font-size: 0.925rem;
+  }
+}
+@media (max-width: 860px) {
+  .intro .grid {
+    padding-block: 32px 40px;
+    gap: 32px;
+  }
+  .grid :global(.fl-hero-copy) h1 {
+    max-width: 20ch;
+  }
+  .wall {
+    padding: 0 0 20px;
+    gap: 14px;
+  }
+  .card:nth-child(even) {
+    top: 20px;
+  }
+  .wall .card {
+    padding: 16px;
+    gap: 12px;
+  }
+}
+@media (max-width: 600px) {
+  .intro .grid {
+    padding-block: 20px 36px;
+    gap: 26px;
+  }
+  .wall {
+    gap: 12px;
+    padding-bottom: 16px;
+  }
+  .card:nth-child(n + 5) {
+    display: none;
+  }
+  .card:nth-child(even) {
+    top: 16px;
+  }
+  .wall .card {
+    padding: 14px;
+    border-radius: 14px;
+    gap: 10px;
+    font-size: clamp(0.8125rem, 3.6vw, 1rem);
+  }
+  .pair img {
+    width: 34px;
+    height: 34px;
+    padding: 7px;
+  }
+  .pair svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+@media (max-width: 359px) {
+  .wall .card {
+    padding: 12px 9px;
+    font-size: 0.75rem;
+  }
+}

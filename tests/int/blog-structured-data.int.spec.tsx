@@ -106,3 +106,36 @@ describe('blog JSON-LD', () => {
     expect(html).not.toContain('blog-article-lead')
   })
 })
+
+it('keeps custom blog graphs and supplements missing site entities without duplicating publishers', async () => {
+  const slug = 'best-seo-content-writer-tools'
+  vi.mocked(getOfficialBlogPost).mockResolvedValue({
+    slug,
+    title: 'Writing tools',
+    renderMode: 'markdown',
+    structuredData: {
+      '@context': 'https://schema.org',
+      '@graph': [data, { '@type': 'Organization', name: 'Existing publisher' }],
+    },
+    markdownContent: '## One\n\n#### Pricing\n\n## Two\n\n#### Pricing\n\n```\n#### Pricing\n```',
+    tags: [],
+    sections: [],
+    faqItems: [],
+    relatedPosts: [],
+    coverImage: null,
+    ogImage: null,
+  })
+  const html = renderToStaticMarkup(await BlogPostPage({ params: Promise.resolve({ slug }) }))
+  const doc = new DOMParser().parseFromString(html, 'text/html')
+  expect(doc.querySelectorAll('h3[id^="pricing"]')).toHaveLength(2)
+  expect(doc.querySelector('code')?.textContent).toContain('#### Pricing')
+  const graph = JSON.parse(doc.querySelector('script[type="application/ld+json"]')!.textContent!)[
+    '@graph'
+  ]
+  expect(graph.map((n: Record<string, string>) => n['@type'])).toEqual([
+    'BlogPosting',
+    'Organization',
+    'WebSite',
+  ])
+  expect(graph[1].name).toEqual('Existing publisher')
+})

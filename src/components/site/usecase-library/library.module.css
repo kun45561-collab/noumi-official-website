@@ -51,6 +51,9 @@
 }
 .libraryTitleLine {
   display: block;
+  margin-top: 0.16em;
+  font-size: max(24px, 0.72em);
+  line-height: 1.15;
 }
 .libraryIntro p {
   margin: 16px 0 0;
@@ -835,7 +838,6 @@
     padding-block: 36px 16px;
   }
   .collectionShell .libraryHero h1 {
-    max-width: 16ch;
     font-size: clamp(32px, 8.7vw, 40px);
   }
   .collectionShell .libraryIntro p {

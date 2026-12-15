@@ -63,6 +63,7 @@
   margin-top: 0;
 }
 .page :global(.subtitle) {
+  scroll-margin-top: calc(var(--official-header-height, 68px) + 24px);
   margin: 0;
   color: #656a66;
   font: 500 12px/1.4 var(--ff-body);

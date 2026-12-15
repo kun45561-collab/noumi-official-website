@@ -102,6 +102,7 @@ export function createOfficialMetadata(options: {
 
   return {
     metadataBase: new URL(OFFICIAL_SITE_URL),
+    robots: { index: true, follow: true },
     title: options.title,
     description: options.description,
     icons: {

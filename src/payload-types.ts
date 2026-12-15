@@ -70,6 +70,7 @@ export interface Config {
   collections: {
     users: User;
     'mcp-api-keys': McpApiKey;
+    banners: Banner;
     'seo-configs': SeoConfig;
     media: Media;
     'blog-posts': BlogPost;
@@ -91,6 +92,7 @@ export interface Config {
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
     'mcp-api-keys': McpApiKeysSelect<false> | McpApiKeysSelect<true>;
+    banners: BannersSelect<false> | BannersSelect<true>;
     'seo-configs': SeoConfigsSelect<false> | SeoConfigsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     'blog-posts': BlogPostsSelect<false> | BlogPostsSelect<true>;
@@ -259,6 +261,47 @@ export interface McpApiKey {
   collection: 'mcp-api-keys';
 }
 /**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "banners".
+ */
+export interface Banner {
+  id: number;
+  title: string;
+  message: string;
+  /**
+   * 留空沿用公告文案。
+   */
+  mobileMessage?: string | null;
+  cta?: string | null;
+  /**
+   * 纯文字公告请将链接文字和地址都留空。
+   */
+  href?: string | null;
+  color: string;
+  dismissible?: boolean | null;
+  /**
+   * 开关更改需发布后生效，关闭后可随时再次启用。
+   */
+  enabled?: boolean | null;
+  scope: 'all' | 'home' | 'paths';
+  /**
+   * 每行一个，如 /pricing。填写 /blog/* 可包含栏目及所有子页。
+   */
+  paths?: string | null;
+  priority: number;
+  /**
+   * 本地时间，留空发布后立即展示。
+   */
+  startsAt?: string | null;
+  /**
+   * 本地时间，留空长期有效。
+   */
+  endsAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
  * 按公开路径配置 SEO，覆盖固定页面、原型页面及内容页。空字段沿用页面原值；发布后生效。
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -385,7 +428,7 @@ export interface BlogPost {
       }[]
     | null;
   /**
-   * 文章页底部推荐阅读；未填写时前台可自动补一个已发布文章。
+   * 文章页底部推荐阅读；未填写时前台自动推荐 3 篇同主题已发布文章。
    */
   relatedPosts?: (number | BlogPost)[] | null;
   /**
@@ -1275,6 +1318,10 @@ export interface PayloadLockedDocument {
         value: number | User;
       } | null)
     | ({
+        relationTo: 'banners';
+        value: number | Banner;
+      } | null)
+    | ({
         relationTo: 'seo-configs';
         value: number | SeoConfig;
       } | null)
@@ -1406,6 +1453,28 @@ export interface McpApiKeysSelect<T extends boolean = true> {
   enableAPIKey?: T;
   apiKey?: T;
   apiKeyIndex?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "banners_select".
+ */
+export interface BannersSelect<T extends boolean = true> {
+  title?: T;
+  message?: T;
+  mobileMessage?: T;
+  cta?: T;
+  href?: T;
+  color?: T;
+  dismissible?: T;
+  enabled?: T;
+  scope?: T;
+  paths?: T;
+  priority?: T;
+  startsAt?: T;
+  endsAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

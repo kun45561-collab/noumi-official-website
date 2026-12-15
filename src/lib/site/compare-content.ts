@@ -14,6 +14,7 @@ export type ComparePageContent = {
   title?: string | null
   description?: string | null
   logo?: string | null
+  publishedAt?: string | null
   updatedAt?: string | null
 }
 
@@ -184,8 +185,12 @@ export function renderComparePage(
   const path = `/compare/${encodeURIComponent(content.slug)}`
   const title = content.title || `Noumi vs ${content.competitor} for solution consultants | Noumi`
   const description =
-    content.description ||
-    `Compare Noumi with ${content.competitor} for requirements review, source evidence, project knowledge and editable presales deliverables.`
+    (isChatGPT && content.description === 'Compare Noumi’s specialist workspace for solution consultants with ChatGPT, from requirements analysis to complete, editable proposals, matrices and presentations.'
+      ? 'Compare Noumi and ChatGPT for presales work, from extracting requirements and checking source documents to drafting proposals, matrices and presentations.'
+      : content.description) ||
+    (content.slug === 'noumi-vs-gong'
+      ? 'Compare Gong and Noumi for sales calls and presales work, from reviewing meeting transcripts to creating proposals and technical deliverables.'
+      : `Compare Noumi with ${content.competitor} for requirements review, source evidence, project knowledge and editable presales deliverables.`)
   const questions = content.faqs.filter((item) => item.question?.trim() && item.answer?.trim())
   const logo = comparisonLogo(content.logo)
   const heading = isChatGPT
@@ -218,7 +223,9 @@ export function renderComparePage(
           name: plainCopy(title),
           headline: `Noumi vs ${content.competitor}`,
           author: { '@type': 'Organization', name: 'Noumi' },
-          dateModified: content.updatedAt?.slice(0, 10) || '2026-12-01',
+          ...(content.publishedAt && { datePublished: content.publishedAt.slice(0,10) }),
+          dateModified: content.updatedAt && content.updatedAt > '2026-12-15' ? content.updatedAt.slice(0,10) : '2026-12-15',
+          image: 'https://noumi.ai/compare-pages/assets/v3-deliverables/workspace-client.webp',
           description,
         },
         {
@@ -246,7 +253,7 @@ export function renderComparePage(
               },
             ]
           : []),
-      ],
+      ] as const,
     },
   }
 }

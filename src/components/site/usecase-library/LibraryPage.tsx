@@ -57,9 +57,10 @@ export async function libraryMetadata(pathSlug: string, search = ''): Promise<Me
     slug === 'all'
       ? '/assets/usecase-library/library-overview-share.jpg'
       : leadExample && socialImage(leadExample.slug)
-  const title = list || entry.title.includes(CASE_GUIDE_TITLE_SUFFIX)
-    ? entry.title
-    : [entry.title.replace(/\s*[—–|]\s*Noumi(?:\.ai)?\s*$/i, ''), CASE_GUIDE_TITLE_SUFFIX, 'Noumi'].join(' — ')
+  // The page already displays the long guide label next to the H1.
+  const topic = entry.title.split(CASE_GUIDE_TITLE_SUFFIX)[0]
+    .replace(/\s*[—–|]\s*(?:Noumi(?:\.ai)?)?\s*$/i, '').trim()
+  const title = list ? entry.title : topic + ' | Noumi'
   const base = createOfficialMetadata({
     title,
     description: entry.description,
@@ -229,9 +230,18 @@ function PlaybookEntry() {
         <div className={styles.playbookArt} aria-hidden="true">
           {['rfp-compliance-matrix', 'customer-evaluation-deck'].map((slug) => {
             const cover = libraryCover(slug)
+            const example = findUseCaseExample(slug)
             return (
-              <img key={slug} src={cover} srcSet={coverCandidates(cover)} sizes="(max-width:719px) 102px, 148px"
-                width="176" height="109" decoding="async" alt="" />
+              <img
+                key={slug}
+                src={cover}
+                srcSet={coverCandidates(cover)}
+                sizes="(max-width:719px) 102px, 148px"
+                width="176"
+                height="109"
+                decoding="async"
+                alt={example?.alt || 'Presales Playbook preview'}
+              />
             )
           })}
         </div>
@@ -271,6 +281,17 @@ function searchable(entry: UseCaseLibraryEntry): SearchCard {
   }
 }
 
+const libraryTitle = 'Use Cases Library'
+const categorySummaries: Record<string, string> = {
+  rp: 'Requirement Analysis and spot gaps',
+  'proposals-documents': 'Draft proposals and documents',
+  diagrams: 'Diagram workflows and systems',
+  presentations: 'Create sales presentations',
+  'quotes-spreadsheets': 'Model ROI in spreadsheets',
+  'research-business-cases': 'Research buyers and assess deals',
+  'app-prototype': 'Build interactive app prototypes',
+}
+
 function Collection({
   entry,
   entries,
@@ -283,10 +304,11 @@ function Collection({
   const cases = getCategoryExamples(entries, filter.slug)
   const allCases = filter.slug === 'all' ? cases : getCategoryExamples(entries, 'all')
   const hero = entries.find(({ slug }) => slug === 'all') ?? entry
-  const headingParts = hero.heading.match(/^(.+:)\s+(Use Cases Library)$/i)
+  const summary = filter.slug === 'all' ? '' : categorySummaries[filter.slug] ?? filter.label
+  const pageName = summary ? libraryTitle + ': ' + summary : libraryTitle
   const crumbs = [
     { href: '/', label: 'Home' },
-    { href: USECASE_LIBRARY_PATH, label: 'Use Cases Library' },
+    { href: USECASE_LIBRARY_PATH, label: libraryTitle },
     ...(filter.slug === 'all' ? [] : [filter]),
   ]
   // Reuse the published memberships, including secondary categories and CMS overrides.
@@ -303,19 +325,18 @@ function Collection({
         path={filter.href}
         items={crumbs}
         list={cases}
-        pageName={hero.heading}
+        pageName={pageName}
       />
       <div className={styles.shell + ' ' + styles.collectionShell}>
         <header className={styles.libraryHero}>
           <div className={styles.libraryIntro}>
             <h1>
-              {headingParts ? (
+              {libraryTitle}
+              {summary && (
                 <>
-                  {headingParts[1]}{' '}
-                  <span className={styles.libraryTitleLine}>{headingParts[2]}</span>
+                  {': '}
+                  <span className={styles.libraryTitleLine}>{summary}</span>
                 </>
-              ) : (
-                hero.heading
               )}
             </h1>
             <p>{hero.intro}</p>

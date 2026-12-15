@@ -47,14 +47,71 @@ const getSeo = cache(async (path: string): Promise<SeoConfig | undefined> => {
     limit: 1,
     where: { and: [{ path: { equals: path } }, { _status: { equals: 'published' } }] },
   })
-  return docs[0]
+  const seo = docs[0]
+  // Let the new feature metadata replace only the original CMS seed text.
+  if (path !== '/features' || !seo) return seo
+  const originalTitle = 'Noumi Features: Memory, Execution & Specialist Expertise'
+  const originalDescription =
+    'Three capabilities set Noumi apart: specialist-level expertise, full project fluency, and signature-level fluency — one AI workspace for complex sales work.'
+  return {
+    ...seo,
+    title: seo.title === originalTitle ? '' : seo.title,
+    description: seo.description === originalDescription ? '' : seo.description,
+    ogTitle: seo.ogTitle === originalTitle ? '' : seo.ogTitle,
+    ogDescription: seo.ogDescription === originalDescription ? '' : seo.ogDescription,
+  }
 })
+
+// Replace only previously reviewed titles, leaving later CMS edits intact.
+const blogSearchCopy: Record<string, {original:string;title:string;description?:string}> = {
+  '/blog/ai-for-solution-engineers-learning-new-technology': {
+    original: 'AI for Solutions Engineers: Learning New Tech on the Job',
+    title: 'How Solution Engineers Learn New Tech with AI | Noumi',
+  },
+  '/blog/technical-proposal-format': {
+    original: 'Technical Proposal Format: Structure, Template, Examples',
+    title: 'Technical Proposal Format and Template | Noumi',
+  },
+  '/blog/how-to-build-a-poc-fast-with-ai': {
+    original: 'How to Build a POC Fast with AI: A Step-by-Step Guide',
+    title: 'Build a Proof of Concept with AI in 6 Steps | Noumi',
+  },
+  '/blog/agentic-workspace': {
+    original: 'What Is an Agentic Workspace? The New Way Work Gets Done',
+    title: 'How an Agentic Workspace Handles Tasks | Noumi',
+  },
+  '/blog/how-to-handle-technical-objections-in-sales-calls-with-ai': {
+    original: 'How to Handle Technical Objections in Sales Calls with AI',
+    title: 'Handling Technical Sales Objections with AI | Noumi',
+    description: 'Prepare for technical sales calls by researching the account, identifying constraints and planning questions. See the FAQ for handling technical objections.',
+  },
+  '/blog/how-to-prepare-for-a-technical-discovery-call-with-ai': {
+    original: 'How to Prepare for a Technical Discovery Call with AI',
+    title: 'Technical Discovery Call Preparation with AI | Noumi',
+    description: 'Prepare for a technical discovery call in six steps. Use AI to research the account, map stakeholders and plan questions about requirements and constraints.',
+  },
+}
 
 export async function createManagedMetadata(
   options: Parameters<typeof defaults>[0] & { supersededImage?: string },
 ): Promise<Metadata> {
   const seo = await getSeo(options.pathname.replace(/\/+$/, '') || '/')
-  if (!seo) return defaults(options)
+  const edited = { ...options, title: seo?.title?.trim() || options.title, description: seo?.description?.trim() || options.description }
+  const previous = options.pathname === '/' ? 'Noumi.ai | Trustworthy AI for Presales & Solution Consultants'
+    : options.pathname === '/security' ? 'Security & Compliance — Noumi' : undefined
+  const oldSummary = options.pathname === '/security' ? 'How Noumi protects user data: infrastructure, isolation, encryption, and compliance.' : undefined
+  if (edited.title === previous) edited.title = options.title
+  if (edited.description === oldSummary) edited.description = options.description
+  if (options.pathname.startsWith('/blog/')) {
+    const original = edited.title
+    if (original && !/\bnoumi\b/i.test(original) && original.length <= 52) edited.title = original + ' | Noumi'
+    const fix = blogSearchCopy[options.pathname]
+    if (fix && (original === fix.original || original === fix.original + ' | Noumi')) edited.title = fix.title
+    if (fix?.description && edited.description.startsWith('Generic discovery calls waste')) edited.description = fix.description
+  }
+  const changedTitle = edited.title !== (seo?.title?.trim() || options.title)
+  const changedSummary = edited.description !== (seo?.description?.trim() || options.description)
+  if (!seo) return defaults(edited)
   const mediaUrl = typeof seo.image === 'object' ? seo.image?.url : undefined
   const image = seo.ogImageUrl?.trim() || mediaUrl
   const supersededImage = options.supersededImage
@@ -62,14 +119,12 @@ export async function createManagedMetadata(
     supersededImage &&
     (image === supersededImage || image === new URL(supersededImage, OFFICIAL_SITE_URL).href)
   const base = defaults({
-    ...options,
-    title: seo.title?.trim() || options.title,
-    description: seo.description?.trim() || options.description,
+    ...edited,
     image: useReplacement ? options.image : image || options.image,
   })
   const canonical = seo.canonical?.trim() || new URL(options.pathname, OFFICIAL_SITE_URL).href
-  const title = seo.ogTitle?.trim() || seo.title?.trim() || options.title
-  const description = seo.ogDescription?.trim() || seo.description?.trim() || options.description
+  const title = changedTitle && seo.ogTitle === seo.title ? edited.title : seo.ogTitle?.trim() || edited.title
+  const description = changedSummary && seo.ogDescription === seo.description ? edited.description : seo.ogDescription?.trim() || edited.description
   return {
     ...base,
     keywords: seo.keywords

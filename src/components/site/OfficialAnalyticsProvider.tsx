@@ -37,9 +37,22 @@ import { OFFICIAL_PRODUCT_AUTH_URL } from '@/lib/site/official-site'
 
 // Read the public page's own identifiers, never ship the catalogue to the tracker.
 export function libraryAnalyticsContext(pagePath: string) {
+  if (pagePath === '/features') return { content_cluster: 'features', page_type: 'feature_hub' }
+  if (/^\/features\/(autonomous-execution|persistent-memory|self-evolving-skills)$/.test(pagePath)) {
+    return { content_cluster: 'features', page_type: 'feature_detail' }
+  }
   const useCase = getOfficialUseCaseAnalyticsContext(pagePath)
   if (useCase) return useCase
-  if (pagePath !== '/resources' && !pagePath.startsWith('/resources/')) return undefined
+  if (pagePath !== '/resources' && !pagePath.startsWith('/resources/')) {
+    const group = officialPageGroup(pagePath)
+    if (['other', 'invite', 'auth'].includes(group)) return undefined
+    const detail = pagePath.split('/').length > 2
+    const page_type = group === 'blog' ? (detail ? 'blog_post' : 'blog_index')
+      : group === 'compare' ? (detail ? 'comparison_detail' : 'comparison_index')
+      : group === 'use-cases' ? 'role_use_case'
+      : group === 'legal' ? 'legal' : group.replaceAll('-', '_')
+    return { content_cluster: group, page_type }
+  }
   const main = document.querySelector<HTMLElement>('main[data-free-library]')
   const stage = main?.dataset.scenario
   return {

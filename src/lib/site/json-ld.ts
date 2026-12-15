@@ -1,3 +1,5 @@
+import { featureReplacement } from './feature-routes'
+import { featureCards, featureQuestions } from './feature-hub'
 import { OFFICIAL_LOGO, OFFICIAL_SITE_URL } from '@/lib/site/official-site'
 import { INTRO_VIDEO_DESKTOP_PATH, INTRO_VIDEO_POSTER_PATH } from '@/lib/site/intro-video'
 import { BASIC_MONTHLY_CREDITS, PRICING_PLANS } from '@/lib/site/pricing-plans'
@@ -29,7 +31,7 @@ const ANNUAL_BILLING = {
   unitCode: 'ANN',
 } as const
 
-const NOUMI_OFFERS = [
+export const NOUMI_OFFERS = [
   {
     '@type': 'Offer',
     name: 'Basic',
@@ -65,9 +67,9 @@ const NOUMI_SOFTWARE_APPLICATION_NODE = {
 /** 文档指定的页面级 SEO 文案。 */
 export const OFFICIAL_JSON_LD_PAGE_META = {
   features: {
-    title: 'Noumi Features: Memory, Execution & Specialist Expertise',
+    title: 'Specialized AI agent built for serious work | Noumi',
     description:
-      'Three capabilities set Noumi apart: specialist-level expertise, full project fluency, and signature-level fluency — one AI workspace for complex sales work.',
+      'See how Noumi plans and completes complex tasks, remembers customer requirements across projects and learns your review standards for future proposals.',
     pathname: '/features',
   },
   useCases: {
@@ -182,7 +184,7 @@ export const HOME_JSON_LD = {
   '@context': 'https://schema.org',
   '@graph': [
     ...SITE_ENTITIES,
-    NOUMI_SOFTWARE_APPLICATION_NODE,
+    { ...NOUMI_SOFTWARE_APPLICATION_NODE, offers: [NOUMI_OFFERS[0]] },
   ],
 } satisfies JsonLdObject
 
@@ -207,66 +209,67 @@ export const HOME_INTRO_VIDEO_JSON_LD = {
   },
 } satisfies JsonLdObject
 
-/** Features 聚合页 WebPage + BreadcrumbList + ItemList 结构化数据。 */
+const featuresUrl = OFFICIAL_SITE_URL + '/features'
+
 export const FEATURES_PAGE_JSON_LD = {
   '@context': 'https://schema.org',
   '@graph': [
     {
-      '@type': 'WebPage',
+      '@type': 'CollectionPage',
+      '@id': featuresUrl + '#webpage',
       name: OFFICIAL_JSON_LD_PAGE_META.features.title,
       description: OFFICIAL_JSON_LD_PAGE_META.features.description,
-      url: `${OFFICIAL_SITE_URL}/features`,
+      url: featuresUrl,
+      isPartOf: { '@id': SITE_ENTITIES[0]['@id'] },
+      publisher: { '@id': SITE_ENTITIES[1]['@id'] },
     },
     {
       '@type': 'BreadcrumbList',
       itemListElement: [
-        {
-          '@type': 'ListItem',
-          position: 1,
-          name: 'Home',
-          item: OFFICIAL_HOME_URL,
-        },
-        {
-          '@type': 'ListItem',
-          position: 2,
-          name: 'Features',
-          item: `${OFFICIAL_SITE_URL}/features`,
-        },
+        { '@type': 'ListItem', position: 1, name: 'Home', item: OFFICIAL_HOME_URL },
+        { '@type': 'ListItem', position: 2, name: 'Features', item: featuresUrl },
       ],
     },
     {
       '@type': 'ItemList',
       name: 'Noumi Features',
-      itemListElement: [
-        {
-          '@type': 'ListItem',
-          position: 1,
-          name: 'Specialist Level Expertise',
-          url: `${OFFICIAL_SITE_URL}/features/specialist-level-expertise`,
-        },
-        {
-          '@type': 'ListItem',
-          position: 2,
-          name: 'Full Project Fluency',
-          url: `${OFFICIAL_SITE_URL}/features/full-project-fluency`,
-        },
-        {
-          '@type': 'ListItem',
-          position: 3,
-          name: 'Signature-Level Fluency',
-          url: `${OFFICIAL_SITE_URL}/features/signature-level-fluency`,
-        },
-      ],
+      numberOfItems: featureCards.length,
+      itemListElement: featureCards.map((card, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: card.label,
+        url: OFFICIAL_SITE_URL + card.href,
+      })),
     },
   ],
 } satisfies JsonLdObject
 
-/** Features 聚合页 FAQPage 结构化数据。 */
 export const FEATURES_FAQ_JSON_LD = {
-  '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: NOUMI_SHARED_FAQ_ENTITIES,
+  '@id': featuresUrl + '#faq',
+  mainEntity: featureQuestions.map(({ question, answer }) => ({
+    '@type': 'Question',
+    name: question,
+    acceptedAnswer: { '@type': 'Answer', text: answer },
+  })),
 } satisfies JsonLdObject
+
+/** Keep published CMS overrides and add only missing entity types to a page graph. */
+export function completeFeatureGraph(schema: object) {
+  if (!('@graph' in schema) || !Array.isArray(schema['@graph'])) return schema
+  const graph = schema['@graph'].map(node => {
+    // Only replace the retired catalogue in seeded CMS graphs. Keep editorial overrides.
+    if (node?.['@type'] !== 'ItemList' || !Array.isArray(node.itemListElement)) return node
+    const retired = node.itemListElement.some((item: { url?: string }) =>
+      typeof item?.url === 'string' && featureReplacement(item.url.replace(/^https?:\/\/[^/]+/i, '')),
+    )
+    return retired ? { ...node, ...FEATURES_PAGE_JSON_LD['@graph'][2] } : node
+  })
+  const missing = [...SITE_ENTITIES, FEATURES_FAQ_JSON_LD].filter(
+    entity => !graph.some(node => node?.['@type'] === entity['@type'] || node?.['@id'] === entity['@id']),
+  )
+  return { ...schema, '@graph': [...graph, ...missing] }
+}
 
 /** Use Cases 聚合页 WebPage + BreadcrumbList 结构化数据。 */
 export const USE_CASES_PAGE_JSON_LD = {

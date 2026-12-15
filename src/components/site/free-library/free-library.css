@@ -133,12 +133,12 @@
 .fl-page .fl-field-clear:hover { background:#e7e2da; color:var(--ink); }
 .fl-filter-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px 24px; }
 .fl-stage-chips { display:flex; flex-wrap:wrap; gap:8px; min-width:0; }
-.fl-stage-chips a { display:inline-flex; align-items:center; gap:8px; height:44px; padding:0 16px; border-radius:12px; background:var(--surface); box-shadow:var(--sh-control);
+.fl-stage-chips :is(a,button) { display:inline-flex; align-items:center; gap:8px; height:44px; padding:0 16px; border-radius:12px; background:var(--surface); box-shadow:var(--sh-control);
   font-size:.875rem; font-weight:550; color:var(--ink); white-space:nowrap; transition:background 150ms var(--ease),box-shadow 150ms var(--ease); }
-.fl-stage-chips a:hover { background:var(--hover); }
-.fl-stage-chips a[aria-current="page"] { background:var(--select-bg); color:var(--select-ink); box-shadow:none; }
+.fl-stage-chips :is(a,button):hover { background:var(--hover); }
+.fl-stage-chips :is(a[aria-current="page"],button[aria-pressed="true"]) { background:var(--select-bg); color:var(--select-ink); box-shadow:none; }
 .fl-chip-count { font-size:.75rem; font-weight:500; color:var(--ink-3); font-variant-numeric:tabular-nums; }
-.fl-stage-chips a[aria-current="page"] .fl-chip-count { color:color-mix(in srgb,var(--select-ink) 65%,transparent); }
+.fl-stage-chips :is(a[aria-current="page"],button[aria-pressed="true"]) .fl-chip-count { color:color-mix(in srgb,var(--select-ink) 65%,transparent); }
 .fl-seg { display:inline-flex; gap:2px; height:56px; align-items:center; padding:6px; border-radius:14px; background:rgb(38 30 19 / 5%); }
 .fl-page .fl-seg :is(button,a) { display:inline-flex; align-items:center; height:44px; padding:0 18px; border-radius:10px; font-size:.875rem; font-weight:550; color:var(--ink-2); transition:background 150ms var(--ease),color 150ms var(--ease),box-shadow 150ms var(--ease); }
 .fl-page .fl-seg :is(button,a):hover:not([aria-pressed="true"]):not([aria-current="page"]) { color:var(--ink); }
@@ -646,4 +646,9 @@
   .fl-hero-copy { padding-top: 0; }
   .fl-hero-copy h1 { margin: 8px 0 10px; max-width: 26ch; font-size: clamp(28px, 4.5vw, 35px); }
   .fl-hero-copy .fl-lead { font-size: 1rem; line-height: 1.4; max-width: 62ch; }
+}
+
+.fl-catalogue .fl-library-trial { margin-top: 22px; }
+@media (max-width: 760px) {
+  .fl-catalogue .fl-library-trial { margin-top: 16px; }
 }

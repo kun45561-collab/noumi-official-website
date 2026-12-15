@@ -1,4 +1,5 @@
 import { createManagedMetadata, getManagedJsonLd } from '@/lib/site/managed-settings'
+import { pageGraph } from '@/lib/site/page-evidence'
 import { StructuredData } from '@/components/site/StructuredData'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -12,6 +13,37 @@ import { renderMarkdownToHtml } from '@/lib/site/markdown'
 
 import '../blog-shared.css'
 import './blog-article.css'
+
+const examples: Record<string, [string, string]> = {
+  'ai-for-solution-engineers-learning-new-technology': [
+    '/resources/technical-research-synthesis-for-notion',
+    'Try the technical research skill',
+  ],
+  'technical-proposal-format': [
+    '/use-cases-library/solution-proposal',
+    'See a solution proposal example',
+  ],
+  'how-to-build-a-poc-fast-with-ai': [
+    '/resources/poc-success-criteria',
+    'See a PoC success criteria example',
+  ],
+  'agentic-workspace': ['/features/autonomous-execution', 'See how Noumi carries out a project'],
+  'how-to-prepare-for-a-technical-discovery-call-with-ai': [
+    '/resources/discovery-call-preparation-brief',
+    'Open the discovery call preparation brief',
+  ],
+  'how-to-handle-technical-objections-in-sales-calls-with-ai': [
+    '/resources/technical-sales-objection-handling-skill',
+    'Try the technical objection handling skill',
+  ],
+}
+
+/** Fix the imported Pricing subheads without changing heading IDs or example code. */
+function articleBody(slug: string, markdown: string) {
+  const html = renderMarkdownToHtml(markdown)
+  if (slug !== 'best-seo-content-writer-tools') return html
+  return html.replace(/<h4( id="pricing(?:-\d+)?">[^\n]*?Pricing<\/a>)<\/h4>/g, '<h3$1</h3>')
+}
 
 /**
  * 博客详情 props
@@ -57,7 +89,13 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   )
   const seo =
     structuredData && typeof structuredData === 'object' ? (
-      <StructuredData data={structuredData} />
+      <StructuredData
+        data={
+          '@graph' in structuredData && Array.isArray(structuredData['@graph'])
+            ? pageGraph('/blog/' + slug, structuredData)!
+            : structuredData
+        }
+      />
     ) : null
 
   if (post.renderMode === 'html') {
@@ -69,13 +107,20 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     )
   }
 
+  const example = examples[slug]
   const meta = [post.tags[0], post.author, post.publishedAt, post.readingTime].filter(Boolean)
   const lead = post.lead || post.excerpt
   const coverVideo = getVideoCover(post.coverImage?.url)
 
   return (
     <main className="noumi-blog blog-article">
-      <link rel="preload" href="/assets/fonts/font-8.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+      <link
+        rel="preload"
+        href="/assets/fonts/font-8.woff2"
+        as="font"
+        type="font/woff2"
+        crossOrigin="anonymous"
+      />
       {seo}
       <article className="blog-frame">
         <header className="blog-article-header">
@@ -84,6 +129,11 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           </Link>
           <h1>{post.title}</h1>
           {meta.length > 0 ? <p className="blog-meta">{meta.join(' · ')}</p> : null}
+          {example && (
+            <Link href={example[0]} className="blog-example">
+              {example[1]} <span aria-hidden="true">→</span>
+            </Link>
+          )}
         </header>
 
         {coverVideo ? (
@@ -114,7 +164,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         {post.renderMode === 'markdown' ? (
           <div
             className="blog-article-body blog-prose"
-            dangerouslySetInnerHTML={{ __html: renderMarkdownToHtml(post.markdownContent || '') }}
+            dangerouslySetInnerHTML={{ __html: articleBody(slug, post.markdownContent || '') }}
           />
         ) : (
           <div className="blog-article-sections">

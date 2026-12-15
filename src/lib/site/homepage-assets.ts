@@ -10,6 +10,7 @@ export const HOME_ASSETS = {
 export const HOME_DELIVERABLES = [
   {
     id: 'swimlane',
+    alt: 'AI-generated swimlane diagram showing process handoffs between teams in Noumi',
     label: 'Swimlane',
     icon: '/assets/homepage/swimlane-icon.059b75f7cd.webp',
     preview: '/assets/homepage/swimlane-preview.ef49e6508d.webp',
@@ -18,6 +19,7 @@ export const HOME_DELIVERABLES = [
   },
   {
     id: 'flowchart',
+    alt: 'Flowchart showing the decision points and branches of a business process in Noumi',
     label: 'Flowchart',
     icon: '/assets/homepage/flowchart-icon.15da50ede7.webp',
     preview: '/assets/homepage/flowchart-preview.5cfa90e7d4.webp',
@@ -26,6 +28,7 @@ export const HOME_DELIVERABLES = [
   },
   {
     id: 'gantt',
+    alt: 'Project Gantt chart showing task schedules, dependencies and milestones in Noumi',
     label: 'Gantt Chart',
     icon: '/assets/homepage/gantt-icon.d795e6ddc3.webp',
     preview: '/assets/homepage/gantt-preview.e60a313953.webp',
@@ -34,6 +37,7 @@ export const HOME_DELIVERABLES = [
   },
   {
     id: 'word',
+    alt: 'Word document showing a process gap analysis and business requirements in Noumi',
     label: 'Word Doc',
     icon: '/assets/homepage/word-icon.e03ab7e460.webp',
     preview: '/assets/homepage/word-preview.5ffe06df61.webp',
@@ -42,6 +46,7 @@ export const HOME_DELIVERABLES = [
   },
   {
     id: 'powerpoint',
+    alt: 'PowerPoint slides outlining enterprise AI agents and their design in Noumi',
     label: 'PowerPoint',
     icon: '/assets/homepage/powerpoint-icon.d3dca3aaad.webp',
     preview: '/assets/homepage/powerpoint-preview.53792f7ed0.webp',
@@ -50,6 +55,7 @@ export const HOME_DELIVERABLES = [
   },
   {
     id: 'excel',
+    alt: 'Excel requirements matrix with individual requirements and their review status in Noumi',
     label: 'Excel',
     icon: '/assets/homepage/excel-icon.715254f158.webp',
     preview: '/assets/homepage/excel-preview.2e0560e1a7.webp',
@@ -58,6 +64,7 @@ export const HOME_DELIVERABLES = [
   },
   {
     id: 'prototype',
+    alt: 'Interactive project dashboard prototype showing project cards and progress in Noumi',
     label: 'Prototype',
     icon: '/assets/homepage/prototype-icon.7a38ab6bde.webp',
     preview: '/assets/homepage/prototype-preview.276a6a30a5.webp',
@@ -66,6 +73,7 @@ export const HOME_DELIVERABLES = [
   },
   {
     id: 'brief',
+    alt: 'Network topology diagram showing a secure on-premises deployment in Noumi',
     label: 'Image',
     icon: '/assets/homepage/brief-icon.91028b630e.webp',
     preview: '/assets/homepage/brief-preview.b5c6b2f7d2.webp',

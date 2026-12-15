@@ -1,3 +1,4 @@
+import { NextSteps } from '../NextSteps'
 import { getPageMotion, getPrototypePage } from '@/lib/site/prototype/pages'
 import { exampleBySlug, libraryCover } from '@/lib/site/usecase-library-examples'
 import { cardOutputs } from '../usecase-library/card-outputs'
@@ -70,6 +71,8 @@ export function PrototypePage({ route, className }: { route: string; className?:
           }
           dangerouslySetInnerHTML={{ __html: html }}
         />
+        {route === '/privacy' && <NextSteps page="privacy" />}
+        {route === '/terms' && <NextSteps page="terms" />}
         <PrototypeEffects
           key={route}
           motion={getPageMotion(page)}

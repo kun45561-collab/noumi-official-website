@@ -253,9 +253,16 @@ it('opens desktop submenus on mouse hover while leaving touch menus click-driven
     Object.defineProperty(event, 'pointerType', { value: pointerType })
     fireEvent(target, event)
   }
-  expect(desktop.querySelectorAll('.managed-nav-children a')).toHaveLength(1)
-  expect(mobile.querySelectorAll('.managed-nav-children a')).toHaveLength(1)
-  expect(desktop.querySelector('a[href="/features"]')).toBeNull()
+  for (const group of [desktop, mobile]) {
+    expect(group.parentElement?.querySelector(':scope > a')?.getAttribute('href')).toBe('/features')
+    expect(group.querySelector('summary')?.getAttribute('aria-label')).toBe('Features menu')
+    expect(Array.from(group.querySelectorAll('a'), link => link.getAttribute('href'))).toEqual([
+      '/features/autonomous-execution',
+      '/features/persistent-memory',
+      '/features/self-evolving-skills',
+      '/security',
+    ])
+  }
   pointer(desktop, 'pointerover', 'mouse')
   expect(desktop.open).toBe(true)
   fireEvent.click(desktop.querySelector('summary')!, { detail: 1 })
@@ -345,4 +352,14 @@ it('shows the copy confirmation outside the footer and dismisses it after four s
     unmount()
     vi.useRealTimers()
   }
+})
+
+it('shortens the reviewed blog title without replacing future editorial titles', async () => {
+ find.mockResolvedValue({docs:[]})
+ const pathname='/blog/technical-proposal-format'
+ const description='A guide to proposal structure.'
+ const metadata=await createManagedMetadata({pathname,description,title:'Technical Proposal Format: Structure, Template, Examples'})
+ expect(metadata.title).toEqual('Technical Proposal Format and Template | Noumi')
+ const custom=await createManagedMetadata({pathname,description,title:'New proposal guide by Noumi'})
+ expect(custom.title).toEqual('New proposal guide by Noumi')
 })

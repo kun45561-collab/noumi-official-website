@@ -1,3 +1,4 @@
+import { retiredUseCaseResponse } from '@/lib/site/retired-use-case'
 import type { NextRequest } from 'next/server'
 import { NextResponse } from 'next/server'
 
@@ -9,6 +10,9 @@ import { getCanonicalRedirectPath } from '@/lib/site/url'
  * @returns 继续处理或 301 重定向响应
  */
 export async function middleware(request: NextRequest) {
+  const gone = retiredUseCaseResponse(request.method, request.nextUrl.pathname)
+  if (gone) return gone
+
   const redirectPathname = getCanonicalRedirectPath({
     method: request.method,
     pathname: request.nextUrl.pathname,

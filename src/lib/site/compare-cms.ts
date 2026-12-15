@@ -2,7 +2,7 @@ import { cache } from 'react'
 import { draftMode } from 'next/headers'
 
 import { getSitePayloadClient } from './payload-client'
-import { renderComparePage, type ComparePageContent } from './compare-content'
+import { getCompareSeed, renderComparePage, type ComparePageContent } from './compare-content'
 
 /** The database is authoritative: unpublished or removed pages must not fall back to seed copy. */
 export const getOfficialComparePage = cache(async (slug: string) => {
@@ -37,6 +37,9 @@ export const getOfficialComparePage = cache(async (slug: string) => {
     title: page.title || undefined,
     description: page.description || undefined,
     logo: page.logo || undefined,
+    // The original catalogue was created as published in migration 20261201_190000.
+    // Never use a new page's draft creation timestamp as a publication date.
+    publishedAt: getCompareSeed(page.slug) && page._status === 'published' ? page.createdAt : undefined,
     updatedAt: page.updatedAt,
   }
   return renderComparePage(content, await getPublishedComparisons())
@@ -49,10 +52,14 @@ const getPublishedComparisons = cache(async () => {
     overrideAccess: false,
     pagination: false,
     depth: 0,
-    select: { slug: true, competitor: true, logo: true },
+    select: { slug: true, competitor: true, logo: true, updatedAt: true },
   })
   return result.docs
 })
+
+export async function comparisonSitemapRows() {
+  return (await getPublishedComparisons()).map(page => ({path:'/compare/'+page.slug,updatedAt:page.updatedAt}))
+}
 
 export async function getPublishedComparisonPaths(): Promise<string[]> {
   return (await getPublishedComparisons()).map((page) => `/compare/${page.slug}`)

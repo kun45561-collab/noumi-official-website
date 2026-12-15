@@ -15,6 +15,7 @@ import { en as enTranslations } from '@payloadcms/translations/languages/en'
 import { zh as zhTranslations } from '@payloadcms/translations/languages/zh'
 
 import { addBlogStructuredData } from './fields/blogStructuredData'
+import { Banners } from './collections/Banners'
 import { SeoConfigs } from './collections/SeoConfigs'
 import { MenuSettings } from './globals/MenuSettings'
 import { validateRedirect } from './collections/redirectOverrides'
@@ -393,6 +394,7 @@ export default buildConfig({
   collections: [
     Users,
     McpApiKeys,
+    withOfficialSnapshotCollectionHooks(Banners),
     withOfficialSnapshotCollectionHooks(SeoConfigs),
     withOfficialSnapshotCollectionHooks(Media),
     withOfficialSnapshotCollectionHooks(BlogPosts),

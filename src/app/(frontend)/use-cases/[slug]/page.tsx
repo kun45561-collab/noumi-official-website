@@ -4,6 +4,7 @@ import { PrototypePage } from '@/components/site/prototype/PrototypePage'
 import { getPrototypePage, prototypeMetadata } from '@/lib/site/prototype/pages'
 
 import { OfficialContentSections } from '@/components/site/official/OfficialContentSections'
+import { replaceLegacyTrialCtas } from '@/lib/site/legacy-trial-cta'
 import { OfficialRawHtml } from '@/components/site/official/OfficialRawHtml'
 import { OfficialUseCaseWorkflow } from '@/components/site/official/OfficialUseCaseWorkflow'
 import { getOfficialUseCasePage } from '@/lib/site/official-cms'
@@ -56,9 +57,16 @@ export default async function UseCaseDetailPage(props: UseCasePageProps) {
   }
 
   if (page.renderMode === 'html') {
+    let html = replaceLegacyTrialCtas(page.htmlContent || '', 'use_case')
+    if (slug === 'journalist') {
+      html = html
+        .replace('<h1 id="j-h1">Journalist</h1>', '<h1 id="j-h1">Turn reporting notes into a story draft</h1>')
+        .replace('Noumi internalizes your style and masters your beats, so you can focus on the story — not the setup.', 'For journalists, Noumi organizes interviews and reporting notes, flags conflicting accounts and drafts a story in your publication\'s style.')
+        .replace('<section class="cta-band"', '<div role="navigation" class="reporting-links" aria-label="Reporting resources"><a href="/features/persistent-memory">Organize sources</a><a href="/features/self-evolving-skills">Reuse editorial standards</a><a href="/security">Review data security</a></div><section class="cta-band"')
+    }
     return (
-      <div className="page-body">
-        <OfficialRawHtml html={page.htmlContent || ''} />
+      <div className={slug === 'journalist' ? 'page-body ' + styles.reporting : 'page-body'}>
+        <OfficialRawHtml html={html} />
       </div>
     )
   }

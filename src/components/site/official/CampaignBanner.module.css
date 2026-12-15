@@ -1,0 +1,67 @@
+.bar {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 48px;
+  text-align: center;
+  font: 500 14px/1.5 var(--ff-body, system-ui, sans-serif);
+  overflow-wrap: anywhere;
+}
+.bar > div {
+  min-width: 0;
+}
+.bar a {
+  display: inline-block;
+  max-width: 100%;
+  margin-left: 12px;
+  color: inherit;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.bar a:hover {
+  color: inherit;
+  text-decoration-thickness: 2px;
+}
+.bar button {
+  position: absolute;
+  right: max(4px, 2vw);
+  top: 50%;
+  transform: translateY(-50%);
+  font: 400 22px/1 system-ui;
+  cursor: pointer;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  width: 44px;
+  height: 44px;
+}
+.bar :is(a, button):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+.short {
+  display: none;
+}
+@media (max-width: 719px) {
+  .bar {
+    padding: 9px 44px;
+    font-size: 13px;
+  }
+  .bar button {
+    right: 0;
+  }
+  .bar a {
+    margin-left: 8px;
+  }
+  .short {
+    display: inline;
+  }
+  .full {
+    display: none;
+  }
+}

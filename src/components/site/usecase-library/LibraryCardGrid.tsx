@@ -107,7 +107,7 @@ export function LibraryCardGrid({
                     <span className={styles.sr}>Outputs: </span>
                     {c.outputs.map(({ format, label, count }) => (
                       <span key={label} className={styles.output}>
-                        <FileIcon name={label} format={format} />
+                        <FileIcon name={label} format={format} alt={label + ' file icon'} />
                         {label}
                         {count > 1 && <span className={styles.outputCount}>×{count}</span>}
                       </span>

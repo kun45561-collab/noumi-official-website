@@ -67,7 +67,15 @@ export function OfficialDeliverableShowcase() {
             onClick={() => setSelected(index)}
             onKeyDown={(event) => handleKey(event, index)}
           >
-            <img src={entry.icon} alt="" width={28} height={28} loading="lazy" decoding="async" />
+            <img
+              src={entry.icon}
+              alt={`${entry.label} icon`}
+              aria-hidden="true"
+              width={28}
+              height={28}
+              loading="lazy"
+              decoding="async"
+            />
             <span>{entry.label}</span>
           </button>
         ))}
@@ -83,7 +91,7 @@ export function OfficialDeliverableShowcase() {
             src={item.preview}
             srcSet={`${item.mobile} 800w, ${item.preview} 1440w`}
             sizes="(max-width: 900px) calc(100vw - 72px), (max-width: 1504px) 63vw, 940px"
-            alt={`${item.label} example in the Noumi workspace`}
+            alt={item.alt}
             width={1440}
             height={826}
             loading="lazy"
@@ -115,7 +123,7 @@ export function OfficialDeliverableShowcase() {
           <button type="button" onClick={() => dialog.current?.close()}>
             Close
           </button>
-          {expanded && <img src={item.full} alt={`${item.label} example in the Noumi workspace`} />}
+          {expanded && <img src={item.full} alt={item.alt} />}
         </div>
       </dialog>
     </div>

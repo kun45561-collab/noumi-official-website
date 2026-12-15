@@ -1,3 +1,4 @@
+import { featureReplacement } from './feature-routes'
 import { libraryPath, PRESALES_PLAYBOOK_PATH, USECASE_LIBRARY_PATH } from './usecase-library-routes'
 /** 站点首选访问地址 */
 export const PREFERRED_SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://noumi.ai'
@@ -115,6 +116,9 @@ export function getCanonicalRedirectPath(request: {
   }
 
   const pathname = request.pathname
+
+  const replacement = featureReplacement(pathname)
+  if (replacement) return replacement
 
   const preferred = normalizePreferredPathname(pathname)
   const lowercase = preferred.toLowerCase()

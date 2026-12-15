@@ -1,5 +1,7 @@
 'use client'
 
+import type { BannerFeed } from '@/lib/site/banner'
+import { OfficialBetaBanner } from './OfficialBetaBanner'
 import type { MenuSetting } from '@/payload-types'
 
 import { useEffect, useRef } from 'react'
@@ -45,7 +47,13 @@ function getActivePrimaryNavItem(pathname: string): ActiveNavItem | undefined {
  * 持久在线官网头部；高亮由客户端路径即时计算。
  * @returns 当前路由对应的头部
  */
-export function OfficialPersistentHeader({ menu }: { menu?: MenuSetting | null }) {
+export function OfficialPersistentHeader({
+  menu,
+  banners,
+}: {
+  menu?: MenuSetting | null
+  banners: BannerFeed
+}) {
   const pathname = usePathname() || '/'
   const category = useSearchParams()?.get('category')
   const headerWrapperRef = useRef<HTMLDivElement>(null)
@@ -77,7 +85,8 @@ export function OfficialPersistentHeader({ menu }: { menu?: MenuSetting | null }
       // next summary out from under the finger before its click can fire.
       if (wrapper.querySelector('.mobile-nav__panel')?.contains(target)) return
       const toggle = wrapper.querySelector<HTMLInputElement>('.mobile-nav__toggle')
-      if (toggle?.checked && !toggle.closest('.mobile-nav')?.contains(target)) toggle.checked = false
+      if (toggle?.checked && !toggle.closest('.mobile-nav')?.contains(target))
+        toggle.checked = false
       for (const group of wrapper.querySelectorAll<HTMLDetailsElement>('details[open]')) {
         if (!group.contains(target)) group.open = false
       }
@@ -85,7 +94,9 @@ export function OfficialPersistentHeader({ menu }: { menu?: MenuSetting | null }
     // Hovering a link doesn't move keyboard focus into its disclosure.
     const closePreview = (event: KeyboardEvent) => {
       if (event.key !== 'Escape' || event.defaultPrevented) return
-      const group = wrapper.querySelector<HTMLDetailsElement>('.site-nav details[open][data-preview]')
+      const group = wrapper.querySelector<HTMLDetailsElement>(
+        '.site-nav details[open][data-preview]',
+      )
       if (group) group.open = false
     }
     document.addEventListener('keydown', closePreview)
@@ -115,6 +126,7 @@ export function OfficialPersistentHeader({ menu }: { menu?: MenuSetting | null }
 
   return (
     <div className="official-persistent-header" ref={headerWrapperRef}>
+      <OfficialBetaBanner initial={banners} />
       <OfficialHomeHeader
         menu={menu}
         pathname={pathname}

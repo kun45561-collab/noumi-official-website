@@ -1,10 +1,18 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { type ReactNode, useEffect, useRef } from 'react'
 
 const compareScript: string = '/compare-pages/v3.js'
 
-export function CompareContent({ html, isDetail }: { html: string; isDetail: boolean }) {
+export function CompareContent({
+  html,
+  isDetail,
+  children,
+}: {
+  html: string
+  isDetail: boolean
+  children?: ReactNode
+}) {
   const ref = useRef<HTMLElement>(null)
 
   useEffect(() => {
@@ -18,14 +26,22 @@ export function CompareContent({ html, isDetail }: { html: string; isDetail: boo
       .catch((error: unknown) => console.error('Could not load comparison controls', error))
   }, [])
 
+  const content = {
+    __html: html
+      .replace(
+        /<img\b(?=[^>]*src="\/compare-pages\/assets\/v3-deliverables\/workspace-client\.webp")/,
+        '<img loading="eager" fetchpriority="high" decoding="async"',
+      )
+      .replace(/<img\b(?![^>]*\bloading=)/g, '<img loading="lazy" decoding="async"'),
+  }
+  if (isDetail) {
+    return <main id="main" ref={ref} className="ed-page" dangerouslySetInnerHTML={content} />
+  }
+
   return (
-    <main
-      id="main"
-      ref={ref}
-      className={isDetail ? 'ed-page' : 'ed-page ed-overview'}
-      dangerouslySetInnerHTML={{
-        __html: html.replace(/<img\b(?![^>]*\bloading=)/g, '<img loading="lazy" decoding="async"'),
-      }}
-    />
+    <main id="main" ref={ref} className="ed-page ed-overview">
+      {children}
+      <div dangerouslySetInnerHTML={content} />
+    </main>
   )
 }

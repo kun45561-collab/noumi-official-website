@@ -266,3 +266,103 @@
   font-weight: 400;
   letter-spacing: -0.045em;
 }
+
+/* The original CMS styles declare a darker --cream on :root. */
+.legacy,
+:global(body):has(.legacy) {
+  --cream: var(--noumi-paper);
+  background-color: var(--cream);
+}
+
+/* Use the homepage type scale for weights while keeping the detail layout. */
+.legacy :global(.official-raw-html) {
+  font-family: var(--ff-body);
+}
+.legacy :global(.official-raw-html) :is(h1, h2, h3) {
+  font-family: var(--noumi-heading-font);
+  font-weight: var(--noumi-heading-weight);
+  letter-spacing: var(--noumi-heading-tracking);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.legacy :global(.official-raw-html) h1 {
+  font-weight: 500;
+  line-height: 1.15;
+}
+.legacy :global(.official-raw-html) :is(h1, h2, h3) em {
+  font-style: normal;
+}
+.legacy :global(.official-raw-html) :is(p, :global(.planon-row-content) h3 span) {
+  font-family: var(--ff-body);
+  font-weight: 400;
+  letter-spacing: normal;
+}
+.legacy
+  :global(.official-raw-html)
+  :is(:global(.how-num), :global(.why-card-num), :global(.orch-card-flow)),
+.legacy :global(.official-raw-html) :global(.why-card)::after {
+  font-family: var(--ff-body);
+}
+.legacy :global(.official-raw-html) :global(.related-card) h3 {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Keep the text and action available before the CMS reveal script runs. */
+.legacy :global(.official-raw-html) :is(:global(.ae-hero), :global(.pm-hero)) {
+  height: auto;
+  min-height: min(86svh, 880px);
+  overflow: visible;
+}
+.legacy :global(.official-raw-html) :global(.reveal) {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+.legacy :global(.official-raw-html) :is(:global(.ae-hero-sub), :global(.pm-hero-sub)) {
+  display: block;
+  overflow: visible;
+  margin-bottom: 20px;
+}
+.legacy :global(.feature-action) {
+  margin: 0 0 22px;
+}
+.legacy :global(.official-raw-html) :is(:global(.ae-proof-strip), :global(.pm-proof-strip)) {
+  white-space: normal;
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+.legacy :global(.feature-example) {
+  max-width: 800px;
+  margin: 32px auto 52px;
+  padding: 20px 28px;
+  color: #292633;
+  background: #f6f4fc;
+  border-radius: 18px;
+  font: 16px/1.6 var(--ff-body);
+}
+.legacy :global(.feature-example) p {
+  margin: 8px 0;
+}
+.legacy :global(.feature-example) a {
+  color: #514394;
+  text-decoration: underline;
+}
+@media (max-width: 900px) {
+  .legacy :global(.official-raw-html) :is(:global(.ae-hero-inner), :global(.pm-hero-inner)) {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 36px 0;
+    gap: 24px;
+  }
+  .legacy :global(.official-raw-html) :is(:global(.ae-hero-text), :global(.pm-hero-text)) {
+    order: -2;
+  }
+  .legacy :global(.official-raw-html) :is(:global(.pm-hero-img), :global(.ae-hero-img)) {
+    width: 100%;
+    margin: 0 auto;
+  }
+  .legacy :global(.feature-example) {
+    margin: 24px 16px;
+    padding: 20px;
+  }
+}

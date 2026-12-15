@@ -24,6 +24,13 @@ export default function Page() {
         '@graph': [
           ...SITE_ENTITIES,
           {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: OFFICIAL_SITE_URL + '/' },
+              { '@type': 'ListItem', position: 2, name: 'Use Cases', item: url },
+            ],
+          },
+          {
             '@type': 'CollectionPage',
             '@id': url + '#webpage',
             url,

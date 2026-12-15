@@ -18,6 +18,7 @@ type Attachment = {
   isPlaceholder?: boolean
   name?: LocaleText | null
   label?: LocaleText | null
+  alt?: string
   caption?: LocaleText | null
   ext?: string | null
   src?: string | null
@@ -206,7 +207,7 @@ function MediaBlock({
   onPlaceholder: (name: string) => void
 }) {
   const src = media.src ? `${ASSET_BASE}/cases/${media.src}` : null
-  const alt = t(media.caption)
+  const alt = media.alt || t(media.caption)
   const [shape, setShape] = useState<'loading' | 'wide' | 'tall' | 'done'>('loading')
 
   if (!src) {
@@ -408,7 +409,8 @@ function ArtifactsPanel({ item }: { item: GalleryCase }) {
                     >
                       <img
                         src={`${ASSET_BASE}/${icon.src}`}
-                        alt=""
+                        alt={`${t(conn.name)} logo`}
+                        aria-hidden="true"
                         loading="lazy"
                         decoding="async"
                       />
@@ -446,6 +448,7 @@ function InputAttachments({
       {list.map((attachment, index) => {
         if (attachment.kind === 'image') {
           const name = t(attachment.name)
+          const alt = attachment.alt || name
           const src =
             attachment.isPlaceholder || !attachment.src
               ? null
@@ -455,17 +458,17 @@ function InputAttachments({
               key={index}
               className={`attachment-thumb${src ? '' : ' is-placeholder'}`}
               tabIndex={0}
-              onClick={() => (src ? onOpen(src, name) : onPlaceholder(name))}
+              onClick={() => (src ? onOpen(src, alt) : onPlaceholder(name))}
               onKeyDown={(event) => {
                 if (event.key === 'Enter' || event.key === ' ') {
                   event.preventDefault()
-                  if (src) onOpen(src, name)
+                  if (src) onOpen(src, alt)
                   else onPlaceholder(name)
                 }
               }}
             >
               {src ? (
-                <img src={src} alt={name} loading="lazy" />
+                <img src={src} alt={alt} loading="lazy" />
               ) : (
                 <span className="thumb-placeholder" />
               )}

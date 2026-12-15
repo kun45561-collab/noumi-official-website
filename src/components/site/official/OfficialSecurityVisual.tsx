@@ -284,7 +284,7 @@ export function OfficialSecurityVisual() {
               className={styles.sheet}
               loading="lazy"
               decoding="async"
-              alt=""
+              alt="Sample statement of work in the Noumi encryption demo"
             />
           </picture>
           <canvas ref={canvas} width="1" height="1" />

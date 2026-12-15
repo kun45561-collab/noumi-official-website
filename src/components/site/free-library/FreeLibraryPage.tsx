@@ -211,6 +211,16 @@ function Library({ items, current, stage, preset = '', allHref = root }: { items
   )
 }
 
+function LibraryTrial() {
+  return (
+    <a className="fl-btn fl-btn-primary fl-library-trial" href={OFFICIAL_PRODUCT_AUTH_URL}
+      data-analytics-event="official_cta_clicked" data-analytics-placement="hero"
+      data-analytics-cta-id="free_library_hero_try_free" data-analytics-target-path="/auth">
+      Try Noumi Free <IconArrow size={18} />
+    </a>
+  )
+}
+
 export function FreeLibraryPage({ kind, params }: { kind: Collection; params: LibraryQuery }) {
   const page = collection[kind]
   const preset = kind === 'templates' ? 'template' : kind === 'ai-skills' ? 'skill' : ''
@@ -226,6 +236,7 @@ export function FreeLibraryPage({ kind, params }: { kind: Collection; params: Li
             {kind !== 'all' ? <Crumbs trail={[{ name: 'Free Library', href: root }, { name: page.nav }]} /> : <div className="fl-crumb fl-crumb-space" aria-hidden="true" />}
             <h1>{page.title}</h1>
             <p className="fl-lead">{page.description}</p>
+            <LibraryTrial />
           </div>
           <CoverWaterfall items={wall} />
         </div>
@@ -259,6 +270,7 @@ export function FreeScenarioPage({ scenario }: { scenario: Scenario }) {
             <Crumbs trail={[{ name: 'Free Library', href: root }, { name: scenario.label }]} />
             <h1>{scenario.title}</h1>
             <p className="fl-lead">{scenario.lead}</p>
+            <LibraryTrial />
           </div>
           {stack.length > 0 && (
             <div className="fl-stack" aria-hidden="true" data-count={stack.length}>

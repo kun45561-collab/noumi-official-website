@@ -40,10 +40,12 @@ export function FileIcon({
   name,
   format = fileFormat(name),
   className,
+  alt = '',
 }: {
   name: string
   format?: string
   className?: string
+  alt?: string
 }) {
   if (iconAssets.has(format)) {
     return (
@@ -53,7 +55,8 @@ export function FileIcon({
         width="20"
         height="20"
         data-file-format={format}
-        alt=""
+        alt={alt}
+        aria-hidden="true"
       />
     )
   }

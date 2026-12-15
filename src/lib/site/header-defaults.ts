@@ -1,3 +1,4 @@
+import { featureLinks, featureReplacement } from './feature-routes'
 import { USECASE_LIBRARY_PATH, USECASE_MENU_LINKS } from './usecase-library-routes'
 import type { MenuSetting } from '@/payload-types'
 import footerDefaults from './footer-defaults.json'
@@ -21,8 +22,29 @@ export const resourceMenuLinks = [
   ...freeLibraryMenuLinks,
 ]
 
+const featureMenu = [...featureLinks, { label: 'Security', href: '/security' }]
+
+type MenuChild = NonNullable<NonNullable<MenuSetting['header']>[number]['children']>[number]
+
+/** Upgrade existing Security-only menus while preserving IDs, visibility and additional CMS links. */
+export function featureMenuChildren(existing: MenuChild[] = []): MenuChild[] {
+  const curated = featureMenu.map((link) => ({
+    ...existing.find((child) => child.href === link.href),
+    ...link,
+  }))
+  return [
+    ...curated,
+    ...existing.filter(
+      (child) =>
+        child.href !== '/features' &&
+        !featureReplacement(child.href) &&
+        !featureMenu.some((link) => link.href === child.href),
+    ),
+  ]
+}
+
 export const headerDefaults = [
-  { label: 'Features', href: '/features', children: [{ label: 'Security', href: '/security' }] },
+  { label: 'Features', href: '/features', children: featureMenu },
   { label: 'Use Cases', href: USECASE_LIBRARY_PATH, children: USECASE_MENU_LINKS },
   {
     label: 'Resources',

@@ -1,3 +1,4 @@
+import { withoutRetiredUseCase } from './retired-use-case'
 import { cache } from 'react'
 
 import type { Llm } from '@/payload-types'
@@ -39,7 +40,7 @@ export const getLlmsFileContent = cache(async (kind: LlmsFileKind): Promise<stri
     overrideAccess: false,
   })
 
-  return normalizeLlmsContent(doc[kind])
+  return withoutRetiredUseCase(normalizeLlmsContent(doc[kind]))
 })
 
 /**

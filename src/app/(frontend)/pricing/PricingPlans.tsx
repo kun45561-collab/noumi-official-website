@@ -1,4 +1,5 @@
 'use client'
+import { NextSteps } from '@/components/site/NextSteps'
 import { useState } from 'react'
 import { BASIC_MONTHLY_CREDITS, PRICING_PLANS as prices } from '@/lib/site/pricing-plans'
 import { OFFICIAL_PRODUCT_AUTH_URL } from '@/lib/site/official-site'
@@ -426,6 +427,7 @@ export function PricingPlans() {
           </div>
         </section>
       </div>
+      <NextSteps page="pricing" />
     </main>
   )
 }

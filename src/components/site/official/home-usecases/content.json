@@ -126,6 +126,7 @@
                 "en": "current-process.jpg",
                 "zh": "现状流程图.jpg"
               },
+              "alt": "LangHub CRM process flowchart from marketing and partner referrals to sales, presales and contract",
               "src": "current-process.jpg"
             }
           ],
@@ -157,6 +158,7 @@
                 "en": "BRD draft",
                 "zh": "BRD 文档草稿"
               },
+              "alt": "CRM business requirements document (BRD) showing the target process and gap analysis",
               "src": "BApackage-BRD.jpg"
             },
             {
@@ -173,6 +175,7 @@
                 "en": "FRD draft",
                 "zh": "FRD 文档草稿"
               },
+              "alt": "CRM functional requirements document (FRD) outlining lead, account and opportunity management",
               "src": "BApackage-FRD.jpg"
             }
           ]
@@ -609,6 +612,7 @@
                 "zh": "handdrawing-sketches.jpg"
               },
               "ext": "JPG",
+              "alt": "Handwritten workflow steps and decision branches for a flowchart",
               "src": "handdrawing-sketches.jpg"
             }
           ],
@@ -801,6 +805,7 @@
                 "en": "Langhub product architecture diagram",
                 "zh": "Langhub 产品架构图"
               },
+              "alt": "LangHub product architecture showing the main agent, execution layer and integrations",
               "src": "langhub-product-architecture.jpg"
             }
           ]
@@ -824,6 +829,7 @@
                 "zh": "Noumi 产品架构图.svg"
               },
               "ext": "SVG",
+              "alt": "Noumi product architecture showing system layers and their components",
               "src": "noumi-product-architecture.svg"
             },
             {
@@ -833,6 +839,7 @@
                 "zh": "本地化部署网络拓扑图.svg"
               },
               "ext": "SVG",
+              "alt": "On-premises network topology showing connections between deployment zones",
               "src": "on-premises-deployment-network-topology.svg"
             },
             {
@@ -842,6 +849,7 @@
                 "zh": "安全本地化部署网络拓扑图.svg"
               },
               "ext": "SVG",
+              "alt": "Secure on-premises deployment diagram with network zones and access boundaries",
               "src": "secure-on-premises-deployment-network-topology.svg"
             }
           ],
@@ -896,6 +904,7 @@
                 "zh": "Langhub 产品架构图.jpg"
               },
               "ext": "JPG",
+              "alt": "LangHub product architecture showing the main agent, execution layer and integrations",
               "src": "langhub-product-architecture.jpg"
             }
           ],
@@ -955,6 +964,7 @@
                 "zh": "参考设计图.jpg"
               },
               "ext": "JPG",
+              "alt": "CRM dashboard reference with a notification center and sales pipeline",
               "src": "noumi-crm-reference.jpg"
             }
           ],
@@ -1010,6 +1020,7 @@
                 "zh": "UI-claude-page-reference.png"
               },
               "ext": "PNG",
+              "alt": "Reference layout for the gallery website with a headline and a featured example",
               "src": "ui-claude-page-reference.png"
             },
             {
@@ -1028,6 +1039,7 @@
                 "zh": "UI-typography.png"
               },
               "ext": "PNG",
+              "alt": "Typography reference showing font families and weights for the gallery website",
               "src": "ui-typography.png"
             },
             {
@@ -1037,6 +1049,7 @@
                 "zh": "UI-bg-color.png"
               },
               "ext": "PNG",
+              "alt": "Background color swatches for the gallery website",
               "src": "ui-bg-color.png"
             },
             {
@@ -1046,6 +1059,7 @@
                 "zh": "UI-font-color.png"
               },
               "ext": "PNG",
+              "alt": "Text color swatches for the gallery website",
               "src": "ui-font-color.png"
             }
           ],

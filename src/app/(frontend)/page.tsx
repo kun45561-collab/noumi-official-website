@@ -1,4 +1,6 @@
+import { pageGraph } from '@/lib/site/page-evidence'
 import { createManagedMetadata, getManagedJsonLd } from '@/lib/site/managed-settings'
+import { BASIC_MONTHLY_CREDITS } from '@/lib/site/pricing-plans'
 import Link from 'next/link'
 
 import { OfficialDeliverableShowcase } from '@/components/site/official/OfficialDeliverableShowcase'
@@ -53,7 +55,7 @@ function HomeCTA({ placement }: { placement: 'hero' | 'cta_band' }) {
 export default async function HomePage() {
   return (
     <>
-      <StructuredData data={await getManagedJsonLd('/', HOME_JSON_LD)} />
+      <StructuredData data={pageGraph('/',await getManagedJsonLd('/', HOME_JSON_LD))!} />
       <StructuredData data={HOME_INTRO_VIDEO_JSON_LD} />
       <link rel="preload" as="image" href={HOME_ASSETS.heroImage} fetchPriority="high" />
       <main className="redesign-home" id="top">
@@ -144,7 +146,8 @@ export default async function HomePage() {
                 </p>
                 <div className="security-assurance home-detail-divider">
                   <img
-                    alt=""
+                    alt="SOC 2 Type II compliance shield"
+                    aria-hidden="true"
                     className="security-assurance__shield"
                     decoding="async"
                     height={60}
@@ -170,6 +173,10 @@ export default async function HomePage() {
             <HomeUseCasesGallery />
           </div>
         </section>
+        <p className="home-plan-note">
+          Start with <Link href="/pricing">Noumi Basic</Link> for free. Get {BASIC_MONTHLY_CREDITS} credits per month.
+          {' '}<Link href="/use-cases-library/rfp-compliance-matrix">See an RFP compliance matrix example</Link>
+        </p>
       </main>
     </>
   )
@@ -178,9 +185,9 @@ export default async function HomePage() {
 export function generateMetadata() {
   return createManagedMetadata({
     pathname: '/',
-    title: 'Personal AI workspace built for Business & Solutions professionals | Noumi.ai',
+    title: 'Noumi | Trustworthy AI for Presales & Solution Consultants',
     description:
-      'Noumi works like a real colleague — understanding context, managing tasks, and delivering results without constant prompting.',
+      'Turn complex RFPs, meeting notes and product documents into compliance matrices, technical proposals and presentations with Noumi for presales teams.',
     image: getResponsiveImage(INTRO_VIDEO_POSTER_PATH)?.fallback ?? INTRO_VIDEO_POSTER_PATH,
   })
 }

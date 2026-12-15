@@ -1,7 +1,7 @@
 'use client'
 import { useEffect, useId, useRef, useState } from 'react'
-import { createPortal } from 'react-dom'
 import { usePathname } from 'next/navigation'
+import { IconCopy } from '@/components/site/free-library/icons'
 
 const LANGUAGES = [
   ['English', 'English'],
@@ -126,7 +126,7 @@ export function OfficialFooterLanguage() {
 
 /** Copy works on both HTTPS and the internal HTTP development preview. */
 export function OfficialFooterContact({ email, label }: { email: string; label: string }) {
-  const [status, setStatus] = useState('')
+  const [status, setStatus] = useState<'copied' | 'manual' | null>(null)
   const dismissTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   useEffect(
     () => () => {
@@ -162,8 +162,8 @@ export function OfficialFooterContact({ email, label }: { email: string; label: 
       }
     }
     if (dismissTimer.current) clearTimeout(dismissTimer.current)
-    setStatus(copied ? `Copied: ${email}` : email)
-    dismissTimer.current = setTimeout(() => setStatus(''), 4000)
+    setStatus(copied ? 'copied' : 'manual')
+    dismissTimer.current = setTimeout(() => setStatus(null), 4000)
   }
   return (
     <div className="footer-contact">
@@ -171,21 +171,27 @@ export function OfficialFooterContact({ email, label }: { email: string; label: 
       <a className="footer-contact__link" href={`mailto:${email}`}>
         {label}
       </a>
-      <button
-        type="button"
-        className="footer-contact__button"
-        aria-label={`Copy ${email}`}
-        onClick={copy}
-      >
-        Copy
-      </button>
-      {status &&
-        createPortal(
-          <div role="status" className="footer-copy-toast">
-            {status}
-          </div>,
-          document.body,
+      <span className="footer-contact__copy">
+        <button
+          type="button"
+          className="footer-contact__button"
+          aria-label={`Copy ${email}`}
+          onClick={copy}
+          onKeyDown={(event) => {
+            if (event.key === 'Escape') setStatus(null)
+          }}
+        >
+          <IconCopy size={18} />
+        </button>
+        {status && (
+          <span role="status" className="footer-copy-toast" data-copy-state={status}>
+            {status === 'copied' && <span>Copied: </span>}
+            {email.slice(0, email.indexOf('@') + 1)}
+            <wbr />
+            {email.slice(email.indexOf('@') + 1)}
+          </span>
         )}
+      </span>
     </div>
   )
 }

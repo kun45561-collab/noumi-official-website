@@ -223,7 +223,8 @@ it('adds attribution params with the SDK distinct id', async () => {
   expect(params.get('first_touch_source')).toBe('newsletter')
   expect(params.get('official_cta_id')).toBe('home_hero_try_free')
   expect(params.get('source_surface')).toBe('official')
-  expect(params.has('content_cluster')).toBe(false)
+  expect(params.get('content_cluster')).toBe('home')
+  expect(params.get('landing_page')).toBe('/')
   expect(sdk.capture).toHaveBeenCalledWith(
     'official_cta_clicked',
     expect.objectContaining({ cta_id: 'home_hero_try_free', placement: 'hero' }),
@@ -234,12 +235,24 @@ it('adds attribution params with the SDK distinct id', async () => {
 })
 
 it.each([
+  ['/compare', 'compare', 'comparison_index'],
+  ['/compare/noumi-vs-chatgpt', 'compare', 'comparison_detail'],
+  ['/contact', 'contact', 'contact'],
+  ['/security', 'security', 'security'],
+  ['/faqs', 'faqs', 'faqs'],
+  ['/blog/test-article', 'blog', 'blog_post'],
+  ['/privacy', 'legal', 'legal'],
+  ['/use-cases/journalist', 'use-cases', 'role_use_case'],
+  ['/features', 'features', 'feature_hub'],
+  ['/features/autonomous-execution', 'features', 'feature_detail'],
+  ['/features/persistent-memory', 'features', 'feature_detail'],
+  ['/features/self-evolving-skills', 'features', 'feature_detail'],
   ['/resources', 'free_library', 'free_library'],
   ['/resources/account-research-brief-for-a-first-sales-call', 'discovery-qualification', 'free_resource'],
   ['/use-cases-library/battlecard', 'presales_use_cases', 'use_case_detail'],
   ['/use-cases-library/diagrams', 'presales_use_cases', 'use_case_category'],
   ['/use-cases', 'presales_use_cases', 'presales_playbook'],
-])('keeps library attribution on a shared product CTA from %s', async (path, cluster, type) => {
+])('keeps page attribution on a shared product CTA from %s', async (path, cluster, type) => {
   window.history.replaceState({}, '', path + '?utm_source=partner')
   stubConfig(ENABLED_CONFIG)
   render(

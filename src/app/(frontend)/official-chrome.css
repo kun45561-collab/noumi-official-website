@@ -179,6 +179,10 @@ body a.noumi-modern-cta {
     border-color 0.2s;
   animation: none;
 }
+/* Keep the dark trial button distinct on legacy dark CTA bands. */
+.official-raw-html .cta-band a.noumi-modern-cta {
+  border: 1px solid rgb(255 255 255 / 70%);
+}
 body a.noumi-modern-cta::before,
 body a.noumi-modern-cta::after {
   content: none;
@@ -250,17 +254,30 @@ body a.noumi-modern-cta:is(:hover, :focus-visible) {
   color: #faf9f5;
 }
 #footer .footer-contact {
-  position: relative;
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 10px;
+  margin-bottom: 14px;
+}
+#footer .footer-contact__link {
+  margin: 0;
+}
+#footer .footer-contact__copy {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  margin-block: -3px;
 }
 #footer .footer-contact__button {
-  margin: 0 0 14px;
-  color: #8a8880;
-  font-size: 14px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  border-radius: 7px;
 }
-#footer .footer-contact__button:hover {
+#footer .footer-contact__button:is(:hover, :focus-visible) {
+  background: #ffffff14;
   color: #faf9f5;
 }
 #footer .footer-social-icons {
@@ -909,25 +926,49 @@ body a.noumi-modern-cta:is(:hover, :focus-visible) {
   line-height: 1;
 }
 .footer-copy-toast {
-  position: fixed;
-  right: 24px;
-  bottom: 24px;
-  z-index: 1000;
-  max-width: calc(100vw - 48px);
-  padding: 14px 20px;
-  border-radius: 12px;
-  border: 1px solid #e4e2dc;
-  background: #fff;
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 50%;
+  translate: -50% 0;
+  z-index: 2;
+  width: max-content;
+  max-width: 116px;
+  padding: 7px 6px;
+  text-align: center;
+  border-radius: 8px;
+  background: #faf9f5;
   color: #141413;
-  box-shadow: 0 4px 20px #0000001a;
-  font: 400 14px/1.5 var(--ff-body);
+  box-shadow: 0 4px 12px #0003;
+  font: 500 12px/1.4 var(--ff-body);
   overflow-wrap: anywhere;
-  animation: footer-toast-enter 180ms ease-out;
+  animation: footer-toast-enter 150ms ease-out;
+}
+.footer-copy-toast::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: calc(50% - 4px);
+  width: 8px;
+  height: 8px;
+  background: inherit;
+  transform: rotate(45deg);
+}
+.footer-copy-toast > span {
+  display: block;
+  font-weight: 600;
+}
+.footer-copy-toast[data-copy-state='manual'] {
+  user-select: all;
+}
+@media (max-width: 360px) {
+  .footer-copy-toast {
+    max-width: 84px;
+  }
 }
 @keyframes footer-toast-enter {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(-3px);
   }
   to {
     opacity: 1;
@@ -1031,29 +1072,33 @@ body a.noumi-modern-cta:is(:hover, :focus-visible) {
   overscroll-behavior: contain;
 }
 
-.site-header--home .use-cases-nav {
+.site-header--home :is(.use-cases-nav, .features-nav) {
   position: relative;
   display: flex;
   align-items: center;
   gap: 2px;
 }
-.site-header--home .use-cases-nav .managed-nav-group {
+.site-header--home :is(.use-cases-nav, .features-nav) .managed-nav-group {
   position: static;
 }
-.site-header--home .use-cases-nav summary {
+.site-header--home :is(.use-cases-nav, .features-nav) summary {
   justify-content: center;
   min-width: 24px;
   min-height: 44px;
 }
-.site-nav .managed-nav-group--use-cases .managed-nav-children,
-.site-nav .managed-nav-group--use-cases[open]::after {
+.site-nav :is(.managed-nav-group--use-cases, .managed-nav-group--features) .managed-nav-children,
+.site-nav :is(.managed-nav-group--use-cases, .managed-nav-group--features)[open]::after {
   left: -12px;
   width: min(296px, calc(100vw - 32px));
 }
-.site-nav .managed-nav-group--use-cases .managed-nav-children {
+.site-nav .managed-nav-group--features .managed-nav-children,
+.site-nav .managed-nav-group--features[open]::after {
+  width: min(252px, calc(100vw - 32px));
+}
+.site-nav :is(.managed-nav-group--use-cases, .managed-nav-group--features) .managed-nav-children {
   padding: 10px;
 }
-.site-header--home :is(.site-nav, .mobile-nav) .managed-nav-group--use-cases .managed-nav-children a {
+.site-header--home :is(.site-nav, .mobile-nav) :is(.managed-nav-group--use-cases, .managed-nav-group--features) .managed-nav-children a {
   justify-content: flex-start;
   gap: 11px;
   min-height: 44px;
@@ -1061,7 +1106,7 @@ body a.noumi-modern-cta:is(:hover, :focus-visible) {
   border-radius: 10px;
   font-size: 15px;
 }
-.managed-nav-group--use-cases .managed-nav-children a > span {
+:is(.managed-nav-group--use-cases, .managed-nav-group--features) .managed-nav-children a > span {
   flex: 1;
 }
 .use-case-nav-icon {
@@ -1069,26 +1114,26 @@ body a.noumi-modern-cta:is(:hover, :focus-visible) {
   flex: none;
   color: #43558f;
 }
-.mobile-nav .use-cases-nav {
+.mobile-nav :is(.use-cases-nav, .features-nav) {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: start;
 }
-.mobile-nav .use-cases-nav summary {
+.mobile-nav :is(.use-cases-nav, .features-nav) summary {
   min-width: 44px;
   min-height: 54px;
 }
-.mobile-nav .managed-nav-group--use-cases .managed-nav-children {
+.mobile-nav :is(.managed-nav-group--use-cases, .managed-nav-group--features) .managed-nav-children {
   grid-column: 1 / -1;
   padding: 6px;
 }
-.mobile-nav .use-cases-nav details {
+.mobile-nav :is(.use-cases-nav, .features-nav) details {
   display: contents;
 }
 @supports selector(details::details-content) {
   /* Only an expanded menu should participate in the split label/chevron grid. */
-  .mobile-nav .use-cases-nav details[open]::details-content { display: contents; }
-  .mobile-nav .use-cases-nav details:not([open])::details-content { display: none; }
+  .mobile-nav :is(.use-cases-nav, .features-nav) details[open]::details-content { display: contents; }
+  .mobile-nav :is(.use-cases-nav, .features-nav) details:not([open])::details-content { display: none; }
 }
 
 .presales-playbook-breadcrumb {
@@ -1117,6 +1162,6 @@ body a.noumi-modern-cta:is(:hover, :focus-visible) {
 @media (max-width: 900px) {
   .official-persistent-header .mobile-nav__panel { inset-inline: max(12px, 2.5vw); }
   .official-persistent-header .mobile-nav__summary { min-height: 44px; }
-  .official-persistent-header .mobile-nav .use-cases-nav summary { justify-content: flex-end; }
-  .official-persistent-header .mobile-nav .use-cases-nav > a { min-height: 54px; }
+  .official-persistent-header .mobile-nav :is(.use-cases-nav, .features-nav) summary { justify-content: flex-end; }
+  .official-persistent-header .mobile-nav :is(.use-cases-nav, .features-nav) > a { min-height: 54px; }
 }

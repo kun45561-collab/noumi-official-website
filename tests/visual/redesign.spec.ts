@@ -19,6 +19,50 @@ test('homepage follows the new design and reserves the shared header height', as
   await expect(cards.nth(1).locator('h3')).toHaveCSS('color', 'rgb(32, 33, 31)')
 })
 
+test('Features and the three detail pages share the homepage background', async ({ page }) => {
+  await page.goto('/')
+  const paper = await page.locator('.redesign-home').evaluate(el => getComputedStyle(el).backgroundColor)
+  for (const path of [
+    '/features',
+    '/features/autonomous-execution',
+    '/features/persistent-memory',
+    '/features/self-evolving-skills',
+  ]) {
+    await page.goto(path)
+    const surface = path === '/features' ? 'main.fl-page' : 'main :is(.ae-hero, .pm-hero)'
+    await expect(page.locator(surface)).toHaveCSS('background-color', paper)
+    await expect(page.locator('#final-cta')).toHaveCSS('background-color', paper)
+    await expect(page.locator('main .fl-aura')).toHaveCount(0)
+    for (const section of await page.locator('main .sec').all()) {
+      await expect(section).toHaveCSS('background-color', paper)
+    }
+  }
+})
+
+test('feature details use the homepage heading and text fonts', async ({ page }) => {
+  await page.goto('/')
+  const heading = await page.locator('main h1').evaluate(el => getComputedStyle(el).fontFamily)
+  const body = await page.locator('.redesign-hero__copy').evaluate(el => getComputedStyle(el).fontFamily)
+  for (const slug of ['autonomous-execution', 'persistent-memory', 'self-evolving-skills']) {
+    await page.goto('/features/' + slug)
+    await expect(page.locator('main .cta-band')).toHaveCount(0)
+    await expect(page.locator('main .feature-action a')).toHaveText('Try Noumi Free')
+    await expect(page.locator('#final-cta a')).toHaveText('Try Noumi Free')
+    await expect(page.locator('main h1')).toHaveCSS('font-family', heading)
+    await expect(page.locator('main h1 em')).toHaveCSS('font-style', 'normal')
+    await expect(page.locator('.site-nav a').first()).toHaveCSS('font-family', body)
+    await expect(page.locator('main .faq-q').first()).toHaveCSS('font-family', body)
+    const families = await page.locator('main *').evaluateAll(nodes =>
+      Array.from(new Set(nodes.filter(el =>
+        !el.matches('style, script, noscript') && Array.from(el.childNodes).some(
+          child => child.nodeType === Node.TEXT_NODE && child.textContent?.trim(),
+        ),
+      ).map(el => getComputedStyle(el).fontFamily))),
+    )
+    expect(families.sort()).toEqual([body, heading].sort())
+  }
+})
+
 test('all gallery cases, local images, English copy and accessible lightbox', async ({ page }) => {
   await page.goto('/')
   await expect(page.locator('.pill')).toHaveCount(5)

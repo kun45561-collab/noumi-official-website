@@ -7,7 +7,7 @@ export function OfficialHeroImage() {
     <img
       className="redesign-hero__image"
       src={HOME_ASSETS.heroImage}
-      alt=""
+      alt="A professional wearing headphones reviews documents at a desk beside a laptop"
       aria-hidden="true"
       fetchPriority="high"
       decoding="async"

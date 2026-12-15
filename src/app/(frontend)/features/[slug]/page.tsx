@@ -1,13 +1,13 @@
 import { createManagedMetadata } from '@/lib/site/managed-settings'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { PrototypePage } from '@/components/site/prototype/PrototypePage'
-import { getPrototypePage, prototypeMetadata } from '@/lib/site/prototype/pages'
 
+import { prepareFeatureHtml, isLegacyFeature } from '@/lib/site/legacy-feature'
+import { StructuredData } from '@/components/site/StructuredData'
+import { SITE_ENTITIES } from '@/lib/site/json-ld'
 import { OfficialRawHtml } from '@/components/site/official/OfficialRawHtml'
 import { getOfficialFeaturePage } from '@/lib/site/official-cms'
 
-import '../../prototype-pages.css'
 import styles from './feature-page.module.css'
 
 /**
@@ -25,19 +25,21 @@ type FeaturePageProps = {
  */
 export async function generateMetadata(props: FeaturePageProps) {
   const { slug } = await props.params
-  if (getPrototypePage(`/features/${slug}`)) return prototypeMetadata(`/features/${slug}`)
   const page = await getOfficialFeaturePage(slug)
 
   if (!page) {
     return {}
   }
 
-  return createManagedMetadata({
+  const metadata = await createManagedMetadata({
     title: page.metaTitle || page.heroTitle || page.navigationLabel,
     description: page.metaDescription || page.heroDescription || page.summary || '',
     image: page.ogImage?.url,
     pathname: `/features/${page.slug}`,
   })
+  return isLegacyFeature(slug) && !metadata.robots
+    ? { ...metadata, robots: { index: true, follow: true } }
+    : metadata
 }
 
 /**
@@ -47,7 +49,6 @@ export async function generateMetadata(props: FeaturePageProps) {
  */
 export default async function FeatureDetailPage(props: FeaturePageProps) {
   const { slug } = await props.params
-  if (getPrototypePage(`/features/${slug}`)) return <PrototypePage route={`/features/${slug}`} />
   const page = await getOfficialFeaturePage(slug)
 
   if (!page) {
@@ -55,9 +56,22 @@ export default async function FeatureDetailPage(props: FeaturePageProps) {
   }
 
   if (page.renderMode === 'html') {
+    let html = page.htmlContent || ''
+    // The legacy skills FAQ has one extra closing div. It ejects the CTA from
+    // the server-rendered container and causes React to discard the page on load.
+    if (slug === 'self-evolving-skills') {
+      html = html.replace(
+        /(<div class="faq-a-inner">(?:(?!<\/?div\b)[\s\S])*(?:<\/div>\s*){5})<\/div>\s*<\/section>/,
+        '$1</section>',
+      )
+    }
+    const legacy = isLegacyFeature(slug)
     return (
-      <div className="page-body">
-        <OfficialRawHtml html={page.htmlContent || ''} />
+      <div className={legacy ? 'page-body ' + styles.legacy : 'page-body'}>
+        {legacy && !/"@type"\s*:\s*"WebSite"/.test(html) && (
+          <StructuredData data={{ '@context': 'https://schema.org', '@graph': SITE_ENTITIES }} />
+        )}
+        <OfficialRawHtml html={prepareFeatureHtml(slug, html)} />
       </div>
     )
   }
@@ -123,7 +137,7 @@ export default async function FeatureDetailPage(props: FeaturePageProps) {
           </section>
         ) : null}
 
-        {page.ctaButton && page.ctaTitle ? (
+        {!isLegacyFeature(slug) && page.ctaButton && page.ctaTitle ? (
           <section aria-labelledby={`${page.slug}-cta`} className="cta-band official-cta-band">
             <h2 className="reveal" id={`${page.slug}-cta`}>
               {page.ctaTitle}

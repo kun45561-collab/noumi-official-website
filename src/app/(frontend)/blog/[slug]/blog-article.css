@@ -356,3 +356,12 @@
     --blog-body-size: 1.0625rem;
   }
 }
+
+.blog-article-header .blog-example {
+  display: inline-block;
+  margin-top: 12px;
+  font: 500 1rem/1.5 var(--ff-body);
+  color: #4b3b9a;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

@@ -99,6 +99,19 @@ afterEach(() => {
 })
 
 describe('HTML snapshot edge cache', () => {
+  it('returns Gone before reading a stale Product Manager snapshot', async () => {
+    const get = vi.fn(r2WithSnapshot())
+    const response = await worker.fetch(
+      new Request('https://noumi.ai/use-cases/product-manager?source=old'),
+      createEnv(get),
+      createContext().ctx,
+    )
+    expect(response.status).toBe(410)
+    expect(get).not.toHaveBeenCalled()
+    expect(openNext.fetch).not.toHaveBeenCalled()
+  })
+
+
   it('stores a snapshot hit in the edge cache', async () => {
     const { ctx, tasks } = createContext()
 

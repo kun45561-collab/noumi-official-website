@@ -253,9 +253,16 @@ it('opens desktop submenus on mouse hover while leaving touch menus click-driven
     Object.defineProperty(event, 'pointerType', { value: pointerType })
     fireEvent(target, event)
   }
-  expect(desktop.querySelectorAll('.managed-nav-children a')).toHaveLength(1)
-  expect(mobile.querySelectorAll('.managed-nav-children a')).toHaveLength(1)
-  expect(desktop.querySelector('a[href="/features"]')).toBeNull()
+  for (const group of [desktop, mobile]) {
+    expect(group.parentElement?.querySelector(':scope > a')?.getAttribute('href')).toBe('/features')
+    expect(group.querySelector('summary')?.getAttribute('aria-label')).toBe('Features menu')
+    expect(Array.from(group.querySelectorAll('a'), link => link.getAttribute('href'))).toEqual([
+      '/features/autonomous-execution',
+      '/features/persistent-memory',
+      '/features/self-evolving-skills',
+      '/security',
+    ])
+  }
   pointer(desktop, 'pointerover', 'mouse')
   expect(desktop.open).toBe(true)
   fireEvent.click(desktop.querySelector('summary')!, { detail: 1 })
@@ -321,7 +328,22 @@ it('copies the email on internal HTTP using the clipboard fallback', async () =>
   unmount()
 })
 
-it('shows the copy confirmation outside the footer and dismisses it after four seconds', async () => {
+it('keeps the email selectable by the icon when both clipboard methods fail', async () => {
+  Object.defineProperty(navigator, 'clipboard', { configurable: true, value: undefined })
+  Object.defineProperty(document, 'execCommand', { configurable: true, value: () => false })
+  const { unmount } = render(<OfficialHomeFooter />)
+  const button = screen.getByRole('button', { name: 'Copy official@noumi.ai' })
+  fireEvent.click(button)
+  const manual = await screen.findByRole('status')
+  expect(manual.textContent).toBe('official@noumi.ai')
+  expect(manual.getAttribute('data-copy-state')).toBe('manual')
+  expect(manual.parentElement).toBe(button.parentElement)
+  fireEvent.keyDown(button, { key: 'Escape' })
+  expect(screen.queryByRole('status')).toBeNull()
+  unmount()
+})
+
+it('anchors copy feedback to the icon and dismisses it after four seconds', async () => {
   vi.useFakeTimers()
   const writeText = vi.fn().mockResolvedValue(undefined)
   Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } })
@@ -331,8 +353,12 @@ it('shows the copy confirmation outside the footer and dismisses it after four s
       fireEvent.click(screen.getByRole('button', { name: 'Copy official@noumi.ai' }))
     })
     const toast = screen.getByRole('status')
-    expect(document.body.contains(toast)).toBe(true)
-    expect(container.contains(toast)).toBe(false)
+    const button = container.querySelector('.footer-contact__button')!
+    expect(button.querySelector('svg')).toBeTruthy()
+    expect(button.textContent).toBe('')
+    expect(toast.parentElement).toBe(button.parentElement)
+    expect(toast.textContent).toBe('Copied: official@noumi.ai')
+    expect(toast.querySelector('.visually-hidden')).toBeNull()
     act(() => {
       vi.advanceTimersByTime(3999)
     })
@@ -345,4 +371,14 @@ it('shows the copy confirmation outside the footer and dismisses it after four s
     unmount()
     vi.useRealTimers()
   }
+})
+
+it('shortens the reviewed blog title without replacing future editorial titles', async () => {
+ find.mockResolvedValue({docs:[]})
+ const pathname='/blog/technical-proposal-format'
+ const description='A guide to proposal structure.'
+ const metadata=await createManagedMetadata({pathname,description,title:'Technical Proposal Format: Structure, Template, Examples'})
+ expect(metadata.title).toEqual('Technical Proposal Format and Template | Noumi')
+ const custom=await createManagedMetadata({pathname,description,title:'New proposal guide by Noumi'})
+ expect(custom.title).toEqual('New proposal guide by Noumi')
 })

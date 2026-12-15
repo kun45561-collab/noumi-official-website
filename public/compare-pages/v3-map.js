@@ -1,45 +1,63 @@
 export function bindMap(root) {
   for (const atlas of root.querySelectorAll('[data-fit-atlas]')) {
-    const filters = Array.from(atlas.querySelectorAll('[data-fit-filter]'));
+    const filters = [...atlas.querySelectorAll('[data-fit-filter]')];
     const search = atlas.querySelector('[data-fit-search]');
+    const clear = atlas.querySelector('[data-fit-clear]');
     const empty = atlas.querySelector('[data-fit-empty]');
-    const cards = Array.from(root.querySelectorAll('[data-fit-card]'));
-    const directory = root.querySelector('.fit-directory');
-    let family = 'all';
-    const points = Array.from(atlas.querySelectorAll('[data-fit-product]'));
     const status = atlas.querySelector('[data-fit-status]');
+    const chart = atlas.querySelector('.fit-chart-frame');
+    const directory = root.querySelector('.fit-directory');
+    const cards = [...root.querySelectorAll('[data-fit-card]')];
+    const points = [...atlas.querySelectorAll('[data-fit-product]')];
+    let family = 'all';
 
-    function filterMap() {
-      const query = search.value.trim().toLowerCase();
-      let matches = 0;
-      for (const point of points) {
-        const match = (family === 'all' || point.dataset.fitFamily === family) && point.dataset.fitName.includes(query);
-        point.hidden = !match && point.dataset.fitProduct !== 'noumi';
-        if (match && point.dataset.fitProduct !== 'noumi') matches++;
-      }
+    function update() {
+      const query = search.value.trim().toLowerCase().replace(/^noumi(?:\s+vs\.?)?(?:\s+|$)/, '');
+      const counts = new Map([['all', 0]]);
+      const matches = new Set();
       for (const card of cards) {
-        card.hidden = !(family === 'all' || card.dataset.fitFamily === family) || !card.dataset.fitName.includes(query);
+        const group = card.dataset.fitFamily;
+        const found = card.dataset.fitName.includes(query);
+        if (found) {
+          counts.set('all', counts.get('all') + 1);
+          counts.set(group, (counts.get(group) || 0) + 1);
+        }
+        card.hidden = !found || (family !== 'all' && group !== family);
+        if (!card.hidden) matches.add(card.dataset.fitCard);
       }
-      if (directory) directory.hidden = matches === 0;
-      empty.hidden = matches > 0 || query === 'noumi';
-      status.textContent = `${matches} matching ${matches === 1 ? 'product' : 'products'}. Noumi remains visible for comparison.`;
+      for (const point of points) {
+        const key = point.dataset.fitProduct;
+        point.hidden = key !== 'noumi' && !matches.has(key);
+      }
+      for (const button of filters) {
+        const key = button.dataset.fitFilter;
+        button.setAttribute('aria-pressed', String(key === family));
+        button.querySelector('.fl-chip-count').textContent = String(counts.get(key) || 0);
+      }
+      clear.hidden = !search.value;
+      chart.hidden = !matches.size;
+      directory.hidden = !matches.size;
+      empty.hidden = matches.size > 0;
+      status.textContent = matches.size + (matches.size === 1 ? ' matching comparison.' : ' matching comparisons.');
     }
 
-    for (const filter of filters) {
-      filter.addEventListener('click', () => {
-        family = filter.dataset.fitFilter;
-        for (const button of filters) button.setAttribute('aria-pressed', String(button === filter));
-        filterMap();
+    for (const button of filters) {
+      button.addEventListener('click', () => {
+        family = button.dataset.fitFilter;
+        update();
       });
     }
-    search.addEventListener('input', filterMap);
-    atlas.querySelector('[data-fit-reset]').addEventListener('click', () => {
+    search.addEventListener('input', update);
+    function clearSearch() {
       search.value = '';
-      family = 'all';
-      for (const button of filters) button.setAttribute('aria-pressed', String(button.dataset.fitFilter === 'all'));
-      filterMap();
+      update();
       search.focus();
+    }
+    clear.addEventListener('click', clearSearch);
+    atlas.querySelector('[data-fit-reset]').addEventListener('click', () => {
+      family = 'all';
+      clearSearch();
     });
-    filterMap();
+    update();
   }
 }

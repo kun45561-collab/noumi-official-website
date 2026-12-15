@@ -1,3 +1,5 @@
+import { NextSteps } from '@/components/site/NextSteps'
+import { pageGraph } from '@/lib/site/page-evidence'
 import { createManagedMetadata, getManagedJsonLd } from '@/lib/site/managed-settings'
 import Link from 'next/link'
 
@@ -40,7 +42,7 @@ export default async function BlogIndexPage({
   return (
     <main className="noumi-blog blog-index">
       <link rel="preload" href="/assets/fonts/font-8.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
-      <StructuredData data={await getManagedJsonLd('/blog', BLOG_PAGE_JSON_LD)} />
+      <StructuredData data={pageGraph('/blog',await getManagedJsonLd('/blog', BLOG_PAGE_JSON_LD), { posts: articles })!} />
 
       <div className="blog-frame">
         <header className="blog-masthead">
@@ -110,6 +112,7 @@ export default async function BlogIndexPage({
           )}
         </BlogTabs>
       </div>
+      <NextSteps page="blog" />
     </main>
   )
 }

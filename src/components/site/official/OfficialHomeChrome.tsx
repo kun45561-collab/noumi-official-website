@@ -1,6 +1,6 @@
 import footerDefaults from '@/lib/site/footer-defaults.json'
 import { USECASE_LIBRARY_PATH } from '@/lib/site/usecase-library-routes'
-import { headerDefaults } from '@/lib/site/header-defaults'
+import { featureMenuChildren, headerDefaults } from '@/lib/site/header-defaults'
 import { OfficialFooterContact, OfficialFooterLanguage } from './OfficialFooterControls'
 import type { MenuSetting } from '@/payload-types'
 import { safeHref } from '@/lib/site/managed-routing'
@@ -13,12 +13,11 @@ import {
   OFFICIAL_PRODUCT_AUTH_URL,
 } from '@/lib/site/official-site'
 
-import { OfficialBetaBanner } from './OfficialBetaBanner'
 import { UseCaseNavIcon } from './UseCaseNavIcon'
 
 type HeaderItem = NonNullable<MenuSetting['header']>[number]
 
-// Use Cases has a direct link beside its disclosure. Treat the whole item
+// Features and Use Cases have a direct link beside their disclosures. Treat the whole item
 // (including the space between them and the dropdown) as one hover target.
 function disclosureFor(target: HTMLElement) {
   return target instanceof HTMLDetailsElement ? target : target.querySelector('details')
@@ -65,7 +64,10 @@ export function OfficialHomeHeader(props: {
   const renderNavigation = (mobile: boolean) =>
     visibleHeaderItems.map((item) => {
       const isUseCaseMenu = item.href === USECASE_LIBRARY_PATH
-      const children = (item.children || []).filter(
+      const isFeatureMenu = item.href === '/features'
+      const hasOverview = isUseCaseMenu || isFeatureMenu
+      const links = isFeatureMenu ? featureMenuChildren(item.children ?? []) : item.children ?? []
+      const children = links.filter(
         (child) => !child.hidden && safeHref(child.href) && (!isUseCaseMenu || child.href !== USECASE_LIBRARY_PATH),
       )
       const isComparison = (href: string) => href === '/compare' || href.startsWith('/compare/')
@@ -132,6 +134,7 @@ export function OfficialHomeHeader(props: {
           className={[
             'managed-nav-group',
             isUseCaseMenu && 'managed-nav-group--use-cases',
+            isFeatureMenu && 'managed-nav-group--features',
             active && 'is-active',
             resourceColumns && 'managed-nav-group--resources',
           ]
@@ -153,10 +156,10 @@ export function OfficialHomeHeader(props: {
           onToggle={(event) => {
             if (!event.currentTarget.open) delete event.currentTarget.dataset.preview
           }}
-          {...(!mobile && !isUseCaseMenu ? desktopHover : {})}
+          {...(!mobile && !hasOverview ? desktopHover : {})}
         >
           <summary
-            aria-label={isUseCaseMenu ? 'Use Cases categories' : undefined}
+            aria-label={isUseCaseMenu ? 'Use Cases categories' : isFeatureMenu ? 'Features menu' : undefined}
             onClick={(event) => {
               const group = event.currentTarget.parentElement as HTMLDetailsElement
               if (group.open && group.dataset.preview) {
@@ -165,7 +168,7 @@ export function OfficialHomeHeader(props: {
               }
             }}
           >
-            {!isUseCaseMenu && item.label}
+            {!hasOverview && item.label}
           </summary>
           <div className="managed-nav-children">
             {resourceColumns ? (
@@ -180,8 +183,8 @@ export function OfficialHomeHeader(props: {
           </div>
         </details>
       )
-      return isUseCaseMenu ? (
-        <div className="use-cases-nav" key={item.id || item.href} {...(mobile ? {} : desktopHover)}>
+      return hasOverview ? (
+        <div className={isUseCaseMenu ? 'use-cases-nav' : 'features-nav'} key={item.id || item.href} {...(mobile ? {} : desktopHover)}>
           {link}
           {disclosure}
         </div>
@@ -190,7 +193,6 @@ export function OfficialHomeHeader(props: {
 
   return (
     <header className="site-header site-header--home" data-official-nav id="nav">
-      <OfficialBetaBanner />
       <div className="container nav-row">
         <Link aria-label="Noumi home" className="brand" href="/" prefetch={false}>
           <img
@@ -297,7 +299,8 @@ export function OfficialHomeFooter({ menu }: { menu?: MenuSetting | null } = {})
         <div className="footer-brand">
           <Link aria-label="Noumi home" className="brand brand--footer" href="/">
             <img
-              alt=""
+              alt="Noumi logo"
+              aria-hidden="true"
               className="brand__icon brand__icon--img"
               src={HOME_ASSETS.logo}
               width={30}
@@ -341,7 +344,8 @@ export function OfficialHomeFooter({ menu }: { menu?: MenuSetting | null } = {})
               >
                 <img
                   src={`/assets/redesign/footer-social-${icon}.svg`}
-                  alt=""
+                  alt={`${label} logo`}
+                  aria-hidden="true"
                   width={16}
                   height={16}
                   loading="lazy"

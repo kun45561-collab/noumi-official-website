@@ -10,7 +10,7 @@ const interactions = rawMotion as unknown as {
   actionLists: Record<string, MotionList>
 }
 
-export type PrototypePageData = (typeof pages)['/features']
+export type PrototypePageData = (typeof pages)['/']
 export function getPrototypePage(route: string): PrototypePageData | undefined {
   return (pages as Record<string, PrototypePageData>)[route]
 }

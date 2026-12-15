@@ -103,6 +103,9 @@ export type OfficialGoogleTagConsentPayload = {
 
 /** 浏览器允许上报的官网埋点事件名；标准页面事件由 posthog-js 自动产生。 */
 export const OFFICIAL_CLIENT_EVENT_NAMES = [
+  'banner_viewed',
+  'banner_clicked',
+  'banner_dismissed',
   'landing_page_viewed',
   'official_cta_clicked',
   'official_page_engagement',
@@ -124,6 +127,7 @@ export type OfficialClientEventName = (typeof OFFICIAL_CLIENT_EVENT_NAMES)[numbe
 export type OfficialServerEventName = (typeof OFFICIAL_SERVER_EVENT_NAMES)[number]
 
 const ANALYTICS_TEXT_KEYS = new Set([
+  'banner_id',
   'visitor_id',
   'action',
   'device',
@@ -212,6 +216,7 @@ const OFFICIAL_STATIC_PAGE_PATHS = new Set([
   '/auth',
   '/blog',
   '/contact',
+  '/compare',
   '/faqs',
   '/features',
   '/invite',
@@ -219,6 +224,7 @@ const OFFICIAL_STATIC_PAGE_PATHS = new Set([
   '/pricing',
   '/privacy',
   '/resources',
+  '/security',
   '/open-source-notices',
   '/terms',
   '/use-cases',
@@ -227,7 +233,7 @@ const OFFICIAL_STATIC_PAGE_PATHS = new Set([
 ])
 
 const OFFICIAL_DYNAMIC_PAGE_PATH =
-  /^\/(?:blog|features|resources|use-cases-library|use-cases|usecase)\/[a-z0-9][a-z0-9-]{0,95}$/
+  /^\/(?:blog|compare|features|resources|use-cases-library|use-cases|usecase)\/[a-z0-9][a-z0-9-]{0,95}$/
 
 /**
  * 规范化官网公开页面路径，拒绝 query/hash、动态私有路径和原型路径。

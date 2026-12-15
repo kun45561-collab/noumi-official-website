@@ -2,6 +2,7 @@
 import openNextWorker from './.open-next/worker.js'
 import { resolveManagedRedirect } from './src/lib/site/managed-routing'
 import { allowsHtmlSnapshot } from './src/lib/site/html-snapshot-policy'
+import { retiredUseCaseResponse } from './src/lib/site/retired-use-case'
 import { getCanonicalRedirectPath, PREFERRED_SITE_URL } from './src/lib/site/url'
 import { INTRO_VIDEO_PATHS, serveIntroVideo } from './src/lib/site/intro-video-range'
 import { POSTHOG_INGEST_PATH, proxyPostHogIngest } from './src/lib/site/posthog-ingest-proxy'
@@ -735,6 +736,8 @@ const handler = {
    */
   async fetch(request: Request, env: SnapshotWorkerEnv, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url)
+    const gone = retiredUseCaseResponse(request.method, url.pathname)
+    if (gone) return gone
     const siteOrigin = new URL(PREFERRED_SITE_URL)
     const wwwHostname = `www.${siteOrigin.hostname}`
 

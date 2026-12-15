@@ -1,5 +1,3 @@
-import { createElement } from 'react'
-import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
 
 vi.mock('@/lib/site/payload-client', () => ({
@@ -7,7 +5,6 @@ vi.mock('@/lib/site/payload-client', () => ({
 }))
 
 import { BlogPosts } from '@/collections/BlogPosts'
-import { OfficialBetaBanner } from '@/components/site/official/OfficialBetaBanner'
 import {
   selectFallbackBlogRelatedPosts,
   type OfficialBlogPostSummary,
@@ -85,12 +82,5 @@ describe('blog related posts & presales banner', () => {
     expect(condition?.({}, { renderMode: 'markdown' }, {} as never)).toBe(true)
     expect(condition?.({}, { renderMode: 'template' }, {} as never)).toBe(true)
     expect(condition?.({}, { renderMode: 'html' }, {} as never)).toBe(false)
-  })
-
-  it('links the top banner to the presales resource library instead of the legacy HR article', () => {
-    const html = renderToStaticMarkup(createElement(OfficialBetaBanner))
-    expect(html).toContain('href="/resources"')
-    expect(html).toContain('Free Presales Library: 165 RFP Templates')
-    expect(html).not.toContain('/blog/what-is-ai-in-hr')
   })
 })

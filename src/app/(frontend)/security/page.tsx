@@ -1,16 +1,22 @@
+import { NextSteps } from '@/components/site/NextSteps'
 import { SecurityContents } from './SecurityContents'
 import { SecurityScene } from './SecurityScene'
-import { createManagedMetadata } from '@/lib/site/managed-settings'
+import { StructuredData } from '@/components/site/StructuredData'
+import { SITE_ENTITIES } from '@/lib/site/json-ld'
+import { createManagedMetadata, getManagedJsonLd } from '@/lib/site/managed-settings'
+import { OFFICIAL_SITE_URL } from '@/lib/site/official-site'
 import content from './content.json'
 import styles from './security.module.css'
 
+const securityMeta = {
+  title: 'Data Security, Encryption and Compliance | Noumi',
+  description:
+    'Learn how Noumi protects project files with workspace isolation and encryption. Review data residency options and request SOC 2 Type II documentation.',
+  pathname: '/security',
+}
+
 export function generateMetadata() {
-  return createManagedMetadata({
-    title: 'Security & Compliance — Noumi',
-    description:
-      'How Noumi protects user data: infrastructure, isolation, encryption, and compliance.',
-    pathname: '/security',
-  })
+  return createManagedMetadata(securityMeta)
 }
 
 const documentation: (typeof content.groups)[number] = {
@@ -18,6 +24,43 @@ const documentation: (typeof content.groups)[number] = {
   title: 'SOC 2 Type II',
   items: [],
 }
+const sections = [...content.groups, documentation]
+const pageUrl = new URL(securityMeta.pathname, OFFICIAL_SITE_URL).href
+const [website, organization] = SITE_ENTITIES
+const securityJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    ...SITE_ENTITIES,
+    {
+      '@type': 'WebPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: securityMeta.title,
+      headline: content.title,
+      description: securityMeta.description,
+      inLanguage: 'en',
+      isPartOf: { '@id': website['@id'] },
+      about: { '@id': organization['@id'] },
+      publisher: { '@id': organization['@id'] },
+      breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+      hasPart: sections.map(({ id, title }) => ({
+        '@type': 'WebPageElement',
+        '@id': `${pageUrl}#${id}`,
+        name: title,
+        url: `${pageUrl}#${id}`,
+      })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${pageUrl}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: website.url },
+        { '@type': 'ListItem', position: 2, name: 'Security', item: pageUrl },
+      ],
+    },
+  ],
+}
+
 const shortcuts = [
   {
     id: 'datacenters',
@@ -89,9 +132,10 @@ function ReferenceTable({ id }: { id: string }) {
   )
 }
 
-export default function SecurityPage() {
+export default async function SecurityPage() {
   return (
     <div className="page-body">
+      <StructuredData data={await getManagedJsonLd(securityMeta.pathname, securityJsonLd)} />
       <main className={styles.page}>
         <section className={styles.hero} aria-labelledby="security-title">
           <div className={styles.opening}>
@@ -149,7 +193,7 @@ export default function SecurityPage() {
         </nav>
 
         <div className={styles.layout}>
-          <SecurityContents groups={[...content.groups, documentation]} />
+          <SecurityContents groups={sections} />
           <div className={styles.sections}>
             {content.groups.map((group, i) => (
               <section className={styles.chapter} key={group.id} aria-labelledby={group.id}>
@@ -193,6 +237,7 @@ export default function SecurityPage() {
             </aside>
           </div>
         </div>
+        <NextSteps page="security" />
       </main>
     </div>
   )

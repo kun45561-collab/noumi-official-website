@@ -1,3 +1,5 @@
+import { NextSteps } from '@/components/site/NextSteps'
+import { pageGraph } from '@/lib/site/page-evidence'
 import { createManagedMetadata, getManagedJsonLd } from '@/lib/site/managed-settings'
 import { getOfficialAboutPage } from '@/lib/site/official-cms'
 import { ResponsivePicture } from '@/components/site/official/ResponsivePicture'
@@ -110,7 +112,7 @@ export default async function AboutPage() {
     <main className={styles.page} data-about-story data-about-direction="b">
       <link rel="preload" href="/assets/fonts/font-8.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
       <link rel="preload" href="/assets/fonts/font-1.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
-      <StructuredData data={await getManagedJsonLd('/about', ABOUT_PAGE_JSON_LD)} />
+      <StructuredData data={pageGraph('/about',await getManagedJsonLd('/about', ABOUT_PAGE_JSON_LD))!} />
       <section className={styles.hero} aria-labelledby="about-title">
         <div className={styles.heroCopy}>
           <h1 id="about-title">{headingText(s?.title)}</h1>
@@ -211,6 +213,7 @@ export default async function AboutPage() {
           </div>
         </div>
       </section>
+      <NextSteps page="about" />
     </main>
   )
 }

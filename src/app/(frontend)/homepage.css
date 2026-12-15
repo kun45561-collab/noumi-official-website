@@ -1247,3 +1247,12 @@
 @media (max-width: 360px) {
   .redesign-home .security-feature h2 { font-size: min(32px, 8.7vw); }
 }
+
+.home-plan-note {
+  margin: 0 auto;
+  padding: 16px 24px 28px;
+  font: 400 16px/1.65 var(--ff-body);
+  text-align: center;
+  color: #55534e;
+}
+.home-plan-note a { color: #49408c; text-underline-offset: 4px; text-decoration: underline; }

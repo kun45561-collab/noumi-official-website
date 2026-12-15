@@ -144,7 +144,7 @@ export function SecurityScene() {
           <img
             ref={sheet}
             src={paper}
-            alt=""
+            alt="Sample statement of work in the Noumi document encryption demo"
             width="1233"
             height="1595"
             fetchPriority="high"

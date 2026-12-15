@@ -1,3 +1,7 @@
+import { BannerPreview as BannerPreview_84e1ff77151bc6de5ed319f41bdfb27a } from '../../../components/admin/BannerEditor'
+import { BannerColor as BannerColor_84e1ff77151bc6de5ed319f41bdfb27a } from '../../../components/admin/BannerEditor'
+import { BannerState as BannerState_84e1ff77151bc6de5ed319f41bdfb27a } from '../../../components/admin/BannerEditor'
+import { BannerGuide as BannerGuide_84e1ff77151bc6de5ed319f41bdfb27a } from '../../../components/admin/BannerEditor'
 import { MarkdownEditor as MarkdownEditor_0d02660a52a6d77227b43bb8fbabb167 } from '../../../components/admin/MarkdownEditor'
 import { OverviewComponent as OverviewComponent_a8a977ebc872c5d5ea7ee689724c0860 } from '@payloadcms/plugin-seo/client'
 import { MetaTitleComponent as MetaTitleComponent_a8a977ebc872c5d5ea7ee689724c0860 } from '@payloadcms/plugin-seo/client'
@@ -13,6 +17,10 @@ import { default as default_f70b0f0a24a677dd5a2d6fc5f8e477bf } from '../../../co
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 
 export const importMap = {
+  "/components/admin/BannerEditor#BannerPreview": BannerPreview_84e1ff77151bc6de5ed319f41bdfb27a,
+  "/components/admin/BannerEditor#BannerColor": BannerColor_84e1ff77151bc6de5ed319f41bdfb27a,
+  "/components/admin/BannerEditor#BannerState": BannerState_84e1ff77151bc6de5ed319f41bdfb27a,
+  "/components/admin/BannerEditor#BannerGuide": BannerGuide_84e1ff77151bc6de5ed319f41bdfb27a,
   "/components/admin/MarkdownEditor#MarkdownEditor": MarkdownEditor_0d02660a52a6d77227b43bb8fbabb167,
   "@payloadcms/plugin-seo/client#OverviewComponent": OverviewComponent_a8a977ebc872c5d5ea7ee689724c0860,
   "@payloadcms/plugin-seo/client#MetaTitleComponent": MetaTitleComponent_a8a977ebc872c5d5ea7ee689724c0860,

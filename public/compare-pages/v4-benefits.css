@@ -155,3 +155,10 @@
   color: var(--accent, #654da5);
   font-weight: 600;
 }
+
+.bv-copy p.ed-benchmark-source,
+.ed-showcase-copy p.ed-benchmark-source {
+  margin-top: 16px;
+  color: #625e67;
+  font: 400 14px/1.5 var(--sans, sans-serif);
+}

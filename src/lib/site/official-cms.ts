@@ -1,3 +1,5 @@
+import { featureReplacement } from './feature-routes'
+import { RETIRED_USE_CASE } from './retired-use-case'
 import { readPublishedUseCaseLibrary, getUseCaseLibraryPaths, useCaseLibrarySnapshotKey } from '@/lib/site/usecase-library-cms'
 import { cache } from 'react'
 
@@ -109,6 +111,7 @@ export type OfficialFeatureCard = {
  * Features footer 导航项
  */
 export type OfficialFeatureNavItem = {
+  updatedAt?: string
   /** 功能标题 */
   label: string
   /** 功能链接 */
@@ -531,6 +534,7 @@ export type OfficialUseCasePageView = {
  * Blog 列表项视图
  */
 export type OfficialBlogPostSummary = {
+  updatedAt?: string
   /** 文章 slug */
   slug: string
   /** 标题 */
@@ -643,7 +647,7 @@ export type OfficialFriendlyLinkView = {
 
 /** Feature 导航查询实际需要的最小字段。 */
 type FeaturePageNavSource = Pick<FeaturePage, 'slug'> &
-  Partial<Pick<FeaturePage, 'hero' | 'navigationLabel'>>
+  Partial<Pick<FeaturePage, 'hero' | 'navigationLabel' | 'updatedAt'>>
 
 /** Use Case 导航查询实际需要的最小字段。 */
 type UseCaseNavSource = Pick<UseCasePage, 'slug'> &
@@ -662,6 +666,7 @@ type BlogPostSummarySource = Pick<BlogPost, 'createdAt' | 'renderMode' | 'slug'>
       | 'htmlCardReadingTime'
       | 'htmlCardTag'
       | 'htmlCardTitle'
+      | 'updatedAt'
       | 'lead'
       | 'publishedAt'
       | 'readingTime'
@@ -1108,15 +1113,6 @@ const DEFAULT_ABILITY_CARDS: OfficialAbilityCard[] = [
 /** Features 第四屏默认 Use Case 卡片。 */
 const DEFAULT_FEATURES_ROLE_CARDS: OfficialFeaturesRoleCard[] = [
   {
-    id: 'product-manager',
-    href: '/use-cases/product-manager',
-    title: 'Product Manager',
-    description: 'The roadmap memory you never had to keep.',
-    ctaLabel: 'Explore for PMs →',
-    tone: 'pm',
-    avatarSrc: '/assets/use-cases/avatar-pm.webp',
-  },
-  {
     id: 'journalist',
     href: '/use-cases/journalist',
     title: 'Journalist',
@@ -1340,7 +1336,7 @@ function mapUseCaseNavItem(page: UseCaseNavSource): OfficialUseCaseNavItem | nul
     normalizeText(page.navigationLabel) ??
     (slug ? humanizeSlug(slug) : undefined)
 
-  if (!slug || !navigationLabel || !title) {
+  if (!slug || slug === RETIRED_USE_CASE || !navigationLabel || !title) {
     return null
   }
 
@@ -1465,13 +1461,14 @@ function mapFeaturePageNavItem(page: FeaturePageNavSource): OfficialFeatureNavIt
     normalizeText(page.hero?.title) ??
     (slug ? humanizeSlug(slug) : undefined)
 
-  if (!slug || !label) {
+  if (!slug || !label || featureReplacement(`/features/${slug}`)) {
     return null
   }
 
   return {
     label,
     href: `/features/${slug}`,
+    updatedAt: page.updatedAt,
   }
 }
 
@@ -1826,8 +1823,9 @@ async function readOfficialFeatureNavItems(
     depth: 0,
     limit: 100,
     pagination: false,
-    // 导航只需要 slug、短标题与 Hero 标题，避免读取 HTML 大字段和正文分节。
+    // Include the publication timestamp for sitemap entries without fetching HTML.
     select: {
+      updatedAt: true,
       hero: true,
       navigationLabel: true,
       slug: true,
@@ -2041,7 +2039,7 @@ const readPublishedOfficialUseCaseNavItems = cachePublishedCmsRead('use-case-nav
  * @returns use case 页签列表
  */
 export async function getOfficialUseCaseNavItems(): Promise<OfficialUseCaseNavItem[]> {
-  return readDraftOrPublished(
+  const items = await readDraftOrPublished(
     () => readOfficialUseCaseNavItems(DRAFT_CMS_READ_OPTIONS),
     () =>
       readPublishedSnapshotOrSource(
@@ -2049,6 +2047,7 @@ export async function getOfficialUseCaseNavItems(): Promise<OfficialUseCaseNavIt
         readPublishedOfficialUseCaseNavItems,
       ),
   )
+  return items.filter(item => item.slug !== RETIRED_USE_CASE)
 }
 
 /**
@@ -2155,6 +2154,7 @@ async function readOfficialUseCasePage(
 export async function getOfficialUseCasePage(
   slug: string,
 ): Promise<null | OfficialUseCasePageView> {
+  if (slug === RETIRED_USE_CASE) return null
   return readDraftOrPublished(
     () => readOfficialUseCasePage(slug, DRAFT_CMS_READ_OPTIONS),
     () =>
@@ -2186,6 +2186,7 @@ function mapBlogPostSummary(post: BlogPostSummarySource): OfficialBlogPostSummar
   return {
     slug,
     title,
+    updatedAt: post.updatedAt,
     excerpt: isCardMode ? normalizeText(post.htmlCardDescription) : normalizeText(post.excerpt),
     lead: normalizeText(post.lead),
     author: normalizeText(post.author),
@@ -2231,6 +2232,7 @@ async function readOfficialBlogPosts(
       htmlCardReadingTime: true,
       htmlCardTag: true,
       htmlCardTitle: true,
+      updatedAt: true,
       lead: true,
       publishedAt: true,
       readingTime: true,

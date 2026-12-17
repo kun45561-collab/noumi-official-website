@@ -5,8 +5,11 @@ import { OFFICIAL_SITE_URL } from '@/lib/site/official-site'
 /** robots 依赖 Payload 运行时数据，避免在构建期访问占位 D1 绑定 */
 export const dynamic = 'force-dynamic'
 
-/** 生产环境屏蔽资源文件抓取；favicon、/_next/ 与页面路径必须保持可抓取。 */
-const PRODUCTION_DISALLOW = ['/assets/', '/compare-pages/assets/', '/*.woff2$', '/app-version.json']
+/**
+ * 生产环境屏蔽后台、预览、分析代理等无索引价值的路径。
+ * 静态资源（/assets/、/_next/、字体和图片）必须保持可抓取，Googlebot 需要它们渲染页面和索引图片。
+ */
+const PRODUCTION_DISALLOW = ['/admin', '/preview', '/ingest', '/app-version.json']
 
 /**
  * 生成 robots.txt

@@ -7,7 +7,7 @@ describe('robots.txt', () => {
     vi.unstubAllEnvs()
   })
 
-  it('blocks resource assets in production without blocking pages, favicon or _next', async () => {
+  it('blocks non-SEO paths in production while allowing pages and static assets', async () => {
     vi.stubEnv('NEXT_PUBLIC_APP_ENV', 'production')
 
     const result = await robots()
@@ -15,7 +15,7 @@ describe('robots.txt', () => {
 
     expect(rules[0]).toMatchObject({
       allow: '/',
-      disallow: ['/assets/', '/compare-pages/assets/', '/*.woff2$', '/app-version.json'],
+      disallow: ['/admin', '/preview', '/ingest', '/app-version.json'],
       userAgent: '*',
     })
     expect(result.sitemap).toContain('/sitemap.xml')

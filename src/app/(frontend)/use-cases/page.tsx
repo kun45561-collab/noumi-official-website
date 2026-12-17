@@ -35,7 +35,7 @@ export default function Page() {
             '@id': url + '#webpage',
             url,
             inLanguage: 'en',
-            name: 'AI Use Cases for Presales and Solution Consultants',
+            name: 'Playbook for Presales and Solution Consultants',
             description: 'From discovery to sign-off, deliver with factual accuracy and professional quality.',
             isPartOf: { '@id': new URL('/#website', url).href },
             publisher: { '@id': new URL('/#organization', url).href },
@@ -44,7 +44,7 @@ export default function Page() {
           {
             '@type': 'ItemList',
             '@id': url + '#deliverables',
-            name: 'Explore Presales Deliverables',
+            name: 'Presales Deliverables',
             numberOfItems: content.cases.length,
             itemListElement: content.cases.map(({ title }, i) => ({
               '@type': 'ListItem', position: i + 1, name: title,

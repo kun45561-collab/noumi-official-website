@@ -212,14 +212,13 @@ export function OfficialUseCasesGallery({ picks = [] }: { picks?: PlaybookPick[]
         <header className="showcase-header">
           <div className="showcase-header-inner">
             <h1 className="official-delivery-headline" id="se-heroTitle">
-              AI Use Cases for Presales and Solution Consultants
+              Playbook for Presales and Solution Consultants
             </h1>
             <p className="showcase-intro">
               From discovery to sign-off, deliver with factual accuracy and professional quality.
             </p>
           </div>
         </header>
-        <h2 className="showcase-section-title">Explore Presales Deliverables</h2>
         <div className="showcase-stage" ref={stage}>
           <nav aria-label="Use cases" className="showcase-sidebar" ref={sidebar}>
             {cases.map((item, index) => (

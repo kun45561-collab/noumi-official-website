@@ -11,7 +11,7 @@
   margin-bottom: 0;
   padding-bottom: 0;
 }
-.native-use-cases-page .showcase-header-inner { padding-block: clamp(40px, 5vw, 72px) clamp(30px, 4vw, 54px); }
+.native-use-cases-page .showcase-header-inner { padding-block: clamp(40px, 5vw, 72px) clamp(16px, 2vw, 24px); }
 .native-use-cases-page #se-heroTitle {
   color: #292339;
   font-family: var(--font-serif, Georgia, serif);

@@ -51,6 +51,12 @@ bun run lint
   - Cloudflare Builds success
   - `/api/site/health` 的 `healthy`、`environment`、`revision`
   - `noumi.ai/sitemap.xml` 与目标提交一致
+- 发布后必须验证**实际生产 HTML**，不能只看 PR 预览或版本预览。R2 HTML 快照和边缘缓存可能继续返回旧内容：
+  - 看响应头是否 `x-official-snapshot: hit`、`cf-cache-status: HIT`
+  - 旧短链、旧导航或旧文件仍出现时，删除对应 HTML 快照对象，例如
+    `wrangler r2 object delete official-website-bucket/official-site-snapshots/html/use-cases-library/brd/index.html --remote -y`
+  - 只删受影响路径；不要批量清空快照，除非明确批准
+  - 边缘缓存 `s-maxage=300`，删除后等待或按运维流程 purge，再用无 query 的生产 URL 复核
 
 ## 3. 线上 SEO 全量检查
 

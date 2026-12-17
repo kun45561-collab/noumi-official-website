@@ -2,8 +2,13 @@ import { retiredUseCaseResponse } from '@/lib/site/retired-use-case'
 import type { NextRequest } from 'next/server'
 import { NextResponse } from 'next/server'
 
+import { htmlSuffixRedirectPath } from '@/lib/site/html-suffix'
+import { legacyPageRedirectPath } from '@/lib/site/legacy-redirects'
 import { lightSystemsRedirectTarget } from '@/lib/site/product-deep-links'
 import { getCanonicalRedirectPath } from '@/lib/site/url'
+
+/** 内部探测头：存在性检查时跳过 `.html` 重定向，避免自请求递归。 */
+const HTML_SUFFIX_PROBE_HEADER = 'x-noumi-html-suffix-probe'
 
 /**
  * 统一前台页面 URL：带 trailing slash 的页面永久重定向到首选无 slash 版本。
@@ -20,6 +25,34 @@ export async function middleware(request: NextRequest) {
 
   const gone = retiredUseCaseResponse(request.method, request.nextUrl.pathname)
   if (gone) return gone
+
+  const legacyTarget = legacyPageRedirectPath(request.nextUrl.pathname)
+  if (legacyTarget && ['GET', 'HEAD'].includes(request.method)) {
+    const target = new URL(request.url)
+    target.pathname = legacyTarget
+    return NextResponse.redirect(target, 301)
+  }
+
+  const htmlTarget = htmlSuffixRedirectPath(request.method, request.nextUrl.pathname)
+  if (htmlTarget && !request.headers.has(HTML_SUFFIX_PROBE_HEADER)) {
+    const target = new URL(request.url)
+    target.pathname = htmlTarget
+    try {
+      // 只有去掉后缀后的页面真实存在才跳转；不存在的 `.html` 保持 404。
+      // routing 标记与生产 Worker 一致：探测不再触发托管重定向查询。
+      const probe = await fetch(target, {
+        cache: 'no-store',
+        headers: { [HTML_SUFFIX_PROBE_HEADER]: '1', 'x-noumi-routing-checked': '1' },
+        method: 'HEAD',
+        redirect: 'manual',
+        signal: AbortSignal.timeout(5000),
+      })
+      await probe.body?.cancel()
+      if (probe.status < 400) return NextResponse.redirect(target, 301)
+    } catch (error) {
+      console.error('HTML suffix redirect probe failed', error)
+    }
+  }
 
   const redirectPathname = getCanonicalRedirectPath({
     method: request.method,

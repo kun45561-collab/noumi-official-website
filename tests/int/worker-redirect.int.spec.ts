@@ -70,6 +70,61 @@ it('applies published CMS redirects before snapshot reads and preserves query pa
   expect(readSnapshot).not.toHaveBeenCalled()
 })
 
+it('301s legacy GSC page URLs before reading snapshots or invoking OpenNext', async () => {
+  vi.mocked(openNext.fetch).mockClear()
+  const readSnapshot = vi.fn(() => {
+    throw new Error('Snapshot must not be read')
+  })
+  const env = { R2: { get: readSnapshot } } as unknown as Parameters<typeof worker.fetch>[1]
+  const response = await worker.fetch(
+    new Request('https://noumi.ai/blog/ai-writing-assistant?utm_source=test'),
+    env,
+    {} as Parameters<typeof worker.fetch>[2],
+  )
+  expect(response.status).toBe(301)
+  expect(response.headers.get('location')).toBe(
+    'https://noumi.ai/blog/how-to-use-ai-writing-assistant?utm_source=test',
+  )
+  expect(readSnapshot).not.toHaveBeenCalled()
+  expect(openNext.fetch).not.toHaveBeenCalled()
+})
+
+it('301s a .html page only when the suffix-free target exists', async () => {
+  vi.mocked(openNext.fetch).mockReset()
+  vi.mocked(openNext.fetch).mockResolvedValueOnce(new Response(null, { status: 200 }))
+  const readSnapshot = vi.fn(() => {
+    throw new Error('Snapshot must not be read')
+  })
+  const env = { R2: { get: readSnapshot } } as unknown as Parameters<typeof worker.fetch>[1]
+  const response = await worker.fetch(
+    new Request('https://noumi.ai/features/self-evolving-skills.html?utm_source=test'),
+    env,
+    {} as Parameters<typeof worker.fetch>[2],
+  )
+  expect(response.status).toBe(301)
+  expect(response.headers.get('location')).toBe(
+    'https://noumi.ai/features/self-evolving-skills?utm_source=test',
+  )
+  expect(openNext.fetch).toHaveBeenCalledTimes(1)
+  expect(readSnapshot).not.toHaveBeenCalled()
+})
+
+it('keeps the 404 when a .html page has no suffix-free target', async () => {
+  vi.mocked(openNext.fetch).mockReset()
+  vi.mocked(openNext.fetch).mockResolvedValue(new Response('Not found', { status: 404 }))
+  const env = {
+    D1: { prepare: () => ({ bind: () => ({ first: async (): Promise<null> => null }) }) },
+    R2: { get: vi.fn(async () => null) },
+  } as unknown as Parameters<typeof worker.fetch>[1]
+  const response = await worker.fetch(
+    new Request('https://noumi.ai/blog/does-not-exist.html'),
+    env,
+    { waitUntil: vi.fn() } as unknown as Parameters<typeof worker.fetch>[2],
+  )
+  expect(response.status).toBe(404)
+  expect(openNext.fetch).toHaveBeenCalledTimes(2)
+})
+
 it('serves Preview pages directly without stale snapshot reads or writes', async () => {
   vi.mocked(openNext.fetch).mockResolvedValueOnce(new Response('Fresh Preview'))
   const get = vi.fn()

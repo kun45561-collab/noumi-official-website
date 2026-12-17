@@ -18,15 +18,23 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      { source: '/design-preview/compare-v3', destination: '/compare', permanent: true },
-      { source: '/design-preview/compare-v3/index.html', destination: '/compare', permanent: true },
-      { source: '/design-preview/compare-v3/chatgpt.html', destination: '/compare/noumi-vs-chatgpt', permanent: true },
-      { source: '/compare-pages/index.html', destination: '/compare', permanent: true },
-      { source: '/compare-pages/chatgpt.html', destination: '/compare/noumi-vs-chatgpt', permanent: true },
+      { source: '/design-preview/compare-v3', destination: '/compare', statusCode: 301 },
+      { source: '/design-preview/compare-v3/index.html', destination: '/compare', statusCode: 301 },
+      {
+        source: '/design-preview/compare-v3/chatgpt.html',
+        destination: '/compare/noumi-vs-chatgpt',
+        statusCode: 301,
+      },
+      { source: '/compare-pages/index.html', destination: '/compare', statusCode: 301 },
+      {
+        source: '/compare-pages/chatgpt.html',
+        destination: '/compare/noumi-vs-chatgpt',
+        statusCode: 301,
+      },
       ...Object.entries(prototypeRoutes).map(([file, destination]) => ({
         source: '/' + file,
         destination,
-        permanent: true,
+        statusCode: 301,
       })),
     ]
   },

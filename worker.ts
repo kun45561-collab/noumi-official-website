@@ -2,6 +2,8 @@
 import openNextWorker from './.open-next/worker.js'
 import { resolveManagedRedirect } from './src/lib/site/managed-routing'
 import { allowsHtmlSnapshot } from './src/lib/site/html-snapshot-policy'
+import { htmlSuffixRedirectPath } from './src/lib/site/html-suffix'
+import { legacyPageRedirectPath } from './src/lib/site/legacy-redirects'
 import { lightSystemsRedirectTarget } from './src/lib/site/product-deep-links'
 import { retiredUseCaseResponse } from './src/lib/site/retired-use-case'
 import { getCanonicalRedirectPath, PREFERRED_SITE_URL } from './src/lib/site/url'
@@ -771,6 +773,35 @@ const handler = {
         target.host = siteOrigin.host
         if (isAuthPath) target.pathname = '/'
         return Response.redirect(target.toString(), isAuthPath ? 302 : 301)
+      }
+    }
+
+    const legacyTarget = legacyPageRedirectPath(url.pathname)
+    if (legacyTarget && (request.method === 'GET' || request.method === 'HEAD')) {
+      url.pathname = legacyTarget
+      return Response.redirect(url.toString(), 301)
+    }
+
+    const htmlTarget = htmlSuffixRedirectPath(request.method, url.pathname)
+    if (htmlTarget) {
+      const target = new URL(url)
+      target.pathname = htmlTarget
+      try {
+        // 只有去掉后缀后的页面真实存在才跳转；直接探测 OpenNext，避免自请求递归。
+        // 带上 routing 标记：探测只是一次存在性检查，不需要再查托管重定向。
+        const probeHeaders = new Headers(request.headers)
+        probeHeaders.set('x-noumi-routing-checked', '1')
+        const probe = await openNextWorker.fetch(
+          new Request(target, { method: 'HEAD', headers: probeHeaders }),
+          env,
+          ctx,
+        )
+        await probe.body?.cancel()
+        if (probe.status < 400) {
+          return Response.redirect(target.toString(), 301)
+        }
+      } catch (error) {
+        console.error('[official-html-suffix] target probe failed', error)
       }
     }
 

@@ -13,6 +13,7 @@ import {
   OFFICIAL_SITE_URL,
 } from '@/lib/site/official-site'
 import { renderMarkdownToHtml } from '@/lib/site/markdown'
+import { restoreCaseDeliverableLinks } from '@/lib/site/usecase-deliverables'
 import {
   findUseCaseExample,
   getCategoryExamples,
@@ -187,7 +188,7 @@ function LibrarySchema({
 
 function Editorial({ entry, detail = false }: { entry: UseCaseLibraryEntry; detail?: boolean }) {
   if (!entry.body?.trim()) return null
-  const blocks = renderMarkdownToHtml(normalizeApostrophes(entry.body))
+  const blocks = renderMarkdownToHtml(restoreCaseDeliverableLinks(normalizeApostrophes(entry.body)))
     .split(detail ? /(?=<h[23][ >])/ : /(?=<h2[ >])/)
     .filter((block) => block.trim())
   return (

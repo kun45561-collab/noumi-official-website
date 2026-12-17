@@ -142,7 +142,7 @@
                 "en": "Requirements Package",
                 "zh": "需求文档包"
               },
-              "url": "https://app.noumi.ai/s/t2fhv8sqk7"
+              "url": "/use-cases-library/files/requirements-package"
             },
             {
               "kind": "image",
@@ -159,7 +159,7 @@
                 "zh": "BRD 文档草稿"
               },
               "alt": "CRM business requirements document (BRD) showing the target process and gap analysis",
-              "src": "BApackage-BRD.jpg"
+              "src": "brd-section-8.webp"
             },
             {
               "kind": "image",
@@ -204,7 +204,7 @@
                 "en": "Robert Bosch GmbH Research Report",
                 "zh": "Robert Bosch GmbH 调研报告"
               },
-              "url": "https://app.noumi.ai/s/zz932yasw3"
+              "url": "/compare-pages/assets/v3-proof/Bosch-account-brief.html"
             },
             {
               "kind": "image",
@@ -279,7 +279,7 @@
                 "en": "Docs in Japanese",
                 "zh": "日语版文档"
               },
-              "url": "https://app.noumi.ai/s/w8m7z8hno8"
+              "url": "/use-cases-library/files/japanese-documents"
             },
             {
               "kind": "link",
@@ -287,7 +287,7 @@
                 "en": "Docs in German",
                 "zh": "德语版文档"
               },
-              "url": "https://app.noumi.ai/s/yj9af2ftmv"
+              "url": "/use-cases-library/files/german-documents"
             },
             {
               "kind": "image",

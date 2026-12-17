@@ -1133,15 +1133,15 @@
     "files": [
       {
         "label": "Requirements Package",
-        "url": "https://app.noumi.ai/s/t2fhv8sqk7",
+        "url": "/use-cases-library/files/requirements-package",
         "kind": "link",
         "caption": "",
         "previews": []
       },
       {
         "label": "End-to-end business process flow (BPMN)",
-        "url": "/assets/usecases-gallery/assets/cases/BApackage-BPMN.svg",
-        "kind": "preview",
+        "url": "/assets/usecases-gallery/assets/files/case-deliverables/LangHub-CRM-Lead-to-Contract-Process.drawio",
+        "kind": "download",
         "caption": "BPMN preview",
         "previews": [
           {
@@ -1156,15 +1156,16 @@
       },
       {
         "label": "BRD draft",
-        "url": "/assets/usecases-gallery/assets/cases/BApackage-BRD.jpg",
-        "kind": "preview",
+        "url": "/assets/usecases-gallery/assets/files/case-deliverables/LangHub-CRM-Business-Requirements-Document.docx",
+        "kind": "download",
         "caption": "Word document preview",
         "previews": [
           {
-            "src": "/assets/usecases-gallery/assets/cases/BApackage-BRD.jpg",
+            "src": "/assets/usecases-gallery/assets/cases/brd-section-8.webp",
             "caption": "BRD draft",
-            "width": 1428,
-            "height": 1472
+            "page": 7,
+            "width": 1391,
+            "height": 1800
           }
         ],
         "format": "word",
@@ -1172,8 +1173,8 @@
       },
       {
         "label": "Requirements clarification questions",
-        "url": "/assets/usecases-gallery/assets/cases/BApackage-Requirements-Clarification.jpg",
-        "kind": "preview",
+        "url": "/assets/usecases-gallery/assets/files/case-deliverables/LangHub-CRM-Requirements-Clarification.md",
+        "kind": "download",
         "caption": "Markdown preview",
         "previews": [
           {
@@ -1188,8 +1189,8 @@
       },
       {
         "label": "FRD draft",
-        "url": "/assets/usecases-gallery/assets/cases/BApackage-FRD.jpg",
-        "kind": "preview",
+        "url": "/assets/usecases-gallery/assets/files/case-deliverables/LangHub-CRM-Functional-Requirements-Document.docx",
+        "kind": "download",
         "caption": "Word document preview",
         "previews": [
           {
@@ -1240,7 +1241,7 @@
     "files": [
       {
         "label": "Robert Bosch GmbH Research Report",
-        "url": "https://app.noumi.ai/s/zz932yasw3",
+        "url": "/compare-pages/assets/v3-proof/Bosch-account-brief.html",
         "kind": "link",
         "caption": "",
         "previews": [
@@ -1292,22 +1293,22 @@
     "files": [
       {
         "label": "Docs in Japanese",
-        "url": "https://app.noumi.ai/s/w8m7z8hno8",
+        "url": "/use-cases-library/files/japanese-documents",
         "kind": "link",
         "caption": "",
         "previews": []
       },
       {
         "label": "Docs in German",
-        "url": "https://app.noumi.ai/s/yj9af2ftmv",
+        "url": "/use-cases-library/files/german-documents",
         "kind": "link",
         "caption": "",
         "previews": []
       },
       {
         "label": "Translated Word document (Japanese)",
-        "url": "/assets/usecases-gallery/assets/cases/translated-word-en-jp.jpg",
-        "kind": "preview",
+        "url": "/assets/usecases-gallery/assets/files/case-deliverables/LangHub-CRM-Business-Requirements-Document-JA.docx",
+        "kind": "download",
         "caption": "Word document preview",
         "previews": [
           {

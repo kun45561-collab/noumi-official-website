@@ -6,6 +6,7 @@ import {
   caseWorkspaceData,
   type FileNode,
 } from '@/components/site/usecase-library/workspace/workspace-data'
+import { getCaseDeliverables } from '@/lib/site/usecase-deliverables'
 import { USECASE_EXAMPLES } from '@/lib/site/usecase-library-examples'
 
 describe('Use Case workspace replay', () => {
@@ -16,6 +17,7 @@ describe('Use Case workspace replay', () => {
 
   it('uses the original request, actual input files, and output files for all 28 workspaces', () => {
     expect(examples).toHaveLength(28)
+    const deliverablesPrefix = '/use-cases-library/files/'
     for (const example of examples) {
       const workspace = caseWorkspaceData(example, slugs)
       const lookup = [...filenames(workspace.tree.mine), ...filenames(workspace.tree.shared)]
@@ -46,8 +48,15 @@ describe('Use Case workspace replay', () => {
       for (const file of workspace.outputs) {
         expect(completed.filter((name) => file.filename === name)).toHaveLength(1)
         expect(filenames(workspace.tree.mine)).not.toContain(file.filename)
-        if (file.url.startsWith('/'))
-          expect(existsSync(join(process.cwd(), 'public', file.url))).toBe(true)
+        if (file.url.startsWith(deliverablesPrefix)) {
+          expect(file.kind).toBe('link')
+          expect(
+            getCaseDeliverables(file.url.slice(deliverablesPrefix.length)),
+            file.url,
+          ).toBeDefined()
+        } else if (file.url.startsWith('/')) {
+          expect(existsSync(join(process.cwd(), 'public', file.url)), file.url).toBe(true)
+        }
         for (const page of file.previews) {
           expect(existsSync(join(process.cwd(), 'public', page.src))).toBe(true)
         }

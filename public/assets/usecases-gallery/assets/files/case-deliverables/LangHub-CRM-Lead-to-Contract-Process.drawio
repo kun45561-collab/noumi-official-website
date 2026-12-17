@@ -1,0 +1,330 @@
+<mxfile host="Electron" agent="Noumi-drawio-skill">
+  <diagram id="langhub-crm-l2c" name="LangHub CRM - Lead to Contract">
+    <mxGraphModel dx="1377" dy="900" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="5360" pageHeight="1650" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="titleText" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=24;fontStyle=1;fontColor=#1F2A44;" value="LangHub CRM — End-to-End Lead-to-Contract Business Process" vertex="1">
+          <mxGeometry height="36" width="1200" x="40" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitleText" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;fontColor=#666666;" value="Marketing → Ecosystem → Sales → Pre-Sales → Legal → Finance (conditional)" vertex="1">
+          <mxGeometry height="26" width="900" x="40" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="poolMain" parent="1" style="swimlane;html=1;horizontal=1;startSize=0;fillColor=none;strokeColor=#999999;swimlaneFillColor=none;" value="" vertex="1">
+          <mxGeometry height="1330" width="5300" x="40" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="laneMkt" parent="poolMain" style="swimlane;html=1;horizontal=0;startSize=50;fontSize=13;fontStyle=1;fontColor=#FFFFFF;fillColor=#17A398;strokeColor=#0E6B62;swimlaneFillColor=#EAFBF8;align=center;verticalAlign=middle;" value="Marketing" vertex="1">
+          <mxGeometry height="170" width="5300" as="geometry" />
+        </mxCell>
+        <mxCell id="mkStart1" parent="laneMkt" style="ellipse;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=10;fontColor=#2D5C2E;" value="Website Form&#xa;Submission" vertex="1">
+          <mxGeometry height="40" width="130" x="174" y="95" as="geometry" />
+        </mxCell>
+        <mxCell id="mkStart2" parent="laneMkt" style="ellipse;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=10;fontColor=#2D5C2E;" value="Self-Hosted&#xa;Event" vertex="1">
+          <mxGeometry height="40" width="130" x="335" y="126" as="geometry" />
+        </mxCell>
+        <mxCell id="mkStart3" parent="laneMkt" style="ellipse;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=10;fontColor=#2D5C2E;" value="3rd-Party Trade&#xa;Show" vertex="1">
+          <mxGeometry height="40" width="160" x="320" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="mkPush" parent="laneMkt" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAFBF8;strokeColor=#17A398;fontSize=11;fontColor=#0E3D38;" value="Webhook Auto-Push to&#xa;Lead Pool (real-time,&#xa;no manual export)" vertex="1">
+          <mxGeometry height="60" width="220" x="560" y="85" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="laneMkt" source="mkStart1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#4D4D4D;fontSize=10;" target="mkPush">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="laneMkt" source="mkStart2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#4D4D4D;fontSize=10;" target="mkPush">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="laneMkt" source="mkStart3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#4D4D4D;fontSize=10;" target="mkPush">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="laneEco" parent="poolMain" style="swimlane;html=1;horizontal=0;startSize=50;fontSize=13;fontStyle=1;fontColor=#FFFFFF;fillColor=#7E57C2;strokeColor=#5E35B1;swimlaneFillColor=#F1EAFB;align=center;verticalAlign=middle;" value="Ecosystem&#xa;Partnerships" vertex="1">
+          <mxGeometry height="150" width="5300" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="ecoStart" parent="laneEco" style="ellipse;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=10;fontColor=#2D5C2E;" value="Partner Sends Referral&#xa;(chat message)" vertex="1">
+          <mxGeometry height="45" width="170" x="54" y="87" as="geometry" />
+        </mxCell>
+        <mxCell id="ecoTag" parent="laneEco" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1EAFB;strokeColor=#7E57C2;fontSize=11;fontColor=#3B2A5C;" value="Tag Partner Attribution&#xa;(link record, tier&#xa;Bronze / Silver / Gold)" vertex="1">
+          <mxGeometry height="60" width="200" x="250" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ecoSubmit" parent="laneEco" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1EAFB;strokeColor=#7E57C2;fontSize=11;fontColor=#3B2A5C;" value="Submit to Lead Pool&#xa;(flagged partner-sourced)" vertex="1">
+          <mxGeometry height="60" width="220" x="510" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="laneEco" source="ecoStart" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#4D4D4D;fontSize=10;" target="ecoTag">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="laneEco" source="ecoTag" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#4D4D4D;fontSize=10;" target="ecoSubmit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="laneSales" parent="poolMain" style="swimlane;html=1;horizontal=0;startSize=50;fontSize=13;fontStyle=1;fontColor=#FFFFFF;fillColor=#2F6FBE;strokeColor=#1F4E8C;swimlaneFillColor=#EAF2FC;align=center;verticalAlign=middle;" value="Sales" vertex="1">
+          <mxGeometry height="430" width="5300" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="leadPool" parent="laneSales" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2FC;strokeColor=#2F6FBE;fontSize=11;fontColor=#1B3A5C;" value="Lead Pool —&#xa;Unified Lead Inbox&#xa;(8 source tags)" vertex="1">
+          <mxGeometry height="70" width="190" x="800" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="gwDup" parent="laneSales" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=10;fontColor=#5C4A1E;" value="Duplicate&#xa;Account&#xa;Match?" vertex="1">
+          <mxGeometry height="70" width="70" x="1040" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="blockAlert" parent="laneSales" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;fontSize=11;fontColor=#7A2C2A;fontStyle=1;" value="Block + Alert&#xa;Manager" vertex="1">
+          <mxGeometry height="55" width="200" x="975" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="assignRep" parent="laneSales" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2FC;strokeColor=#2F6FBE;fontSize=11;fontColor=#1B3A5C;" value="Assign to Rep&#xa;(manual / rule-based&#xa;by region, industry)" vertex="1">
+          <mxGeometry height="70" width="170" x="1160" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="followup" parent="laneSales" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2FC;strokeColor=#2F6FBE;fontSize=11;fontColor=#1B3A5C;" value="Follow-up &amp; Qualify&#xa;(log call / email / visit;&#xa;set intent H/M/L)" vertex="1">
+          <mxGeometry height="70" width="190" x="1380" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="gwIntent" parent="laneSales" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=10;fontColor=#5C4A1E;" value="Intent&#xa;Confirmed?" vertex="1">
+          <mxGeometry height="70" width="70" x="1620" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="markInvalid" parent="laneSales" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;fontSize=11;fontColor=#7A2C2A;fontStyle=1;" value="Mark Invalid&#xa;(reason required)" vertex="1">
+          <mxGeometry height="55" width="190" x="1560" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="endInvalid" parent="laneSales" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;strokeWidth=3;fontSize=9;fontColor=#7A2C2A;" value="End" vertex="1">
+          <mxGeometry height="46" width="46" x="1830" y="61" as="geometry" />
+        </mxCell>
+        <mxCell id="convertAccount" parent="laneSales" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2FC;strokeColor=#2F6FBE;fontSize=11;fontColor=#1B3A5C;" value="Convert to Account&#xa;(Prospect→Active→&#xa;Opportunity→Customer/Inactive)" vertex="1">
+          <mxGeometry height="70" width="190" x="1750" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="accountFollowup" parent="laneSales" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2FC;strokeColor=#2F6FBE;fontSize=11;fontColor=#1B3A5C;" value="Account Follow-up&#xa;(ongoing)" vertex="1">
+          <mxGeometry height="70" width="180" x="1990" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="gwStale" parent="laneSales" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=10;fontColor=#5C4A1E;" value="14+ Days&#xa;No Activity?" vertex="1">
+          <mxGeometry height="70" width="70" x="2233" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="staleAlert" parent="laneSales" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;fontSize=11;fontColor=#7A2C2A;fontStyle=1;" value="Stale Alert to Rep&#xa;+ Manager" vertex="1">
+          <mxGeometry height="55" width="200" x="2170" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="advanceOpp" parent="laneSales" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2FC;strokeColor=#2F6FBE;fontSize=11;fontColor=#1B3A5C;" value="Advance to Opportunity&#xa;(auto-create: value,&#xa;competitive landscape,&#xa;close date)" vertex="1">
+          <mxGeometry height="70" width="190" x="2350" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="oppPipeline" parent="laneSales" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2FC;strokeColor=#2F6FBE;fontSize=11;fontColor=#1B3A5C;fontStyle=1;" value="Opportunity Pipeline:&#xa;Initial Contact → Needs Confirmed →&#xa;Proposal Sent → Contract Negotiation" vertex="1">
+          <mxGeometry height="100" width="300" x="2590" y="165" as="geometry" />
+        </mxCell>
+        <mxCell id="gwWonLost" parent="laneSales" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=10;fontColor=#5C4A1E;" value="Won /&#xa;Lost?" vertex="1">
+          <mxGeometry height="70" width="70" x="2980" y="181" as="geometry" />
+        </mxCell>
+        <mxCell id="recordReason" parent="laneSales" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;fontSize=11;fontColor=#7A2C2A;fontStyle=1;" value="Record Reason +&#xa;Competitor (required)" vertex="1">
+          <mxGeometry height="55" width="210" x="2910" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="endLost" parent="laneSales" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;strokeWidth=3;fontSize=9;fontColor=#7A2C2A;" value="End&#xa;(Lost)" vertex="1">
+          <mxGeometry height="46" width="46" x="3150" y="295" as="geometry" />
+        </mxCell>
+        <mxCell id="createContract" parent="laneSales" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2FC;strokeColor=#2F6FBE;fontSize=11;fontColor=#1B3A5C;" value="Create Contract&#xa;(linked to won&#xa;opportunity)" vertex="1">
+          <mxGeometry height="70" width="200" x="3900" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="laneSales" source="leadPool" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#4D4D4D;fontSize=10;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="gwDup">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="laneSales" source="gwDup" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#B85450;fontSize=10;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" target="blockAlert" value="Yes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="laneSales" source="gwDup" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#4D4D4D;fontSize=10;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="assignRep" value="No">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="laneSales" source="assignRep" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#4D4D4D;fontSize=10;" target="followup">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="laneSales" source="followup" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#4D4D4D;fontSize=10;" target="gwIntent">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="laneSales" source="gwIntent" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#B85450;fontSize=10;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" target="markInvalid" value="No">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" edge="1" parent="laneSales" source="markInvalid" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#4D4D4D;fontSize=10;" target="endInvalid">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" edge="1" parent="laneSales" source="gwIntent" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#4D4D4D;fontSize=10;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="convertAccount" value="Yes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" edge="1" parent="laneSales" source="convertAccount" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#4D4D4D;fontSize=10;" target="accountFollowup">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e17" edge="1" parent="laneSales" source="accountFollowup" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#4D4D4D;fontSize=10;" target="gwStale">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e18" edge="1" parent="laneSales" source="gwStale" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#B85450;fontSize=10;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="staleAlert" value="Yes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e19" edge="1" parent="laneSales" source="staleAlert" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#4D4D4D;fontSize=10;exitX=0;exitY=0.5;entryX=0.5;entryY=1;exitDx=0;exitDy=0;" target="accountFollowup">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e20" edge="1" parent="laneSales" source="gwStale" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#4D4D4D;fontSize=10;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="advanceOpp" value="No">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e21" edge="1" parent="laneSales" source="advanceOpp" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#4D4D4D;fontSize=10;" target="oppPipeline">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e22" edge="1" parent="laneSales" source="oppPipeline" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#4D4D4D;fontSize=10;" target="gwWonLost">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e23" edge="1" parent="laneSales" source="gwWonLost" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#B85450;fontSize=10;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="recordReason" value="Lost">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e24" edge="1" parent="laneSales" source="recordReason" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#4D4D4D;fontSize=10;" target="endLost">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lanePre" parent="poolMain" style="swimlane;html=1;horizontal=0;startSize=50;fontSize=13;fontStyle=1;fontColor=#FFFFFF;fillColor=#E07B39;strokeColor=#B85C1E;swimlaneFillColor=#FDF1E7;align=center;verticalAlign=middle;" value="Pre-Sales" vertex="1">
+          <mxGeometry height="230" width="5300" y="750" as="geometry" />
+        </mxCell>
+        <mxCell id="notifyStart" parent="lanePre" style="ellipse;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=10;fontColor=#2D5C2E;dashed=1;" value="Receive Opportunity&#xa;Notification&#xa;(in-app + Slack)" vertex="1">
+          <mxGeometry height="50" width="170" x="2359" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="viewProfile" parent="lanePre" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDF1E7;strokeColor=#E07B39;fontSize=11;fontColor=#5C3413;" value="View Account Profile &amp;&#xa;Follow-up History&#xa;(read-only)" vertex="1">
+          <mxGeometry height="50" width="190" x="2560" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="visitRequest" parent="lanePre" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDF1E7;strokeColor=#E07B39;fontSize=11;fontColor=#5C3413;" value="Sales Rep Submits&#xa;Visit Request" vertex="1">
+          <mxGeometry height="50" width="190" x="2790" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="gwConflict" parent="lanePre" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=10;fontColor=#5C4A1E;" value="Schedule&#xa;Conflict?" vertex="1">
+          <mxGeometry height="70" width="70" x="3050" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="blockSubmission" parent="lanePre" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;fontSize=11;fontColor=#7A2C2A;fontStyle=1;" value="Block Submission&#xa;(return to rep)" vertex="1">
+          <mxGeometry height="55" width="190" x="2990" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="confirmVisit" parent="lanePre" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDF1E7;strokeColor=#E07B39;fontSize=11;fontColor=#5C3413;" value="Confirm Visit&#xa;(calendar view)" vertex="1">
+          <mxGeometry height="55" width="170" x="3180" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="conductVisit" parent="lanePre" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDF1E7;strokeColor=#E07B39;fontSize=11;fontColor=#5C3413;" value="Conduct Demo /&#xa;Technical Visit" vertex="1">
+          <mxGeometry height="55" width="190" x="3400" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="feedbackForm" parent="lanePre" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDF1E7;strokeColor=#E07B39;fontSize=11;fontColor=#5C3413;fontStyle=1;" value="Post-Visit Feedback Form&#xa;(conclusions, risks,&#xa;next steps)" vertex="1">
+          <mxGeometry height="55" width="220" x="3620" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="e29" edge="1" parent="lanePre" source="notifyStart" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#4D4D4D;fontSize=10;" target="viewProfile">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e30" edge="1" parent="lanePre" source="viewProfile" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#4D4D4D;fontSize=10;" target="visitRequest">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e31" edge="1" parent="lanePre" source="visitRequest" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#4D4D4D;fontSize=10;" target="gwConflict">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e32" edge="1" parent="lanePre" source="gwConflict" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#B85450;fontSize=10;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="blockSubmission" value="Yes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e33" edge="1" parent="lanePre" source="blockSubmission" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#4D4D4D;fontSize=10;exitX=0;exitY=0.5;entryX=0.5;entryY=1;exitDx=0;exitDy=0;" target="visitRequest">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e34" edge="1" parent="lanePre" source="gwConflict" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#4D4D4D;fontSize=10;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="confirmVisit" value="No">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e35" edge="1" parent="lanePre" source="confirmVisit" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#4D4D4D;fontSize=10;" target="conductVisit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e36" edge="1" parent="lanePre" source="conductVisit" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#4D4D4D;fontSize=10;" target="feedbackForm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="laneLegal" parent="poolMain" style="swimlane;html=1;horizontal=0;startSize=50;fontSize=13;fontStyle=1;fontColor=#FFFFFF;fillColor=#1F2A44;strokeColor=#10162A;swimlaneFillColor=#EAEDF3;align=center;verticalAlign=middle;" value="Legal" vertex="1">
+          <mxGeometry height="200" width="5300" y="980" as="geometry" />
+        </mxCell>
+        <mxCell id="stage1" parent="laneLegal" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAEDF3;strokeColor=#1F2A44;fontSize=11;fontColor=#1F2A44;" value="Stage 1 Approval:&#xa;Sales Director&#xa;(or backup approver)" vertex="1">
+          <mxGeometry height="60" width="200" x="3900" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="stage2" parent="laneLegal" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAEDF3;strokeColor=#1F2A44;fontSize=11;fontColor=#1F2A44;" value="Stage 2 Approval: Legal Review&#xa;(checks non-standard terms,&#xa;discount level, contract value)" vertex="1">
+          <mxGeometry height="60" width="220" x="4170" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="gwEscalate" parent="laneLegal" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=10;fontColor=#5C4A1E;" value="Value above&#xa;threshold OR&#xa;non-standard terms?" vertex="1">
+          <mxGeometry height="80" width="80" x="4460" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="eSign" parent="laneLegal" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAEDF3;strokeColor=#1F2A44;fontSize=11;fontColor=#1F2A44;" value="E-Signature Execution&#xa;(signed doc auto write-back&#xa;to CRM record)" vertex="1">
+          <mxGeometry height="60" width="200" x="4610" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="storeContract" parent="laneLegal" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAEDF3;strokeColor=#1F2A44;fontSize=11;fontColor=#1F2A44;" value="Store Signed Contract&#xa;(7-yr retention; access limited&#xa;to Legal / Finance / Sales Dir)" vertex="1">
+          <mxGeometry height="60" width="220" x="4880" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="endCustomer" parent="laneLegal" style="ellipse;whiteSpace=wrap;html=1;fillColor=#C6E8C1;strokeColor=#4C8C4A;strokeWidth=3;fontSize=9;fontColor=#1E4A2E;fontStyle=1;" value="Account →&#xa;Customer" vertex="1">
+          <mxGeometry height="50" width="50" x="5160" y="75" as="geometry" />
+        </mxCell>
+        <mxCell id="e37" edge="1" parent="laneLegal" source="stage1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#4D4D4D;fontSize=10;" target="stage2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e38" edge="1" parent="laneLegal" source="stage2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#4D4D4D;fontSize=10;" target="gwEscalate">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e41" edge="1" parent="laneLegal" source="gwEscalate" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#4D4D4D;fontSize=10;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="eSign" value="No">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e42" edge="1" parent="laneLegal" source="eSign" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#4D4D4D;fontSize=10;" target="storeContract">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e43" edge="1" parent="laneLegal" source="storeContract" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#4D4D4D;fontSize=10;" target="endCustomer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="laneFin" parent="poolMain" style="swimlane;html=1;horizontal=0;startSize=50;fontSize=13;fontStyle=1;fontColor=#FFFFFF;fillColor=#3F8F5F;strokeColor=#2A6B44;swimlaneFillColor=#EAF7EF;align=center;verticalAlign=middle;" value="Finance&#xa;(conditional)" vertex="1">
+          <mxGeometry height="150" width="5300" y="1180" as="geometry" />
+        </mxCell>
+        <mxCell id="financeReview" parent="laneFin" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF7EF;strokeColor=#3F8F5F;fontSize=11;fontColor=#1E4A2E;" value="Finance Review &amp;&#xa;Approval&#xa;(conditional escalation only)" vertex="1">
+          <mxGeometry height="60" width="220" x="4390" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="mkPush" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#4D4D4D;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="leadPool">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="935" y="215" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="ecoSubmit" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#4D4D4D;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.7;entryDx=0;entryDy=0;" target="leadPool">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="800" y="380" />
+              <mxPoint x="800" y="637" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e25" edge="1" parent="1" source="gwWonLost" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#4D4D4D;fontSize=10;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="createContract" value="Won">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e26" edge="1" parent="1" source="advanceOpp" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 3;endArrow=open;endFill=0;strokeColor=#666666;fontSize=10;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="notifyStart" value="notify">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e27" edge="1" parent="1" source="feedbackForm" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 3;endArrow=open;endFill=0;strokeColor=#666666;fontSize=10;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" target="oppPipeline" value="visit feedback">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="3770" y="700" />
+              <mxPoint x="2780" y="700" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e28" edge="1" parent="1" source="createContract" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#4D4D4D;fontSize=10;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="stage1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e39" edge="1" parent="1" source="gwEscalate" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 3;endArrow=open;endFill=0;strokeColor=#B85450;fontSize=10;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="financeReview" value="Yes (escalate)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e40" edge="1" parent="1" source="financeReview" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 3;endArrow=open;endFill=0;strokeColor=#666666;fontSize=10;exitX=1;exitY=0.5;entryX=0.5;entryY=1;exitDx=0;exitDy=0;" target="eSign">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="legendBox" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#999999;verticalAlign=top;fontStyle=1;fontSize=13;align=left;spacingLeft=8;" value="Legend" vertex="1">
+          <mxGeometry height="70" width="980" x="40" y="1450" as="geometry" />
+        </mxCell>
+        <mxCell id="legTask" parent="legendBox" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2FC;strokeColor=#2F6FBE;" value="" vertex="1">
+          <mxGeometry height="24" width="40" x="15" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="legTaskT" parent="legendBox" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;" value="Task" vertex="1">
+          <mxGeometry height="24" width="90" x="60" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="legGw" parent="legendBox" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;" value="" vertex="1">
+          <mxGeometry height="34" width="34" x="200" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="legGwT" parent="legendBox" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;" value="Gateway (decision)" vertex="1">
+          <mxGeometry height="24" width="150" x="245" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="legEvt" parent="legendBox" style="ellipse;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;" value="" vertex="1">
+          <mxGeometry height="30" width="30" x="440" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="legEvtT" parent="legendBox" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;" value="Start / End Event" vertex="1">
+          <mxGeometry height="24" width="150" x="480" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="legMsgLine" edge="1" parent="legendBox" style="endArrow=open;endFill=0;dashed=1;dashPattern=6 3;html=1;strokeColor=#666666;" value="">
+          <mxGeometry height="1" relative="1" width="60" x="670" y="40" as="geometry">
+            <mxPoint x="670" y="40" as="sourcePoint" />
+            <mxPoint x="730" y="40" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legMsgT" parent="legendBox" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;" value="Message / Notification Flow" vertex="1">
+          <mxGeometry height="24" width="220" x="745" y="28" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

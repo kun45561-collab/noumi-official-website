@@ -36,13 +36,13 @@ const steps = [
   ],
   [
     'After the demo',
-    'Restore the baseline, remove temporary records, and sign in again to check the next presenter’s starting view. Record who will maintain the sandbox.',
+    'Restore the baseline, remove temporary records, and sign in again to check the next presenter\'s starting view. Record who will maintain the sandbox.',
   ],
 ]
 const faq = [
   {
     q: 'How do I keep a shared sandbox clean between demos?',
-    a: 'Give each session a unique tag. Keep a baseline for each of your sales demo environments. Restore it, search for the last session’s tag, and check the record count before handing over the sandbox.',
+    a: 'Give each session a unique tag. Keep a baseline for each of your sales demo environments. Restore it, search for the last session\'s tag, and check the record count before handing over the sandbox.',
   },
   {
     q: 'What sample data should I prepare?',
@@ -50,7 +50,7 @@ const faq = [
   },
   {
     q: 'Can I continue if an integration goes offline?',
-    a: 'If the customer needs to see a live update, hold the demo until the integration passes a retest. For a noncritical step, record the failure, verify the alternate view with the presenter account, and get the lead’s approval. Tell the customer when you switch to a recording.',
+    a: 'If the customer needs to see a live update, hold the demo until the integration passes a retest. For a noncritical step, record the failure, verify the alternate view with the presenter account, and get the lead\'s approval. Tell the customer when you switch to a recording.',
   },
 ]
 const resource: Resource = {
@@ -200,7 +200,7 @@ export default function SalesDemoEnvironmentChecklist() {
       </header>
       <div className="fl-shell fl-detail-body">
         <section className={`fl-sec ${styles.example}`} id="worked-example">
-          <h2 id="fl-what">What’s included in the Excel checklist</h2>
+          <h2 id="fl-what">What&apos;s included in the Excel checklist</h2>
           <p className={styles.intro}>
             {intro} Noumi, an AI workspace for presales teams, created the template. You can use it
             in Excel without a Noumi account.
@@ -235,7 +235,7 @@ export default function SalesDemoEnvironmentChecklist() {
           <section className="fl-sec">
             <h2 id="fl-how">{howTitle}</h2>
             <p>
-              Test the customer’s workflow from the account you’ll use in the meeting. On the
+              Test the customer&apos;s workflow from the account you&apos;ll use in the meeting. On the
               Checklist tab, enter the time zone, demo lead, and backup link. Give every check an
               owner and a deadline.
             </p>
@@ -249,7 +249,7 @@ export default function SalesDemoEnvironmentChecklist() {
               ))}
             </ol>
             <p>
-              Compare <strong>Suggested Decision</strong> with the lead’s{' '}
+              Compare <strong>Suggested Decision</strong> with the lead&apos;s{' '}
               <strong>Overall Decision</strong>. For N/A, record a reason and have the lead confirm
               it with a name and decision time. The two cleanup checks have separate deadlines and
               do not affect the start of the demo.
@@ -349,7 +349,7 @@ export default function SalesDemoEnvironmentChecklist() {
             <h2 id="fl-faq">Demo sandbox setup FAQ</h2>
             <p>
               Before reusing a sandbox, restore the baseline and confirm that the previous
-              customer’s records are gone.
+              customer&apos;s records are gone.
             </p>
             <div className={`fl-faq ${styles.questions}`}>
               {faq.map(({ q, a }) => (

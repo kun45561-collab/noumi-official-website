@@ -380,7 +380,7 @@ const collectionMeta: Record<Collection, { title: string; description: string }>
   },
   'templates': {
     title: 'Excel, Word and PowerPoint Presales Templates — Noumi',
-    description: 'Get 87 editable workbooks, decks, and diagrams plus 2 reference guides for ROI, RFP scoring, and architecture. Start from a structured file.',
+    description: 'Get 88 editable workbooks, decks, and diagrams plus 2 reference guides for ROI, RFP scoring, and architecture. Start from a structured file.',
   },
   'ai-skills': {
     title: 'AI Skills and SKILL.md ZIPs for Presales — Noumi',

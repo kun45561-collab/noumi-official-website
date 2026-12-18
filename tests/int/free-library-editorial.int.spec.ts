@@ -97,7 +97,7 @@ describe('Free Library public catalogue', () => {
 
     expect(tpTemplates).toHaveLength(36)
     expect(tpSkills).toHaveLength(76)
-    expect(noumiTemplates).toHaveLength(53)
+    expect(noumiTemplates).toHaveLength(54)
 
     for (const r of tpTemplates) {
       expect(r.companion, `missing companion on ${r.slug}`).toBeDefined()

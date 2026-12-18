@@ -41,6 +41,20 @@ bun run lint
 - 旧短链替换要检查渲染输出，不只看源码：旧 `/s/<code>` 不应再出现在页面里，新目标必须 200。
 - 如果构建出现 warning，先判断是否本次引入；不要用“构建成功”掩盖新 warning。
 
+### sitemap 维护（合并前必查）
+
+- sitemap 由 `src/app/sitemap.ts` 运行时生成（`dynamic = 'force-dynamic'`，每次请求读 CMS）；不要新增/提交静态 `sitemap.xml`，也不要手改线上 XML。
+- 博客、对比页、案例库的 `lastmod` 自动跟随 CMS `updatedAt`，改这些内容不需要动代码。
+- 以下页面用**手写修订日期常量**，改了对应页面/模板/资源后必须把常量改成上线日期，否则 `lastmod` 不动：
+  - `revised`（`src/app/sitemap.ts`）：首页、`/about`、`/compare`、`/contact`、`/faqs`、`/links`、`/pricing`、`/privacy`、`/security`、`/terms`、`/use-cases/brd`
+  - `FEATURE_HUB_UPDATED`（`src/lib/site/feature-hub.ts`）：`/features`
+  - `FEATURE_TEMPLATE_UPDATED`（`src/lib/site/legacy-feature.ts`）：旧功能页模板
+  - `resourceLastModified`（`src/lib/site/free-library.ts`）：全部 `/resources/*`
+- 新增固定路由必须加进 `src/app/sitemap.ts` 的静态路径数组；CMS 新增的博客/对比/案例/资源自动进入，不需要登记。
+- `lastmod` 只能写真实内容修订时间；不要用 `new Date()`、构建时间或请求时间。
+- 输出格式固定为 `YYYY-MM-DDTHH:mm:ss.sssZ`。常量只写 `YYYY-MM-DD` 也可以，生成时统一补 `T00:00:00.000Z`；不要混用其他格式。
+- 每条 URL 都必须有 `lastmod`（取不到日期时兜底基线），条数必须与 URL 数一致。
+
 ## 2. Cloudflare Builds 门禁
 
 - PR 的 `Workers Builds` 必须 **success** 才能合并。
@@ -51,6 +65,17 @@ bun run lint
   - Cloudflare Builds success
   - `/api/site/health` 的 `healthy`、`environment`、`revision`
   - `noumi.ai/sitemap.xml` 与目标提交一致
+  - sitemap 的 `lastmod` 全为完整时间、条数一致：
+
+    ```bash
+    curl -sS "https://noumi.ai/sitemap.xml?cb=$(date +%s)" -o /tmp/sitemap.xml
+    grep -c '<loc>' /tmp/sitemap.xml     # URL 数
+    grep -c '<lastmod>' /tmp/sitemap.xml # 必须与上一行相等
+    grep -cE '<lastmod>[0-9]{4}-[0-9]{2}-[0-9]{2}</lastmod>' /tmp/sitemap.xml # 必须为 0
+    ```
+
+  - 线上生效有构建延迟（2026-12 实测合并后约 10 分钟），用带 `cb` 的请求确认；不要把合并时间当部署完成。
+
 - 发布后必须验证**实际生产 HTML**，不能只看 PR 预览或版本预览。R2 HTML 快照和边缘缓存可能继续返回旧内容：
   - 看响应头是否 `x-official-snapshot: hit`、`cf-cache-status: HIT`
   - 旧短链、旧导航或旧文件仍出现时，删除对应 HTML 快照对象，例如
@@ -120,7 +145,7 @@ export GOOGLE_APPLICATION_CREDENTIALS="$PWD/.local/google-search-console-service
 
 ## 6. 合并与发布
 
-- 只有本地门禁 + PR Builds 绿 + SEO 抽样通过才合并。
+- 只有本地门禁 + PR Builds 绿 + SEO 抽样通过才合并；第 1 节的 sitemap 维护项（常量日期、新路由登记）必须逐条核对。
 - 合并后重新跑线上检查，不沿用预览 URL 的结论。
 - 记录：提交、Build ID、host 状态、sitemap 数量、GSC 抽样结果。
 - 若发现新 host、canonical 被抢或 sitemap 404：停止继续发布，先清理 host/索引，再恢复内容发布。

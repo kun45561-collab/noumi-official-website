@@ -34,12 +34,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ])
 
   // Dates track significant page/template revisions, never the request time.
-  const revised = '2026-12-15'
+  const revised = '2026-12-15T00:00:00.000Z'
+  /** 统一 lastmod 为带时分秒的 ISO 8601，CMS 只给日期时补零点 */
+  const toTimestamp = (date: string) =>
+    /^\d{4}-\d{2}-\d{2}$/.test(date) ? date + 'T00:00:00.000Z' : date
   const entry = (path: string, lastModified?: string) => ({
     url: buildPreferredAbsoluteUrl(path, OFFICIAL_SITE_URL),
-    lastModified,
+    lastModified: toTimestamp(lastModified ?? revised),
   })
-  const latest = (date?: string, floor = revised) => (date && date > floor ? date : floor)
+  const latest = (date?: string, floor = revised) => {
+    const candidate = date ? toTimestamp(date) : ''
+    const base = toTimestamp(floor)
+    return candidate > base ? candidate : base
+  }
   return [
     ...[
       '/',

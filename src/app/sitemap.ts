@@ -34,6 +34,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ])
 
   // Dates track significant page/template revisions, never the request time.
+  const resourceUpdates: Record<string, string> = {
+    '/resources': '2026-12-18',
+    '/resources/templates': '2026-12-18',
+    '/resources/demo-storytelling': '2026-12-18',
+    '/resources/sales-demo-environment-checklist': '2026-12-18',
+  }
   const revised = '2026-12-15T00:00:00.000Z'
   /** 统一 lastmod 为带时分秒的 ISO 8601，CMS 只给日期时补零点 */
   const toTimestamp = (date: string) =>
@@ -87,7 +93,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           : updatedAt,
       ),
     ),
-    ...[...resourcePaths, '/open-source-notices'].map((path) => entry(path, resourceLastModified)),
+    ...[...resourcePaths, '/open-source-notices'].map((path) =>
+      entry(path, resourceUpdates[path] ?? resourceLastModified),
+    ),
     ...listCasePages(library).map(({ path, updatedAt }) => entry(path, updatedAt)),
   ]
 }

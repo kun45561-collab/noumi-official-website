@@ -1882,6 +1882,84 @@
     "howTitle": "How to align executives with a demo opening PPTX deck"
   },
   {
+    "slug": "sales-demo-environment-checklist",
+    "stage": "demo-storytelling",
+    "format": "XLSX",
+    "title": "Sales Demo Environment Checklist",
+    "kind": "template",
+    "sub": "S02.1",
+    "featured": 0,
+    "hero": 0,
+    "metaTitle": "Sales Demo Environment Checklist: 12 Checks in Excel | Noumi",
+    "metaDescription": "Download a free Excel checklist to verify sales demo access, sample data, integrations, and fallback plans before a live customer demo.",
+    "description": "Check access, CRM sync, and sample data before a customer demo. Use 12 Excel checks and a worked example to decide whether to go live, switch to a fallback, or hold.",
+    "intro": "The workbook includes a blank 12-point checklist and a completed example for a fictional Acme CRM demo.",
+    "howTitle": "How to check your sales demo environment",
+    "limits": "A recording can show the workflow, but it cannot prove that a live integration works.",
+    "faq": [
+      {
+        "q": "How do I keep a shared sandbox clean between demos?",
+        "a": "Give each session a unique tag. Keep a baseline for each of your sales demo environments. Restore it, search for the last session’s tag, and check the record count before handing over the sandbox."
+      },
+      {
+        "q": "What sample data should I prepare?",
+        "a": "Start your demo sandbox setup checklist with one fictional account, a contact, and a deal you can move between stages. Add enough deals to produce a known total. Enter it under Expected Result so the presenter can spot a stale chart."
+      },
+      {
+        "q": "Can I continue if an integration goes offline?",
+        "a": "If the customer needs to see a live update, hold the demo until the integration passes a retest. For a noncritical step, record the failure, verify the alternate view with the presenter account, and get the lead’s approval. Tell the customer when you switch to a recording."
+      }
+    ],
+    "inputs": [
+      "Demo time and time zone",
+      "Demo lead",
+      "Backup demo link"
+    ],
+    "steps": [
+      "The day before. Reserve the sandbox through cleanup. Sign in as the presenter, load synthetic deals, and confirm the build and feature flags. Test the restore point and agree on who will reset the data.",
+      "15 minutes before. Open the account, change the deal stage, and refresh the pipeline. Compare the chart with the deals, check the last sync, and ask a teammate to verify the shared window and backup recording.",
+      "After the demo. Restore the baseline, remove temporary records, and sign in again to check the next presenter’s starting view. Record who will maintain the sandbox."
+    ],
+    "example": "Acme CRM demo",
+    "body": "",
+    "file": "sales-demo-environment-checklist/sales-demo-environment-checklist.xlsx",
+    "sheets": [
+      "Checklist",
+      "Worked Example"
+    ],
+    "cover": "sales-demo-environment-checklist/example.webp",
+    "coverOrient": "landscape",
+    "previewFormat": "XLSX",
+    "previewFile": "sales-demo-environment-checklist.xlsx",
+    "previewSheet": "Worked Example",
+    "coverAlt": "Acme CRM checks. The chart failed, the CRM sync passed on retest, and the backup recording played. Maya approved the saved pipeline view.",
+    "pages": [
+      "sales-demo-environment-checklist/example.webp"
+    ],
+    "pageAlts": [
+      "Acme CRM checks. The chart failed, the CRM sync passed on retest, and the backup recording played. Maya approved the saved pipeline view."
+    ],
+    "pageSizes": [
+      [
+        1862,
+        652
+      ]
+    ],
+    "inside": [
+      "10 pre-demo checks",
+      "2 cleanup checks"
+    ],
+    "source": null,
+    "skill": null,
+    "next": [
+      "Technical demo storyboard",
+      "technical-demo-storyboard"
+    ],
+    "related": [],
+    "searchTerms": "sales demo environment checklist, demo sandbox setup checklist",
+    "topic": "sales demo environment readiness"
+  },
+  {
     "slug": "interactive-executive-dashboard-skill",
     "title": "Browser-based executive value dashboard AI skill",
     "kind": "skill",

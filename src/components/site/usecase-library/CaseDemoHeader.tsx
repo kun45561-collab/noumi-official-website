@@ -4,6 +4,7 @@ import styles from './library.module.css'
 export const CASE_GUIDE_TITLE_SUFFIX = 'Prompts, Examples and How-to Guide'
 
 export type CaseDemoIntro = {
+  standaloneHeading?: boolean
   heading: string
   introduction: string
   tryHref: string
@@ -38,7 +39,7 @@ export function CaseDemoHeader({
   playLabel: 'Play' | 'Playing…'
   playDisabled?: boolean
 }) {
-  const headingParts = intro.heading.match(/^([^:]+:) (.+)$/)
+  const headingParts = intro.heading.match(/^([^:]+:) (.+)$/) ?? intro.heading.match(/^(RFP Compliance Matrix) (Example in Excel)$/)
 
   return (
     <header className={styles.detailHero}>
@@ -50,9 +51,10 @@ export function CaseDemoHeader({
           </>
         ) : (
           intro.heading
-        )}{' '}
-        <span className={styles.detailGuideLabel}>{CASE_GUIDE_TITLE_SUFFIX}</span>
+        )}
+        {!intro.standaloneHeading && <>{' '}<span className={styles.detailGuideLabel}>{CASE_GUIDE_TITLE_SUFFIX}</span></>}
       </h1>
+      {intro.standaloneHeading && <span className={styles.detailGuideLabel}>{CASE_GUIDE_TITLE_SUFFIX}</span>}
       <div className={styles.detailIntro}>
         <p>{intro.introduction}</p>
         <div className={styles.detailActions}>

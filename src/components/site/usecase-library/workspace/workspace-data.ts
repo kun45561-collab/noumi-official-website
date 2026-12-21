@@ -50,6 +50,45 @@ function outputFolder(example: LibraryExample) {
 const attachmentAliases: Record<string, string> = {
   'Reference Image.jpg': 'noumi-crm-reference.jpg',
 }
+const reviewCaptions: Partial<Record<string, Record<string, string>>> = {
+  'rfp-compliance-matrix': {
+    'Initial analysis (excerpt)': 'Each RFP row ties product fit to evidence',
+    'Proposed questions Q-01 to Q-12': 'Six buyer questions and six contract terms remain open',
+    'Question structure & clarifications': 'Buyer replies clarify the scope of the bid',
+    'Contract clarification table': 'Contract terms need commercial and legal review',
+    'Product gap disclosures': 'A product gap still needs disclosure',
+  },
+  'solution-proposal': {
+    'Supporting visual: secure on-premises network topology': 'Check network boundaries before confirming scope',
+    'Support & pricing table': 'Check support costs against the quote',
+    'Requirements & supplier responses': 'Keep buyer IDs with supplier responses',
+    'Supplier response instructions': 'Use the buyer’s required response format',
+    'Draft response locations & actions (excerpt)': 'Each requirement points to a draft section',
+    'Open follow-up after Q&A and response draft': 'Open actions still need a reviewer',
+  },
+  'ai-architecture-diagram-generator': {
+    'Product architecture diagram': 'Product layers show how services interact',
+    'On-premises deployment network topology diagram': 'Network zones show where traffic crosses boundaries',
+    'Backup and recovery architecture diagram': 'Check backup access as well as timing',
+  },
+  'change-impact-analysis': {
+    'Impact analysis summary': 'Trace the approval change across six files',
+    'Affected requirements and traceability detail': 'Check for conflicting approvers',
+  },
+  'sales-presentation': {
+    'Evaluation decision brief': 'Decide whether to proceed to a pilot',
+    'Customer goals and proposed scope': 'Match the proposed scope to buyer goals',
+    'Monthly workload baseline': 'Use monthly workload as the baseline',
+    'Two workflows for the evaluation': 'Test both workflows against buyer goals',
+    'Saved preferences and approved documents': 'Check which documents are approved',
+    'Singapore data handling and read-only access': 'Check Singapore data and read-only access',
+    'Product gaps and open contract clauses': 'Review gaps and open contract terms',
+    'First-year economics and assumptions': 'Year-one figures are projections',
+    'Pilot acceptance criteria': 'Agree on pilot criteria before launch',
+    'Decisions and next steps': 'Assign the outstanding decisions',
+  },
+}
+
 const previewCaptions: Record<string, string> = {
   'Initial analysis (excerpt)': 'Excel rows show buyer requirements, product fit, and evidence',
   'Proposed questions Q-01 to Q-12':
@@ -202,7 +241,8 @@ export function caseWorkspaceData(example: LibraryExample, availableSourceSlugs:
           }),
           ...(page.src.includes('/evaluation/new-slide-') && { width: 1040, height: 585 }),
           src: rfp ? reviewedRfpPreview(page.src) : page.src,
-          caption: rfp ? (previewCaptions[page.caption] ?? page.caption) : page.caption,
+          caption: reviewCaptions[example.publicSlug]?.[page.caption] ??
+            (rfp ? (previewCaptions[page.caption] ?? page.caption) : page.caption),
           page: ('page' in page ? page.page : undefined) ?? index + 1,
         }
       }),

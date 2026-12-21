@@ -1,3 +1,4 @@
+import { presalesRevisions } from './presales-revisions'
 import { SITE_ENTITIES } from './json-ld'
 import data from './free-library-catalog.json'
 import type { Metadata } from 'next'
@@ -123,8 +124,8 @@ export const scenarios: Scenario[] = [
   {
     code: 'S06', slug: 'rfp-security-compliance', name: 'RFP & security', label: 'RFP, security & compliance',
     title: 'RFP response, security questionnaire and compliance templates',
-    lead: 'Qualify incoming bids, extract buyer requirements and draft evidence-backed RFP, security and privacy responses for enterprise presales deals.',
-    metaTitle: 'RFP & Security Questionnaire Templates (Free) — Noumi',
+    lead: 'Qualify bids, track RFI questions and document security evidence with free resources from Noumi, an AI workspace for presales teams.',
+    metaTitle: 'RFP & Security Templates for a 3-Step Review | Noumi',
     metaDescription: 'Download free Excel compliance matrices, GDPR DPA templates and RFP skills. Preview actual workbook tabs and AI skill prompts with no sign-up.',
     tint: '#e3dbf5',
     subs: [
@@ -135,9 +136,9 @@ export const scenarios: Scenario[] = [
       topic('S06.5', 'Cloud security & AI governance', 'Map controls across ISO 27001, SOC 2, FedRAMP, Azure security checklists and the EU AI Act.'),
     ],
     steps: [
-      { heading: 'Qualify the pursuit early', text: 'Run the bid scorecard on discovery notes before committing engineering hours to a formal RFP response.' },
-      { heading: 'Extract requirements into Excel', text: 'Parse buyer PDFs with the extraction skill and assign each row in the compliance traceability workbook.' },
-      { heading: 'Verify security and privacy proof', text: 'Attach SOC 2, ISO 27001 or GDPR DPA templates to open security questions during technical review.' },
+      { heading: 'Qualify the bid', text: 'Before bidding, check whether your team can meet every mandatory RFP requirement by the deadline.' },
+      { heading: 'Map requirements and questions', text: 'Cite evidence for each RFP clause in the matrix. Assign unresolved questions in the RFI tracker.' },
+      { heading: 'Review security evidence', text: 'Before sharing security evidence, ask the control owner to verify the product, deployment and audit period.' },
     ],
   },
   {
@@ -162,8 +163,8 @@ export const scenarios: Scenario[] = [
   {
     code: 'S08', slug: 'proposal-sow-handoff', name: 'Proposal & handoff', label: 'Proposal, SOW & handoff',
     title: 'Technical proposal, SOW and delivery handoff templates',
-    lead: 'Turn discovery notes into scoped proposals, redline SOW and MSA drafts and transfer technical commitments from presales to delivery teams.',
-    metaTitle: 'Free Proposal, SOW & Sales Handoff Templates — Noumi',
+    lead: 'Turn discovery notes into a proposal, a statement of work and a handoff plan with templates from Noumi, an AI workspace for presales teams.',
+    metaTitle: 'Proposal & SOW Templates for a 3-Step Handoff | Noumi',
     metaDescription: 'Download free SOW templates, MSA review skills, RACI workbooks and UAT plans. Preview contract clauses, tabs and handoff fields with no sign-up.',
     tint: '#d8ece5',
     subs: [
@@ -173,9 +174,9 @@ export const scenarios: Scenario[] = [
       topic('S08.4', 'RACI, UAT & go-live', 'Assign phase owners in a RACI workbook, track UAT sign-off and check Azure or AKS readiness.'),
     ],
     steps: [
-      { heading: 'Draft scope from discovery notes', text: 'Convert meeting findings into a commercial proposal and map deliverables inside the software implementation SOW template.' },
-      { heading: 'Triage contract redlines before legal', text: 'Run the Word SOW, NDA and SaaS MSA review skills to flag delivery risks in buyer markups.' },
-      { heading: 'Brief delivery and schedule UAT', text: 'Populate the technical handoff template, RACI schedule workbook and UAT sign-off sheet ahead of customer kickoff.' },
+      { heading: 'Draft the proposal', text: 'Use discovery notes to define the proposal scope. Cite only projects cleared for disclosure.' },
+      { heading: 'Define acceptance in the SOW', text: 'For each SOW deliverable, name the reviewer, set a due date and define a measurable acceptance test.' },
+      { heading: 'Hand off commitments', text: 'Give the delivery team the approved scope, owners and milestones. Flag decisions still awaiting approval.' },
     ],
   },
   {
@@ -331,7 +332,7 @@ export const collection = {
   all: {
     title: 'Free templates, AI skills and guides',
     nav: 'Free Library',
-    description: 'Turn raw deal notes into RFP responses, TCO models, and handoff docs with free templates, AI skills, and guides starting with presales. No sign-up.',
+    description: 'Draft RFP responses, proposals and handoff plans with free resources from Noumi, an AI workspace for presales teams. No sign-up required.',
     path: root,
     kinds: ['template', 'guide', 'prompt', 'skill'] as Resource['kind'][],
   },
@@ -375,8 +376,8 @@ function withShare(base: Metadata, image: string, alt: string): Metadata {
 const libraryShareAlt = 'Collage of three presales deliverables showing an executive metrics dashboard, a cloud workflow diagram, and a CFO business case slide deck.'
 const collectionMeta: Record<Collection, { title: string; description: string }> = {
   'all': {
-    title: 'Free Templates and AI Skills for Presales — Noumi',
-    description: 'Free templates, AI skills, and guides starting with presales for RFPs and contracts. Preview or download docs, decks, and ZIPs with no sign-up.',
+    title: 'Free Presales Resources for 10 Deal Stages | Noumi',
+    description: 'Browse free presales resources by task. Preview editable templates, AI skills and reference guides for RFPs, technical proposals and delivery handoffs.',
   },
   'templates': {
     title: 'Excel, Word and PowerPoint Presales Templates — Noumi',
@@ -544,16 +545,16 @@ export function detailSchema(item: Resource) {
         ...(pageParts.length ? { hasPart: pageParts.length === 1 ? pageParts[0] : pageParts } : {}),
         speakable: {
           '@type': 'SpeakableSpecification',
-          cssSelector: ['h1', '.fl-lead', '#fl-what + p', '#fl-worked-example + p'],
+          cssSelector: ['h1', '.fl-lead', '#fl-what + p', presalesRevisions[pathFor(item.slug)] ? '#fl-limits + p' : '#fl-worked-example + p'],
         },
-        breadcrumb: { '@id': id + '#breadcrumb' }, mainEntity: { '@id': id + '#resource' }, dateModified: resourceLastModified,
+        breadcrumb: { '@id': id + '#breadcrumb' }, mainEntity: { '@id': id + '#resource' }, dateModified: presalesRevisions[pathFor(item.slug)] ?? resourceLastModified,
       },
       crumbs(id, [{ name: 'Free Library', path: root }, { name: scenario.label, path: scenarioPath(scenario.slug) }, { name: item.title, path: pathFor(item.slug) }]),
       {
         '@type': schemaType[item.kind], '@id': id + '#resource', name: item.title, description: item.description, url: id, inLanguage: 'en',
         ...(item.shareTitle ? { alternateName: item.shareTitle } : {}),
         mainEntityOfPage: { '@id': id + '#webpage' }, isPartOf: { '@id': url(scenarioPath(scenario.slug)) + '#webpage' },
-        isAccessibleForFree: true, about: item.topic, dateModified: resourceLastModified,
+        isAccessibleForFree: true, about: item.topic, dateModified: presalesRevisions[pathFor(item.slug)] ?? resourceLastModified,
         keywords: item.searchTerms,
         learningResourceType: item.kind === 'skill' ? 'AI Skill' : item.kind === 'guide' ? 'Reference Guide' : 'Template',
         audience: { '@type': 'Audience', audienceType: 'Solutions Engineers, Presales Architects, Cloud and Security Teams' },

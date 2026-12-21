@@ -3,27 +3,27 @@ type CaseCopy = { title: string; description: string; heading: string; intro: st
 
 const examples = new Map<string, CaseCopy>([
   ['solution-proposal', {
-    title: "Solution Proposal Example: Word + 2 Excel Trackers | Noumi",
-    description: "Review a Word solution proposal and two Excel trackers for the AsterVale RFP. Trace a product gap to the draft and see what the buyer still needs to confirm.",
-    heading: "Solution Proposal Example for an RFP",
-    intro: "See how Noumi, an AI workspace for presales teams, turned nine AsterVale bid files into a Word proposal and two Excel trackers. Follow one gap from the checklist to the draft.",
-    body: `## What connects the three files?
+    title: "Technical Proposal Example: Word + 2 Excel Trackers | Noumi",
+    description: "Review a technical proposal in Word and two Excel trackers for the AsterVale RFP. See how the draft discloses the AV-026 gap and what the buyer must confirm.",
+    heading: "Technical Proposal Example for an RFP",
+    intro: "See how Noumi, an AI workspace for presales teams, turned nine AsterVale bid files into a technical proposal in Word and two Excel trackers. Follow one gap to §2.26.",
+    body: `## How do the three files fit together?
 
-Noumi used the RFP, buyer Q&A, quote and initial matrix to draft the proposal.
+Noumi used the RFP, buyer Q&A, quote and initial matrix to draft the technical proposal. The two Excel trackers link the buyer’s requirements to the Word sections reviewers need to check.
 
 | File | What to review |
 | --- | --- |
-| Word proposal draft | Do scope, gaps and pricing match the RFP, buyer Q&A and quote? |
+| Word proposal draft | Does the draft explain the architecture, disclose gaps and match the quote? |
 | Buyer checklist (Excel) | Do all 56 buyer IDs point to the right Word sections? |
 | RFP response matrix (Excel) | Does each of the 77 requirements have a response or an open action? |
 
-### What does §2.26 disclose?
+### Why is AV-026 only partially met?
 
-The [RFP compliance matrix example](/use-cases-library/rfp-compliance-matrix) marks AV-026 as partially met. Word §2.26 explains that administrators cannot centrally inspect private conversations. The buyer still needs to confirm whether authorized evidence from shared project files is acceptable.
+The [RFP compliance matrix example](/use-cases-library/rfp-compliance-matrix) marks AV-026 as partially met because administrators cannot centrally review private conversations. The Word draft discloses this limit in §2.26. The buyer still needs to confirm whether reviewing authorized evidence from shared project files would meet the requirement.
 
-## What needs a final review?
+## What should reviewers check before submission?
 
-Check late edits against the current product version, scope and quote. Keep the exception in both trackers until the buyer responds. For help managing revisions and approvals, compare [proposal management software](https://noumi.ai/blog/proposal-management-software-for-presales-teams).`,
+Before submitting the technical proposal, check the architecture and access controls against the proposed deployment and product version. Keep AV-026 open in both trackers until the buyer responds. For revision and approval workflows, compare [proposal management software](https://noumi.ai/blog/proposal-management-software-for-presales-teams).`,
   }],
   ['rfp-compliance-matrix', {
     title: "RFP Compliance Matrix Example: 77 Requirements | Noumi",
@@ -40,7 +40,7 @@ The buyer requested central review of employee conversations. The product guide 
 
 ## How does the gap affect the bid?
 
-Check the product version and deployment before reusing an answer. Keep the exception open until the buyer responds. See the disclosure in the [solution proposal example](/use-cases-library/solution-proposal) or learn [how to use AI for RFP responses](https://noumi.ai/blog/how-to-use-ai-for-rfps).`,
+Check the product version and deployment before reusing an answer. Keep the exception open until the buyer responds. See the disclosure in the [Technical Proposal example](/use-cases-library/solution-proposal) or learn [how to use AI for RFP responses](https://noumi.ai/blog/how-to-use-ai-for-rfps).`,
   }],
   ['architecture-deployment-diagrams', {
     title: "AI Architecture Diagram Generator: 3 Views | Noumi",
@@ -59,7 +59,7 @@ Noumi used Architecture Design Doc.docx to draw three views.
 
 ### Which diagram fits the meeting?
 
-Use the product view in a [customer presentation](/use-cases-library/sales-presentation). For the [technical proposal](/use-cases-library/solution-proposal), show where traffic crosses the DMZ, application zone and data zone. Ask the operations owner to check access to backups.
+Use the product view in a [customer presentation](/use-cases-library/sales-presentation). For the [Technical Proposal](/use-cases-library/solution-proposal), show where traffic crosses the DMZ, application zone and data zone. Ask the operations owner to check access to backups.
 
 ## What changes after a revision?
 
@@ -89,7 +89,7 @@ The contract approval impact report flags dependencies across six files. Reviewe
     intro: "See how Noumi, an AI workspace for presales teams, turned AsterVale’s proposal, talk track and ROI model into a 10-slide PowerPoint with speaker notes and a matching PDF.",
     body: `## What does the buyer see?
 
-The sales presentation uses the [AsterVale proposal](/use-cases-library/solution-proposal) and meeting talk track to connect the buyer’s goals to two workflow demonstrations. The closing slides give the team a decision to discuss and criteria for a pilot.
+The sales presentation uses the [AsterVale Technical Proposal](/use-cases-library/solution-proposal) and meeting talk track to connect the buyer’s goals to two workflow demonstrations. The closing slides give the team a decision to discuss and criteria for a pilot.
 
 ### How should you read slide 8?
 

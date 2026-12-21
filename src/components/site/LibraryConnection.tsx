@@ -14,7 +14,7 @@ const connections = [
   { resource: 'aws-architecture-diagrams-in-draw-io', workflow: 'ai-architecture-diagram-generator', task: 'Map a system architecture diagram' },
   { resource: 'system-architecture-diagrams-with-stack-icons', workflow: 'solution-architecture-diagram', task: 'Build a solution architecture diagram' },
   { resource: 'rfp-bid-no-bid', workflow: 'go-no-go-decision', task: 'Evaluate a bid qualification decision' },
-  { resource: 'enterprise-it-and-cloud-rfp-response-template', workflow: 'solution-proposal', task: 'Draft a tailored solution proposal' },
+  { resource: 'enterprise-it-and-cloud-rfp-response-template', workflow: 'solution-proposal', task: 'Draft a Technical Proposal' },
   { resource: 'rfp-compliance-matrix-template', workflow: 'rfp-compliance-matrix', task: 'Complete an RFP compliance matrix' },
   { resource: 'three-year-saas-tco-and-roi-calculator', workflow: 'roi-calculator', task: 'Estimate customer return on investment' },
   { resource: 'software-implementation-kickoff-roadmap-deck', workflow: 'implementation-timeline', task: 'Plan a customer implementation timeline' },

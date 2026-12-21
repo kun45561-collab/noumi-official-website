@@ -15,7 +15,7 @@ function playbookPicks() {
     },
     {
       slug: 'solution-proposal',
-      title: 'Solution proposal',
+      title: 'Technical Proposal',
       task: 'Draft a proposal in your Word template and check it against the RFP.',
     },
     {

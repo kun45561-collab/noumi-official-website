@@ -1,3 +1,4 @@
+import { presalesRevisions } from '@/lib/site/presales-revisions'
 import { FEATURE_HUB_UPDATED } from '@/lib/site/feature-hub'
 import { FEATURE_TEMPLATE_UPDATED, isLegacyFeature } from '@/lib/site/legacy-feature'
 import {
@@ -34,8 +35,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ])
 
   // Dates track significant page/template revisions, never the request time.
-  const resourceUpdates: Record<string, string> = {
-    '/resources': '2026-12-18',
+  const resourceUpdates: Partial<Record<string, string>> = {
+    ...presalesRevisions,
     '/resources/templates': '2026-12-18',
     '/resources/demo-storytelling': '2026-12-18',
     '/resources/sales-demo-environment-checklist': '2026-12-18',
@@ -96,6 +97,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...[...resourcePaths, '/open-source-notices'].map((path) =>
       entry(path, resourceUpdates[path] ?? resourceLastModified),
     ),
-    ...listCasePages(library).map(({ path, updatedAt }) => entry(path, updatedAt)),
+    ...listCasePages(library).map(({ path, updatedAt }) =>
+      entry(path, presalesRevisions[path] ? latest(updatedAt, presalesRevisions[path]) : updatedAt),
+    ),
   ]
 }

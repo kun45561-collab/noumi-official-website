@@ -10663,20 +10663,20 @@
     "featured": 0,
     "hero": 0,
     "coverOrient": "landscape",
-    "description": "Solutions engineers enter buyer RFI questions, SME owners and scope ambiguities in Excel to track answer approvals and export a clean clarification list.",
-    "intro": "This Excel workbook helps presales leads and subject matter experts coordinate RFI drafting, review stages and buyer clarification requests before submission deadlines. Teams use the spreadsheet when multiple technical contributors answer security, clinical or operations sections in parallel and need visibility into unapproved drafts and ambiguous customer terms. The file includes an illustrative Arden Pharma RFI example linked by formulas to a command dashboard, a dedicated Clarification Log sheet and a Blank Template tab ready for active deals.",
+    "description": "Assign RFI questions, track draft approvals and record buyer replies in a clarification log. Get the Excel tracker from Noumi, an AI workspace for presales teams.",
+    "intro": "The bid coordinator keeps one row per question and a separate log for decisions. If a buyer narrows the scope of a question, the team can trace the answer back to the clarification that changed it.",
     "inputs": [
       "Original buyer RFI question list",
       "Assigned SME writers and reviewers",
       "Buyer Q&A cutoff deadline"
     ],
     "steps": [
-      "Save a copy of the file and replace the sample inputs in Worked Example while keeping the formulas intact.",
-      "Paste the customer's numbered RFI questions into the Worked Example tab and assign an SME writer and peer reviewer to each row.",
-      "Log ambiguous buyer terminology or missing scope assumptions in the Clarification Log before procurement closes the Q&A window.",
-      "Monitor the Dashboard completion tracker and revise answers once customer clarifications return before finalizing the submission."
+      "Copy the buyer’s question and ID into Blank Template. Assign an SME owner and a target date before the Q&A cutoff.",
+      "Record the proposed answer and flag any dependency on a future release.",
+      "Use the same RFI ID in the Clarification Log to ask the buyer about unclear scope.",
+      "Enter the buyer’s written reply, record its impact and revise the draft. Leave unanswered questions open until the reviewer confirms the wording."
     ],
-    "example": "The preview displays the command dashboard for the illustrative Arden Pharma RFI, rolling up approved answers, open clarifications and section-by-section review stages from linked sheets.",
+    "example": "The Arden Pharma dashboard tracks approvals and open questions. A draft answer still needs review before the team sends it to the buyer.",
     "body": "",
     "file": "rfi-response-workbook-and-clarification-log/rfi-response-workbook-and-clarification-log.xlsx",
     "sheets": [
@@ -10694,12 +10694,12 @@
       "rfi-response-workbook-and-clarification-log/page-1.webp"
     ],
     "inside": [
-      "Dashboard worksheet with live formulas summarizing total questions, approved responses, completion rate and open clarifications",
-      "Section completion tracker breaking progress down across Approved, Peer Review, SME Draft and Not Started stages",
-      "Worked Example and Clarification Log tabs built around an illustrative Arden Pharma operations RFI",
-      "Blank Template worksheet structured for copying incoming customer questions into a live response cycle"
+      "Dashboard summarizes the sample answers and counts open items in the Clarification Log.",
+      "Worked Example shows how a fictional Arden Pharma team tracks 22 questions.",
+      "Clarification Log connects each Q&A ID to an RFI ID, the official reply and its effect on the draft.",
+      "Blank Template holds your questions, capability fit, scope notes, owners, due dates and review status."
     ],
-    "limits": "This XLSX workbook tracks response status in Excel and does not sync edits back into a buyer's external procurement portal. A proposal lead must verify that late buyer clarifications are reflected in approved capability answers and pasted accurately into the required submission format.",
+    "limits": "The Dashboard reads the sample responses and the clarification log. For your own questions, use the progress summary on Blank Template. The workbook cannot retrieve previous answers or decide whether a claim is still valid.",
     "faq": [
       {
         "q": "Does the Dashboard tab automatically update from entries in Blank Template?",
@@ -10722,8 +10722,8 @@
     ],
     "searchTerms": "clarifications information spreadsheet capability statements submission decisions responses dashboard workbook evidence customer template presales prepare request against noumi xlsx the bid rfp",
     "topic": "RFI response and clarification workbook",
-    "metaTitle": "RFI response and clarification log XLSX workbook — Noumi",
-    "metaDescription": "Manage RFI answers and buyer questions in this XLSX workbook with a formula-linked status dashboard, SME review counts and a blank template tab.",
+    "metaTitle": "RFI Response Tracker: 4 Excel Worksheets | Noumi",
+    "metaDescription": "Download an Excel RFI response tracker to assign questions, review drafts and record how buyer clarifications change each answer before submission.",
     "share": "rfi-response-workbook-and-clarification-log/share.jpg",
     "skill": null,
     "pageAlts": [
@@ -10831,19 +10831,19 @@
     "featured": 0,
     "hero": 0,
     "coverOrient": "portrait",
-    "description": "Solutions engineers turn customer RFP clauses, pricing terms, and security artifacts into a structured Word vendor submission ready for deal review.",
-    "intro": "This editable DOCX template gives presales engineers a formal vendor proposal structure to support enterprise IT and cloud procurement decisions. Use it when a buyer requests a written narrative alongside technical architecture and regulatory proof. The included Cascade Energy sample demonstrates how to present a commercial summary with total contract value, link corporate readiness claims to verification artifacts, and document ISO/IEC 27001, GDPR, and EU AI Act controls with concrete delivery mechanisms such as WORM audit ledgers and SIEM streaming.",
+    "description": "Draft an IT or cloud bid with this Word template from Noumi, an AI workspace for presales teams. Cover architecture, security, rollout and pricing in seven sections.",
+    "intro": "The Cascade Energy IT RFP example shows how to combine technical, security and pricing details in one Word proposal. Follow the buyer’s format and evaluation criteria.",
     "inputs": [
       "Customer RFP document",
       "Approved security certificates",
       "Commercial scope and SLA"
     ],
     "steps": [
-      "Enter the buyer reference, user scope, implementation timeline, and commercial terms into the executive summary block.",
-      "Populate the corporate profile and architecture sections while pairing each readiness claim with a verification document.",
-      "Map each security and compliance requirement to its compliance status and technical delivery mechanism in Word."
+      "Map each IT RFP requirement to a section in the Word proposal. Keep the buyer’s numbering.",
+      "Describe the proposed deployment. For each control, cite the approved product guide, audit report or certificate and check its date and scope.",
+      "Compare the rollout plan and support commitments with the approved quote. Ask the responsible owners to confirm exceptions and pricing before release."
     ],
-    "example": "The preview shows an illustrative Cascade Energy SaaS submission that pairs corporate and security claims with named verification artifacts and technical delivery mechanisms.",
+    "example": "The Cascade Energy proposal pairs security claims with evidence. Verify the scope and date of each certificate before reusing a claim.",
     "body": "",
     "file": "enterprise-it-and-cloud-rfp-response-template/enterprise-it-and-cloud-rfp-response-template.docx",
     "sheets": null,
@@ -10858,12 +10858,12 @@
       "enterprise-it-and-cloud-rfp-response-template/page-3.webp"
     ],
     "inside": [
-      "Executive summary cover table listing contract term, user scope, go-live timeline, and total contract value",
-      "Vendor corporate profile mapping enterprise footprint and engineering headcount to named verification artifacts",
-      "Proposed solution architecture section covering core architectural pillars and technical capabilities",
-      "Information security and regulatory compliance matrix detailing delivery mechanisms for audit and export controls"
+      "Sections 1 and 2 of the IT RFP template cover the executive summary and vendor profile. Replace the sample staffing figures.",
+      "Sections 3 and 4 describe the architecture, technical capabilities, security controls, privacy and compliance.",
+      "Sections 5 and 6 cover implementation, service levels, support and governance.",
+      "Section 7 sets out the commercial proposal and a sample three-year pricing schedule."
     ],
-    "limits": "This template is editable only in DOCX processors and cannot check buyer portal formatting rules or mandatory addenda. Have your deal desk and legal counsel verify commercial figures, certification dates, and procurement forms prior to submission.",
+    "limits": "The Cascade Energy bid uses illustrative certifications, uptime figures, dates and prices. Verify each claim before submission. The Word template cannot certify a control or approve a commitment.",
     "faq": [
       {
         "q": "Can we adapt this Word template for an on-premises or hybrid infrastructure bid?",
@@ -10886,8 +10886,8 @@
     ],
     "searchTerms": "requirements consistent decisions responses narrative deadline proposal presales request formal owners format draft carry buyer noumi docx saas the bid compliance",
     "topic": "enterprise IT RFP Word template",
-    "metaTitle": "Enterprise IT RFP response template in DOCX — Noumi",
-    "metaDescription": "Draft a formal enterprise IT RFP response in Word using a worked Cascade Energy proposal with architecture, SLA, and ISO 27001 compliance tables.",
+    "metaTitle": "IT RFP Response Template: 7 Word Sections | Noumi",
+    "metaDescription": "Download a Word RFP response template for cloud and IT bids. Connect buyer requirements to architecture, security evidence, delivery dates and pricing.",
     "share": "enterprise-it-and-cloud-rfp-response-template/share.jpg",
     "skill": null,
     "pageAlts": [
@@ -11042,20 +11042,20 @@
     "featured": 1,
     "hero": 0,
     "coverOrient": "landscape",
-    "description": "Downloadable Excel workbook featuring a Blank Template, a 24-row Worked Example, and practical guidance for documenting partial compliance.",
-    "intro": "This free Excel RFP compliance matrix template helps sales engineers and proposal leads decide whether a bid response covers every buyer requirement before submission. This Excel workbook pairs a reusable Blank Template with a Worked Example for RFP traceability. The Worked Example tracks 24 sample requirements alongside Dashboard summaries and Proposal Quality Gates. In sample row RTM-09, offline tablet inspections receive P - Partial because responsive web exists today. Native offline sync remains planned, so the entry stays In Review before submission.",
+    "description": "Track each RFP clause, cite supporting evidence and flag gaps for review. This Excel workbook from Noumi, an AI workspace for presales teams, includes a 24-row example.",
+    "intro": "Use the workbook during bid review to distinguish full support, partial fit and exceptions. Before submission, a reviewer should be able to open the cited exhibit and identify the passage that supports the answer.",
     "inputs": [
       "Numbered RFP clause list",
       "Proposal volume structure",
       "Approved evidence documents"
     ],
     "steps": [
-      "Save a copy of the file and replace the sample requirement inputs in Worked Example while keeping the formulas intact.",
-      "Copy numbered customer clauses and mandatory flags into the Worked Example tab by RFP volume.",
-      "Assign full, partial, or non-compliant codes and link each response to its supporting exhibit.",
-      "Check the Dashboard and Proposal Quality Gates tabs to resolve mandatory gaps prior to Gold Team review."
+      "Enter each clause ID, source reference and obligation on Blank Template. Keep the buyer’s numbering.",
+      "Select a compliance code. Explain any shortfall and describe the proposed alternative.",
+      "Add the proposal section and cite the page or section of the exhibit that supports your answer.",
+      "Ask the reviewer to open the exhibit, verify the product version and deployment, and record sign-off. Review unresolved exceptions at the appropriate proposal gate."
     ],
-    "example": "The preview shows an illustrative Boreal Rail Operations RTM dashboard tracking weighted compliance, clause status counts, and Gold Team submission readiness.",
+    "example": "The Boreal Rail dashboard scores the 24 rows in Worked Example. For your own bid, check the audit summary on Blank Template.",
     "body": "",
     "file": "rfp-compliance-matrix-template/rfp-compliance-matrix-template.xlsx",
     "sheets": [
@@ -11073,12 +11073,12 @@
       "rfp-compliance-matrix-template/page-1.webp"
     ],
     "inside": [
-      "Dashboard tab displaying weighted compliance index, mandatory non-compliant count, and submission gate status",
-      "Worked Example tab populated with an illustrative Boreal Rail Operations and Asset Telemetry bid",
-      "Blank Template worksheet structured for mapping clauses to response status and supporting exhibits",
-      "Proposal Quality Gates sheet defining review checkpoints and sign-off approval thresholds"
+      "Worked Example maps 24 clauses for the fictional Boreal Rail bid.",
+      "Blank Template records clause IDs, obligations, compliance codes, evidence, exceptions and owners.",
+      "Dashboard summarizes the worked bid, including the compliance index and mandatory gaps.",
+      "Proposal Quality Gates lists each review stage, owner, timing, exit criterion and status."
     ],
-    "limits": "Spreadsheet links to supporting exhibits do not check whether the referenced artifact is current or covers the buyer's exact deployment model. Proposal reviewers must inspect the underlying evidence files and confirm executive sign-off on any partial or non-compliant items.",
+    "limits": "Dashboard formulas point to Worked Example. Use the audit summary on Blank Template for your bid. A score reflects the codes entered. It cannot establish that an exhibit is current, applicable or approved for disclosure.",
     "faq": [
       {
         "q": "How is a requirements traceability matrix different from a basic compliance checklist?",
@@ -11109,8 +11109,8 @@
     ],
     "searchTerms": "requirements dashboard response editable workbook releases matrices presales scoring review rubric vendor noumi that xlsx can rtm handle partially compliant p gap evidence",
     "topic": "RFP requirements traceability workbook",
-    "metaTitle": "Free RFP compliance matrix template in Excel — Noumi",
-    "metaDescription": "Download a free Excel RFP compliance matrix template with 24 sample RTM rows, a Blank Template, Dashboard and Proposal Quality Gates for bid reviews.",
+    "metaTitle": "RFP Compliance Matrix Template: 24 Excel Rows | Noumi",
+    "metaDescription": "Download an Excel RFP compliance matrix template with 24 worked rows, a blank sheet and proposal quality gates. Link clauses to evidence and reviewers.",
     "share": "rfp-compliance-matrix-template/share.jpg",
     "skill": null,
     "stageHero": 2,
@@ -15634,19 +15634,19 @@
     "featured": 0,
     "hero": 0,
     "coverOrient": "portrait",
-    "description": "Presales and bid teams assemble completed engagement metrics, scope relevance and disclosure approvals into an evidence-backed reference packet for enterprise RFPs.",
-    "intro": "This Word past performance brief template helps presales engineers and proposal managers present completed delivery evidence for enterprise RFPs and board due diligence. Use it when procurement evaluators demand comparable deployments with documented outcomes and verified disclosure status. The DOCX file pairs a reusable case study framework with three illustrative enterprise profiles spanning regulated utilities, life sciences and multi-modal logistics. It organizes portfolio relevance, project scope, measured operational results and cross-engagement delivery quality benchmarks in one submission-ready packet.",
+    "description": "Use three sample profiles to show how past projects fit a new bid. This Word brief from Noumi, an AI workspace for presales teams, also records permission to share results.",
+    "intro": "Bid writers can compare the evaluation criteria with previous delivery work. A similar deployment, rollout size or technical constraint tells a reviewer more than a familiar customer name alone.",
     "inputs": [
       "Target RFP evaluation criteria",
       "Completed project scope and metrics",
       "Written customer disclosure permissions"
     ],
     "steps": [
-      "Select completed engagements that match the buyer's industry, regulatory environment and technical scope.",
-      "Populate the reusable Word framework with baseline challenges, delivered scope and audited post-deployment metrics.",
-      "Verify written customer approval for each company name, figure and contact detail before submitting the RFP packet."
+      "Choose a comparable engagement. Describe the relevant scope and explain any material difference from the new bid.",
+      "Check each outcome against an approved report. Record the baseline, period, result and person who verified it.",
+      "Obtain customer approval for the wording, audience and contact details. Omit unapproved information and confirm permission again when the audience changes."
     ],
-    "example": "The preview shows an RFP-ready past performance portfolio built for enterprise due diligence that consolidates three illustrative industry reference cases and cross-engagement benchmarks.",
+    "example": "Three sample projects show how to compare past work with a new bid. Confirm permission before sharing results or contact details.",
     "body": "",
     "file": "customer-reference-and-past-performance-brief/customer-reference-and-past-performance-brief.docx",
     "sheets": null,
@@ -15659,16 +15659,16 @@
       "customer-reference-and-past-performance-brief/page-1.webp"
     ],
     "inside": [
-      "Portfolio track record overview mapping past engagements directly to buyer RFP evaluation criteria",
-      "Three worked illustrative reference cases covering regulated utilities, life sciences and multi-modal logistics",
-      "Cross-engagement delivery quality benchmark summary comparing schedule adherence and measured outcomes",
-      "Reusable DOCX case study framework with dedicated fields for verification status and approved metrics"
+      "A portfolio overview connects completed work to RFP criteria.",
+      "Three illustrative briefs cover a utility, a life sciences company and a freight operator.",
+      "A comparison table puts delivery schedules and outcomes side by side.",
+      "The final section includes a verification protocol and a reusable case builder."
     ],
-    "limits": "The three named reference accounts in this DOCX template are illustrative examples for formatting guidance only. Confirm written publicity rights and NDA restrictions with your account owner and customer legal contact before naming any real client.",
+    "limits": "All sample companies, metrics, verification labels and reference procedures are illustrative. The template organizes evidence. It cannot validate a result, authorize disclosure or arrange a reference call.",
     "faq": [
       {
         "q": "Can I use this layout if a client requires anonymous references?",
-        "a": "Yes, replace the company name with an approved industry descriptor such as a regional regulated utility while keeping verified scope and outcome figures. Confirm with your customer contract that anonymized metrics satisfy confidentiality clauses."
+        "a": "Use an anonymous description only when the customer permits it and the buyer accepts it. Remove details that could identify the organization and verify approval for the remaining figures."
       },
       {
         "q": "How does a past performance brief differ from a marketing case study?",
@@ -15687,8 +15687,8 @@
     ],
     "searchTerms": "demonstrable requirements distinguish proposals portfolio diligence outcomes proposed delivery template document prepare claims social still buyer proof noumi case from that need docx due b2b",
     "topic": "past performance brief template",
-    "metaTitle": "Past performance brief template in Word DOCX — Noumi",
-    "metaDescription": "Compile RFP past performance briefs in DOCX with approved delivery metrics, three worked industry reference cases and a reusable framework.",
+    "metaTitle": "Past Performance Template: 3 Reference Briefs | Noumi",
+    "metaDescription": "Download a Word past performance template for RFPs. Compare completed projects, document verified results and check permission to share each reference.",
     "share": "customer-reference-and-past-performance-brief/share.jpg",
     "skill": null,
     "pageAlts": [

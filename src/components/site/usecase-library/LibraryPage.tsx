@@ -33,6 +33,7 @@ import {
   USECASE_LIBRARY_PATH,
 } from '@/lib/site/usecase-library-routes'
 import { CASE_GUIDE_TITLE_SUFFIX, CaseTryLink } from './CaseDemoHeader'
+import { caseExample } from './rfpExamples'
 import { CaseWorkspace } from './workspace/CaseWorkspace'
 import { caseWorkspaceData } from './workspace/workspace-data'
 import { cardOutputs } from './card-outputs'
@@ -61,10 +62,11 @@ export async function libraryMetadata(pathSlug: string, search = ''): Promise<Me
   // The page already displays the long guide label next to the H1.
   const topic = entry.title.split(CASE_GUIDE_TITLE_SUFFIX)[0]
     .replace(/\s*[—–|]\s*(?:Noumi(?:\.ai)?)?\s*$/i, '').trim()
-  const title = list ? entry.title : topic + ' | Noumi'
+  const copy = caseExample(slug)
+  const title = copy?.title ?? (list ? entry.title : topic + ' | Noumi')
   const base = createOfficialMetadata({
     title,
-    description: entry.description,
+    description: copy?.description ?? entry.description,
     pathname: list?.href || detailPath(slug),
     image,
   })
@@ -81,14 +83,14 @@ export async function libraryMetadata(pathSlug: string, search = ''): Promise<Me
     ...(list && (!examples.length || search.trim()) && { robots: { index: false, follow: true } }),
     openGraph: {
       ...base.openGraph,
-      title: entry.shareTitle,
-      description: entry.shareDescription,
+      title: copy?.title ?? entry.shareTitle,
+      description: copy?.description ?? entry.shareDescription,
       images: selectedImage ? [selectedImage] : base.openGraph?.images,
     },
     twitter: {
       card: 'summary_large_image',
-      title: entry.shareTitle,
-      description: entry.shareDescription,
+      title: copy?.title ?? entry.shareTitle,
+      description: copy?.description ?? entry.shareDescription,
       images: selectedImage
         ? [{ url: selectedImage.url, alt: selectedImage.alt }]
         : base.twitter?.images,
@@ -187,8 +189,9 @@ function LibrarySchema({
 }
 
 function Editorial({ entry, detail = false }: { entry: UseCaseLibraryEntry; detail?: boolean }) {
-  if (!entry.body?.trim()) return null
-  const blocks = renderMarkdownToHtml(restoreCaseDeliverableLinks(normalizeApostrophes(entry.body)))
+  const body = (detail && caseExample(entry.slug)?.body) || normalizeApostrophes(entry.body ?? '')
+  if (!body.trim()) return null
+  const blocks = renderMarkdownToHtml(restoreCaseDeliverableLinks(body))
     .split(detail ? /(?=<h[23][ >])/ : /(?=<h2[ >])/)
     .filter((block) => block.trim())
   return (
@@ -377,9 +380,11 @@ async function Detail({
   entries: UseCaseLibraryEntry[]
 }) {
   const shouldRecordView = entry._status === 'published' && !(await draftMode()).isEnabled
+  const copy = caseExample(entry.slug)
   const demoIntro = {
-    heading: entry.heading,
-    introduction: entry.intro,
+    heading: copy?.heading ?? entry.heading,
+    introduction: copy?.intro ?? entry.intro,
+    standaloneHeading: Boolean(copy),
     tryHref: OFFICIAL_PRODUCT_AUTH_URL,
   }
   const category = USECASE_FILTERS.find((f) => f.slug === getPrimaryUseCaseCategory(entry))
@@ -399,10 +404,10 @@ async function Detail({
     <main className={styles.page} data-case-library="detail" data-case-slug={entry.slug} data-category={category?.slug}>
       {shouldRecordView && <RecordLibraryView key={entry.slug} slug={entry.slug} />}
       <LibrarySchema
-        entry={entry}
+        entry={copy ? { ...entry, description: copy.description } : entry}
         path={libraryPath(entry.slug)}
         items={crumbs}
-        pageName={`${entry.heading} ${CASE_GUIDE_TITLE_SUFFIX}`}
+        pageName={copy?.heading ?? `${entry.heading} ${CASE_GUIDE_TITLE_SUFFIX}`}
       />
       <article className={styles.shell + ' ' + styles.detailShell}>
         <LibraryBreadcrumbs items={crumbs} />

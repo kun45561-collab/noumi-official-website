@@ -102,12 +102,20 @@ function CoverWaterfall({ items }: { items: Resource[] }) {
   )
 }
 
-function CollectionCard() {
+function CollectionCard({ stage }: { stage?: string }) {
   return (
     <section className="fl-collection" aria-labelledby="fl-collection">
       <div className="fl-collection-copy">
         <h2 id="fl-collection">Inspect a finished deliverable before you draft your own</h2>
-        <p>Worked examples show the structure, assumptions, and detail level a live deal needs. Browse presales use cases and ten stages to match your current task.</p>
+        <p>
+          {stage === 'all' ? (
+            <>Follow one buyer requirement from the <Link href="/use-cases-library/rfp-compliance-matrix">RFP compliance matrix example</Link> to the <Link href="/use-cases-library/solution-proposal">solution proposal example</Link>. See how the team documents a product gap.</>
+          ) : stage === 'rfp-security-compliance' ? (
+            <>See how the <Link href="/use-cases-library/rfp-compliance-matrix">RFP compliance matrix example</Link> separates buyer questions from contract terms. Use the <Link href="/resources/rfp-compliance-matrix-template">Excel matrix</Link> and <Link href="/resources/rfi-response-workbook-and-clarification-log">clarification log</Link>.</>
+          ) : stage === 'proposal-sow-handoff' ? (
+            <>Review the <Link href="/use-cases-library/solution-proposal">solution proposal example</Link>, define <Link href="/resources/deliverable-expectations-and-acceptance-criteria">acceptance criteria</Link> in the SOW and carry approved commitments into the <Link href="/resources/presales-implementation-handoff">delivery handoff</Link>.</>
+          ) : 'Worked examples show the structure, assumptions, and detail level a live deal needs. Browse presales use cases and ten stages to match your current task.'}
+        </p>
         <Link className="fl-btn fl-btn-light" href="/use-cases-library">View presales use cases across deal stages <IconArrow /></Link>
       </div>
       <nav aria-label="Free Library by stage">
@@ -246,12 +254,12 @@ export function FreeLibraryPage({ kind, params }: { kind: Collection; params: Li
         <section className="fl-kinds" aria-labelledby="fl-kinds">
           <h2 id="fl-kinds">Three ways to reuse a resource</h2>
           <dl>
-            <div><dt><Link href={collection.templates.path}>Editable templates</Link></dt><dd>Open an editable Excel, Word, PowerPoint, or diagram template and replace sample data with your deal inputs.</dd></div>
-            <div><dt><Link href={collection['ai-skills'].path}>AI skills</Link></dt><dd>Get a ZIP with SKILL.md and worked examples for Claude, or copy instructions into ChatGPT, Gemini, or Codex.</dd></div>
-            <div><dt><Link href={pathFor('nist-ai-600-1-generative-ai-profile')}>Reference guides</Link></dt><dd>Consult original NIST Generative AI Profile and Microsoft Entra provisioning guides during technical reviews.</dd></div>
+            <div><dt><Link href={collection.templates.path}>Editable templates</Link></dt><dd>{kind === 'all' ? 'Customize an Excel, Word, PowerPoint or diagram template by replacing the sample data with your own.' : 'Open an editable Excel, Word, PowerPoint, or diagram template and replace sample data with your deal inputs.'}</dd></div>
+            <div><dt><Link href={collection['ai-skills'].path}>AI skills</Link></dt><dd>{kind === 'all' ? 'Use an AI skill in Claude with the supplied ZIP, or copy its instructions into ChatGPT, Gemini or Codex.' : 'Get a ZIP with SKILL.md and worked examples for Claude, or copy instructions into ChatGPT, Gemini, or Codex.'}</dd></div>
+            <div><dt><Link href={pathFor('nist-ai-600-1-generative-ai-profile')}>Reference guides</Link></dt><dd>{kind === 'all' ? 'Use the NIST Generative AI Profile to review AI risks and the Microsoft Entra guide to check provisioning.' : 'Consult original NIST Generative AI Profile and Microsoft Entra provisioning guides during technical reviews.'}</dd></div>
           </dl>
         </section>
-        <CollectionCard />
+        <CollectionCard stage={kind} />
       </div>
     </main>
   )
@@ -285,7 +293,7 @@ export function FreeScenarioPage({ scenario }: { scenario: Scenario }) {
           <h2 id="fl-steps">How this stage works</h2>
           <ol>{scenario.steps.map((step) => <li key={step.heading}><h3>{step.heading}</h3><p>{step.text}</p></li>)}</ol>
         </section>
-        <CollectionCard />
+        <CollectionCard stage={scenario.slug} />
       </div>
     </main>
   )
@@ -365,7 +373,13 @@ export function FreeResourcePage({ item }: { item: Resource }) {
 
         <article className="fl-article">
           <Section id="fl-what" title={cap(item.topic) + (item.kind === 'skill' ? ': what this AI skill does' : item.kind === 'prompt' ? ': when to use this prompt' : item.kind === 'guide' ? ': what the guide covers' : ': what it is and when to use it')}>
-            <p>{item.intro}</p>
+            <p>
+              {item.intro}
+              {item.slug === 'enterprise-it-and-cloud-rfp-response-template' && <> Use the <Link href="/resources/rfp-compliance-matrix-template">Excel compliance matrix</Link> to check coverage and the <Link href="/resources/rfi-response-workbook-and-clarification-log">clarification log</Link> to track open questions. See how the <Link href="/use-cases-library/solution-proposal">solution proposal example</Link> discloses an exception.</>}
+              {item.slug === 'rfi-response-workbook-and-clarification-log' && <> See how a gap in the <Link href="/use-cases-library/rfp-compliance-matrix">RFP compliance matrix example</Link> leads to a buyer question. Record the reply in the <Link href="/resources/rfp-compliance-matrix-template">Excel matrix</Link> and update the <Link href="/resources/enterprise-it-and-cloud-rfp-response-template">Word response</Link>.</>}
+              {item.slug === 'customer-reference-and-past-performance-brief' && <> Use the <Link href="/use-cases-library/solution-proposal">solution proposal example</Link> to identify the scope, compare <Link href="/resources/deliverable-expectations-and-acceptance-criteria">acceptance criteria</Link> and include approved references in the <Link href="/resources/enterprise-it-and-cloud-rfp-response-template">Word response</Link>.</>}
+              {item.slug === 'rfp-compliance-matrix-template' && <> Learn <a href="https://noumi.ai/blog/how-to-use-ai-for-rfps">how to use AI for RFP responses</a> and track unanswered questions in the <Link href="/resources/rfi-response-workbook-and-clarification-log">clarification log</Link>.</>}
+            </p>
             {item.kind === 'template' && item.body && !item.inside.length && <p>{item.body}</p>}
           </Section>
           {item.companion && (

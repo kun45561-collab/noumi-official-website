@@ -1,3 +1,4 @@
+import * as librarySubscriptions from './20261222_100000_library_subscriptions'
 import * as bannerMetrics from './20261215_110000_banner_metrics'
 import * as banners from './20261210_160000_banners'
 import * as structuredUseCaseGuides from './20261211_200000_structure_use_case_guides'
@@ -195,4 +196,9 @@ export const migrations = [
     name: '20261211_200000_structure_use_case_guides',
   },
   { up: bannerMetrics.up, down: bannerMetrics.down, name: '20261215_110000_banner_metrics' },
+  {
+    up: librarySubscriptions.up,
+    down: librarySubscriptions.down,
+    name: '20261222_100000_library_subscriptions',
+  },
 ]

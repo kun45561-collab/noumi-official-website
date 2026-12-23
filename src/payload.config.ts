@@ -31,6 +31,7 @@ import { UseCaseLibraryEntries } from './collections/UseCaseLibraryEntries'
 import { FriendlyLinks } from './collections/FriendlyLinks'
 import { UseCasePages } from './collections/UseCasePages'
 import { FaqItems } from './collections/FaqItems'
+import { LibrarySubscriptions } from './collections/LibrarySubscriptions'
 import { InviteRequests } from './collections/InviteRequests'
 import { AboutPage } from './globals/AboutPage'
 import { localR2Bucket } from './lib/site/local-r2'
@@ -405,6 +406,7 @@ export default buildConfig({
     withOfficialSnapshotCollectionHooks(FaqItems),
     withOfficialSnapshotCollectionHooks(FriendlyLinks),
     InviteRequests,
+    LibrarySubscriptions,
   ],
   globals: [
     withOfficialSnapshotGlobalHooks(SiteSettings),

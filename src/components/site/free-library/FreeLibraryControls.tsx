@@ -1,5 +1,7 @@
 'use client'
 
+import { DownloadDialog } from './DownloadDialog'
+import type { LibraryPlacement } from '@/lib/site/library-subscription'
 import { recoverCover } from '../recover-library-cover'
 import Link from 'next/link'
 import type { Resource } from '@/lib/site/free-library'
@@ -42,12 +44,13 @@ export function ResourceAction({ item, href, action, placement, className, onAct
   item: ResourceEventData
   href: string
   action: 'download' | 'try'
-  placement: 'card' | 'detail' | 'example' | 'companion' | 'post_download' | 'worked_example' | 'workflow' | 'file'
+  placement: LibraryPlacement
   className?: string
   onAction?: () => void
   children: ReactNode
 }) {
   const { capture } = useOfficialAnalytics()
+  const [promptOpen, setPromptOpen] = useState(false)
   const download = action === 'download'
   function trackClick() {
     // Pair the catalog-relative filename with resource_id. Never collect URL parameters.
@@ -68,16 +71,39 @@ export function ResourceAction({ item, href, action, placement, className, onAct
     onAction?.()
   }
   return (
-    <a
-      className={className ?? ('fl-btn ' + (download ? 'fl-btn-primary' : 'fl-btn-secondary'))}
-      href={href}
-      download={download || undefined}
-      data-resource-action={action}
-      data-resource-placement={placement}
-      onClick={trackClick}
-    >
-      {children}
-    </a>
+    <>
+      <a
+        className={className ?? ('fl-btn ' + (download ? 'fl-btn-primary' : 'fl-btn-secondary'))}
+        href={href}
+        download={download || undefined}
+        data-resource-action={action}
+        data-resource-placement={placement}
+        aria-haspopup={download ? 'dialog' : undefined}
+        onClick={(event) => {
+          if (
+            !download ||
+            typeof HTMLDialogElement === 'undefined' ||
+            typeof HTMLDialogElement.prototype.showModal !== 'function'
+          ) {
+            trackClick()
+            return
+          }
+          event.preventDefault()
+          setPromptOpen(true)
+        }}
+      >
+        {children}
+      </a>
+      {promptOpen && (
+        <DownloadDialog
+          resource={item.slug}
+          placement={placement}
+          href={href}
+          onDownload={trackClick}
+          onClose={() => setPromptOpen(false)}
+        />
+      )}
+    </>
   )
 }
 

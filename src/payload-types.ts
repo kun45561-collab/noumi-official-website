@@ -397,6 +397,15 @@ export interface BlogPost {
    * 从二级标题（##）开始。支持列表、表格、代码块、引用和图片。保存草稿后，点击「预览」查看官网排版。
    */
   markdownContent?: string | null;
+  readingLayout?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
   /**
    * 仅 HTML 模式使用；前台会在 navbar 与 footer 之间直接渲染这段 HTML。
    */
@@ -1545,6 +1554,7 @@ export interface BlogPostsSelect<T extends boolean = true> {
   htmlCardTag?: T;
   htmlCardReadingTime?: T;
   markdownContent?: T;
+  readingLayout?: T;
   htmlContent?: T;
   excerpt?: T;
   lead?: T;

@@ -1,9 +1,10 @@
 .blog-index {
-  padding-block: clamp(36px, 6vw, 88px) clamp(64px, 9vw, 128px);
+  padding-block: clamp(24px, 3.5vw, 52px) clamp(64px, 9vw, 128px);
 }
 
-.blog-masthead {
-  margin-bottom: clamp(18px, 3vw, 32px);
+.blog-index .blog-index-heading {
+  margin: 0 0 clamp(14px, 1.5vw, 22px);
+  font-size: clamp(1.875rem, 4vw, 3.6rem);
 }
 
 .blog-filters {

@@ -1,3 +1,5 @@
+import ReadingArticle from '../_reading/ReadingArticle'
+import { settings } from '@/lib/site/reading-settings'
 import { createManagedMetadata, getManagedJsonLd } from '@/lib/site/managed-settings'
 import { pageGraph } from '@/lib/site/page-evidence'
 import { StructuredData } from '@/components/site/StructuredData'
@@ -66,13 +68,42 @@ export async function generateMetadata(props: BlogPostPageProps) {
     return {}
   }
 
-  return createManagedMetadata({
+  const metadata = await createManagedMetadata({
     title: post.metaTitle || post.title,
     description: post.metaDescription || post.excerpt || post.lead || '',
     image: post.ogImage?.url,
     pathname: `/blog/${post.slug}`,
     type: 'article',
   })
+  if (
+    process.env.OPEN_NEXT_LOCAL_BINDINGS === 'true' &&
+    post.renderMode === 'markdown' &&
+    settings.safeParse(post.readingLayout).data?.enabled
+  ) {
+    const canonical = 'https://noumi.ai/blog/' + post.slug
+    const graph = (post.structuredData as { '@graph'?: { image?: unknown }[] } | null)?.['@graph']
+    const image = post.ogImage?.url || post.coverImage?.url || graph?.[0]?.image
+    const images = typeof image === 'string' ? { images: [image] } : {}
+    return {
+      ...metadata,
+      robots: { index: false, follow: false },
+      alternates: { ...metadata.alternates, canonical },
+      openGraph: {
+        ...metadata.openGraph,
+        type: 'article' as const,
+        title: post.title,
+        url: canonical,
+        ...images,
+      },
+      twitter: {
+        ...metadata.twitter,
+        card: 'summary_large_image' as const,
+        title: post.title,
+        ...images,
+      },
+    }
+  }
+  return metadata
 }
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
@@ -108,6 +139,20 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   }
 
   const example = examples[slug]
+  if (post.renderMode === 'markdown' && post.readingLayout) {
+    const config = settings.safeParse(post.readingLayout)
+    if (config.success && config.data.enabled) {
+      return (
+        <ReadingArticle
+          post={post}
+          config={config.data}
+          seo={seo}
+          html={articleBody(slug, post.markdownContent || '')}
+        />
+      )
+    }
+  }
+
   const meta = [post.tags[0], post.author, post.publishedAt, post.readingTime].filter(Boolean)
   const lead = post.lead || post.excerpt
   const coverVideo = getVideoCover(post.coverImage?.url)

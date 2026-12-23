@@ -1,3 +1,7 @@
+import { settings, headings, invalid } from '@/lib/site/reading-settings'
+import { USECASE_EXAMPLES, libraryCover } from '@/lib/site/usecase-library-examples'
+import catalog from '@/lib/site/free-library-catalog.json'
+import { pathFor, assetFor } from '@/lib/site/free-library-paths'
 import type { CollectionBeforeValidateHook, CollectionConfig, TextFieldValidation } from 'payload'
 
 import {
@@ -93,7 +97,10 @@ export const BlogPosts: CollectionConfig = {
     beforeValidate: [restrictHtmlModeToAdmin()],
     beforeChange: [
       ({ data, originalDoc }) => {
-        if ((data.renderMode ?? originalDoc?.renderMode) === 'markdown' && data.htmlCardTitle?.trim()) {
+        if (
+          (data.renderMode ?? originalDoc?.renderMode) === 'markdown' &&
+          data.htmlCardTitle?.trim()
+        ) {
           data.title = data.htmlCardTitle.trim()
         }
 
@@ -183,6 +190,46 @@ export const BlogPosts: CollectionConfig = {
       },
     },
     createMarkdownContentField(),
+    {
+      name: 'readingLayout',
+      type: 'json',
+      localized: true,
+      label: '阅读版式与内容块',
+      admin: {
+        condition: isMarkdownRenderMode,
+        components: {
+          Field: {
+            path: '/components/admin/ReadingEditor#ReadingEditor',
+            clientProps: {
+              cases: USECASE_EXAMPLES.map((x) => ({
+                title: x.name,
+                url: '/use-cases-library/' + (x.publicSlug || x.slug),
+                description: x.summary,
+                alt: x.alt,
+                image: libraryCover(x.slug),
+              })),
+              resources: catalog.map((x) => ({
+                title: x.title,
+                url: pathFor(x.slug),
+                description: x.description,
+                file: x.file ? assetFor(x.file) : '',
+              })),
+            },
+          },
+        },
+      },
+      validate: (value, { siblingData }) => {
+        if (value == null) return true
+        const r = settings.safeParse(value)
+        if (!r.success) return r.error.issues[0]?.message || '请检查阅读版式'
+        return (
+          invalid(
+            r.data,
+            headings((siblingData as { markdownContent?: string }).markdownContent || ''),
+          ) || true
+        )
+      },
+    },
     createHtmlContentField(),
     {
       name: 'excerpt',

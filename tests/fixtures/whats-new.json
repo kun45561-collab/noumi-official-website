@@ -1,0 +1,140 @@
+[
+  {
+    "title": "Turn Long Docs into Visual Infographics & Clean Workspace Files",
+    "slug": "visual-infographics",
+    "releaseDate": "2026-12-22T00:00:00.000Z",
+    "updateType": "New",
+    "summary": "Turn a selected RFP section into a visual brief and save useful AI replies as Markdown files in your workspace.",
+    "lead": "Summarize dense project specs, generate a one-page visual infographic from any section, and archive useful AI answers directly into your workspace as clean Markdown documents.",
+    "previewKind": "infographic",
+    "sections": [
+      {
+        "kind": "section",
+        "heading": "Why it matters for your work",
+        "anchor": "why-it-matters",
+        "toc": "Why it matters",
+        "body": "Reviewing a 30-page technical RFP or a long agent thread takes time—and forwarding raw walls of text to an account executive, manager, or client rarely gets read. Instead of rewriting notes by hand, you can pull out the conclusions tailored to your role, visualize key takeaways in a single image, or archive clean agent responses into your workspace."
+      },
+      {
+        "kind": "scenario",
+        "anchor": "in-practice",
+        "toc": "Bid proposal review",
+        "heading": "In practice · Bid proposal review",
+        "body": "When preparing a customer bid proposal, highlight the compliance section in your Markdown spec and click **Infographic** to generate a one-page visual brief for internal review. Later, when your Noumi agent produces a solution comparison table, click **Save as Doc**—Noumi removes conversational filler (“Let me check those files first...”) and keeps the exact conclusions, tables, and next steps intact."
+      },
+      {
+        "kind": "section",
+        "heading": "Save any agent response as a clean doc (without leaving chat)",
+        "anchor": "save-as-doc",
+        "toc": "Save a reply as a doc",
+        "body": "Unlike Summary and Infographic—which run visibly inside your conversation—**Save as Doc** works quietly in the background. It trims process narration and tool-call chatter while preserving the original core text, tables, and code blocks word for word."
+      },
+      {
+        "kind": "demo",
+        "demo": "save",
+        "anchor": "save-demo"
+      },
+      {
+        "kind": "steps",
+        "heading": "How to try it",
+        "anchor": "how-to-try-it",
+        "toc": "How to try it",
+        "body": "**In Markdown Document Preview:** Click **Summary** or **Infographic** in the top bar for the full document, or highlight any paragraph to open the floating toolbar.\n**In Agent Chat:** Click **Save as Doc**, **Summary**, or **Infographic** in the action bar right beneath any agent reply."
+      }
+    ],
+    "cardTitle": "Create a visual brief",
+    "cardText": "Select a passage in your RFP to share the key requirements with your team.",
+    "benefitOne": "Summarize a section",
+    "benefitTwo": "Create an infographic",
+    "benefitThree": "Save a reply as Markdown",
+    "buttonUrl": "https://app.noumi.ai/?utm_source=blog&utm_medium=whats_new&utm_campaign=infographic_save_doc",
+    "buttonText": "Try Noumi Free",
+    "cta": "Try it in Noumi",
+    "metaTitle": "RFP Infographics and Saved Chat Replies | Noumi",
+    "metaDescription": "Turn a selected passage from a Markdown RFP into a visual brief and save an agent reply as a clean document in your Noumi workspace."
+  },
+  {
+    "title": "Verified Google Workspace Connection Without Security Warnings",
+    "slug": "google-workspace-connection",
+    "releaseDate": "2026-12-18T00:00:00.000Z",
+    "updateType": "Improved",
+    "summary": "Connect Google Drive and Docs to a Noumi project without the unverified-app warning.",
+    "lead": "Connecting Google Drive and Google Docs to your Noumi projects is now officially verified by Google—removing unverified-app warning prompts during setup.",
+    "previewKind": "connector",
+    "sections": [
+      {
+        "kind": "section",
+        "heading": "Why it matters for your work",
+        "anchor": "why-it-matters",
+        "toc": "Why it matters",
+        "body": "Enterprise presales teams often keep discovery transcripts, technical spreadsheets, and shared customer folders in Google Workspace. Previously, connecting Google triggered an unverified-app warning that blocked security-conscious teams from granting access. With Google verification complete, you can authorize Drive and Docs cleanly in one step."
+      },
+      {
+        "kind": "scenario",
+        "anchor": "in-practice",
+        "toc": "Deal onboarding",
+        "heading": "In practice · Faster deal onboarding",
+        "body": "Start a new deal workspace, connect your Google Drive account once, and import the customer’s RFP folder directly—no manual downloading and re-uploading every time a client updates a shared sheet."
+      },
+      {
+        "kind": "steps",
+        "heading": "How to try it",
+        "anchor": "how-to-try-it",
+        "toc": "How to try it",
+        "body": "Open **Settings → Integrations** in Noumi, or click **Add from Google Drive** inside any project workspace.\nSign in with your Google Workspace account and choose the folders or docs you want Noumi to read."
+      }
+    ],
+    "cardTitle": "Connect Google Drive",
+    "cardText": "Bring the files you need into your proposal workspace.",
+    "benefitOne": "Sign in with Google",
+    "benefitTwo": "Choose files or folders",
+    "benefitThree": "Review them in Noumi",
+    "buttonUrl": "https://app.noumi.ai/?utm_source=blog&utm_medium=whats_new&utm_campaign=google_connector",
+    "buttonText": "Try Noumi Free",
+    "cta": "Open Noumi",
+    "metaTitle": "Google Workspace Connection for Presales | Noumi",
+    "metaDescription": "Learn how to connect Google Drive and Docs to a Noumi workspace, select the files you need and bring customer RFPs into your project."
+  },
+  {
+    "title": "Faster Project Context Switching & Reusable Presales Skills",
+    "slug": "project-context-and-skills",
+    "releaseDate": "2026-12-10T00:00:00.000Z",
+    "updateType": "New",
+    "summary": "Switch between customer projects and reuse presales skills while keeping each project’s files separate.",
+    "lead": "Switch between active customer proposals without mixing project context, and apply repeatable team skills across every deal.",
+    "previewKind": "workspace",
+    "sections": [
+      {
+        "kind": "section",
+        "heading": "Why it matters for your work",
+        "anchor": "why-it-matters",
+        "toc": "Why it matters",
+        "body": "Solution consultants rarely work on one customer at a time. Keeping every deal’s requirements, security questionnaires, and architecture drafts isolated inside its own project prevents cross-client mix-ups while letting you reuse the exact same evaluation workflow across accounts."
+      },
+      {
+        "kind": "scenario",
+        "anchor": "in-practice",
+        "toc": "Managing multiple bids",
+        "heading": "In practice · Managing multiple active bids",
+        "body": "Jump from an enterprise security review to a cloud migration RFP in one click, then run your saved **RFP Gap Check** skill to flag missing compliance details before sending the draft to your account team."
+      },
+      {
+        "kind": "steps",
+        "heading": "How to try it",
+        "anchor": "how-to-try-it",
+        "toc": "How to try it",
+        "body": "Use the left project switcher to toggle between active customer workspaces.\nOpen the **Skills** menu inside any project to run or customize a reusable workflow."
+      }
+    ],
+    "cardTitle": "Reuse project skills",
+    "cardText": "Run the same review across bids using each project’s own files.",
+    "benefitOne": "Switch between projects",
+    "benefitTwo": "Select a saved skill",
+    "benefitThree": "Check for gaps in the RFP",
+    "buttonUrl": "https://app.noumi.ai/?utm_source=blog&utm_medium=whats_new&utm_campaign=workspace_skills",
+    "buttonText": "Try Noumi Free",
+    "cta": "Try it in Noumi",
+    "metaTitle": "Project Switching and Reusable Presales Skills | Noumi",
+    "metaDescription": "Switch between customer projects in Noumi and reuse presales skills for tasks such as checking RFP requirements and preparing a security matrix."
+  }
+]

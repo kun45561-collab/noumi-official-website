@@ -24,6 +24,7 @@ import { contentDocumentReadAccess, PUBLIC_COLLECTION_VERSIONS } from './lib/sit
 import { Users } from './collections/Users'
 import { McpApiKeys } from './collections/McpApiKeys'
 import { Media } from './collections/Media'
+import { WhatsNew } from './collections/WhatsNew'
 import { BlogPosts } from './collections/BlogPosts'
 import { FeaturePages } from './collections/FeaturePages'
 import { ComparePages } from './collections/ComparePages'
@@ -399,6 +400,7 @@ export default buildConfig({
     withOfficialSnapshotCollectionHooks(SeoConfigs),
     withOfficialSnapshotCollectionHooks(Media),
     withOfficialSnapshotCollectionHooks(BlogPosts),
+    withOfficialSnapshotCollectionHooks(WhatsNew),
     withOfficialSnapshotCollectionHooks(FeaturePages),
     withOfficialSnapshotCollectionHooks(ComparePages),
     withOfficialSnapshotCollectionHooks(UseCaseLibraryEntries),

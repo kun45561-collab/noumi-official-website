@@ -106,6 +106,7 @@ export const legalGlobalReadAccess = createPublishedGlobalReadAccess(CMS_LEGAL_U
 /** 支持 Payload live preview 的集合 slug 列表 */
 export const LIVE_PREVIEW_COLLECTIONS = [
   'blog-posts',
+  'whats-new',
   'feature-pages',
   'use-case-pages',
   'compare-pages',
@@ -218,6 +219,8 @@ export function getCollectionPreviewPath(
   }
 
   switch (collectionSlug) {
+    case 'whats-new':
+      return `/blog/whats-new/${slug}`
     case 'blog-posts':
       return `/blog/${slug}`
     case 'feature-pages':

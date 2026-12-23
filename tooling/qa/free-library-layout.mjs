@@ -149,7 +149,13 @@ async function screen(browser, width, height) {
     console.log(label, 'action at', area.y, 'preview at', proof.y)
     assert.ok(area.height >= 44 && area.y + area.height < height)
     if (width === 390) assert.ok(proof.y + 110 < height, 'matrix preview must be visible')
-    const [download] = await Promise.all([p.waitForEvent('download'), action.click()])
+    await action.click()
+    const prompt = p.getByRole('dialog', { name: 'Want more like this?' })
+    await prompt.waitFor()
+    const [download] = await Promise.all([
+      p.waitForEvent('download'),
+      prompt.getByRole('link', { name: 'Just download' }).click(),
+    ])
     const bytes = await readFile(await download.path())
     assert.match(download.suggestedFilename(), /\.xlsx$/i)
     assert.equal(bytes.readUInt32LE(0), 0x04034b50)

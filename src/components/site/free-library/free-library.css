@@ -652,3 +652,43 @@
 @media (max-width: 760px) {
   .fl-catalogue .fl-library-trial { margin-top: 16px; }
 }
+
+/* One native modal for downloads from cards, file lists and detail actions. */
+html:has(.fl-download-dialog[open]) { overflow:hidden; }
+dialog.fl-download-dialog:not([open]) { display:none; }
+dialog.fl-download-dialog {
+  position:fixed; inset:0; width:min(448px,calc(100% - 32px)); max-width:none;
+  max-height:calc(100dvh - 32px); margin:auto; padding:0; border:0; border-radius:24px;
+  background:#fff; color:var(--ink); box-shadow:0 24px 88px -20px #16132466; overscroll-behavior:contain;
+}
+.fl-download-dialog::backdrop { background:rgb(29 27 36 / 42%); backdrop-filter:blur(4px); }
+.fl-download-inner { padding:clamp(20px,6vw,32px); }
+.fl-download-dialog .fl-download-close { position:absolute; top:12px; right:12px; display:grid; place-items:center; width:40px; height:40px; border-radius:50%; color:var(--ink-2); }
+.fl-download-close:hover { background:var(--bg); }
+.fl-download-file { display:flex; align-items:center; gap:12px; padding-right:32px; color:var(--accent); }
+.fl-download-file span { flex:none; display:grid; place-items:center; width:40px; height:40px; background:var(--select-bg); border-radius:12px; }
+.fl-download-file b { min-width:0; overflow-wrap:anywhere; font-size:14px; font-weight:600; line-height:1.35; }
+.fl-download-dialog h2 { margin:22px 0 10px; font-size:clamp(28px,7vw,36px); line-height:1.15; }
+.fl-download-dialog p { color:var(--ink-2); font-size:16px; line-height:1.5; }
+.fl-download-dialog form { display:grid; grid-template-columns:minmax(0,3fr) minmax(0,2fr); gap:12px clamp(8px,2.5vw,12px); margin-top:24px; }
+.fl-download-dialog form > :not(.fl-btn) { grid-column:1 / -1; }
+.fl-download-dialog input[type=email] { width:100%; min-width:0; padding:0 16px; font-size:16px; height:50px; background:var(--bg); border-radius:12px; box-shadow:inset 0 0 0 1px #1d1b241c; }
+.fl-download-dialog input[type=email]:focus { box-shadow:inset 0 0 0 2px var(--accent); }
+.fl-download-dialog .fl-btn { width:100%; min-height:48px; height:auto; padding:8px 4px; font:600 clamp(14px,5vw - 6px,16px)/1.25 var(--sans); white-space:normal; text-align:center; }
+.fl-download-inner > p { text-wrap:balance; }
+@media (max-width:400px) {
+  dialog.fl-download-dialog { width:calc(100% - 24px); }
+  .fl-download-inner { padding-inline:16px; }
+}
+@media (max-width:350px) {
+  dialog.fl-download-dialog { width:calc(100% - 16px); }
+  .fl-download-inner { padding-inline:14px; }
+  .fl-download-dialog h2 { font-size:26px; }
+  .fl-download-dialog .fl-btn { font-size:13px; }
+}
+.fl-download-dialog .fl-btn-secondary { box-shadow:inset 0 0 0 1px #1d1b2426; }
+.fl-download-dialog .fl-btn-secondary:hover { background:var(--bg); }
+.fl-download-dialog .fl-download-note { margin-top:4px; font-size:13px; text-align:center; }
+.fl-download-note a { text-decoration:underline; text-underline-offset:2px; }
+.fl-download-dialog .fl-download-error { font-size:14px; color:#942c21; }
+.fl-download-saved { display:flex; gap:8px; align-items:center; margin-top:16px; color:var(--accent); }

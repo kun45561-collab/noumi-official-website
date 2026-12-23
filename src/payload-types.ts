@@ -81,6 +81,7 @@ export interface Config {
     'faq-items': FaqItem;
     'friendly-links': FriendlyLink;
     'invite-requests': InviteRequest;
+    'library-subscriptions': LibrarySubscription;
     redirects: Redirect;
     'payload-kv': PayloadKv;
     'payload-jobs': PayloadJob;
@@ -103,6 +104,7 @@ export interface Config {
     'faq-items': FaqItemsSelect<false> | FaqItemsSelect<true>;
     'friendly-links': FriendlyLinksSelect<false> | FriendlyLinksSelect<true>;
     'invite-requests': InviteRequestsSelect<false> | InviteRequestsSelect<true>;
+    'library-subscriptions': LibrarySubscriptionsSelect<false> | LibrarySubscriptionsSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-jobs': PayloadJobsSelect<false> | PayloadJobsSelect<true>;
@@ -1166,6 +1168,22 @@ export interface InviteRequest {
   createdAt: string;
 }
 /**
+ * 仅记录主动订阅的邮箱。发送前请筛选已订阅状态，排除退订用户。
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "library-subscriptions".
+ */
+export interface LibrarySubscription {
+  id: number;
+  email: string;
+  resource: string;
+  placement: string;
+  consent: string;
+  status: 'subscribed' | 'unsubscribed';
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * 仅已发布规则生效。填写站内路径，支持 301/302；禁止系统路径和循环跳转。
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -2041,6 +2059,19 @@ export interface InviteRequestsSelect<T extends boolean = true> {
   userAgent?: T;
   submittedAt?: T;
   internalNote?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "library-subscriptions_select".
+ */
+export interface LibrarySubscriptionsSelect<T extends boolean = true> {
+  email?: T;
+  resource?: T;
+  placement?: T;
+  consent?: T;
+  status?: T;
   updatedAt?: T;
   createdAt?: T;
 }

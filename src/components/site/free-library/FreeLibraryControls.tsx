@@ -1,6 +1,6 @@
 'use client'
 
-import { DownloadDialog } from './DownloadDialog'
+import { DownloadDialog, type DownloadStep } from './DownloadDialog'
 import type { LibraryPlacement } from '@/lib/site/library-subscription'
 import { recoverCover } from '../recover-library-cover'
 import Link from 'next/link'
@@ -52,7 +52,10 @@ export function ResourceAction({ item, href, action, placement, className, onAct
   const { capture } = useOfficialAnalytics()
   const [promptOpen, setPromptOpen] = useState(false)
   const download = action === 'download'
-  function trackClick() {
+  function track(step?: DownloadStep, outcome?: 'invalid_email') {
+    // A single event covers the funnel. Only action=download represents a file request.
+    const requestsFile = download && !outcome && (!step || step === 'subscribe' || step === 'only')
+    const eventAction = requestsFile ? 'download' : outcome ?? step ?? action
     // Pair the catalog-relative filename with resource_id. Never collect URL parameters.
     const path = href.split(/[?#]/, 1)[0]
     const prefix = assetFor(item.slug + '/')
@@ -61,14 +64,15 @@ export function ResourceAction({ item, href, action, placement, className, onAct
       : undefined
     capture(download ? 'free_resource_download_requested' : 'free_resource_try_clicked', {
       ...eventProps(item),
-      action,
+      action: eventAction,
+      ...(outcome ? { outcome } : {}),
       asset_id: assetId,
-      cta_id: 'free_resource_' + action + '_' + placement,
+      cta_id: step ? 'free_resource_download_' + step : 'free_resource_' + action + '_' + placement,
       placement,
       clicked_at: new Date().toISOString(),
       source_path: window.location.pathname,
     })
-    onAction?.()
+    if (requestsFile || !download) onAction?.()
   }
   return (
     <>
@@ -85,7 +89,7 @@ export function ResourceAction({ item, href, action, placement, className, onAct
             typeof HTMLDialogElement === 'undefined' ||
             typeof HTMLDialogElement.prototype.showModal !== 'function'
           ) {
-            trackClick()
+            track()
             return
           }
           event.preventDefault()
@@ -99,7 +103,7 @@ export function ResourceAction({ item, href, action, placement, className, onAct
           resource={item.slug}
           placement={placement}
           href={href}
-          onDownload={trackClick}
+          onTrack={track}
           onClose={() => setPromptOpen(false)}
         />
       )}

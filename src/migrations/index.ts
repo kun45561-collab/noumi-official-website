@@ -1,3 +1,4 @@
+import * as reading from './20261223_100000_blog_reading'
 import * as librarySubscriptions from './20261222_100000_library_subscriptions'
 import * as bannerMetrics from './20261215_110000_banner_metrics'
 import * as banners from './20261210_160000_banners'
@@ -201,4 +202,5 @@ export const migrations = [
     down: librarySubscriptions.down,
     name: '20261222_100000_library_subscriptions',
   },
+  { up: reading.up, down: reading.down, name: '20261223_100000_blog_reading' },
 ]

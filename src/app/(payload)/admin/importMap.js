@@ -3,6 +3,7 @@ import { BannerColor as BannerColor_84e1ff77151bc6de5ed319f41bdfb27a } from '../
 import { BannerState as BannerState_84e1ff77151bc6de5ed319f41bdfb27a } from '../../../components/admin/BannerEditor'
 import { BannerGuide as BannerGuide_84e1ff77151bc6de5ed319f41bdfb27a } from '../../../components/admin/BannerEditor'
 import { MarkdownEditor as MarkdownEditor_0d02660a52a6d77227b43bb8fbabb167 } from '../../../components/admin/MarkdownEditor'
+import { ReadingEditor as ReadingEditor_c11008634860e079f72b47e18ba5e5f4 } from '../../../components/admin/ReadingEditor'
 import { OverviewComponent as OverviewComponent_a8a977ebc872c5d5ea7ee689724c0860 } from '@payloadcms/plugin-seo/client'
 import { MetaTitleComponent as MetaTitleComponent_a8a977ebc872c5d5ea7ee689724c0860 } from '@payloadcms/plugin-seo/client'
 import { MetaDescriptionComponent as MetaDescriptionComponent_a8a977ebc872c5d5ea7ee689724c0860 } from '@payloadcms/plugin-seo/client'
@@ -22,6 +23,7 @@ export const importMap = {
   "/components/admin/BannerEditor#BannerState": BannerState_84e1ff77151bc6de5ed319f41bdfb27a,
   "/components/admin/BannerEditor#BannerGuide": BannerGuide_84e1ff77151bc6de5ed319f41bdfb27a,
   "/components/admin/MarkdownEditor#MarkdownEditor": MarkdownEditor_0d02660a52a6d77227b43bb8fbabb167,
+  "/components/admin/ReadingEditor#ReadingEditor": ReadingEditor_c11008634860e079f72b47e18ba5e5f4,
   "@payloadcms/plugin-seo/client#OverviewComponent": OverviewComponent_a8a977ebc872c5d5ea7ee689724c0860,
   "@payloadcms/plugin-seo/client#MetaTitleComponent": MetaTitleComponent_a8a977ebc872c5d5ea7ee689724c0860,
   "@payloadcms/plugin-seo/client#MetaDescriptionComponent": MetaDescriptionComponent_a8a977ebc872c5d5ea7ee689724c0860,

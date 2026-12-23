@@ -5,18 +5,21 @@ import { createPortal } from 'react-dom'
 import { libraryConsent, type LibraryPlacement } from '@/lib/site/library-subscription'
 import { IconCheck, IconDownload } from './icons'
 
+export type DownloadStep = 'view' | 'subscribe' | 'only' | 'subscribe_success' | 'close'
+
 type Props = {
   resource: string
   placement: LibraryPlacement
   href: string
-  onDownload: () => void
+  onTrack: (step: DownloadStep, outcome?: 'invalid_email') => void
   onClose: () => void
 }
 
-export function DownloadDialog({ resource, placement, href, onDownload, onClose }: Props) {
+export function DownloadDialog({ resource, placement, href, onTrack, onClose }: Props) {
   const dialog = useRef<HTMLDialogElement>(null)
   const email = useRef<HTMLInputElement>(null)
   const download = useRef<HTMLAnchorElement>(null)
+  const viewed = useRef(false)
   const started = useRef(false)
   const [state, setState] = useState<'idle' | 'saving' | 'saved' | 'failed'>('idle')
   const id = useId()
@@ -27,6 +30,14 @@ export function DownloadDialog({ resource, placement, href, onDownload, onClose 
     node.showModal()
     return () => node.close()
   }, [])
+
+  // Count each visible dialog once, including under Strict Mode and provider re-renders.
+  useEffect(() => {
+    if (dialog.current?.open && !viewed.current) {
+      viewed.current = true
+      onTrack('view')
+    }
+  }, [onTrack])
 
   useEffect(() => {
     if (state !== 'saved') return
@@ -42,7 +53,7 @@ export function DownloadDialog({ resource, placement, href, onDownload, onClose 
     if (!started.current) {
       started.current = true
       download.current!.click()
-      onDownload()
+      onTrack('subscribe')
     }
     setState('saving')
     try {
@@ -53,7 +64,13 @@ export function DownloadDialog({ resource, placement, href, onDownload, onClose 
         keepalive: true,
         signal: AbortSignal.timeout(8000),
       })
-      setState(response.status === 204 ? 'saved' : 'failed')
+      // 204 acknowledges the request, including duplicates. It does not prove a new signup.
+      if (response.status === 204) {
+        setState('saved')
+        onTrack('subscribe_success')
+      } else {
+        setState('failed')
+      }
     } catch {
       setState('failed')
     }
@@ -66,7 +83,10 @@ export function DownloadDialog({ resource, placement, href, onDownload, onClose 
       aria-labelledby={id}
       aria-describedby={id + '-copy'}
       onClose={(event) => {
-        if (!event.currentTarget.open) onClose()
+        if (event.currentTarget.open) return
+        // Escape, the close button and the backdrop share this path. Ignore post-download closes.
+        if (!started.current) onTrack('close')
+        onClose()
       }}
       onClick={(event) => {
         if (event.target === event.currentTarget) dialog.current?.close()
@@ -107,6 +127,9 @@ export function DownloadDialog({ resource, placement, href, onDownload, onClose 
               placeholder="Email address (optional)"
               autoComplete="email"
               required
+              onInvalid={() => {
+                if (!started.current) onTrack('subscribe', 'invalid_email')
+              }}
               maxLength={254}
               pattern=".+@.+[.].+"
               readOnly={state === 'saving'}
@@ -132,8 +155,9 @@ export function DownloadDialog({ resource, placement, href, onDownload, onClose 
                 href={href}
                 download
                 onClick={() => {
+                  started.current = true
                   dialog.current?.close()
-                  onDownload()
+                  onTrack('only')
                 }}
               >
                 Just download

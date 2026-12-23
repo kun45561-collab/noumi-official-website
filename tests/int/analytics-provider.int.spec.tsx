@@ -409,6 +409,88 @@ it('keeps early, non-navigating downloads separate by resource, file and button'
   })
 })
 
+it('separates five download dialog actions without counting retries, auto-close or email values', async () => {
+  window.history.replaceState({}, '', '/resources?secret=private')
+  const requests = stubConfig(ENABLED_CONFIG)
+  const onAction = vi.fn()
+  const proto = HTMLDialogElement.prototype
+  const original = Object.getOwnPropertyDescriptors(proto)
+  // jsdom lacks the native dialog methods. Browser close events are queued.
+  Object.defineProperties(proto, {
+    showModal: { configurable: true, value(this: HTMLDialogElement) { this.open = true } },
+    close: { configurable: true, value(this: HTMLDialogElement) {
+      if (!this.open) return
+      this.open = false
+      queueMicrotask(() => this.dispatchEvent(new Event('close')))
+    } },
+  })
+  const preventFileNavigation = (event: MouseEvent) => {
+    if ((event.target as Element).closest('a[download]')) event.preventDefault()
+  }
+  document.addEventListener('click', preventFileNavigation)
+  try {
+    const { container } = render(
+      <OfficialAnalyticsProvider>
+        <React.StrictMode>
+          <ResourceAction action="download" placement="detail" onAction={onAction}
+            item={{ slug: 'research', stage: 'discovery', format: 'Skill' }}
+            href="/assets/free-library/research/guide.zip?source=private">
+            Download
+          </ResourceAction>
+        </React.StrictMode>
+      </OfficialAnalyticsProvider>,
+    )
+    await waitFor(() => expect(sdk.init).toHaveBeenCalledTimes(1))
+    const rows = () => sdk.capture.mock.calls
+      .filter(([name]) => name === 'free_resource_download_requested')
+      .map(([, props]) => props)
+    const click = async (selector: string) => {
+      await act(async () => { document.querySelector<HTMLElement>(selector)!.click() })
+    }
+    const open = async () => {
+      await act(async () => { container.querySelector('a')!.click() })
+    }
+    await open()
+    await click('dialog .fl-download-close')
+    await open()
+    await click('dialog a.fl-btn-secondary')
+    expect(requests.mock.calls.filter(([path]) => String(path).endsWith('/library-subscriptions'))).toHaveLength(0)
+    await open()
+    await click('dialog button[type="submit"]')
+    expect(onAction).toHaveBeenCalledTimes(1)
+    document.querySelector<HTMLInputElement>('dialog input')!.value = 'private@example.org'
+    requests.mockResolvedValueOnce(new Response(null, { status: 503 }))
+    await click('dialog button[type="submit"]')
+    expect(document.querySelector('dialog [role="alert"]')).toBeTruthy()
+    expect(rows().some(p => p.action === 'subscribe_success')).toBe(false)
+    requests.mockResolvedValueOnce(new Response(null, { status: 204 }))
+    await click('dialog button[type="submit"]')
+    await click('dialog .fl-download-close')
+    expect(onAction).toHaveBeenCalledTimes(2)
+    expect(rows().map(p => [p.cta_id, p.action])).toEqual([
+      ['free_resource_download_view', 'view'],
+      ['free_resource_download_close', 'close'],
+      ['free_resource_download_view', 'view'],
+      ['free_resource_download_only', 'download'],
+      ['free_resource_download_view', 'view'],
+      ['free_resource_download_subscribe', 'invalid_email'],
+      ['free_resource_download_subscribe', 'download'],
+      ['free_resource_download_subscribe_success', 'subscribe_success'],
+    ])
+    expect(JSON.stringify(rows())).not.toContain('private')
+    for (const row of rows()) {
+      expect(row).toMatchObject({ resource_id: 'research', asset_id: 'guide.zip', placement: 'detail' })
+    }
+  } finally {
+    cleanup()
+    document.removeEventListener('click', preventFileNavigation)
+    for (const key of ['showModal', 'close'] as const) {
+      if (original[key]) Object.defineProperty(proto, key, original[key])
+      else Reflect.deleteProperty(proto, key)
+    }
+  }
+})
+
 it('attributes companion_file and share_link visits across PostHog and GA4 without leaking arbitrary params', async () => {
   window.history.replaceState(
     {},

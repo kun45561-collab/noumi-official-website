@@ -392,7 +392,7 @@
     "id": "P06",
     "slug": "solution-proposal",
     "publicSlug": "solution-proposal",
-    "name": "Solution Proposal",
+    "name": "Technical Proposal",
     "alias": "Complete RFP response",
     "category": "proposals-documents",
     "alsoIn": ["rp"],

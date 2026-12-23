@@ -176,7 +176,7 @@ function LibrarySchema({
                   itemListElement: list.map(({ slug, cardTitle, heading }, index) => ({
                     '@type': 'ListItem',
                     position: index + 1,
-                    name: cardTitle || heading,
+                    name: caseLabel(slug, cardTitle || heading),
                     url: absoluteUrl(detailPath(slug)),
                   })),
                 },
@@ -188,10 +188,20 @@ function LibrarySchema({
   )
 }
 
+// Keep the published URL and use the same label as the demo folder for this case.
+function caseLabel(slug: string, fallback: string) {
+  return slug === 'solution-proposal' ? (findUseCaseExample(slug)?.name ?? fallback) : fallback
+}
+
 function Editorial({ entry, detail = false }: { entry: UseCaseLibraryEntry; detail?: boolean }) {
   const body = (detail && caseExample(entry.slug)?.body) || normalizeApostrophes(entry.body ?? '')
   if (!body.trim()) return null
-  const blocks = renderMarkdownToHtml(restoreCaseDeliverableLinks(body))
+  // Published Markdown can still contain the former case names.
+  const linkedBody = restoreCaseDeliverableLinks(body).replace(
+    /\[(?:Controlled RFP response|(?:Controlled )?solution proposal)\](?=\(\/use-cases-library\/solution-proposal\))/gi,
+    '[Technical Proposal]',
+  )
+  const blocks = renderMarkdownToHtml(linkedBody)
     .split(detail ? /(?=<h[23][ >])/ : /(?=<h2[ >])/)
     .filter((block) => block.trim())
   return (
@@ -264,7 +274,7 @@ function searchable(entry: UseCaseLibraryEntry): SearchCard {
   return {
     slug: entry.slug,
     href: libraryPath(entry.slug),
-    title: entry.cardTitle || ex.name,
+    title: caseLabel(entry.slug, entry.cardTitle || ex.name),
     description: entry.summary || ex.summary,
     cover: libraryCover(entry.slug),
     alt:
@@ -391,7 +401,7 @@ async function Detail({
   const crumbs = [
     { href: USECASE_LIBRARY_PATH, label: 'Use Cases Library' },
     ...(category ? [category] : []),
-    { href: libraryPath(entry.slug), label: entry.cardTitle || example.name },
+    { href: libraryPath(entry.slug), label: caseLabel(entry.slug, entry.cardTitle || example.name) },
   ]
   const related = example.related
     .flatMap((id) => {

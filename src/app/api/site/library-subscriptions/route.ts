@@ -46,7 +46,8 @@ export async function POST(request: Request) {
       .bind(email, resource, placement, libraryConsent)
       .run()
     return new Response(null, { status: 204 })
-  } catch {
+  } catch (error) {
+    console.error('[library-subscriptions] save failed', error)
     return new Response(null, { status: 503 })
   }
 }

@@ -94,7 +94,7 @@ export function DownloadDialog({ resource, placement, href, onDownload, onClose 
           </span>
           <b title={filename}>{filename}</b>
         </div>
-        <h2 id={id}>{state === 'saved' ? 'Thanks for signing up!' : 'Want more like this?'}</h2>
+        <h2 id={id}>{state === 'saved' ? 'Thanks! Your download has started.' : 'Want more like this?'}</h2>
         <p id={id + '-copy'} aria-live="polite">
           {state === 'saved' ? 'Your download has started.' : libraryConsent}
         </p>

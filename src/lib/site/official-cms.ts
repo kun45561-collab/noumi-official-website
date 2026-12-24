@@ -1,6 +1,10 @@
 import { featureReplacement } from './feature-routes'
 import { RETIRED_USE_CASE } from './retired-use-case'
-import { readPublishedUseCaseLibrary, getUseCaseLibraryPaths, useCaseLibrarySnapshotKey } from '@/lib/site/usecase-library-cms'
+import {
+  readPublishedUseCaseLibrary,
+  getUseCaseLibraryPaths,
+  useCaseLibrarySnapshotKey,
+} from '@/lib/site/usecase-library-cms'
 import { cache } from 'react'
 
 import { unstable_cache } from 'next/cache'
@@ -29,6 +33,19 @@ import { publishedUpdatesIndex } from './whats-new-cms'
 import { updatePath } from './update-fields'
 import { getPublishedComparisonPaths } from '@/lib/site/compare-cms'
 import { normalizeSiteHref } from '@/lib/site/url'
+import {
+  OFFICIAL_PRODUCT_AUTH_TARGET_PATH,
+  OFFICIAL_PRODUCT_AUTH_URL,
+} from '@/lib/site/official-site'
+import type {
+  PricingCreditPack,
+  PricingCta,
+  PricingEnterprise,
+  PricingEnterpriseGroup,
+  PricingLayout,
+  PricingPageView,
+  PricingPlan,
+} from '@/lib/site/pricing-page'
 import type {
   AboutPage,
   BlogPost,
@@ -37,6 +54,7 @@ import type {
   FaqPage,
   FriendlyLink,
   Media,
+  PricingPage as PricingPageDoc,
   PrivacyPage,
   TermsPage,
   UseCasePage,
@@ -297,6 +315,8 @@ export type OfficialImageSection = {
   label?: string
   /** 可选标题 */
   title?: string
+  /** 可选插槽 */
+  slotKey?: string
   /** 图片资源 */
   image: Media | null
   /** 替代文本 */
@@ -315,6 +335,8 @@ export type OfficialRichTextSection = {
   label?: string
   /** 可选标题 */
   title?: string
+  /** 可选插槽 */
+  slotKey?: string
   /** 可选描述 */
   description?: string
   /** 段落 */
@@ -335,6 +357,8 @@ export type OfficialMarkdownSection = {
   label?: string
   /** 可选标题 */
   title?: string
+  /** 可选插槽 */
+  slotKey?: string
   /** Markdown 原稿 */
   markdown: string
 }
@@ -349,6 +373,8 @@ export type OfficialCtaSection = {
   label?: string
   /** 可选标题 */
   title?: string
+  /** 可选插槽 */
+  slotKey?: string
   /** 可选描述 */
   description?: string
   /** 主按钮 */
@@ -765,6 +791,7 @@ const OFFICIAL_SNAPSHOT_KEYS = {
   blogPosts: createOfficialSnapshotKey('blog-posts'),
   faqCategories: createOfficialSnapshotKey('faq-categories'),
   faqPage: createOfficialSnapshotKey('faq-page'),
+  pricingPage: createOfficialSnapshotKey('pricing-page'),
   featureNavItems: (includeFallback: boolean) =>
     createOfficialSnapshotKey('feature-nav-items', includeFallback ? 'with-fallback' : 'strict'),
   featurePage: (slug: string) => createOfficialSnapshotKey('feature-page', slug),
@@ -1230,6 +1257,7 @@ function mapSections(
   sections?: Array<{
     blockType?: null | string
     label?: null | string
+    slotKey?: null | string
     title?: null | string
     description?: null | string
     paragraphs?: Array<{ text?: null | string } | null> | null
@@ -1248,6 +1276,7 @@ function mapSections(
   return (sections ?? [])
     .map((section) => {
       const label = normalizeText(section?.label)
+      const slotKey = normalizeText(section?.slotKey)
       const title = normalizeText(section?.title)
       const description = normalizeText(section?.description)
       const paragraphs = extractTextArray(section?.paragraphs)
@@ -1262,6 +1291,7 @@ function mapSections(
           return {
             type: 'richText',
             label,
+            slotKey,
             title,
             description,
             paragraphs,
@@ -1279,6 +1309,7 @@ function mapSections(
           return {
             type: 'markdown',
             label,
+            slotKey,
             title,
             markdown,
           } satisfies OfficialMarkdownSection
@@ -1294,6 +1325,7 @@ function mapSections(
           return {
             type: 'cta',
             label,
+            slotKey,
             title,
             description,
             primaryCta,
@@ -1310,6 +1342,7 @@ function mapSections(
           return {
             type: 'image',
             label,
+            slotKey,
             title,
             image,
             alt: normalizeText(section.alt),
@@ -2050,7 +2083,7 @@ export async function getOfficialUseCaseNavItems(): Promise<OfficialUseCaseNavIt
         readPublishedOfficialUseCaseNavItems,
       ),
   )
-  return items.filter(item => item.slug !== RETIRED_USE_CASE)
+  return items.filter((item) => item.slug !== RETIRED_USE_CASE)
 }
 
 /**
@@ -2787,6 +2820,229 @@ export async function getOfficialTermsPage(): Promise<OfficialLegalPageView> {
   )
 }
 
+/** 映射 Pricing 页 CTA 的入参。 */
+type PricingCtaInput =
+  | {
+      analyticsId?: null | string
+      href?: null | string
+      label?: null | string
+      style?: null | string
+      targetPath?: null | string
+    }
+  | null
+  | undefined
+
+/**
+ * 映射 Pricing 页 CTA。
+ * @param cta 原始 CTA
+ * @param fallbackLabel 按钮文案兜底
+ * @param fallbackAnalyticsId 埋点兜底
+ * @returns CTA 视图
+ */
+function mapPricingCta(
+  cta: PricingCtaInput,
+  fallbackLabel: string,
+  fallbackAnalyticsId: string,
+): PricingCta {
+  return {
+    label: normalizeText(cta?.label) ?? fallbackLabel,
+    href: normalizeSiteHref(
+      normalizeText(cta?.href) ?? OFFICIAL_PRODUCT_AUTH_URL,
+      OFFICIAL_SITE_URL,
+    ),
+    style: cta?.style === 'primary' ? 'primary' : 'default',
+    analyticsId: normalizeText(cta?.analyticsId) ?? fallbackAnalyticsId,
+    targetPath: normalizeText(cta?.targetPath) ?? OFFICIAL_PRODUCT_AUTH_TARGET_PATH,
+  }
+}
+
+/**
+ * 映射 Pricing 页版式预设。
+ * @param layout 原始布局配置
+ * @returns 版式预设
+ */
+function mapPricingLayout(layout?: PricingPageDoc['layout'] | null): PricingLayout {
+  return {
+    accent: layout?.accent === 'brand' ? 'brand' : 'cobalt',
+    background:
+      layout?.background === 'cream' || layout?.background === 'white'
+        ? layout.background
+        : 'paper',
+    cardStyle:
+      layout?.cardStyle === 'elevated' || layout?.cardStyle === 'flat'
+        ? layout.cardStyle
+        : 'bordered',
+    cardRadius:
+      layout?.cardRadius === 'soft' || layout?.cardRadius === 'sharp'
+        ? layout.cardRadius
+        : 'rounded',
+    density: layout?.density === 'compact' ? 'compact' : 'comfortable',
+    planColumns:
+      layout?.planColumns === 'two' || layout?.planColumns === 'three'
+        ? layout.planColumns
+        : 'auto',
+  }
+}
+
+/**
+ * 映射 Pricing 页视图。
+ * @param page 已发布全局文档
+ * @returns Pricing 页视图
+ */
+function mapPricingPage(page: PricingPageDoc): PricingPageView {
+  const plans = (page.plans ?? []).map((plan, index): PricingPlan => {
+    const key = normalizeText(plan.planKey) ?? `plan-${index + 1}`
+
+    return {
+      key,
+      name: normalizeText(plan.name) ?? `Plan ${index + 1}`,
+      tone: plan.tone === 'featured' ? 'featured' : 'standard',
+      badgeLabel: normalizeText(plan.badgeLabel),
+      badgeIcon:
+        plan.badgeIcon === 'flame' || plan.badgeIcon === 'star' || plan.badgeIcon === 'bolt'
+          ? plan.badgeIcon
+          : 'none',
+      purpose: normalizeText(plan.purpose),
+      pricingMode: plan.pricingMode === 'free' ? 'free' : 'paid',
+      freeLabel: normalizeText(plan.freeLabel),
+      monthlyPrice: normalizeText(plan.monthlyPrice),
+      yearlyPrice: normalizeText(plan.yearlyPrice),
+      yearlyTotal: normalizeText(plan.yearlyTotal),
+      yearlySaving: normalizeText(plan.yearlySaving),
+      unit: normalizeText(plan.unit),
+      freeNote: normalizeText(plan.freeNote),
+      monthlyNote: normalizeText(plan.monthlyNote),
+      benefitsTitle: normalizeText(plan.benefitsTitle),
+      benefits: (plan.benefits ?? [])
+        .map((benefit) => ({
+          lead: normalizeText(benefit.lead),
+          text: normalizeText(benefit.text) ?? '',
+          muted: Boolean(benefit.muted),
+        }))
+        .filter((benefit) => Boolean(benefit.lead || benefit.text)),
+      cta: mapPricingCta(plan.cta, 'Get started', `pricing_${key}_get_started`),
+    }
+  })
+
+  const creditPackDoc = page.creditPack
+  const creditPack: PricingCreditPack = {
+    enabled: creditPackDoc?.enabled !== false,
+    eyebrow: normalizeText(creditPackDoc?.eyebrow),
+    title: normalizeText(creditPackDoc?.title),
+    description: normalizeText(creditPackDoc?.description),
+    credits: typeof creditPackDoc?.credits === 'number' ? creditPackDoc.credits : undefined,
+    price: normalizeText(creditPackDoc?.price),
+    cta: mapPricingCta(creditPackDoc?.cta, 'Buy credit pack', 'pricing_credit_pack_buy'),
+  }
+
+  const enterpriseDoc = page.enterprise
+  const contactHref = normalizeText(enterpriseDoc?.contactHref)
+  const enterprise: PricingEnterprise = {
+    enabled: enterpriseDoc?.enabled !== false,
+    eyebrow: normalizeText(enterpriseDoc?.eyebrow),
+    title: normalizeText(enterpriseDoc?.title),
+    description: normalizeText(enterpriseDoc?.description),
+    contactLabel: normalizeText(enterpriseDoc?.contactLabel),
+    contactHref:
+      contactHref &&
+      (/^(mailto:|tel:)/i.test(contactHref) ||
+        /^https?:\/\//i.test(contactHref) ||
+        contactHref.startsWith('/'))
+        ? contactHref
+        : undefined,
+    contactAnalyticsId: normalizeText(enterpriseDoc?.contactAnalyticsId),
+    groups: (enterpriseDoc?.groups ?? [])
+      .map((group) => {
+        const icon: PricingEnterpriseGroup['icon'] =
+          group.icon === 'grid' || group.icon === 'shield' ? group.icon : 'users'
+        return {
+          title: normalizeText(group.title) ?? '',
+          icon,
+          items: (group.items ?? [])
+            .map((item) => normalizeText(item.text))
+            .filter((item): item is string => Boolean(item)),
+        }
+      })
+      .filter((group) => Boolean(group.title && group.items.length > 0)),
+  }
+
+  const faqs = (page.faqs ?? [])
+    .map((item) => ({
+      question: normalizeText(item.question) ?? '',
+      answer: normalizeText(item.answer) ?? '',
+    }))
+    .filter((item) => Boolean(item.question && item.answer))
+
+  const ogImage = normalizeMedia(page.ogImage)
+
+  return {
+    configured: plans.length > 0,
+    metaTitle: normalizeText(page.metaTitle),
+    metaDescription: normalizeText(page.metaDescription),
+    ogImageUrl: ogImage?.url ?? undefined,
+    intro: {
+      eyebrow: normalizeText(page.intro?.eyebrow),
+      title: normalizeText(page.intro?.title),
+      description: normalizeText(page.intro?.description),
+    },
+    billing: {
+      showToggle: page.billing?.showToggle !== false,
+      defaultPeriod: page.billing?.defaultPeriod === 'monthly' ? 'monthly' : 'yearly',
+      monthlyLabel: normalizeText(page.billing?.monthlyLabel) ?? 'Monthly',
+      yearlyLabel: normalizeText(page.billing?.yearlyLabel) ?? 'Yearly',
+      discountTag: normalizeText(page.billing?.discountTag),
+      monthlyAnnouncement:
+        normalizeText(page.billing?.monthlyAnnouncement) ?? 'Monthly billing selected',
+      yearlyAnnouncement:
+        normalizeText(page.billing?.yearlyAnnouncement) ?? 'Yearly billing selected',
+    },
+    layout: mapPricingLayout(page.layout),
+    plans,
+    creditPack,
+    enterprise,
+    faqTitle: normalizeText(page.faqTitle),
+    faqs,
+    sections: mapSections(page.sections),
+  }
+}
+
+/**
+ * 读取 Pricing 页全局配置。
+ * @param readOptions Payload 读取参数
+ * @returns Pricing 页视图
+ */
+async function readOfficialPricingPage(
+  readOptions: OfficialCmsReadOptions,
+): Promise<PricingPageView> {
+  const payload = await getPayloadClient()
+  const page = await payload.findGlobal({
+    slug: 'pricing-page',
+    depth: 1,
+    ...readOptions,
+  })
+
+  return mapPricingPage(page)
+}
+
+const readPublishedOfficialPricingPage = cachePublishedCmsRead('pricing-page', () =>
+  readOfficialPricingPage(PUBLISHED_CMS_READ_OPTIONS),
+)
+
+/**
+ * 获取 Pricing 页全局配置。
+ * @returns Pricing 页视图
+ */
+export async function getOfficialPricingPage(): Promise<PricingPageView> {
+  return readDraftOrPublished(
+    () => readOfficialPricingPage(DRAFT_CMS_READ_OPTIONS),
+    () =>
+      readPublishedSnapshotOrSource(
+        OFFICIAL_SNAPSHOT_KEYS.pricingPage,
+        readPublishedOfficialPricingPage,
+      ),
+  )
+}
+
 /** 全站快照刷新结果。 */
 export type OfficialSnapshotRefreshResult = {
   /** 写入的详情页数量。 */
@@ -2917,6 +3173,7 @@ export async function refreshOfficialSiteSnapshots(
     friendlyLinks,
     faqPage,
     faqCategories,
+    pricingPage,
     privacyPage,
     termsPage,
     library,
@@ -2933,6 +3190,7 @@ export async function refreshOfficialSiteSnapshots(
     readOfficialFriendlyLinks(PUBLISHED_CMS_READ_OPTIONS),
     readOfficialFaqPage(PUBLISHED_CMS_READ_OPTIONS),
     readOfficialFaqCategories(PUBLISHED_CMS_READ_OPTIONS),
+    readOfficialPricingPage(PUBLISHED_CMS_READ_OPTIONS),
     readOfficialPrivacyPage(PUBLISHED_CMS_READ_OPTIONS),
     readOfficialTermsPage(PUBLISHED_CMS_READ_OPTIONS),
     readPublishedUseCaseLibrary(),
@@ -2952,6 +3210,7 @@ export async function refreshOfficialSiteSnapshots(
   addSnapshot(OFFICIAL_SNAPSHOT_KEYS.friendlyLinks, friendlyLinks)
   addSnapshot(OFFICIAL_SNAPSHOT_KEYS.faqPage, faqPage)
   addSnapshot(OFFICIAL_SNAPSHOT_KEYS.faqCategories, faqCategories)
+  addSnapshot(OFFICIAL_SNAPSHOT_KEYS.pricingPage, pricingPage)
   addSnapshot(OFFICIAL_SNAPSHOT_KEYS.privacyPage, privacyPage)
   addSnapshot(OFFICIAL_SNAPSHOT_KEYS.termsPage, termsPage)
 

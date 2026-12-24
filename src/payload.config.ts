@@ -37,6 +37,7 @@ import { InviteRequests } from './collections/InviteRequests'
 import { AboutPage } from './globals/AboutPage'
 import { localR2Bucket } from './lib/site/local-r2'
 import { FaqPage } from './globals/FaqPage'
+import { PricingPage } from './globals/PricingPage'
 import { FeaturesPage } from './globals/FeaturesPage'
 import { PrivacyPage } from './globals/PrivacyPage'
 import { SiteSettings } from './globals/SiteSettings'
@@ -418,6 +419,7 @@ export default buildConfig({
     withOfficialSnapshotGlobalHooks(UseCasesPage),
     withOfficialSnapshotGlobalHooks(AboutPage),
     withOfficialSnapshotGlobalHooks(FaqPage),
+    withOfficialSnapshotGlobalHooks(PricingPage),
     withOfficialSnapshotGlobalHooks(PrivacyPage),
     withOfficialSnapshotGlobalHooks(TermsPage),
   ],

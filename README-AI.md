@@ -76,7 +76,7 @@ CMS-backed collections:
 
 CMS globals:
 
-- `site-settings`, `features-page`, `use-cases-page`, `about-page`, `faq-page`, `privacy-page`, `terms-page`, `menu-settings`.
+- `site-settings`, `features-page`, `use-cases-page`, `about-page`, `pricing-page`, `faq-page`, `privacy-page`, `terms-page`, `menu-settings`.
 
 MCP access:
 

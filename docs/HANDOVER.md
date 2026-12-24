@@ -188,7 +188,7 @@ cloudflare-env.d.ts                   Wrangler 生成类型，不是运行时配
 | `/`                 | 静态 JSX     | 外层 Feature/Use Case 导航读 CMS                                                                                        | `official-home.css`                                                    |
 | `/about`            | 主体静态     | 团队成员和 About FAQ 来自 `about-page`                                                                                  | `about.module.css`                                                     |
 | `/contact`          | 静态 JSX     | 未进 CMS                                                                                                                | `contact.module.css`                                                   |
-| `/pricing`          | 静态 JSX     | 套餐、FAQ、CTA 未进 CMS                                                                                                 | `pricing.module.css`                                                   |
+| `/pricing`          | CMS          | `pricing-page` 管理套餐、FAQ、CTA、版式预设与共享分节 blocks，无内容时回退代码默认                                      | `pricing-layout.css`                                                   |
 | `/features`         | 混合         | 卡片、角色、FAQ、OG 图来自 `features-page`；部分区块静态；有代码默认值                                                  | `features.module.css`                                                  |
 | `/features/[slug]`  | CMS          | 已发布 `feature-pages`，支持 template/raw HTML                                                                          | `feature-page.module.css`                                              |
 | `/use-cases`        | 混合         | 卡片/FAQ/OG 图来自 `use-cases-page`，导航来自 `use-case-pages`；Hero/CTA 静态                                           | `use-cases.module.css`                                                 |
@@ -231,15 +231,16 @@ Payload 还会维护 preferences、migrations、versions、locks 等内部表，
 
 所有以下 globals 都启用 drafts/version，最多保留 50 个版本：
 
-| Slug             | 用途                                          | 正式前台消费情况                                        |
-| ---------------- | --------------------------------------------- | ------------------------------------------------------- |
-| `site-settings`  | 品牌、导航、页脚、默认 SEO、Snapshot Admin UI | Snapshot 控件生效；导航/页脚等主要字段未接入正式 chrome |
-| `features-page`  | Features 聚合页卡片、FAQ、OG                  | 部分生效；页面另有静态区块和代码默认值                  |
-| `use-cases-page` | Use Cases 聚合页卡片、FAQ、OG                 | 部分生效                                                |
-| `about-page`     | 团队与 About FAQ                              | 生效                                                    |
-| `faq-page`       | FAQ template/raw HTML 开关                    | 生效                                                    |
-| `privacy-page`   | Privacy template/raw HTML                     | 生效                                                    |
-| `terms-page`     | Terms template/raw HTML                       | 生效                                                    |
+| Slug             | 用途                                                     | 正式前台消费情况                                        |
+| ---------------- | -------------------------------------------------------- | ------------------------------------------------------- |
+| `site-settings`  | 品牌、导航、页脚、默认 SEO、Snapshot Admin UI            | Snapshot 控件生效；导航/页脚等主要字段未接入正式 chrome |
+| `features-page`  | Features 聚合页卡片、FAQ、OG                             | 部分生效；页面另有静态区块和代码默认值                  |
+| `use-cases-page` | Use Cases 聚合页卡片、FAQ、OG                            | 部分生效                                                |
+| `about-page`     | 团队与 About FAQ                                         | 生效                                                    |
+| `pricing-page`   | Pricing 套餐、积分包、企业版、FAQ、版式预设与分节 blocks | 生效；无发布内容时回退代码默认                          |
+| `faq-page`       | FAQ template/raw HTML 开关                               | 生效                                                    |
+| `privacy-page`   | Privacy template/raw HTML                                | 生效                                                    |
+| `terms-page`     | Terms template/raw HTML                                  | 生效                                                    |
 
 ### 7.3 Plugin
 

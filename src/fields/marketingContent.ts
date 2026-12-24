@@ -529,16 +529,37 @@ export const MARKETING_SECTION_BLOCKS: Block[] = [
   IMAGE_SECTION_BLOCK,
 ]
 
+/** 前台视图层已实现渲染的 section blocks；未列出的区块会被映射层丢弃。 */
+export const RENDERED_MARKETING_SECTION_BLOCKS: Block[] = [
+  RICH_TEXT_SECTION_BLOCK,
+  CTA_SECTION_BLOCK,
+  MARKDOWN_DOCUMENT_BLOCK,
+  IMAGE_SECTION_BLOCK,
+]
+
+/**
+ * 创建页面 sections 字段。
+ * @param options.blocks 可用区块，默认使用全部共享区块
+ * @param options.description 后台字段说明
+ * @returns Payload blocks 字段
+ */
+export function createMarketingSectionsField(
+  options: { blocks?: Block[]; description?: string } = {},
+): Field {
+  return {
+    name: 'sections',
+    type: 'blocks',
+    localized: true,
+    label: '页面分节',
+    blocks: options.blocks ?? MARKETING_SECTION_BLOCKS,
+    admin: {
+      description:
+        options.description ?? '营销页统一使用的正文结构；前台会通过视图模型层做二次映射。',
+    },
+  }
+}
+
 /**
  * 共享页面 sections 字段
  */
-export const MARKETING_SECTIONS_FIELD: Field = {
-  name: 'sections',
-  type: 'blocks',
-  localized: true,
-  label: '页面分节',
-  blocks: MARKETING_SECTION_BLOCKS,
-  admin: {
-    description: '营销页统一使用的正文结构；前台会通过视图模型层做二次映射。',
-  },
-}
+export const MARKETING_SECTIONS_FIELD: Field = createMarketingSectionsField()

@@ -182,10 +182,7 @@ export const SITE_ENTITIES = [
 /** 首页 WebSite + Organization + SoftwareApplication 结构化数据。 */
 export const HOME_JSON_LD = {
   '@context': 'https://schema.org',
-  '@graph': [
-    ...SITE_ENTITIES,
-    { ...NOUMI_SOFTWARE_APPLICATION_NODE, offers: [NOUMI_OFFERS[0]] },
-  ],
+  '@graph': [...SITE_ENTITIES, { ...NOUMI_SOFTWARE_APPLICATION_NODE, offers: [NOUMI_OFFERS[0]] }],
 } satisfies JsonLdObject
 
 /** 首页介绍视频结构化数据；与站点图谱分开输出，避免 CMS 页面覆盖时丢失视频信息。 */
@@ -257,16 +254,19 @@ export const FEATURES_FAQ_JSON_LD = {
 /** Keep published CMS overrides and add only missing entity types to a page graph. */
 export function completeFeatureGraph(schema: object) {
   if (!('@graph' in schema) || !Array.isArray(schema['@graph'])) return schema
-  const graph = schema['@graph'].map(node => {
+  const graph = schema['@graph'].map((node) => {
     // Only replace the retired catalogue in seeded CMS graphs. Keep editorial overrides.
     if (node?.['@type'] !== 'ItemList' || !Array.isArray(node.itemListElement)) return node
-    const retired = node.itemListElement.some((item: { url?: string }) =>
-      typeof item?.url === 'string' && featureReplacement(item.url.replace(/^https?:\/\/[^/]+/i, '')),
+    const retired = node.itemListElement.some(
+      (item: { url?: string }) =>
+        typeof item?.url === 'string' &&
+        featureReplacement(item.url.replace(/^https?:\/\/[^/]+/i, '')),
     )
     return retired ? { ...node, ...FEATURES_PAGE_JSON_LD['@graph'][2] } : node
   })
   const missing = [...SITE_ENTITIES, FEATURES_FAQ_JSON_LD].filter(
-    entity => !graph.some(node => node?.['@type'] === entity['@type'] || node?.['@id'] === entity['@id']),
+    (entity) =>
+      !graph.some((node) => node?.['@type'] === entity['@type'] || node?.['@id'] === entity['@id']),
   )
   return { ...schema, '@graph': [...graph, ...missing] }
 }
@@ -338,36 +338,47 @@ export const BLOG_PAGE_JSON_LD = {
   ],
 } satisfies JsonLdObject
 
-/** Pricing 页 WebPage + BreadcrumbList + SoftwareApplication 结构化数据。 */
-export const PRICING_PAGE_JSON_LD = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'WebPage',
-      name: OFFICIAL_JSON_LD_PAGE_META.pricing.title,
-      description: OFFICIAL_JSON_LD_PAGE_META.pricing.description,
-      url: `${OFFICIAL_SITE_URL}/pricing`,
-    },
-    {
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        {
-          '@type': 'ListItem',
-          position: 1,
-          name: 'Home',
-          item: OFFICIAL_HOME_URL,
-        },
-        {
-          '@type': 'ListItem',
-          position: 2,
-          name: 'Pricing',
-          item: `${OFFICIAL_SITE_URL}/pricing`,
-        },
-      ],
-    },
-    NOUMI_SOFTWARE_APPLICATION_NODE,
-  ],
-} satisfies JsonLdObject
+/**
+ * 生成 Pricing 页 WebPage + BreadcrumbList + SoftwareApplication 结构化数据。
+ * Offer 价格由 CMS 视图传入，避免与页面展示价格脱节。
+ * @param options 页面标题、描述与 Offer 列表
+ * @returns 结构化数据对象
+ */
+export function createPricingPageJsonLd(options: {
+  title: string
+  description: string
+  offers: JsonLdObject[]
+}): JsonLdObject {
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        name: options.title,
+        description: options.description,
+        url: `${OFFICIAL_SITE_URL}/pricing`,
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: OFFICIAL_HOME_URL,
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Pricing',
+            item: `${OFFICIAL_SITE_URL}/pricing`,
+          },
+        ],
+      },
+      { ...NOUMI_SOFTWARE_APPLICATION_NODE, offers: options.offers },
+    ],
+  }
+}
 
 /** About 页 AboutPage + BreadcrumbList 结构化数据。 */
 export const ABOUT_PAGE_JSON_LD = {

@@ -147,7 +147,7 @@
   }
   .cards {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--pricing-cols, 3), minmax(0, 1fr));
     gap: 12px;
     align-items: stretch;
   }
@@ -162,7 +162,8 @@
     flex-direction: column;
     min-width: 0;
   }
-  .plan.pro {
+  .plan.pro,
+  .plan.featured {
     border: 2px solid var(--blue);
     padding: 23px 22px;
     box-shadow: 0 8px 28px #365cf50c;
@@ -180,7 +181,8 @@
     margin: 0;
     font-weight: 650;
   }
-  .pro h2 {
+  .pro h2,
+  .featured h2 {
     color: var(--blue);
   }
   .plan-badge {
@@ -239,7 +241,8 @@
     color: var(--muted);
     letter-spacing: 0;
   }
-  .pro .amount {
+  .pro .amount,
+  .featured .amount {
     color: var(--blue);
   }
   .billing {
@@ -259,7 +262,8 @@
     margin: 7px 0 0;
     font-weight: 550;
   }
-  .basic .billing {
+  .basic .billing,
+  .plan-free .billing {
     font-size: 14px;
   }
   .action-wrap {
@@ -336,7 +340,8 @@
     margin-top: 2px;
     color: #7d899b;
   }
-  .pro .check {
+  .pro .check,
+  .featured .check {
     color: var(--blue);
   }
   .benefits li span {
@@ -534,7 +539,8 @@
     .plan {
       padding: 24px;
     }
-    .plan.pro {
+    .plan.pro,
+    .plan.featured {
       padding: 23px;
     }
     .purpose {
@@ -544,7 +550,8 @@
     .price-area {
       height: 134px;
     }
-    .basic .price-area {
+    .basic .price-area,
+    .plan-free .price-area {
       height: auto;
       padding-bottom: 24px;
     }
@@ -612,7 +619,8 @@
     .plan {
       padding: 22px;
     }
-    .plan.pro {
+    .plan.pro,
+    .plan.featured {
       padding: 21px;
     }
     .plan h2 {
@@ -627,11 +635,13 @@
       height: 134px;
       padding-top: 14px;
     }
-    .basic .price-area {
+    .basic .price-area,
+    .plan-free .price-area {
       height: auto;
       padding-bottom: 24px;
     }
-    .basic .action-wrap {
+    .basic .action-wrap,
+    .plan-free .action-wrap {
       height: 64px;
     }
     .amount {
@@ -712,6 +722,44 @@
       flex-direction: column;
       gap: 9px;
       font-size: 12px;
+    }
+  }
+
+  .credit-pack {
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 22px 24px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: #fff;
+  }
+  .credit-pack .eyebrow {
+    margin-bottom: 6px;
+  }
+  .credit-pack h2 {
+    font-size: 20px;
+    line-height: 1.3;
+    letter-spacing: -0.3px;
+    font-weight: 600;
+    margin: 0;
+  }
+  .credit-pack-desc {
+    margin: 8px 0 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--muted);
+    max-width: 720px;
+  }
+  .credit-pack .cta {
+    flex: none;
+  }
+  @media (max-width: 720px) {
+    .credit-pack {
+      flex-direction: column;
+      align-items: flex-start;
     }
   }
 
@@ -906,7 +954,8 @@
   text-align: center;
 }
 @media (max-width: 1020px) {
-  .noumi-pricing .basic .price-area {
+  .noumi-pricing .basic .price-area,
+  .noumi-pricing .plan-free .price-area {
     height: auto;
   }
 }
@@ -972,4 +1021,76 @@
   .noumi-pricing .purpose {
     min-height: 46px;
   }
+}
+
+/* Pricing page layout presets — driven by the pricing-page global. */
+.noumi-pricing[data-accent='brand'] {
+  --blue: #4b4be8;
+  --blue-dark: #3a3ac9;
+}
+
+.noumi-pricing[data-background='cream'] {
+  background: var(--cream);
+}
+
+.noumi-pricing[data-background='white'] {
+  background: #ffffff;
+}
+
+.noumi-pricing[data-card-radius='soft'] {
+  --radius: 12px;
+}
+
+.noumi-pricing[data-card-radius='sharp'] {
+  --radius: 6px;
+}
+
+.noumi-pricing[data-card-style='elevated'] .plan,
+.noumi-pricing[data-card-style='elevated'] .credit-pack,
+.noumi-pricing[data-card-style='elevated'] .enterprise-panel {
+  box-shadow: 0 10px 28px rgba(27, 28, 32, 0.08);
+}
+
+.noumi-pricing[data-card-style='elevated'] .plan.featured {
+  box-shadow: 0 12px 32px rgba(54, 92, 245, 0.16);
+}
+
+.noumi-pricing[data-card-style='flat'] .plan,
+.noumi-pricing[data-card-style='flat'] .credit-pack,
+.noumi-pricing[data-card-style='flat'] .enterprise-panel,
+.noumi-pricing[data-card-style='flat'] .plan.featured {
+  box-shadow: none;
+}
+
+.noumi-pricing[data-density='compact'] .plan {
+  padding: 18px;
+}
+
+.noumi-pricing[data-density='compact'] .plan.featured {
+  padding: 17px;
+}
+
+.noumi-pricing[data-density='compact'] .cards {
+  gap: 9px;
+}
+
+.noumi-pricing[data-density='compact'] .benefits ul {
+  gap: 8px;
+}
+
+.noumi-pricing[data-density='compact'] .credit-pack,
+.noumi-pricing[data-density='compact'] .enterprise-panel {
+  padding: 20px;
+}
+
+.noumi-pricing .intro-desc {
+  max-width: 640px;
+  margin: 12px auto 0;
+  color: var(--muted);
+}
+
+.noumi-pricing .pricing-sections {
+  max-width: 850px;
+  margin: 48px auto 0;
+  font-family: var(--ff-body);
 }

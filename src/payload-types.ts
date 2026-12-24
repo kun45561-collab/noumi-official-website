@@ -126,6 +126,7 @@ export interface Config {
     'use-cases-page': UseCasesPage;
     'about-page': AboutPage;
     'faq-page': FaqPage;
+    'pricing-page': PricingPage;
     'privacy-page': PrivacyPage;
     'terms-page': TermsPage;
   };
@@ -137,6 +138,7 @@ export interface Config {
     'use-cases-page': UseCasesPageSelect<false> | UseCasesPageSelect<true>;
     'about-page': AboutPageSelect<false> | AboutPageSelect<true>;
     'faq-page': FaqPageSelect<false> | FaqPageSelect<true>;
+    'pricing-page': PricingPageSelect<false> | PricingPageSelect<true>;
     'privacy-page': PrivacyPageSelect<false> | PrivacyPageSelect<true>;
     'terms-page': TermsPageSelect<false> | TermsPageSelect<true>;
   };
@@ -2739,6 +2741,250 @@ export interface FaqPage {
   createdAt?: string | null;
 }
 /**
+ * 整页内容、价格、FAQ、版式预设与附加分节都可直接通过 MCP / 后台修改并发布，发布即生效，无需部署。文案支持变量：{credits}、{price}、{plan.<套餐key>.total/monthly/yearly/saving/name}。
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pricing-page".
+ */
+export interface PricingPage {
+  id: number;
+  metaTitle?: string | null;
+  metaDescription?: string | null;
+  ogImage?: (number | null) | Media;
+  intro?: {
+    eyebrow?: string | null;
+    title?: string | null;
+    description?: string | null;
+  };
+  billing?: {
+    showToggle?: boolean | null;
+    defaultPeriod?: ('monthly' | 'yearly') | null;
+    monthlyLabel?: string | null;
+    yearlyLabel?: string | null;
+    discountTag?: string | null;
+    monthlyAnnouncement?: string | null;
+    yearlyAnnouncement?: string | null;
+  };
+  /**
+   * 整页视觉只能从已审过的预设中选择（不写自定义 CSS），保证品牌一致性与对比度。
+   */
+  layout?: {
+    accent?: ('cobalt' | 'brand') | null;
+    background?: ('paper' | 'cream' | 'white') | null;
+    cardStyle?: ('bordered' | 'elevated' | 'flat') | null;
+    cardRadius?: ('rounded' | 'soft' | 'sharp') | null;
+    density?: ('comfortable' | 'compact') | null;
+    planColumns?: ('auto' | 'two' | 'three') | null;
+  };
+  /**
+   * 套餐顺序即展示顺序；删除全部套餐时前台回退到内置默认页。
+   */
+  plans?:
+    | {
+        /**
+         * 英文小写，用于 {plan.<key>.*} 变量，例如 pro、max、payg。
+         */
+        planKey: string;
+        name: string;
+        tone?: ('standard' | 'featured') | null;
+        badgeLabel?: string | null;
+        badgeIcon?: ('none' | 'flame' | 'star' | 'bolt') | null;
+        purpose?: string | null;
+        pricingMode?: ('paid' | 'free') | null;
+        freeLabel?: string | null;
+        monthlyPrice?: string | null;
+        yearlyPrice?: string | null;
+        yearlyTotal?: string | null;
+        yearlySaving?: string | null;
+        /**
+         * 例如 / month
+         */
+        unit?: string | null;
+        freeNote?: string | null;
+        monthlyNote?: string | null;
+        benefitsTitle?: string | null;
+        benefits?:
+          | {
+              lead?: string | null;
+              text?: string | null;
+              muted?: boolean | null;
+              id?: string | null;
+            }[]
+          | null;
+        cta?: {
+          label?: string | null;
+          /**
+           * 留空时使用产品登录地址。
+           */
+          href?: string | null;
+          style?: ('default' | 'primary') | null;
+          /**
+           * 例如 pricing_pro_get_started；指向产品域的链接会自动补埋点，填写后可按按钮区分。
+           */
+          analyticsId?: string | null;
+          /**
+           * 默认 /auth。
+           */
+          targetPath?: string | null;
+        };
+        id?: string | null;
+      }[]
+    | null;
+  creditPack?: {
+    enabled?: boolean | null;
+    eyebrow?: string | null;
+    title?: string | null;
+    /**
+     * 支持 {credits} 与 {price} 变量。
+     */
+    description?: string | null;
+    credits?: number | null;
+    price?: string | null;
+    cta?: {
+      label?: string | null;
+      /**
+       * 留空时使用产品登录地址。
+       */
+      href?: string | null;
+      style?: ('default' | 'primary') | null;
+      /**
+       * 例如 pricing_pro_get_started；指向产品域的链接会自动补埋点，填写后可按按钮区分。
+       */
+      analyticsId?: string | null;
+      /**
+       * 默认 /auth。
+       */
+      targetPath?: string | null;
+    };
+  };
+  enterprise?: {
+    enabled?: boolean | null;
+    eyebrow?: string | null;
+    title?: string | null;
+    description?: string | null;
+    contactLabel?: string | null;
+    contactHref?: string | null;
+    contactAnalyticsId?: string | null;
+    groups?:
+      | {
+          title?: string | null;
+          icon?: ('users' | 'grid' | 'shield') | null;
+          items?:
+            | {
+                text?: string | null;
+                id?: string | null;
+              }[]
+            | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  faqTitle?: string | null;
+  /**
+   * 回答支持 {plan.<key>.*}、{credits}、{price} 变量。
+   */
+  faqs?:
+    | {
+        question?: string | null;
+        answer?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * 页面额外内容分节，可自由增删排序。slotKey 决定插入位置：after-plans（套餐卡片之后）、after-enterprise（企业版之后）、留空或 after-faq（FAQ 之后）。
+   */
+  sections?:
+    | (
+        | {
+            /**
+             * 仅在前台存在固定插槽时填写；一般内容块可留空。
+             */
+            slotKey?: string | null;
+            label?: string | null;
+            title?: string | null;
+            description?: string | null;
+            /**
+             * 控制角标、标题与描述的对齐方式；留空时沿用当前版式默认对齐。
+             */
+            headerAlignment?: ('left' | 'center' | 'right') | null;
+            paragraphs?:
+              | {
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
+            bullets?:
+              | {
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
+            style?: ('panel' | 'plain' | 'article') | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'rich-text-section';
+          }
+        | {
+            /**
+             * 仅在前台存在固定插槽时填写；一般内容块可留空。
+             */
+            slotKey?: string | null;
+            label?: string | null;
+            title?: string | null;
+            description?: string | null;
+            /**
+             * 控制角标、标题与描述的对齐方式；留空时沿用当前版式默认对齐。
+             */
+            headerAlignment?: ('left' | 'center' | 'right') | null;
+            primaryCtaLabel?: string | null;
+            primaryCtaHref?: string | null;
+            secondaryCtaLabel?: string | null;
+            secondaryCtaHref?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cta-section';
+          }
+        | {
+            /**
+             * 仅在前台存在固定插槽时填写；一般内容块可留空。
+             */
+            slotKey?: string | null;
+            label?: string | null;
+            title?: string | null;
+            /**
+             * 控制角标、标题与描述的对齐方式；留空时沿用当前版式默认对齐。
+             */
+            headerAlignment?: ('left' | 'center' | 'right') | null;
+            markdown: string;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'markdown-document';
+          }
+        | {
+            /**
+             * 仅在前台存在固定插槽时填写；一般内容块可留空。
+             */
+            slotKey?: string | null;
+            label?: string | null;
+            title?: string | null;
+            /**
+             * 控制角标、标题与描述的对齐方式；留空时沿用当前版式默认对齐。
+             */
+            headerAlignment?: ('left' | 'center' | 'right') | null;
+            image: number | Media;
+            alt?: string | null;
+            caption?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'image-section';
+          }
+      )[]
+    | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "privacy-page".
  */
@@ -3444,6 +3690,203 @@ export interface FaqPageSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pricing-page_select".
+ */
+export interface PricingPageSelect<T extends boolean = true> {
+  metaTitle?: T;
+  metaDescription?: T;
+  ogImage?: T;
+  intro?:
+    | T
+    | {
+        eyebrow?: T;
+        title?: T;
+        description?: T;
+      };
+  billing?:
+    | T
+    | {
+        showToggle?: T;
+        defaultPeriod?: T;
+        monthlyLabel?: T;
+        yearlyLabel?: T;
+        discountTag?: T;
+        monthlyAnnouncement?: T;
+        yearlyAnnouncement?: T;
+      };
+  layout?:
+    | T
+    | {
+        accent?: T;
+        background?: T;
+        cardStyle?: T;
+        cardRadius?: T;
+        density?: T;
+        planColumns?: T;
+      };
+  plans?:
+    | T
+    | {
+        planKey?: T;
+        name?: T;
+        tone?: T;
+        badgeLabel?: T;
+        badgeIcon?: T;
+        purpose?: T;
+        pricingMode?: T;
+        freeLabel?: T;
+        monthlyPrice?: T;
+        yearlyPrice?: T;
+        yearlyTotal?: T;
+        yearlySaving?: T;
+        unit?: T;
+        freeNote?: T;
+        monthlyNote?: T;
+        benefitsTitle?: T;
+        benefits?:
+          | T
+          | {
+              lead?: T;
+              text?: T;
+              muted?: T;
+              id?: T;
+            };
+        cta?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+              style?: T;
+              analyticsId?: T;
+              targetPath?: T;
+            };
+        id?: T;
+      };
+  creditPack?:
+    | T
+    | {
+        enabled?: T;
+        eyebrow?: T;
+        title?: T;
+        description?: T;
+        credits?: T;
+        price?: T;
+        cta?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+              style?: T;
+              analyticsId?: T;
+              targetPath?: T;
+            };
+      };
+  enterprise?:
+    | T
+    | {
+        enabled?: T;
+        eyebrow?: T;
+        title?: T;
+        description?: T;
+        contactLabel?: T;
+        contactHref?: T;
+        contactAnalyticsId?: T;
+        groups?:
+          | T
+          | {
+              title?: T;
+              icon?: T;
+              items?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              id?: T;
+            };
+      };
+  faqTitle?: T;
+  faqs?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
+        id?: T;
+      };
+  sections?:
+    | T
+    | {
+        'rich-text-section'?:
+          | T
+          | {
+              slotKey?: T;
+              label?: T;
+              title?: T;
+              description?: T;
+              headerAlignment?: T;
+              paragraphs?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              bullets?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              style?: T;
+              id?: T;
+              blockName?: T;
+            };
+        'cta-section'?:
+          | T
+          | {
+              slotKey?: T;
+              label?: T;
+              title?: T;
+              description?: T;
+              headerAlignment?: T;
+              primaryCtaLabel?: T;
+              primaryCtaHref?: T;
+              secondaryCtaLabel?: T;
+              secondaryCtaHref?: T;
+              id?: T;
+              blockName?: T;
+            };
+        'markdown-document'?:
+          | T
+          | {
+              slotKey?: T;
+              label?: T;
+              title?: T;
+              headerAlignment?: T;
+              markdown?: T;
+              id?: T;
+              blockName?: T;
+            };
+        'image-section'?:
+          | T
+          | {
+              slotKey?: T;
+              label?: T;
+              title?: T;
+              headerAlignment?: T;
+              image?: T;
+              alt?: T;
+              caption?: T;
+              id?: T;
+              blockName?: T;
+            };
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "privacy-page_select".
  */
 export interface PrivacyPageSelect<T extends boolean = true> {
@@ -3822,6 +4265,7 @@ export interface TaskSchedulePublish {
           | 'use-cases-page'
           | 'about-page'
           | 'faq-page'
+          | 'pricing-page'
           | 'privacy-page'
           | 'terms-page'
         )

@@ -1,6 +1,7 @@
 import * as updateSchema from './20261223_123300_update_schema'
 import * as updateEditor from './20261223_121800_update_editor'
 import * as updates from './20261223_120000_whats_new'
+import * as pricingPage from './20261224_100000_add_pricing_page'
 import * as reading from './20261223_100000_blog_reading'
 import * as librarySubscriptions from './20261222_100000_library_subscriptions'
 import * as bannerMetrics from './20261215_110000_banner_metrics'
@@ -209,4 +210,9 @@ export const migrations = [
   { up: updates.up, down: updates.down, name: '20261223_120000_whats_new' },
   { up: updateEditor.up, down: updateEditor.down, name: '20261223_121800_update_editor' },
   { up: updateSchema.up, down: updateSchema.down, name: '20261223_123300_update_schema' },
+  {
+    up: pricingPage.up,
+    down: pricingPage.down,
+    name: '20261224_100000_add_pricing_page',
+  },
 ]

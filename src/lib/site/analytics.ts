@@ -1,3 +1,4 @@
+import { MEME_CATEGORIES, MEMES_PATH, memeCategoryPath } from './meme-categories'
 import {
   PRESALES_PLAYBOOK_PATH,
   USECASE_CATEGORIES,
@@ -111,6 +112,8 @@ export const OFFICIAL_CLIENT_EVENT_NAMES = [
   'official_page_engagement',
   'official_invite_lookup_completed',
   'official_product_auth_redirected',
+  'meme_search',
+  'meme_deep_link_visit',
   'free_resource_viewed',
   'free_resource_copy_completed',
   'free_resource_download_requested',
@@ -136,6 +139,9 @@ const ANALYTICS_TEXT_KEYS = new Set([
   'cta_id',
   'content_cluster',
   'resource_id',
+  'meme_role',
+  'meme_version',
+  'meme_category',
   'resource_source',
   'asset_id',
   'case_id',
@@ -210,7 +216,32 @@ function isTrackableUrlLike(value: string): boolean {
   return value.startsWith('/') || /^https?:\/\//i.test(value)
 }
 
+const MEME_PAGE_PATHS = new Set(MEME_CATEGORIES.map(memeCategoryPath))
+
+export function getMemeAnalyticsContext(pagePath: string) {
+  if (!MEME_PAGE_PATHS.has(pagePath)) return undefined
+  return {
+    content_cluster: 'memes',
+    page_type: pagePath === MEMES_PATH ? 'meme_library' : 'meme_category',
+  }
+}
+
+// Never forward the gallery's free-text filter in SDK-generated URLs, including
+// session entry and previous URLs on events from subsequent pages.
+export function stripMemeSearch(value: unknown, origin: string) {
+  if (typeof value !== 'string' || !value.includes(MEMES_PATH) || !value.includes('?')) return value
+  try {
+    const url = new URL(value, origin)
+    if (url.origin !== origin || !url.searchParams.has('q')) return value
+    url.searchParams.delete('q')
+    return value.startsWith('/') ? url.pathname + url.search + url.hash : url.href
+  } catch {
+    return value
+  }
+}
+
 const OFFICIAL_STATIC_PAGE_PATHS = new Set([
+  ...MEME_PAGE_PATHS,
   '/',
   '/about',
   '/auth',

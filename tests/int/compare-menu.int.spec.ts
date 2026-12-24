@@ -26,6 +26,7 @@ const topLinks = [
   '/resources',
   '/resources/templates',
   '/resources/ai-skills',
+  '/resources/memes',
 ]
 const footLinks = ['/compare', ...products]
 type Menu = Pick<MenuSetting, 'header' | 'footer'>

@@ -1,5 +1,6 @@
 import { featureLinks, featureReplacement } from './feature-routes'
 import { USECASE_LIBRARY_PATH, USECASE_MENU_LINKS } from './usecase-library-routes'
+import { MEMES_COLLECTION_NAME, MEMES_PATH } from './meme-categories'
 import type { MenuSetting } from '@/payload-types'
 import footerDefaults from './footer-defaults.json'
 
@@ -10,6 +11,7 @@ export const freeLibraryMenuLinks = [
   { label: 'Free Library', href: '/resources' },
   { label: 'Templates', href: '/resources/templates' },
   { label: 'AI Skills', href: '/resources/ai-skills' },
+  { label: MEMES_COLLECTION_NAME, href: MEMES_PATH },
 ]
 
 export const resourceMenuLinks = [

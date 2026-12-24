@@ -1,3 +1,5 @@
+import { MEME_CATEGORIES, MEMES_PATH, memeCategoryPath } from './meme-categories'
+import { OFFICIAL_SITE_URL } from './official-site'
 import { withoutRetiredUseCase } from './retired-use-case'
 import { cache } from 'react'
 
@@ -62,7 +64,25 @@ export async function buildLlmsResponse(kind: LlmsFileKind): Promise<Response> {
     })
   }
 
-  return new Response(`${content}\n`, {
+  const galleryUrl = new URL(MEMES_PATH, OFFICIAL_SITE_URL).href
+  const galleryLink = `[Project Memes for Client-Facing Teams](${galleryUrl})`
+  const gallerySection = [
+    '## Project Memes',
+    '',
+    ...(kind === 'content'
+      ? [`- ${galleryLink}: Workplace humor about live demos, RFPs, requirements, and project delivery. Browse by role and open the original image in the gallery.`]
+      : [
+          `${galleryLink} is Noumi’s collection of workplace humor for sales engineers, proposal teams, business analysts, and delivery teams. The collection covers technical demos, tender deadlines, conflicting requirements, handoffs, and scope changes.`,
+          '',
+          ...MEME_CATEGORIES.filter((category) => category.slug && category.index).map((category) => {
+            const url = new URL(memeCategoryPath(category), OFFICIAL_SITE_URL).href
+            return `- [${category.heading} Memes](${url}): ${category.description}`
+          }),
+        ]),
+  ].join('\n')
+  const body = content.includes(`(${galleryUrl})`) ? content : `${content}\n\n${gallerySection}`
+
+  return new Response(`${body}\n`, {
     status: 200,
     headers: {
       'content-type': 'text/plain; charset=utf-8',

@@ -290,6 +290,9 @@ export function OfficialHomeFooter({ menu }: { menu?: MenuSetting | null } = {})
       : menu.copyright
   const savedColumns: NonNullable<MenuSetting['footer']> = menu?.footer ?? footerDefaults.footer
   const columns = savedColumns.map((column) => {
+    if (column.title === 'Resources' && !column.links?.some((link) => link.href === '/resources/memes')) {
+      return { ...column, links: [...(column.links ?? []), { label: 'Presales Memes', href: '/resources/memes', hidden: false }] }
+    }
     if (column.title !== 'Company' || column.links?.some((link) => link.href === '/open-source-notices')) return column
     return { ...column, links: [...(column.links ?? []), { label: 'Open Source Notices', href: '/open-source-notices', hidden: false }] }
   })

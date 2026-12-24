@@ -74,6 +74,7 @@ export interface Config {
     'seo-configs': SeoConfig;
     media: Media;
     'blog-posts': BlogPost;
+    'whats-new': ProductUpdate;
     'feature-pages': FeaturePage;
     'compare-pages': ComparePage;
     'use-case-library-entries': UseCaseLibraryEntry;
@@ -97,6 +98,7 @@ export interface Config {
     'seo-configs': SeoConfigsSelect<false> | SeoConfigsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     'blog-posts': BlogPostsSelect<false> | BlogPostsSelect<true>;
+    'whats-new': WhatsNewSelect<false> | WhatsNewSelect<true>;
     'feature-pages': FeaturePagesSelect<false> | FeaturePagesSelect<true>;
     'compare-pages': ComparePagesSelect<false> | ComparePagesSelect<true>;
     'use-case-library-entries': UseCaseLibraryEntriesSelect<false> | UseCaseLibraryEntriesSelect<true>;
@@ -639,6 +641,107 @@ export interface BlogPost {
       | boolean
       | null;
   };
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "whats-new".
+ */
+export interface ProductUpdate {
+  id: number;
+  title: string;
+  /**
+   * Generated from the first title when empty. Keep published URLs stable.
+   */
+  slug: string;
+  /**
+   * Display date, not a publishing schedule.
+   */
+  releaseDate: string;
+  updateType: 'New' | 'Improved';
+  summary: string;
+  lead: string;
+  previewKind: 'media' | 'infographic' | 'connector' | 'workspace';
+  /**
+   * Use a wide image, GIF, MP4 or WebM. Set the description in Media.
+   */
+  cover?: (number | null) | Media;
+  /**
+   * Optional override for the Media description.
+   */
+  coverAlt?: string | null;
+  /**
+   * Paste a formatted article or Markdown. Heading 2 creates a directory entry. Type / on a new line to insert media, In practice, Note or an interactive demo.
+   */
+  article: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  sections?:
+    | {
+        kind: 'section' | 'paragraph' | 'scenario' | 'steps' | 'note' | 'media' | 'demo' | 'link';
+        heading?: string | null;
+        /**
+         * One line per paragraph or step. Use **bold** for emphasis.
+         */
+        body?: string | null;
+        asset?: (number | null) | Media;
+        demo?: ('infographic' | 'connector' | 'workspace' | 'save') | null;
+        href?: string | null;
+        toc?: string | null;
+        /**
+         * Generated once. Use a unique anchor other than overview.
+         */
+        anchor?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  cardTitle: string;
+  cardText: string;
+  benefitOne: string;
+  benefitTwo: string;
+  benefitThree: string;
+  buttonText: string;
+  buttonUrl: string;
+  cta: string;
+  /**
+   * Leave empty to reuse Button URL.
+   */
+  listUrl?: string | null;
+  /**
+   * Aim for 40–60 characters including Noumi. Defaults to title and brand.
+   */
+  metaTitle?: string | null;
+  /**
+   * Aim for 120–160 characters. Defaults to list summary.
+   */
+  metaDescription?: string | null;
+  /**
+   * Defaults to meta title.
+   */
+  ogTitle?: string | null;
+  /**
+   * Defaults to meta description.
+   */
+  ogDescription?: string | null;
+  /**
+   * Defaults to cover image or site sharing artwork.
+   */
+  ogImage?: (number | null) | Media;
+  schemaExtras?: string | null;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -1361,6 +1464,10 @@ export interface PayloadLockedDocument {
         value: number | BlogPost;
       } | null)
     | ({
+        relationTo: 'whats-new';
+        value: number | ProductUpdate;
+      } | null)
+    | ({
         relationTo: 'feature-pages';
         value: number | FeaturePage;
       } | null)
@@ -1716,6 +1823,53 @@ export interface BlogPostsSelect<T extends boolean = true> {
         image?: T;
         structuredData?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "whats-new_select".
+ */
+export interface WhatsNewSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  releaseDate?: T;
+  updateType?: T;
+  summary?: T;
+  lead?: T;
+  previewKind?: T;
+  cover?: T;
+  coverAlt?: T;
+  article?: T;
+  sections?:
+    | T
+    | {
+        kind?: T;
+        heading?: T;
+        body?: T;
+        asset?: T;
+        demo?: T;
+        href?: T;
+        toc?: T;
+        anchor?: T;
+        id?: T;
+      };
+  cardTitle?: T;
+  cardText?: T;
+  benefitOne?: T;
+  benefitTwo?: T;
+  benefitThree?: T;
+  buttonText?: T;
+  buttonUrl?: T;
+  cta?: T;
+  listUrl?: T;
+  metaTitle?: T;
+  metaDescription?: T;
+  ogTitle?: T;
+  ogDescription?: T;
+  ogImage?: T;
+  schemaExtras?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
@@ -3634,6 +3788,10 @@ export interface TaskSchedulePublish {
       | ({
           relationTo: 'blog-posts';
           value: number | BlogPost;
+        } | null)
+      | ({
+          relationTo: 'whats-new';
+          value: number | ProductUpdate;
         } | null)
       | ({
           relationTo: 'feature-pages';

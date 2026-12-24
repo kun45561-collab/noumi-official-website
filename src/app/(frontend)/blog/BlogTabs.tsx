@@ -31,6 +31,7 @@ export function BlogTabs({
               {category ?? 'All'}
             </Link>
           ))}
+          <Link href="/blog/whats-new">What’s New</Link>
         </nav>
       ) : null}
       <div className="blog-results">{children}</div>

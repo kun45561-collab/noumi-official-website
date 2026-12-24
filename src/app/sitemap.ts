@@ -1,3 +1,5 @@
+import { publishedUpdatesIndex } from '@/lib/site/whats-new-cms'
+import { updatePath } from '@/lib/site/update-fields'
 import { presalesRevisions } from '@/lib/site/presales-revisions'
 import { FEATURE_HUB_UPDATED } from '@/lib/site/feature-hub'
 import { FEATURE_TEMPLATE_UPDATED, isLegacyFeature } from '@/lib/site/legacy-feature'
@@ -26,12 +28,13 @@ export const dynamic = 'force-dynamic'
  * @returns sitemap 条目
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [blogPosts, features, useCases, comparisons, library] = await Promise.all([
+  const [blogPosts, features, useCases, comparisons, library, updates] = await Promise.all([
     getOfficialBlogPosts(),
     getOfficialFeatureNavItems({ includeFallback: false }),
     getOfficialUseCaseNavItems(),
     comparisonSitemapRows(),
     getPublishedUseCaseLibrary(),
+    publishedUpdatesIndex(),
   ])
 
   // Dates track significant page/template revisions, never the request time.
@@ -72,6 +75,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       '/blog',
       blogPosts.reduce((date, post) => latest(post.updatedAt, date), revised),
     ),
+    ...(updates.length ? [entry(updatePath, updates[0].updatedAt)] : []),
+    ...updates.map(({ path, updatedAt }) => entry(path, updatedAt)),
     ...blogPosts.map((post) =>
       entry(
         '/blog/' + post.slug,

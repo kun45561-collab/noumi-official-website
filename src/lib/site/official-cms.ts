@@ -25,6 +25,8 @@ import {
   writeOfficialSnapshotRevision,
 } from '@/lib/site/official-snapshot-store'
 import { getSitePayloadClient } from '@/lib/site/payload-client'
+import { publishedUpdatesIndex } from './whats-new-cms'
+import { updatePath } from './update-fields'
 import { getPublishedComparisonPaths } from '@/lib/site/compare-cms'
 import { normalizeSiteHref } from '@/lib/site/url'
 import type {
@@ -2880,6 +2882,8 @@ export async function refreshOfficialSiteSnapshots(
     ...Object.values(prototypeRoutes),
     '/compare',
     ...(await getPublishedComparisonPaths()),
+    updatePath,
+    ...(await publishedUpdatesIndex()).map(({ path }) => path),
     '/',
     '/about',
     '/blog',

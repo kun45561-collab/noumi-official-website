@@ -94,7 +94,15 @@ export const BlogPosts: CollectionConfig = {
     delete: contentCreateAccess,
   },
   hooks: {
-    beforeValidate: [restrictHtmlModeToAdmin()],
+    beforeValidate: [
+      restrictHtmlModeToAdmin(),
+      ({ data }) => {
+        if (data?.slug?.trim().toLowerCase() === 'whats-new') {
+          throw new Error('The whats-new URL is reserved for product updates.')
+        }
+        return data
+      },
+    ],
     beforeChange: [
       ({ data, originalDoc }) => {
         if (

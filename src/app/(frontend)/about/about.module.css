@@ -563,6 +563,8 @@
   }
   .convictionInner {
     order: 0;
+    width: 100%;
+    container-type: inline-size;
   }
   .featureGallery {
     order: 1;
@@ -571,7 +573,8 @@
     margin: 0 auto;
   }
   .conviction h2 {
-    font-size: 47px;
+    font-size: min(47px, 13.5cqw);
+    overflow-wrap: anywhere;
   }
   .convictionCopy {
     grid-template-columns: 1fr;

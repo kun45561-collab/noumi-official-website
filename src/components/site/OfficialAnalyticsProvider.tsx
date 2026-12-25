@@ -29,6 +29,15 @@ import {
   type PublicOfficialAnalyticsConfig,
 } from '@/lib/site/analytics'
 import { resolveOfficialFirstTouch } from '@/lib/site/attribution'
+import { COOKIE_CONSENT_CHANGE_EVENT, readStoredConsent } from '@/lib/site/consent'
+import {
+  getPluginAnalyticsContext,
+  getPluginInteraction,
+  PLUGIN_APP_ORIGIN,
+  PLUGIN_COPY_COMPLETED_EVENT,
+  stripPluginSearch,
+  type PluginCopyKind,
+} from '@/lib/site/plugins-analytics'
 import { readSharedVisitorId } from '@/lib/site/shared-visitor'
 import { readDeviceFingerprint } from '@/lib/site/device-fingerprint'
 import { trackOfficialReplay } from '@/lib/site/replay/recorder'
@@ -37,6 +46,8 @@ import { OFFICIAL_PRODUCT_AUTH_URL } from '@/lib/site/official-site'
 
 // Read the public page's own identifiers, never ship the catalogue to the tracker.
 export function libraryAnalyticsContext(pagePath: string) {
+  const plugins = getPluginAnalyticsContext(pagePath)
+  if (plugins) return plugins
   if (pagePath === '/features') return { content_cluster: 'features', page_type: 'feature_hub' }
   if (/^\/features\/(autonomous-execution|persistent-memory|self-evolving-skills)$/.test(pagePath)) {
     return { content_cluster: 'features', page_type: 'feature_detail' }
@@ -87,6 +98,22 @@ type PostHogClient = {
 
 /** SDK 初始化前缓冲的事件。 */
 type PendingCapture = [eventName: OfficialClientEventName, properties: OfficialAnalyticsProperties]
+
+function isOptionalPluginEvent([name, properties]: PendingCapture) {
+  const fromPluginPage =
+    typeof properties.source_path === 'string' &&
+    getPluginAnalyticsContext(normalizeOfficialPagePath(properties.source_path))
+  if (name === 'official_page_engagement' && properties.action) {
+    const toPluginPage =
+      typeof properties.target_path === 'string' &&
+      getPluginAnalyticsContext(normalizeOfficialPagePath(properties.target_path))
+    return fromPluginPage || toPluginPage
+  }
+  return (
+    fromPluginPage &&
+    (name === 'free_resource_copy_completed' || name === 'free_resource_download_requested')
+  )
+}
 
 /** 官网埋点上下文。 */
 type OfficialAnalyticsContextValue = {
@@ -169,29 +196,48 @@ function buildAttributedOutboundUrl(
   url: URL,
   input: {
     ctaId?: string | null
-    distinctId: string
+    distinctId?: string
     firstTouch: OfficialFirstTouch | null
   },
 ): URL {
+  const pagePath = normalizeOfficialPagePath(window.location.pathname)
+  const pluginContext = getPluginAnalyticsContext(pagePath)
+  const allowIdentity = !pluginContext || readStoredConsent()?.analytics === true
   const params = buildOfficialOutboundAttributionParams({
-    anonymousDistinctId: input.distinctId,
-    visitorId: readSharedVisitorId(),
+    anonymousDistinctId: allowIdentity ? input.distinctId || readSharedVisitorId() : undefined,
+    visitorId: allowIdentity ? readSharedVisitorId() : undefined,
     baseUrl: window.location.origin,
     ctaId: input.ctaId,
     firstTouch: input.firstTouch,
   })
 
   // The shared header and sign-up band also lead from a library into the product.
-  const pagePath = normalizeOfficialPagePath(window.location.pathname)
   const library = libraryAnalyticsContext(pagePath)
   if (library) {
     params.set('content_cluster', library.content_cluster)
     params.set('page_type', library.page_type)
-    params.set('landing_page', input.firstTouch?.landing_page || pagePath)
+    params.set(
+      'landing_page',
+      pluginContext ? pagePath : input.firstTouch?.landing_page || pagePath,
+    )
+    if (pluginContext && !params.has('first_touch_landing_page')) {
+      params.set('first_touch_landing_page', pagePath)
+    }
   }
 
+  if (!allowIdentity) {
+    url.searchParams.delete('posthog_anonymous_distinct_id')
+    url.searchParams.delete('visitor_id')
+  }
+
+  // Plugin links include the current page as the server-rendered attribution fallback.
   for (const [key, value] of params) {
-    if (!url.searchParams.has(key)) {
+    const isPluginLandingFallback =
+      pluginContext &&
+      key === 'first_touch_landing_page' &&
+      url.searchParams.get(key) === pagePath &&
+      url.searchParams.get('landing_page') === pagePath
+    if (!url.searchParams.has(key) || isPluginLandingFallback) {
       url.searchParams.set(key, value)
     }
   }
@@ -254,6 +300,7 @@ export function OfficialAnalyticsProvider(props: {
   const visitorIdRef = useRef('')
   // 指纹采集一次；事件照常上报，采集完成前的事件不带 device_fp。
   const fingerprintRef = useRef('')
+  const pluginSearchRef = useRef<{ input: HTMLInputElement; pagePath: string } | null>(null)
 
   useEffect(() => {
     if (!statisticsEnabled) return
@@ -345,11 +392,17 @@ export function OfficialAnalyticsProvider(props: {
           persistence_name: POSTHOG_PERSISTENCE_NAME,
           person_profiles: 'always',
           sanitize_properties: (properties) => {
-            const pagePath = normalizeOfficialPagePath(
+            const pluginSourcePath =
+              typeof properties.source_path === 'string'
+                ? normalizeOfficialPagePath(properties.source_path)
+                : ''
+            const sdkPagePath = normalizeOfficialPagePath(
               typeof properties.$pathname === 'string'
                 ? properties.$pathname
                 : window.location.pathname,
             )
+            const pluginSource = getPluginAnalyticsContext(pluginSourcePath)
+            const pagePath = pluginSource ? pluginSourcePath : sdkPagePath
             const currentUrl =
               typeof properties.$current_url === 'string'
                 ? properties.$current_url
@@ -361,7 +414,8 @@ export function OfficialAnalyticsProvider(props: {
               // 非法 URL 不构成来源参数。
             }
 
-            const useCase = libraryAnalyticsContext(pagePath)
+            const pluginContext = pluginSource || getPluginAnalyticsContext(pagePath)
+            const library = pluginContext || libraryAnalyticsContext(pagePath)
             const enriched: Record<string, unknown> = {
               ...properties,
               ...buildOfficialAttributionProperties(firstTouchRef.current, {
@@ -369,10 +423,12 @@ export function OfficialAnalyticsProvider(props: {
                 referrer: document.referrer,
                 search,
               }),
-              ...(useCase && {
-                content_cluster: properties.content_cluster ?? useCase.content_cluster,
-                page_type: properties.page_type ?? useCase.page_type,
-                landing_page: properties.landing_page || firstTouchRef.current?.landing_page || pagePath,
+              ...(library && {
+                content_cluster: properties.content_cluster ?? library.content_cluster,
+                page_type: properties.page_type ?? library.page_type,
+                landing_page:
+                  properties.landing_page ||
+                  (pluginContext ? pagePath : firstTouchRef.current?.landing_page || pagePath),
               }),
               app_source: 'noumi-official',
               page_group: officialPageGroup(pagePath),
@@ -394,13 +450,19 @@ export function OfficialAnalyticsProvider(props: {
               }
             }
 
+            for (const key of Object.keys(enriched)) {
+              if (key.endsWith('_url')) {
+                enriched[key] = stripPluginSearch(enriched[key], window.location.origin)
+              }
+            }
             return enriched
           },
         })
 
         posthogRef.current = posthog
-        for (const [eventName, properties] of pendingCapturesRef.current.splice(0)) {
-          posthog.capture(eventName, properties)
+        for (const entry of pendingCapturesRef.current.splice(0)) {
+          if (isOptionalPluginEvent(entry) && readStoredConsent()?.analytics !== true) continue
+          posthog.capture(...entry)
         }
       })
       .catch((error) => {
@@ -418,6 +480,12 @@ export function OfficialAnalyticsProvider(props: {
 
   const capture = useCallback(
     (eventName: OfficialClientEventName, properties: OfficialAnalyticsProperties = {}) => {
+      if (
+        isOptionalPluginEvent([eventName, properties]) &&
+        readStoredConsent()?.analytics !== true
+      ) {
+        return
+      }
       trackOfficialReplay(eventName, properties)
       if (
         !statisticsEnabled ||
@@ -583,6 +651,25 @@ export function OfficialAnalyticsProvider(props: {
   useEffect(() => {
     if (!statisticsEnabled) return
 
+    const clearOptionalPluginCaptures = () => {
+      if (readStoredConsent()?.analytics !== true) {
+        pendingCapturesRef.current = pendingCapturesRef.current.filter(
+          (entry) => !isOptionalPluginEvent(entry),
+        )
+        pluginSearchRef.current = null
+      }
+    }
+    window.addEventListener(COOKIE_CONSENT_CHANGE_EVENT, clearOptionalPluginCaptures)
+    window.addEventListener('storage', clearOptionalPluginCaptures)
+    return () => {
+      window.removeEventListener(COOKIE_CONSENT_CHANGE_EVENT, clearOptionalPluginCaptures)
+      window.removeEventListener('storage', clearOptionalPluginCaptures)
+    }
+  }, [statisticsEnabled])
+
+  useEffect(() => {
+    if (!statisticsEnabled) return
+
     const productOrigin = new URL(OFFICIAL_PRODUCT_AUTH_URL, window.location.origin).origin
 
     /**
@@ -590,23 +677,85 @@ export function OfficialAnalyticsProvider(props: {
      * @param href 原始 href
      * @returns 是否为产品入口
      */
-    const isProductOutbound = (href: string) => {
+    const isProductOutbound = (href: string, isPluginPage: boolean) => {
       try {
         const url = new URL(href, window.location.origin)
         return (
           (url.protocol === 'http:' || url.protocol === 'https:') &&
           url.origin !== window.location.origin &&
-          url.origin === productOrigin
+          (url.origin === productOrigin || (isPluginPage && url.origin === PLUGIN_APP_ORIGIN))
         )
       } catch {
         return false
       }
     }
 
+    const handleSearch = (event: Event) => {
+      const input = event.target
+      if (!(input instanceof HTMLInputElement) || !input.hasAttribute('data-plugin-search')) return
+      const pagePath = normalizeOfficialPagePath(window.location.pathname)
+      if (!getPluginAnalyticsContext(pagePath)) return
+      if (!input.value.trim()) {
+        pluginSearchRef.current = null
+      } else if (
+        (pluginSearchRef.current?.input !== input ||
+          pluginSearchRef.current.pagePath !== pagePath) &&
+        readStoredConsent()?.analytics === true
+      ) {
+        pluginSearchRef.current = { input, pagePath }
+        capture('official_page_engagement', {
+          action: 'search_plugins',
+          source_path: pagePath,
+          placement: 'browse',
+        })
+      }
+    }
+    const handleCopy = (event: Event) => {
+      if (!(event instanceof CustomEvent)) return
+      const { kind, path, index } = event.detail as {
+        kind: PluginCopyKind
+        path: string
+        index?: number
+      }
+      const pagePath = normalizeOfficialPagePath(path)
+      if (!getPluginAnalyticsContext(pagePath)) return
+      capture('free_resource_copy_completed', {
+        action: 'copy_plugin_example',
+        asset_subtype: kind,
+        ...(typeof index === 'number' && { asset_id: String(index + 1) }),
+        source_path: pagePath,
+        placement: 'content',
+      })
+    }
+
     const handleClick = (event: MouseEvent) => {
+      if (event.type === 'auxclick' && event.button !== 1) return
       const target = event.target
       if (!(target instanceof Element)) {
         return
+      }
+
+      const pagePath = normalizeOfficialPagePath(window.location.pathname)
+      const isPluginPage = Boolean(getPluginAnalyticsContext(pagePath))
+      const isPluginNavigation = Boolean(target.closest('[data-plugin-navigation]'))
+      if (!isPluginPage && !isPluginNavigation && event.type === 'auxclick') return
+      if (isPluginPage || isPluginNavigation) {
+        const interaction = getPluginInteraction(target, pagePath, window.location.origin)
+        if (interaction) {
+          if (interaction.action === 'clear_search' || interaction.action === 'reset_filters') {
+            pluginSearchRef.current = null
+          }
+          capture(
+            interaction.action === 'open_sample'
+              ? 'free_resource_download_requested'
+              : 'official_page_engagement',
+            {
+              ...interaction,
+              source_path: pagePath,
+              placement: resolveProductCtaPlacement(target),
+            },
+          )
+        }
       }
 
       const analyticsElement = target.closest<HTMLElement>('[data-analytics-event]')
@@ -627,7 +776,7 @@ export function OfficialAnalyticsProvider(props: {
       const link =
         target.closest('a') ??
         (analyticsElement instanceof HTMLAnchorElement ? analyticsElement : null)
-      if (!link || !isProductOutbound(link.getAttribute('href') || '')) {
+      if (!link || !isProductOutbound(link.getAttribute('href') || '', isPluginPage)) {
         return
       }
 
@@ -644,10 +793,7 @@ export function OfficialAnalyticsProvider(props: {
 
       if (
         event.defaultPrevented ||
-        event.metaKey ||
-        event.ctrlKey ||
-        event.shiftKey ||
-        event.altKey
+        (!isPluginPage && (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey))
       ) {
         return
       }
@@ -665,13 +811,21 @@ export function OfficialAnalyticsProvider(props: {
 
       link.href = buildAttributedOutboundUrl(new URL(link.href, window.location.origin), {
         ctaId: analyticsElement?.dataset.analyticsCtaId,
-        distinctId: posthogRef.current?.get_distinct_id() || readSharedVisitorId(),
+        distinctId: posthogRef.current?.get_distinct_id(),
         firstTouch,
       }).toString()
     }
 
     document.addEventListener('click', handleClick, true)
-    return () => document.removeEventListener('click', handleClick, true)
+    document.addEventListener('auxclick', handleClick, true)
+    document.addEventListener('input', handleSearch)
+    document.addEventListener(PLUGIN_COPY_COMPLETED_EVENT, handleCopy)
+    return () => {
+      document.removeEventListener('click', handleClick, true)
+      document.removeEventListener('auxclick', handleClick, true)
+      document.removeEventListener('input', handleSearch)
+      document.removeEventListener(PLUGIN_COPY_COMPLETED_EVENT, handleCopy)
+    }
   }, [capture, statisticsEnabled])
 
   const contextValue = {

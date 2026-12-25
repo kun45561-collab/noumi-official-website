@@ -1,0 +1,287 @@
+{
+  "atlassian-rovo": [
+    {
+      "label": "Price a change",
+      "summary": "Compare a Jira request with approved scope.",
+      "prompt": "Check OPS-214 against the Confluence scope. What would the extra work cost?",
+      "working": "Comparing Jira and Confluence…",
+      "complete": "Compared scope with OPS-214",
+      "result": "Daily exports add four days at $850 a day. That’s $3,400 extra. Ask the sponsor to approve the change.",
+      "title": "Export frequency change",
+      "focus": [84.4, 77.9, 8.7, 4.9],
+      "reveal": [[4.45, 74.9, 91.3, 11.3]]
+    },
+    {
+      "label": "Spot a missing test",
+      "summary": "Find the approval rule Jira doesn’t cover.",
+      "prompt": "Does Jira cover every order approval rule in Confluence?",
+      "working": "Tracing approval rules…",
+      "complete": "Checked 4 Confluence rules",
+      "result": "The Jira tests skip orders of exactly $5,000. Those orders need manager approval.",
+      "title": "Order approval coverage",
+      "focus": [58, 46, 33, 12]
+    },
+    {
+      "label": "Check the release",
+      "summary": "Find the owner of an unfinished fix.",
+      "prompt": "From Jira, who still has work to do before we can release the billing update?",
+      "working": "Reviewing release issues…",
+      "complete": "Checked 4 Jira issues",
+      "result": "Mara still needs to fix duplicate charges on retries. BILL-48 is the last open issue in the release.",
+      "title": "Billing release checklist",
+      "focus": [74.3, 58.1, 20.3, 11.8],
+      "emphasis": "BILL-48"
+    }
+  ],
+  "asana-mcp": [
+    {
+      "label": "Find the blocker",
+      "summary": "Check the handoff before acceptance testing.",
+      "prompt": "Check Asana. What’s holding up Thursday’s acceptance test?",
+      "working": "Checking dependencies…",
+      "complete": "Reviewed 4 Asana tasks",
+      "result": "Nina needs the sample orders by Wednesday. Leo’s task to supply them is due Friday, two days too late.",
+      "title": "Acceptance testing schedule",
+      "focus": [43, 49, 52, 8],
+      "reveal": [
+        [42.5, 48.2, 53.1, 9.2],
+        [55.4, 62, 14.2, 8.8]
+      ],
+      "mark": "trace"
+    },
+    {
+      "label": "Draft a status update",
+      "summary": "Summarize the week for the client.",
+      "prompt": "Use the Asana rollout tasks to draft a two-sentence client update.",
+      "working": "Reviewing task owners…",
+      "complete": "Reviewed 4 rollout tasks",
+      "result": "Three warehouses have passed scanner testing. Ava will run the final test in Leeds on June 18.",
+      "title": "Warehouse rollout progress",
+      "focus": [4.7, 77.2, 90.7, 9.2],
+      "reveal": [[4.4, 32.6, 91.3, 3.3]]
+    },
+    {
+      "label": "Flag overdue work",
+      "summary": "Separate late tasks from upcoming deadlines.",
+      "prompt": "Which Asana tasks were overdue at the end of June 10?",
+      "working": "Checking task deadlines…",
+      "complete": "Checked 4 due dates",
+      "result": "The carrier mapping is two days late. Jules owns it. The access review is still on time.",
+      "title": "Cutover task register",
+      "focus": [75, 46.4, 19, 11.6]
+    }
+  ],
+  "miro-mcp": [
+    {
+      "label": "Map refund approvals",
+      "summary": "Turn workshop notes into an approval flow.",
+      "prompt": "Use the Miro returns board to map who approves each refund.",
+      "working": "Tracing board decisions…",
+      "complete": "Mapped 2 Miro decisions",
+      "result": "Agents can approve up to $200. Anything higher goes to a supervisor. The board leaves exceptions open.",
+      "title": "Refund approval flow",
+      "focus": [73.5, 69.5, 19.8, 5.4],
+      "reveal": [
+        [43.3, 64.3, 22.5, 11],
+        [65.6, 64, 29.3, 16.8]
+      ],
+      "mark": "underline"
+    },
+    {
+      "label": "Find a conflict",
+      "summary": "Show where two teams disagree on returns.",
+      "prompt": "Find conflicting return windows on the Miro board. What should we ask the teams?",
+      "working": "Reading workshop notes…",
+      "complete": "Compared 3 Miro notes",
+      "result": "Support allows 30 days from delivery. Finance counts from purchase. Which date starts the return window?",
+      "title": "Returns workshop notes",
+      "focus": [7.1, 46.3, 14.4, 5.2],
+      "second": [37.85, 46.3, 14.7, 5.2],
+      "mark": "underline"
+    },
+    {
+      "label": "Draft a requirement",
+      "summary": "Turn a board decision into a testable rule.",
+      "prompt": "Draft a requirement from Miro for returns without a receipt. Include a test.",
+      "working": "Reading receipt rules…",
+      "complete": "Traced Miro decision 7",
+      "result": "If the receipt is missing, route the return to a manager. Test that no refund goes out before approval.",
+      "title": "Missing receipt requirement",
+      "focus": [4.7, 62.3, 90.7, 10],
+      "reveal": [[4.3, 43.5, 91.5, 40.9]]
+    }
+  ],
+  "docusign-mcp": [
+    {
+      "label": "Find the next signer",
+      "summary": "Check who needs a reminder before the bid.",
+      "prompt": "Who should I remind to sign Northstar’s pricing schedule in Docusign?",
+      "working": "Checking signing order…",
+      "complete": "Checked 3 recipients",
+      "result": "Remind Sam Lee first. Priya gets the schedule after he signs. All three signatures are due by 4 pm ET.",
+      "title": "Northstar pricing schedule",
+      "focus": [49.6, 51.7, 23, 5.1]
+    },
+    {
+      "label": "Check the handoff",
+      "summary": "Verify which documents still need signatures.",
+      "prompt": "Can we hand off the Lakeside project? Check the three Docusign envelopes.",
+      "working": "Reviewing the handoff…",
+      "complete": "Checked 3 envelopes",
+      "result": "Hold the handoff. The scope and fees are signed, but Ana still needs to sign the support agreement.",
+      "title": "Lakeside handoff review",
+      "focus": [70.8, 59.9, 23.8, 9.4]
+    },
+    {
+      "label": "Trace a delay",
+      "summary": "Find out why a signature is still missing.",
+      "prompt": "Check the Docusign history for the Eastgate order. Why hasn’t Robin signed?",
+      "working": "Reading envelope history…",
+      "complete": "Reviewed 4 events",
+      "result": "The invitation bounced. Confirm Robin’s email address before you resend it.",
+      "title": "Eastgate order history",
+      "focus": [20, 67, 45, 12.5]
+    }
+  ],
+  "linear": [
+    {
+      "label": "Replan the launch",
+      "summary": "Check the rollout against rollback testing.",
+      "prompt": "Check Linear. Can we launch Thursday if testing runs through Friday?",
+      "working": "Checking release dates…",
+      "complete": "Checked 3 Linear issues",
+      "result": "Thursday is too early. If rollback testing passes on Friday, the next weekday is Monday, June 15.",
+      "title": "Release window",
+      "focus": [29.8, 62.5, 32.9, 8],
+      "second": [84.4, 75.9, 10.9, 8],
+      "reveal": [[84.3, 75.4, 11.2, 8.7]],
+      "mark": "trace"
+    },
+    {
+      "label": "Check pilot readiness",
+      "summary": "Separate issues for launch from later work.",
+      "prompt": "Check Linear for the kiosk pilot. Which issue still blocks the first store?",
+      "working": "Reviewing pilot scope…",
+      "complete": "Checked 4 Linear issues",
+      "result": "KSK-71 still blocks the pilot. The scanner loses orders offline. Receipt styling can wait until the next cycle.",
+      "title": "Kiosk pilot scope",
+      "focus": [5.6, 56.4, 12.7, 5.6],
+      "emphasis": "KSK-71",
+      "second": [77.4, 56.4, 17, 5.6]
+    },
+    {
+      "label": "Estimate carryover",
+      "summary": "Identify work that won’t fit this cycle.",
+      "prompt": "Review the Linear estimates. What should we move if the team has eight points left?",
+      "working": "Adding open estimates…",
+      "complete": "Summed 3 Linear estimates",
+      "result": "The team has 11 points of work and room for 8. Move the 3-point receipt preview to the next cycle.",
+      "title": "Cycle capacity",
+      "focus": [4.7, 72.7, 90.7, 9.8],
+      "reveal": [[4.3, 33.5, 91.6, 9.3]]
+    }
+  ],
+  "github": [
+    {
+      "label": "Verify a feature",
+      "summary": "Check if CSV export shipped in version 2.6.",
+      "prompt": "Can I promise CSV export in our bid? Check GitHub issue #418 and the 2.6 release.",
+      "working": "Reading release notes…",
+      "complete": "Checked v2.6 and issue #418",
+      "result": "No. Version 2.6 exports PDF only. CSV export is still open in issue #418, with no release date.",
+      "title": "Report export support",
+      "focus": [18, 46.2, 68, 13.9]
+    },
+    {
+      "label": "Check a fix",
+      "summary": "Confirm which build includes a patch.",
+      "prompt": "From GitHub, which release first fixed the blank invoice bug in issue #952?",
+      "working": "Tracing the fix…",
+      "complete": "Checked 3 GitHub releases",
+      "result": "Version 4.2.1 was the first release with the fix. Clients on 4.2.0 still need the patch.",
+      "title": "Invoice fix release history",
+      "focus": [4.7, 43.8, 90.7, 18.7],
+      "emphasis": "4.2.1",
+      "mark": "trace"
+    },
+    {
+      "label": "Plan an API update",
+      "summary": "Identify a field that needs renaming.",
+      "prompt": "Check GitHub for changes to the orders API. What breaks when we upgrade to v3?",
+      "working": "Comparing API versions…",
+      "complete": "Compared v2 and v3",
+      "result": "Rename customerId to buyerId before upgrading. Version 3 rejects requests that use the old field.",
+      "title": "Orders API migration",
+      "emphasis": "buyerId",
+      "focus": [4.5, 56, 91.1, 7.55]
+    }
+  ],
+  "calendly": [
+    {
+      "label": "Find a demo slot",
+      "summary": "Compare a request with the team calendar.",
+      "prompt": "Check Calendly and Outlook. Can both hosts do a 45-minute demo after 2 pm?",
+      "working": "Comparing calendars…",
+      "complete": "Checked both hosts’ calendars",
+      "result": "Yes. Both hosts are free from 2:30 to 3:15 pm ET. That’s the only 45-minute opening before 4.",
+      "title": "Demo availability",
+      "focus": [41, 69, 27.2, 9.6],
+      "reveal": [[40.9, 68.9, 27.6, 10.4]],
+      "mark": "trace"
+    },
+    {
+      "label": "Plan the demo",
+      "summary": "Turn booking answers into a timed agenda.",
+      "prompt": "Read the Calendly answers for Valley Foods. Plan the 30-minute demo around their needs.",
+      "working": "Reading booking answers…",
+      "complete": "Used 2 intake answers",
+      "result": "Start with 10 minutes on scanning. Spend 15 on offline orders and save the last 5 for questions.",
+      "title": "Valley Foods demo agenda",
+      "focus": [4.7, 61.8, 90.7, 10.4]
+    },
+    {
+      "label": "Review bookings",
+      "summary": "Exclude cancellations from the demo count.",
+      "prompt": "How many Calendly demos are still on for June 11? Leave out cancellations.",
+      "working": "Reviewing bookings…",
+      "complete": "Reviewed 4 Calendly bookings",
+      "result": "Three demos are confirmed, at 9 am, 11 am and 3 pm ET. The 1 pm session was canceled.",
+      "title": "Demo bookings",
+      "focus": [4.7, 57.9, 90.7, 12.3]
+    }
+  ],
+  "box-mcp": [
+    {
+      "label": "Check bid evidence",
+      "summary": "Find gaps in the support policy.",
+      "prompt": "Use Box to check which support commitments in the bid we can back up.",
+      "working": "Checking Box policies…",
+      "complete": "Checked 3 Box documents",
+      "result": "We can confirm 24/7 urgent support and a 30-minute first response. I couldn’t verify a four-hour resolution time.",
+      "title": "Support evidence register",
+      "focus": [71, 59.0, 23, 11.2]
+    },
+    {
+      "label": "Check the expiry date",
+      "summary": "Compare insurance cover with the bid term.",
+      "prompt": "Does the insurance certificate in Box cover the full year of the new contract?",
+      "working": "Reviewing coverage dates…",
+      "complete": "Checked the Box certificate",
+      "result": "No. Coverage ends September 30. We need proof of renewal for October through December.",
+      "title": "Annual coverage review",
+      "focus": [77.4, 52.4, 18, 9.6],
+      "reveal": [[77.4, 51.9, 18.4, 10.2]],
+      "mark": "trace"
+    },
+    {
+      "label": "Cite the right policy",
+      "summary": "Use the latest approved revision.",
+      "prompt": "In Box, which policy should I cite for the maximum time to process a return?",
+      "working": "Checking revisions…",
+      "complete": "Compared 3 Box revisions",
+      "result": "Cite revision 6, section 3. It allows five business days. The three-day limit in revision 7 is still a draft.",
+      "title": "Returns policy revisions",
+      "focus": [4.7, 47.1, 90.7, 11.4]
+    }
+  ]
+}

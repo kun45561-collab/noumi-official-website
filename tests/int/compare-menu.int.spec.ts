@@ -128,6 +128,7 @@ describe('comparison menu synchronization', () => {
     const result = withComparisonMenuLinks({ header: null, footer: null })
     expect(result.header.map((item) => item.label)).toEqual([
       'Features',
+      'Plugins',
       'Use Cases',
       'Resources',
       'Pricing',

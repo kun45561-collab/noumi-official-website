@@ -12,6 +12,10 @@
           "href": "/features"
         },
         {
+          "label": "Plugins",
+          "href": "/plugins"
+        },
+        {
           "label": "Security",
           "href": "/security"
         },

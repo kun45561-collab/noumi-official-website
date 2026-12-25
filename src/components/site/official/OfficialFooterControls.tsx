@@ -3,6 +3,26 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { IconCopy } from '@/components/site/free-library/icons'
 
+import Link from 'next/link'
+import { OFFICIAL_PRODUCT_AUTH_TARGET_PATH } from '@/lib/site/official-site'
+import { pluginProductEntry } from './headlands/productEntry'
+
+export function OfficialFooterProductLink({ href, label }: { href: string; label: string }) {
+  const productHref = pluginProductEntry(usePathname(), href)
+  return (
+    <Link
+      data-analytics-cta-id={productHref ? 'plugins_footer_product_entry' : undefined}
+      data-analytics-event={productHref ? 'official_cta_clicked' : undefined}
+      data-analytics-placement={productHref ? 'footer' : undefined}
+      data-analytics-target-path={productHref ? OFFICIAL_PRODUCT_AUTH_TARGET_PATH : undefined}
+      href={productHref ?? href}
+      prefetch={false}
+    >
+      {label}
+    </Link>
+  )
+}
+
 const LANGUAGES = [
   ['English', 'English'],
   ['简体中文', 'Chinese (Simplified)'],

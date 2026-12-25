@@ -1,3 +1,4 @@
+import { getPluginAnalyticsContext } from './plugins-analytics'
 import {
   PRESALES_PLAYBOOK_PATH,
   USECASE_CATEGORIES,
@@ -252,7 +253,7 @@ export function normalizeOfficialPagePath(value: string): string {
   }
 
   const normalizedPath = rawPath.replace(/\/{2,}/g, '/').replace(/\/+$/, '') || '/'
-  if (OFFICIAL_STATIC_PAGE_PATHS.has(normalizedPath)) {
+  if (OFFICIAL_STATIC_PAGE_PATHS.has(normalizedPath) || getPluginAnalyticsContext(normalizedPath)) {
     return normalizedPath
   }
   if (OFFICIAL_DYNAMIC_PAGE_PATH.test(normalizedPath)) {

@@ -1,0 +1,277 @@
+{
+  "dropbox": {
+    "kind": "bid",
+    "source": "Northstar / Bid submission",
+    "document": "Bid review",
+    "title": "Pricing schedule",
+    "rows": ["Bid instructions, §7", "Submit a signed pricing schedule."],
+    "outcome": "Missing signature",
+    "caption": "Noumi checks the pricing sheet against §7"
+  },
+  "linear": {
+    "kind": "plan",
+    "source": "Northstar / Pilot rollout",
+    "document": "Proposed schedule",
+    "title": "Pilot rollout",
+    "rows": ["Data import", "Rollback test"],
+    "outcome": "Launch",
+    "caption": "Noumi proposes a new launch date after a test delay"
+  },
+  "microsoft-teams": {
+    "kind": "plan",
+    "source": "Migration / Cutover",
+    "document": "Proposed schedule",
+    "title": "Client migration",
+    "rows": ["Final backup", "Restore test"],
+    "outcome": "Cutover",
+    "caption": "Noumi revises cutover dates after a test delay"
+  },
+  "basecamp": {
+    "kind": "plan",
+    "source": "Website launch",
+    "document": "Proposed schedule",
+    "title": "Website release",
+    "rows": ["Final edits", "Legal review"],
+    "outcome": "Publish",
+    "caption": "Noumi checks how the legal review affects launch"
+  },
+  "lark-cli": {
+    "kind": "plan",
+    "source": "Pilot rollout",
+    "document": "Pilot plan",
+    "title": "Pilot rollout",
+    "rows": ["Roster", "Access review"],
+    "outcome": "Launch",
+    "caption": "Noumi checks the pilot schedule"
+  },
+  "calendly": {
+    "kind": "calendar",
+    "source": "AsterVale / Product demo",
+    "document": "Email draft",
+    "title": "45-minute demo",
+    "rows": ["2:00 PM", "3:00 PM"],
+    "outcome": "3:00 to 3:45 PM",
+    "caption": "Noumi finds the first slot after your team meeting"
+  },
+  "outlook-calendar": {
+    "kind": "calendar",
+    "source": "AsterVale / Pricing",
+    "document": "Email draft",
+    "title": "Pricing review",
+    "rows": ["9:30 AM", "10:15 AM"],
+    "outcome": "10:15 to 10:45 AM",
+    "caption": "Noumi checks for conflicts and drafts a reply"
+  },
+  "github": {
+    "kind": "review",
+    "source": "workspace / exports",
+    "document": "RFP response · §4.2",
+    "title": "CSV export",
+    "rows": ["Issue #418 closed", "v2.6 · Beta access only"],
+    "outcome": "Beta access only",
+    "caption": "Noumi checks the release before answering the bid"
+  },
+  "firecrawl": {
+    "kind": "review",
+    "source": "Pricing / Compare plans",
+    "document": "Vendor comparison",
+    "title": "Scheduled reports",
+    "rows": ["Pro · Manual exports", "Enterprise · Scheduled exports"],
+    "outcome": "Pro lacks scheduled exports",
+    "caption": "Noumi compares export options across plans"
+  },
+  "google-drive": {
+    "kind": "review",
+    "source": "Helios / RFP files",
+    "document": "Compliance matrix",
+    "title": "Audit log retention",
+    "rows": ["RFP §6.2 · 12 months", "Product guide · 90 days"],
+    "outcome": "About 9 months short",
+    "caption": "Noumi compares the RFP with the product guide"
+  },
+  "qcc": {
+    "kind": "review",
+    "source": "Vendor registry",
+    "document": "Supplier verification",
+    "title": "Registered office",
+    "rows": ["Bid form · Shanghai", "Registry · Suzhou"],
+    "outcome": "The addresses differ",
+    "caption": "Noumi flags conflicting vendor records"
+  },
+  "arxiv": {
+    "kind": "review",
+    "source": "Research / Evaluation",
+    "document": "Validation plan",
+    "title": "Language coverage",
+    "rows": ["Study · English only", "Pilot · French and German"],
+    "outcome": "Two languages untested",
+    "caption": "Noumi checks the scope of the study"
+  },
+  "whatsapp": {
+    "kind": "review",
+    "source": "Client / Support",
+    "document": "Scope review",
+    "title": "Weekend support",
+    "rows": ["Client · Seven days a week", "Contract · Monday to Friday"],
+    "outcome": "Change required",
+    "caption": "Noumi checks the signed agreement"
+  },
+  "discord": {
+    "kind": "review",
+    "source": "Product / Release notes",
+    "document": "Pilot handoff",
+    "title": "Export format",
+    "rows": ["PDF available to everyone", "CSV still in beta"],
+    "outcome": "Use PDF",
+    "caption": "Noumi updates the pilot handoff"
+  },
+  "onedrive": {
+    "kind": "quote",
+    "source": "Order form v3 / 80 seats",
+    "document": "Pricing.xlsx",
+    "title": "Enterprise plan",
+    "rows": ["60", "80"],
+    "outcome": "$2,000",
+    "caption": "Noumi reconciles the quote with the order form"
+  },
+  "outlook-mail": {
+    "kind": "quote",
+    "source": "Re: Add 20 seats for the pilot",
+    "document": "Revised quote",
+    "title": "Pilot licenses",
+    "rows": ["60", "80"],
+    "outcome": "$2,000",
+    "caption": "Noumi recalculates the quote for 20 extra seats"
+  },
+  "slack": {
+    "kind": "quote",
+    "source": "#pilot-rollout / 80 seats needed",
+    "document": "Pilot capacity",
+    "title": "Pilot seats",
+    "rows": ["20", "80"],
+    "outcome": "60 more seats",
+    "caption": "Noumi checks how many seats IT must add"
+  },
+  "gmail": {
+    "kind": "edit",
+    "source": "Re: Incident notice",
+    "document": "Contract review",
+    "title": "Incident notice",
+    "rows": ["Client needs an alert in 24 hours.", "Formal notice within 48 hours."],
+    "outcome": "Initial alert within 24 hours.",
+    "caption": "Noumi drafts a separate alert clause"
+  },
+  "notion": {
+    "kind": "edit",
+    "source": "Pilot notes / Oct 9",
+    "document": "Scope v2",
+    "title": "Pilot locations",
+    "rows": ["Start in London. Revisit Dublin later.", "London and Dublin"],
+    "outcome": "London only. Review Dublin after the pilot.",
+    "caption": "Noumi revises the scope from meeting notes"
+  },
+  "linkedin": {
+    "kind": "edit",
+    "source": "Leila Chen / Operations",
+    "document": "Discovery brief",
+    "title": "European expansion",
+    "rows": ["Two offices are opening in Europe.", "Any staffing changes?"],
+    "outcome": "Who will staff the two new offices?",
+    "caption": "Noumi uses Leila’s update to prepare for discovery"
+  },
+  "twitter-x": {
+    "kind": "edit",
+    "source": "Partner program / Update",
+    "document": "Discovery brief",
+    "title": "Partner portal",
+    "rows": ["Five distributors are testing bulk imports.", "Do you need imports?"],
+    "outcome": "How many partners are in each batch?",
+    "caption": "Noumi prepares a discovery question"
+  },
+  "rss-reader": {
+    "kind": "edit",
+    "source": "Northwind / News",
+    "document": "Account brief",
+    "title": "Warehouse expansion",
+    "rows": ["Northwind is opening two warehouses.", "Are you expanding?"],
+    "outcome": "Can dispatch support both new sites?",
+    "caption": "Noumi updates the meeting agenda"
+  },
+  "lark-im": {
+    "kind": "edit",
+    "source": "Rollout / Staffing",
+    "document": "Project brief",
+    "title": "Kickoff date",
+    "rows": ["The team will be available on June 12.", "Early June"],
+    "outcome": "June 12 at the earliest.",
+    "caption": "Noumi updates the project brief"
+  },
+  "telegram": {
+    "kind": "video",
+    "videoSrc": "/assets/plugins/telegram-demo.mp4",
+    "posterSrc": "/assets/plugins/telegram-demo.webp"
+  },
+  "salesforce": {
+    "kind": "deal",
+    "source": "Salesforce / Northstar",
+    "document": "Pre-call brief",
+    "title": "Security review",
+    "rows": ["Stage: Technical evaluation", "Buyer asked for a live SSO demo"],
+    "outcome": "Demo SSO at the next call",
+    "caption": "Noumi turns the buyer’s request into a call agenda"
+  },
+  "atlassian-rovo": {
+    "kind": "scope",
+    "source": "Jira / SEC-102",
+    "document": "Scope review",
+    "title": "SSO rollout",
+    "rows": ["Confluence: SSO is in scope", "Jira: Certificate rotation has no owner"],
+    "outcome": "SEC-102 needs an owner",
+    "caption": "Noumi checks the agreed scope against Jira"
+  },
+  "box-mcp": {
+    "kind": "file",
+    "source": "Box / Approved evidence",
+    "document": "Evidence register",
+    "title": "Data retention",
+    "rows": ["RFP §4.3 asks for retention evidence", "Approved retention policy found"],
+    "outcome": "Evidence found in §2",
+    "caption": "Noumi matches a bid requirement to its source"
+  },
+  "asana-mcp": {
+    "kind": "milestone",
+    "source": "Asana / Pilot rollout",
+    "document": "Weekly status update",
+    "title": "Acceptance test",
+    "rows": ["Test starts Thursday", "Awaiting test data · Priya"],
+    "outcome": "Priya to deliver test data by Wednesday",
+    "caption": "Noumi flags a blocker before the acceptance test"
+  },
+  "miro-mcp": {
+    "kind": "workshop",
+    "source": "Miro / Returns workshop",
+    "document": "Requirements draft",
+    "title": "Refund approvals",
+    "rows": ["Team agreed on a £500 threshold", "Exception owner is still open"],
+    "outcome": "Approval required above £500",
+    "caption": "Noumi turns workshop notes into a refund rule"
+  },
+  "docusign-mcp": {
+    "kind": "envelope",
+    "source": "Docusign / Pricing schedule",
+    "document": "Submission checklist",
+    "title": "Pricing sign-off",
+    "rows": ["Commercial lead signed", "Finance approver pending"],
+    "outcome": "One signature outstanding",
+    "caption": "Noumi checks who still needs to sign"
+  },
+  "hubspot-mcp": {
+    "kind": "deal",
+    "source": "HubSpot / AsterVale",
+    "document": "Discovery brief",
+    "title": "Qualification review",
+    "rows": ["Deal stage: Discovery", "Technical decision-maker unconfirmed"],
+    "outcome": "Confirm technical sponsor",
+    "caption": "Noumi finds a gap in the deal record"
+  }
+}

@@ -5,7 +5,7 @@ import { NextResponse } from 'next/server'
 import { htmlSuffixRedirectPath } from '@/lib/site/html-suffix'
 import { legacyPageRedirectPath } from '@/lib/site/legacy-redirects'
 import { lightSystemsRedirectTarget } from '@/lib/site/product-deep-links'
-import { getCanonicalRedirectPath } from '@/lib/site/url'
+import { getCanonicalRedirectUrl } from '@/lib/site/plugin-paths'
 
 /** 内部探测头：存在性检查时跳过 `.html` 重定向，避免自请求递归。 */
 const HTML_SUFFIX_PROBE_HEADER = 'x-noumi-html-suffix-probe'
@@ -54,12 +54,9 @@ export async function middleware(request: NextRequest) {
     }
   }
 
-  const redirectPathname = getCanonicalRedirectPath({
-    method: request.method,
-    pathname: request.nextUrl.pathname,
-  })
+  const redirect = getCanonicalRedirectUrl(new URL(request.url), request.method)
 
-  if (!redirectPathname) {
+  if (!redirect) {
     // Production Worker resolves D1 rules before HTML snapshots. Next local mode uses the same resolver via API.
     if (
       !request.headers.has('x-noumi-routing-checked') &&
@@ -93,10 +90,7 @@ export async function middleware(request: NextRequest) {
     return NextResponse.next({ request: { headers } })
   }
 
-  const url = new URL(request.url)
-  url.pathname = redirectPathname
-
-  return NextResponse.redirect(url.toString(), 301)
+  return NextResponse.redirect(redirect, 301)
 }
 
 export const config = {

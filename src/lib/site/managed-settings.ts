@@ -1,3 +1,4 @@
+import { PLUGINS_MENU_LINKS, PLUGINS_PATH } from './plugin-navigation'
 import 'server-only'
 import { freeLibraryMenuLinks } from './header-defaults'
 import { withUseCaseLibraryMenu } from './usecase-library-menu'
@@ -17,6 +18,31 @@ export const getMenuSettings = cache(async (): Promise<MenuSetting | null> => {
   })
   if (menu._status !== 'published' || !menu.enabled) return null
   const resolved = withUseCaseLibraryMenu(menu)
+  const pluginMenu = resolved.header.find((item) => item.href === PLUGINS_PATH)
+  if (!pluginMenu) {
+    const features = resolved.header.findIndex((item) => item.href === '/features')
+    resolved.header.splice(features < 0 ? 1 : features + 1, 0, {
+      label: 'Plugins',
+      href: PLUGINS_PATH,
+      children: [...PLUGINS_MENU_LINKS],
+    })
+  } else {
+    const saved = pluginMenu.children ?? []
+    pluginMenu.children = PLUGINS_MENU_LINKS.map((link) => ({
+      ...link,
+      ...saved.find((item) => item.href === link.href),
+    }))
+  }
+  const product = resolved.footer?.find((column) => column.title.trim().toLowerCase() === 'product')
+  if (product && !product.links?.some((link) => link.href === PLUGINS_PATH)) {
+    const links = [...(product.links ?? [])]
+    const features = links.findIndex((link) => link.href === '/features')
+    links.splice(features < 0 ? links.length : features + 1, 0, {
+      label: 'Plugins',
+      href: PLUGINS_PATH,
+    })
+    product.links = links
+  }
   const hasResources = resolved.header.some(item => /^resources$/i.test(item.label.trim()) || item.href === '/blog')
   const header = resolved.header.map(item => {
     if (!/^resources$/i.test(item.label.trim()) && item.href !== '/blog') return item

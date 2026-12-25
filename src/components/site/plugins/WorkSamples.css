@@ -1,0 +1,11 @@
+/* Keep the active control clear of the sticky site header on keyboard navigation. */
+.nw-example,
+.nw-example button {
+  scroll-margin-top: 76px;
+}
+.nw-example button {
+  touch-action: manipulation;
+}
+.nw-example button:focus-visible {
+  z-index: 2;
+}

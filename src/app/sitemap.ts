@@ -1,3 +1,4 @@
+import { getPluginsSitemapPaths } from '@/lib/site/plugins-catalog'
 import { publishedUpdatesIndex } from '@/lib/site/whats-new-cms'
 import { updatePath } from '@/lib/site/update-fields'
 import { presalesRevisions } from '@/lib/site/presales-revisions'
@@ -91,6 +92,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         entry('/use-cases/' + page.slug, page.slug === 'journalist' ? revised : undefined),
       ),
     entry('/features', FEATURE_HUB_UPDATED),
+    ...getPluginsSitemapPaths().map(({ path, lastModified }) => entry(path, lastModified)),
     ...features.map(({ href, updatedAt }) =>
       entry(
         href,

@@ -1,0 +1,1569 @@
+{
+  "skills": {
+    "customer-requirements-analysis": {
+      "previewAlt": "AsterVale initial RFP matrix linking requirement text to fit, evidence, and clarification status.",
+      "previewCaption": "The initial AsterVale RFP compliance matrix keeps identified gaps and buyer questions alongside the original clauses.",
+      "definition": "Customer Requirements Analysis is a specialized AI skill inside Noumi (LangCore's specialized AI workspace for presales, bid, and delivery teams) that turns raw customer RFPs and annexes into a source-traced RFP compliance matrix, requirements traceability matrix, and fit gap analysis.",
+      "audienceLead": "Customer Requirements Analysis serves presales, bid, and architecture teams working under strict tender deadlines where one missed mandatory clause can disqualify a bid.",
+      "tableLead": "Upload multi-volume tender PDFs and product documentation to produce an auditable Excel compliance matrix and fit gap analysis.",
+      "scenarios": [
+        {
+          "role": "Presales Consultants & Sales Engineers",
+          "title": "Run a verifiable fit gap analysis in minutes, not days",
+          "body": "Instead of manually combing through 120-page RFP PDFs line by line, upload buyer specs alongside your product docs. Noumi tags Full Fit, Partial Fit, and Gap rows with exact document citations and drafts targeted RFP clarification questions."
+        },
+        {
+          "role": "Bid & Proposal Managers",
+          "title": "Eliminate compliance misses before red-team submission",
+          "body": "Catch hidden mandatory clauses, security annexes, and missing attachments across multi-volume tenders early. Every requirement lands in a structured Excel RFP response template with clear owners so nothing slips past deadline."
+        },
+        {
+          "role": "Solutions Architects",
+          "title": "Focus review time on real technical exceptions",
+          "body": "Skip routine standard boilerplate and jump straight to the flagged partial fits, custom integration asks, and architectural edge cases that genuinely need expert sign-off."
+        }
+      ],
+      "tableRows": [
+        {
+          "col1": "Buyer RFP PDFs, Excel annexes, and product capability docs",
+          "col2": "Editable Excel RFP compliance matrix and requirements traceability matrix",
+          "col3": "Every compliance status links directly back to the exact clause and source page"
+        },
+        {
+          "col1": "Security and deployment questionnaires",
+          "col2": "Structured fit gap analysis separating standard capabilities from custom asks",
+          "col3": "Flagged partial fits and gaps route directly to engineering or legal owners"
+        },
+        {
+          "col1": "Multi-version buyer addenda",
+          "col2": "Delta check highlighting newly added or tightened mandatory rules",
+          "col3": "Diff markers prevent stale answers from surviving into final submission"
+        }
+      ],
+      "boundary": "Review boundary: unconfirmed roadmap dates, custom commercial commitments, and capabilities absent from your uploaded product documentation stay flagged for manual owner sign-off rather than assumed.",
+      "crossLinks": [
+        {
+          "label": "RFP Compliance Matrix Case Study",
+          "href": "/use-cases-library/rfp-compliance-matrix",
+          "kind": "Use Case"
+        },
+        {
+          "label": "RFP Compliance Matrix Excel Template",
+          "href": "/resources/rfp-compliance-matrix-template",
+          "kind": "Template"
+        },
+        {
+          "label": "Requirements Traceability: RFP to Contract Guide",
+          "href": "/blog/requirements-traceability-rfp-to-contract",
+          "kind": "Guide"
+        }
+      ]
+    },
+    "drawio-diagramming": {
+      "previewAlt": "Network topology diagram showing access, security, application, and deployment layers for an on-premises system.",
+      "previewCaption": "The diagram traces network boundaries, access paths, and service layers for an on-premises deployment.",
+      "definition": "draw.io Diagramming is a specialized AI skill inside Noumi (LangCore's specialized AI workspace for presales, bid, and delivery teams) that generates clean, fully editable draw.io system architecture diagrams, integration topologies, and swimlane diagrams directly from project specs.",
+      "audienceLead": "draw.io Diagramming supports architects, sales engineers, and analysts who need crisp visual architecture inside a technical proposal without spending hours nudging boxes and arrows by hand.",
+      "tableLead": "Provide deployment notes, API specs, or an existing cluttered diagram to export clean, editable .drawio files.",
+      "scenarios": [
+        {
+          "role": "Solutions Architects & Sales Engineers",
+          "title": "Turn dense integration specs into editable technical proposal visuals",
+          "body": "Buyers rarely read 6-page network prose during finalist evaluations. Convert your deployment specs into an editable draw.io diagram showing SSO, VPC peering, and security boundaries that you can tweak live before the meeting."
+        },
+        {
+          "role": "Business Analysts",
+          "title": "Produce clean swimlane diagrams without manual layout wrestling",
+          "body": "Map cross-department approval handoffs and system touchpoints into an aligned swimlane diagram where connector paths never collide with labels or swimlane borders."
+        },
+        {
+          "role": "Implementation & Delivery Leads",
+          "title": "Keep handoff topologies synced as project scope evolves",
+          "body": "Upload an existing messy .drawio file to clean up routing and spacing without renaming components, keeping presales-to-delivery architecture documentation accurate."
+        }
+      ],
+      "tableRows": [
+        {
+          "col1": "System specs, integration notes, or rough whiteboard sketches",
+          "col2": "Editable .drawio file and high-resolution preview image",
+          "col3": "Open natively in draw.io / diagrams.net to inspect and adjust any node"
+        },
+        {
+          "col1": "Existing cluttered .drawio architecture file",
+          "col2": "Auto-routed layout with orthogonal connectors and aligned swimlanes",
+          "col3": "Original component names and network zones remain preserved"
+        },
+        {
+          "col1": "RFP security and deployment requirements",
+          "col2": "Buyer-ready cloud topology diagram sized for Word or PowerPoint",
+          "col3": "Security boundaries and data flows cross-check against compliance text"
+        }
+      ],
+      "boundary": "Where human review stays required: network IP ranges, proprietary hardware port assignments, and customer-specific firewall exceptions must be verified by the lead architect before sharing externally.",
+      "crossLinks": [
+        {
+          "label": "AI Architecture Diagram Generator Case",
+          "href": "/use-cases-library/ai-architecture-diagram-generator",
+          "kind": "Use Case"
+        },
+        {
+          "label": "AWS Architecture Diagrams in draw.io",
+          "href": "/resources/aws-architecture-diagrams-in-draw-io",
+          "kind": "Template"
+        },
+        {
+          "label": "Solution Architecture Diagram Example",
+          "href": "/use-cases-library/solution-architecture-diagram",
+          "kind": "Use Case"
+        }
+      ]
+    },
+    "customer-solution-word": {
+      "previewAlt": "Page 16 of the AsterVale Word proposal with a secure on-premises deployment topology under security and data handling.",
+      "previewCaption": "A page of the AsterVale proposal explains how the on-premises deployment handles access and data.",
+      "definition": "Customer Solution Proposal is a specialized AI skill inside Noumi (LangCore's specialized AI workspace for presales, bid, and delivery teams) that turns discovery notes and verified capabilities into structured Word technical proposals, technical proposal templates, and RFP proposals.",
+      "audienceLead": "Customer Solution Proposal helps presales and bid teams stop stitching together stale Word drafts from past deals and eliminate copy-paste bid errors.",
+      "tableLead": "Combine discovery transcripts, RFP rubrics, and approved capability briefs into a single structured technical proposal template (.docx).",
+      "scenarios": [
+        {
+          "role": "Presales Consultants & Solutions Consultants",
+          "title": "Assemble a tailored technical proposal from messy discovery context",
+          "body": "Feed in customer call notes, compliance matrices, and architecture decisions. Noumi writes a cohesive technical proposal aligned to the buyer's evaluation rubric with traceable references back to your source files."
+        },
+        {
+          "role": "Proposal Writers & Bid Managers",
+          "title": "Eliminate Frankenstein copy-paste mistakes across RFP volumes",
+          "body": "Stop accidentally leaving another prospect's name or outdated SLA inside a bid. Every section follows a consistent technical proposal template structure while reflecting the current buyer's exact scope."
+        },
+        {
+          "role": "Account Executives & Deal Desk",
+          "title": "Align technical promises with commercial and delivery boundaries",
+          "body": "Keep executive summaries, rollout timelines, and SLA commitments consistent across narrative chapters so commercial sign-off and delivery handoff match."
+        }
+      ],
+      "tableRows": [
+        {
+          "col1": "Discovery transcripts, RFP volumes, and approved capability briefs",
+          "col2": "Structured editable Word technical proposal (.docx)",
+          "col3": "Every capability claim traces back to your uploaded source evidence"
+        },
+        {
+          "col1": "Buyer evaluation criteria and scoring weights",
+          "col2": "Section-by-section RFP proposal mapped to evaluator priorities",
+          "col3": "Explicit coverage checks highlight any unaddressed scoring topic"
+        },
+        {
+          "col1": "Standard company proposal structure",
+          "col2": "Clean executive summary, solution design, rollout plan, and assumptions",
+          "col3": "Assumptions and out-of-scope boundaries stay clearly isolated for review"
+        }
+      ],
+      "boundary": "Where human review stays required: final pricing tables, binding SLA penalty clauses, and executive commercial approvals always remain flagged for legal and sales leadership sign-off.",
+      "crossLinks": [
+        {
+          "label": "Solution Proposal Use Case Replay",
+          "href": "/use-cases-library/solution-proposal",
+          "kind": "Use Case"
+        },
+        {
+          "label": "Commercial Proposal Drafting Skill",
+          "href": "/resources/commercial-proposal-drafting-from-discovery-notes",
+          "kind": "Template"
+        },
+        {
+          "label": "Proposals & Documents Hub",
+          "href": "/use-cases-library/proposals-documents",
+          "kind": "Category"
+        }
+      ]
+    },
+    "customer-solution-ppt": {
+      "previewAlt": "AsterVale presentation slide showing how an RFP response and a meeting pack use the same approved files.",
+      "previewCaption": "The buyer evaluation deck uses one diagram to show how two proposed workflows share a controlled workspace.",
+      "definition": "Customer Solution Deck is a specialized AI skill inside Noumi (LangCore's specialized AI workspace for presales, bid, and delivery teams) that turns technical proposals and deal notes into executive-ready PowerPoint presentations tailored to each buying committee.",
+      "audienceLead": "Customer Solution Deck equips sales engineers, AEs, and customer success leads preparing finalist pitches, CIO briefings, or QBR value reviews under tight turnaround windows.",
+      "tableLead": "Feed your approved technical proposal, rollout milestones, and ROI figures to build a buyer-specific PowerPoint presentation.",
+      "scenarios": [
+        {
+          "role": "Sales Engineers & Presales Leads",
+          "title": "Convert dense RFP proposals into a sharp finalist pitch deck",
+          "body": "Executives will not read 60 pages before an oral presentation. Distill your technical proposal, architecture proof, and 10-week rollout plan into a focused 12-slide story built around what the CIO actually scores."
+        },
+        {
+          "role": "Account Executives",
+          "title": "Tailor every deck to the specific buyer instead of generic slides",
+          "body": "Replace generic company overview slides with buyer-specific pain points, quantified business outcomes, and matched reference cases in a fraction of the usual prep time."
+        },
+        {
+          "role": "Customer Success & Account Managers",
+          "title": "Build evidence-backed QBR and renewal presentations fast",
+          "body": "Synthesize adoption metrics, completed milestones, and phase-two expansion value into a clean executive deck ready for quarterly stakeholder reviews."
+        }
+      ],
+      "tableRows": [
+        {
+          "col1": "Approved technical proposal, discovery brief, and ROI numbers",
+          "col2": "Editable PowerPoint presentation (.pptx) with slide-by-slide hierarchy",
+          "col3": "Every headline metric ties back to verified workbook or proposal figures"
+        },
+        {
+          "col1": "Buyer committee roles (CIO, CISO, CFO, Operations)",
+          "col2": "Tailored storyline balancing architecture proof and commercial payback",
+          "col3": "Speaker notes call out likely executive objections and proof points"
+        },
+        {
+          "col1": "Implementation plan and phase dates",
+          "col2": "Visual rollout milestone slides and clear mutual responsibilities",
+          "col3": "Timeline dates reconcile directly with your SOW or project schedule"
+        }
+      ],
+      "boundary": "Where human review stays required: final visual brand fine-tuning, custom customer logos, and confidential benchmark comparisons should be checked by the presenter before client delivery.",
+      "crossLinks": [
+        {
+          "label": "Sales Presentation Use Case",
+          "href": "/use-cases-library/sales-presentation",
+          "kind": "Use Case"
+        },
+        {
+          "label": "Enterprise Solution Overview Deck",
+          "href": "/resources/enterprise-solution-overview-and-value-deck",
+          "kind": "Template"
+        },
+        {
+          "label": "Presentations Use Case Collection",
+          "href": "/use-cases-library/presentations",
+          "kind": "Category"
+        }
+      ]
+    },
+    "cost-benefit-analysis": {
+      "previewAlt": "AsterVale Excel ROI model with decision metrics and comparisons across downside, planning, and upside assumptions.",
+      "previewCaption": "The workbook lets reviewers compare the financial decision across different benefit assumptions.",
+      "definition": "Cost-Benefit Analysis is a specialized AI skill inside Noumi (LangCore's specialized AI workspace for presales, bid, and delivery teams) that builds transparent 3-year TCO models, payback workbooks, and CFO justification tables paired with your Excel quotation template and bill of materials template.",
+      "audienceLead": "Cost-Benefit Analysis supports presales, value engineering, and commercial teams who need transparent Excel numbers a CFO will trust instead of vague percentage claims.",
+      "tableLead": "Input seat counts, pricing tiers, and bill of materials lines to export a formula-driven 3-year ROI and commercial justification workbook.",
+      "scenarios": [
+        {
+          "role": "Presales Consultants & Value Engineers",
+          "title": "Defend enterprise pricing with an auditable 3-year ROI workbook",
+          "body": "Turn seat counts, legacy stack costs, and workflow time savings into an editable Excel model with transparent formulas, conservative-to-upside scenarios, and clear payback months."
+        },
+        {
+          "role": "Account Executives & Bid Managers",
+          "title": "Back up every sales quote template and bill of materials with clear ROI",
+          "body": "When procurement challenges line-item costs in your sales quote template, Excel quotation template, or bill of materials template, attach a CFO-ready cost-benefit summary showing net 3-year return."
+        },
+        {
+          "role": "Finance & Operations Stakeholders",
+          "title": "Compare build-in-house versus buy trade-offs objectively",
+          "body": "Lay out software licensing, implementation effort, maintenance headcount, and risk costs side by side so steering committees sign off faster."
+        }
+      ],
+      "tableRows": [
+        {
+          "col1": "Seat counts, pricing tiers, and current manual workflow baselines",
+          "col2": "Formula-driven Excel TCO and ROI workbook (.xlsx)",
+          "col3": "Every calculation uses live Excel formulas rather than hardcoded numbers"
+        },
+        {
+          "col1": "Bill of materials and implementation service estimates",
+          "col2": "3-year cashflow, payback period, and NPV summary tables",
+          "col3": "Explicit assumption cells let buyers adjust inputs live during review"
+        },
+        {
+          "col1": "Conservative, base, and upside adoption rates",
+          "col2": "Sensitivity matrix showing downside protection for CFO review",
+          "col3": "Assumptions separate verified buyer inputs from benchmark estimates"
+        }
+      ],
+      "boundary": "Where human review stays required: customer-specific labor rates, tax treatment, and discount approvals must be confirmed with the buyer's finance champion and your deal desk.",
+      "crossLinks": [
+        {
+          "label": "ROI Calculator Use Case",
+          "href": "/use-cases-library/roi-calculator",
+          "kind": "Use Case"
+        },
+        {
+          "label": "3-Year SaaS TCO & ROI Calculator",
+          "href": "/resources/three-year-saas-tco-and-roi-calculator",
+          "kind": "Template"
+        },
+        {
+          "label": "Quotes & Spreadsheets Collection",
+          "href": "/use-cases-library/quotes-spreadsheets",
+          "kind": "Category"
+        }
+      ]
+    },
+    "prototype-system-generator": {
+      "previewAlt": "ProjectHub web prototype showing a project dashboard and a project detail view with a colored Gantt chart.",
+      "previewCaption": "The interactive ProjectHub prototype turns functional requirements into screens that buyers can explore and review.",
+      "definition": "Prototype Generator is a specialized AI skill inside Noumi (LangCore's specialized AI workspace for presales, bid, and delivery teams) that turns written requirements, FRDs, and workshop notes into interactive, clickable web prototypes buyers can test live.",
+      "audienceLead": "Prototype Generator helps presales, product, and BA teams put a realistic clickable workflow in front of buyers instead of asking them to imagine screens from static slides.",
+      "tableLead": "Turn field lists, FRDs, and workshop sketches into an interactive browser prototype ready for live PoC demos and UX sign-off.",
+      "scenarios": [
+        {
+          "role": "Sales Engineers & Presales Consultants",
+          "title": "Win technical PoCs with a tailored interactive demo in minutes",
+          "body": "Generic sandbox demos rarely mirror a buyer's exact industry fields and approval steps. Generate a branded, clickable prototype reflecting their terminology and workflow so stakeholders immediately see the end state."
+        },
+        {
+          "role": "Business Analysts & Product Managers",
+          "title": "Validate ambiguous requirements before engineering starts building",
+          "body": "Surface hidden workflow disagreements early by letting business users click through screens, filters, and approval paths rather than signing off blindly on a 40-page text spec."
+        },
+        {
+          "role": "Solutions Architects",
+          "title": "Bridge discovery workshops and UX handoff cleanly",
+          "body": "Turn whiteboard notes and field lists into a structured multi-screen HTML reference that clarifies data inputs, states, and edge cases for both buyers and delivery engineers."
+        }
+      ],
+      "tableRows": [
+        {
+          "col1": "FRD, discovery notes, field lists, or rough sketches",
+          "col2": "Clickable multi-screen interactive HTML prototype",
+          "col3": "Stakeholders click through real states, filters, and forms in browser"
+        },
+        {
+          "col1": "Buyer industry terminology and sample records",
+          "col2": "Realistic domain-populated workbench screens",
+          "col3": "All displayed records use clearly labeled sample data for safe demos"
+        },
+        {
+          "col1": "Design review feedback and scope changes",
+          "col2": "Rapid updated prototype iteration with clear scope notes",
+          "col3": "Agreed visual flows map directly back to requirements IDs"
+        }
+      ],
+      "boundary": "Where human review stays required: generated prototypes are front-end interactive simulations meant for workflow validation and demos, not production back-end code or security-audited integrations.",
+      "crossLinks": [
+        {
+          "label": "AI Prototype Generator Case Study",
+          "href": "/use-cases-library/ai-prototype-generator",
+          "kind": "Use Case"
+        },
+        {
+          "label": "Clickable Customer Discovery Prototype",
+          "href": "/resources/clickable-customer-discovery-prototype-skill",
+          "kind": "Template"
+        },
+        {
+          "label": "App & Prototype Collection",
+          "href": "/use-cases-library/app-prototype",
+          "kind": "Category"
+        }
+      ]
+    },
+    "customer-background-research": {
+      "previewAlt": "Robert Bosch discovery report section with an ownership diagram and a breakdown of revenue mix.",
+      "previewCaption": "The company profile maps ownership and operating units before a first meeting.",
+      "definition": "Customer Background Research is a specialized AI skill inside Noumi (LangCore's specialized AI workspace for presales, bid, and delivery teams) that compiles source-cited account dossiers covering company model, buying committee roles, and strategic initiatives before outreach.",
+      "audienceLead": "Customer Background Research gives presales, sales, and capture teams trustworthy account context without juggling a dozen browser tabs before every call.",
+      "tableLead": "Provide a prospect domain, stakeholder list, or CRM export to generate a structured Word dossier with explicit source citations.",
+      "scenarios": [
+        {
+          "role": "Presales Consultants & Account Executives",
+          "title": "Walk into every first discovery call sounding like an insider",
+          "body": "Synthesize public filings, leadership updates, tech-stack signals, and press announcements into a structured 2-page account dossier so your opening questions hit real executive priorities."
+        },
+        {
+          "role": "Enterprise Capture & Territory Planners",
+          "title": "Qualify high-value accounts with verifiable commercial signals",
+          "body": "Quickly compare expansion footprints, compliance pressures, and open transformation initiatives across target prospects to prioritize where presales hours yield the highest win rate."
+        },
+        {
+          "role": "Solutions Architects",
+          "title": "Anticipate legacy stack constraints before technical scoping",
+          "body": "Spot ERP, cloud, identity, and regulatory footprints early so you bring relevant architecture patterns to the very first technical conversation."
+        }
+      ],
+      "tableRows": [
+        {
+          "col1": "Company name, website, or target prospect list",
+          "col2": "Structured Word account dossier (.docx) with source citations",
+          "col3": "Public claims and financial figures include explicit source links and dates"
+        },
+        {
+          "col1": "Attending stakeholder names and roles",
+          "col2": "Buying committee map with likely priorities and objections",
+          "col3": "Unverified internal org details are marked as assumptions to confirm on call"
+        },
+        {
+          "col1": "CRM notes or prior email history",
+          "col2": "Deduplicated account context bridging public news and deal history",
+          "col3": "Clear separation between public filings and internal workspace notes"
+        }
+      ],
+      "boundary": "Where human review stays required: private company financials, internal budget authority, and unreported org-chart changes cannot be verified from public sources and should be validated during discovery.",
+      "crossLinks": [
+        {
+          "label": "Account Research Use Case",
+          "href": "/use-cases-library/account-research",
+          "kind": "Use Case"
+        },
+        {
+          "label": "Enterprise Account & Buyer Research",
+          "href": "/resources/enterprise-account-and-economic-buyer-research",
+          "kind": "Template"
+        },
+        {
+          "label": "Presales Playbook",
+          "href": "/use-cases",
+          "kind": "Playbook"
+        }
+      ]
+    },
+    "customer-visit-prep": {
+      "previewAlt": "AsterVale meeting agenda showing scheduled durations, demonstration topics, and proof discussion.",
+      "previewCaption": "A timed customer evaluation agenda sets out what to demonstrate, who leads, and which questions to explore.",
+      "definition": "Customer Visit Prep is a specialized AI skill inside Noumi (LangCore's specialized AI workspace for presales, bid, and delivery teams) that turns scattered account notes, emails, and calendar invites into a focused meeting agenda, discovery question bank, and structured meeting minutes template.",
+      "audienceLead": "Customer Visit Prep helps presales, sales, and consulting teams prepare sharp discovery agendas even when juggling back-to-back client meetings.",
+      "tableLead": "Combine calendar invites, attendee names, and prior email threads into a 1-page briefing and ready meeting minutes template.",
+      "scenarios": [
+        {
+          "role": "Presales Consultants & Sales Engineers",
+          "title": "Replace generic discovery questions with sharp, hypothesis-led agendas",
+          "body": "Stop reading off a stale checklist. Noumi reviews prior threads and account research to generate tailored technical and business questions calibrated to each stakeholder in the room."
+        },
+        {
+          "role": "Account Executives & Delivery Leads",
+          "title": "Align the whole internal team on one 1-page briefing",
+          "body": "Keep AEs, SEs, and executives rowing in the same direction with clear meeting objectives, known red flags, and a ready meeting minutes template for capturing commitments cleanly."
+        },
+        {
+          "role": "Business Analysts",
+          "title": "Turn client workshops into structured requirements gathering sessions",
+          "body": "Walk into stakeholder interviews with a clear requirements gathering template and time-boxed discussion outline so critical edge cases are uncovered on the first visit."
+        }
+      ],
+      "tableRows": [
+        {
+          "col1": "Calendar invite, attendee list, and prior email threads",
+          "col2": "1-page discovery prep brief and timed meeting agenda (.docx)",
+          "col3": "Every suggested question ties back to an open deal gap or stakeholder role"
+        },
+        {
+          "col1": "Account dossier and past call notes",
+          "col2": "Stakeholder matrix, talk track, and objection watchouts",
+          "col3": "Red flags reference specific prior threads or unresolved buyer asks"
+        },
+        {
+          "col1": "Workshop objectives",
+          "col2": "Structured meeting minutes template for live action tracking",
+          "col3": "Post-call notes convert cleanly into owner-assigned follow-up tasks"
+        }
+      ],
+      "boundary": "Where human review stays required: political dynamics between buyer stakeholders and unstated commercial concessions depend on live human reading of the room.",
+      "crossLinks": [
+        {
+          "label": "Customer Evaluation Meeting Agenda",
+          "href": "/use-cases-library/customer-evaluation-meeting-agenda",
+          "kind": "Use Case"
+        },
+        {
+          "label": "Discovery Call Preparation Brief",
+          "href": "/resources/discovery-call-preparation-brief",
+          "kind": "Template"
+        },
+        {
+          "label": "Meeting Follow-Up Email Use Case",
+          "href": "/use-cases-library/meeting-follow-up-email",
+          "kind": "Use Case"
+        }
+      ]
+    },
+    "conduct-business-research": {
+      "previewAlt": "Competitive positioning workbook showing AsterVale buyer priorities and how two products address them.",
+      "previewCaption": "The buyer’s priorities sit next to each vendor’s response, the remaining gaps and the evidence behind the comparison.",
+      "definition": "Business Research is a specialized AI skill inside Noumi (LangCore's specialized AI workspace for presales, bid, and delivery teams) that synthesizes stakeholder interviews, operational docs, and market context into a source-cited business context brief and requirements gathering summary.",
+      "audienceLead": "Business Research helps business analysts and consultants untangle conflicting multi-department operations before scoping an enterprise rollout.",
+      "tableLead": "Upload interview transcripts, meeting minutes, and SOPs to map stakeholders, workflow bottlenecks, and open policy conflicts.",
+      "scenarios": [
+        {
+          "role": "Business Analysts",
+          "title": "Synthesize 5 messy interview transcripts into one clear context brief",
+          "body": "When finance, IT, and operations each describe the workflow differently, Noumi maps roles, conflicting rules, and operational handoffs into a unified brief with direct transcript quotes."
+        },
+        {
+          "role": "Presales & Management Consultants",
+          "title": "Anchor requirements gathering in verified operational bottlenecks",
+          "body": "Connect high-level executive goals to ground-level team friction using a structured requirements gathering template and stakeholder power map."
+        },
+        {
+          "role": "Project & Implementation Managers",
+          "title": "Spot cross-department dependencies before kickoff",
+          "body": "Identify which upstream systems, approval gates, and external teams could block phase-one delivery while there is still time to plan around them."
+        }
+      ],
+      "tableRows": [
+        {
+          "col1": "Interview transcripts, meeting minutes, and SOP documents",
+          "col2": "Source-cited business research report and stakeholder map",
+          "col3": "Conflicting stakeholder claims are highlighted side by side with speaker quotes"
+        },
+        {
+          "col1": "Department org notes and tool lists",
+          "col2": "Operational dependency summary and bottleneck breakdown",
+          "col3": "Every bottleneck links back to observed evidence rather than assumptions"
+        },
+        {
+          "col1": "Initial project goals",
+          "col2": "Prioritized follow-up questions for next discovery round",
+          "col3": "Open gaps stay tracked until explicitly confirmed by business owners"
+        }
+      ],
+      "boundary": "Where human review stays required: resolving conflicting business policies between competing client departments always requires explicit sponsor sign-off from the customer.",
+      "crossLinks": [
+        {
+          "label": "Buying Committee Stakeholder Mapping",
+          "href": "/resources/buying-committee-stakeholder-mapping-skill",
+          "kind": "Template"
+        },
+        {
+          "label": "Research & Business Cases Hub",
+          "href": "/use-cases-library/research-business-cases",
+          "kind": "Category"
+        },
+        {
+          "label": "Requirements Traceability Matrix Case",
+          "href": "/use-cases-library/requirements-traceability-matrix",
+          "kind": "Use Case"
+        }
+      ]
+    },
+    "data-report-studio": {
+      "previewAlt": "AsterVale CRM analysis with an executive finding and four deal metrics.",
+      "previewCaption": "The executive report puts one finding and the size of the sample next to the win rate.",
+      "definition": "Data Report Studio is a specialized AI skill inside Noumi (LangCore's specialized AI workspace for presales, bid, and delivery teams) that turns raw CSV exports, pipeline tables, and operational telemetry into structured analytical reports and executive project status summaries.",
+      "audienceLead": "Data Report Studio equips presales ops, analysts, and project managers to turn messy spreadsheets into executive briefings without manual chart work.",
+      "tableLead": "Upload CRM exports, SLA logs, or adoption tables to generate reconciled charts, anomaly callouts, and segment breakdowns.",
+      "scenarios": [
+        {
+          "role": "Presales & Revenue Operations",
+          "title": "Turn raw CRM exports into actionable win-loss diagnostics",
+          "body": "Upload quarterly pipeline and competitor logs to isolate win rates by segment, deal-size bottlenecks, and top technical loss reasons ready for leadership review."
+        },
+        {
+          "role": "Project & Delivery Managers",
+          "title": "Build clean weekly project status reports from raw trackers",
+          "body": "Convert multi-site SLA logs, burn-down tables, and issue counts into a visual executive status summary highlighting anomalies and accounts at risk."
+        },
+        {
+          "role": "Customer Success & Account Leads",
+          "title": "Surface usage drops and renewal risks across multi-site accounts",
+          "body": "Analyze adoption spreadsheets across customer sites to spot declining engagement early and back up expansion pitches with clear trend visuals."
+        }
+      ],
+      "tableRows": [
+        {
+          "col1": "CSV exports, CRM pipeline sheets, or SLA telemetry logs",
+          "col2": "Structured analytical report with charts and executive takeaways",
+          "col3": "Totals and breakdowns reconcile transparently against source rows"
+        },
+        {
+          "col1": "Multi-quarter win-loss or adoption tables",
+          "col2": "Segment comparison tables and anomaly highlights",
+          "col3": "Data quality issues and missing cells are flagged explicitly"
+        },
+        {
+          "col1": "Leadership review questions",
+          "col2": "Actionable recommendations backed by observed metrics",
+          "col3": "Every claim cites the exact column and sample window used"
+        }
+      ],
+      "boundary": "Where human review stays required: statistical insights depend on the completeness of exported records; CRM hygiene gaps or unlogged off-system deals should be noted before executive distribution.",
+      "crossLinks": [
+        {
+          "label": "Win-Loss Analysis Use Case",
+          "href": "/use-cases-library/win-loss-analysis",
+          "kind": "Use Case"
+        },
+        {
+          "label": "Multi-Deal Win-Loss Dashboard",
+          "href": "/resources/multi-deal-win-loss-and-competitor-dashboard",
+          "kind": "Template"
+        },
+        {
+          "label": "Presales Ops & QBR Templates",
+          "href": "/resources/presales-ops-qbr",
+          "kind": "Category"
+        }
+      ]
+    },
+    "swot-analysis": {
+      "previewAlt": "AsterVale product evaluation slide separating supported capabilities, gaps, and unresolved commercial clauses.",
+      "previewCaption": "This product comparison groups supported capabilities, product gaps, and open clauses as evidence for a SWOT discussion.",
+      "definition": "SWOT Analysis is a specialized AI skill inside Noumi (LangCore's specialized AI workspace for presales, bid, and delivery teams) that structures deal strengths, product gaps, competitive threats, and commercial positioning into a clear decision matrix and sales battlecard input.",
+      "audienceLead": "SWOT Analysis helps bid, presales, and account teams run honest go/no-go reviews and sharpen competitive differentiation before pitching.",
+      "tableLead": "Combine buyer evaluation criteria, competitor notes, and capability sheets into an objective SWOT and go/no-go workbook.",
+      "scenarios": [
+        {
+          "role": "Bid & Capture Managers",
+          "title": "Run honest bid/no-bid assessments before burning presales weeks",
+          "body": "Evaluate your real technical fit, incumbent lock-in, and delivery risks in a balanced SWOT matrix so leadership invests bid hours only where you have a credible path to win."
+        },
+        {
+          "role": "Presales Consultants & Sales Engineers",
+          "title": "Turn competitive notes into sharp, proof-backed trap questions",
+          "body": "Compare your cloud deployment against legacy or rival platforms to build a grounded sales battlecard highlighting verifiable differentiators instead of generic marketing claims."
+        },
+        {
+          "role": "Product Marketing & Strategy Leads",
+          "title": "Map recurring competitive gaps across active enterprise deals",
+          "body": "Synthesize field feedback and buyer priorities into structured strength-gap summaries that inform both competitive enablement and roadmap planning."
+        }
+      ],
+      "tableRows": [
+        {
+          "col1": "Competitor notes, buyer RFP weights, and product capability sheets",
+          "col2": "Deal-specific SWOT matrix and weighted evaluation table (.xlsx)",
+          "col3": "Each strength or gap references concrete buyer criteria"
+        },
+        {
+          "col1": "Incumbent vendor weaknesses and commercial friction",
+          "col2": "Actionable positioning angles and risk mitigation plan",
+          "col3": "Separates verified product facts from competitive hypotheses"
+        },
+        {
+          "col1": "Bid review criteria",
+          "col2": "Clear Go / Conditional Go / No-Bid recommendation summary",
+          "col3": "Lists exact conditions required to close identified gaps"
+        }
+      ],
+      "boundary": "Where human review stays required: competitor pricing discounts and private roadmap claims change frequently and should be verified against recent customer intelligence.",
+      "crossLinks": [
+        {
+          "label": "Go / No-Go Decision Use Case",
+          "href": "/use-cases-library/go-no-go-decision",
+          "kind": "Use Case"
+        },
+        {
+          "label": "Sales Battlecard Use Case",
+          "href": "/use-cases-library/battlecard",
+          "kind": "Use Case"
+        },
+        {
+          "label": "Weighted Competitor & TCO Evaluation",
+          "href": "/resources/weighted-competitor-feature-and-tco-evaluation",
+          "kind": "Template"
+        }
+      ]
+    },
+    "map-business-process": {
+      "previewAlt": "CRM lead governance swimlane diagram mapping process decisions, responsibilities, and handoffs.",
+      "previewCaption": "The swimlane diagram shows who owns a lead at each handoff.",
+      "definition": "Business Process Mapping is a specialized AI skill inside Noumi (LangCore's specialized AI workspace for presales, bid, and delivery teams) that turns stakeholder transcripts and SOPs into visual swimlane diagrams and As-Is vs To-Be process maps.",
+      "audienceLead": "Business Process Mapping enables business analysts and solution consultants to make complex multi-team workflows visible before proposing automation.",
+      "tableLead": "Feed interview notes and SOP files to map actors, approval gates, exception loops, and measurable automation gains.",
+      "scenarios": [
+        {
+          "role": "Business Analysts",
+          "title": "Turn messy workshop transcripts into a clean swimlane diagram",
+          "body": "Map every actor, approval gate, exception branch, and manual spreadsheet handoff across finance, procurement, and IT so stakeholders immediately agree on how work actually runs today."
+        },
+        {
+          "role": "Presales & Solutions Consultants",
+          "title": "Prove automation value with side-by-side As-Is and To-Be flows",
+          "body": "Show buyers visually which manual bottlenecks disappear after rollout, linking process mapping directly to your fit gap analysis and ROI time-savings model."
+        },
+        {
+          "role": "Implementation Consultants",
+          "title": "Catch undocumented exception paths before UAT",
+          "body": "Surface approval escalations, rework loops, and legacy data handoffs during discovery instead of discovering them mid-build."
+        }
+      ],
+      "tableRows": [
+        {
+          "col1": "Stakeholder interview notes, SOP docs, or rough process lists",
+          "col2": "Structured As-Is and To-Be process map with swimlane roles",
+          "col3": "Every step maps to an explicit actor, trigger, input, and exit rule"
+        },
+        {
+          "col1": "Manual bottleneck timestamps and error pain points",
+          "col2": "Automation opportunity table quantifying handoff reduction",
+          "col3": "Links process changes directly to measurable operational KPIs"
+        },
+        {
+          "col1": "Exception and escalation scenarios",
+          "col2": "Explicit decision gates and fallback paths",
+          "col3": "Unconfirmed edge cases stay marked for business owner sign-off"
+        }
+      ],
+      "boundary": "Where human review stays required: informal shadow workflows and regulatory sign-off rules not documented in transcripts must be confirmed with frontline process owners.",
+      "crossLinks": [
+        {
+          "label": "AI Flowchart Generator Use Case",
+          "href": "/use-cases-library/ai-flowchart-generator",
+          "kind": "Use Case"
+        },
+        {
+          "label": "AI BPMN Generator Use Case",
+          "href": "/use-cases-library/ai-bpmn-generator",
+          "kind": "Use Case"
+        },
+        {
+          "label": "Human-Reviewed Workflow Architecture",
+          "href": "/resources/human-reviewed-rag-workflow-for-an-n8n-poc",
+          "kind": "Template"
+        }
+      ]
+    },
+    "write-and-update-requirements-frd": {
+      "previewAlt": "Table of contents for the LangHub CRM functional requirements, organized by feature and requirement ID.",
+      "previewCaption": "The CRM specification groups numbered requirements by feature, from lead intake to contract approval.",
+      "definition": "Functional Requirements (FRD) is a specialized AI skill inside Noumi (LangCore's specialized AI workspace for presales, bid, and delivery teams) that drafts and updates numbered functional specifications with clear scope boundaries, interface rules, and acceptance criteria linked to a requirements traceability matrix.",
+      "audienceLead": "Functional Requirements (FRD) supports business analysts, product managers, and technical leads who need unambiguous, engineering-ready specifications with zero conflicting clauses.",
+      "tableLead": "Convert approved BRDs, workshop decisions, and change requests into numbered functional rules ready for development and QA.",
+      "scenarios": [
+        {
+          "role": "Business Analysts & Systems Analysts",
+          "title": "Draft testable functional specs linked to every business requirement",
+          "body": "Convert workshop whiteboards and stakeholder decisions into numbered functional requirements, role permissions, error handling rules, and verifiable acceptance criteria."
+        },
+        {
+          "role": "Project & Delivery Managers",
+          "title": "Update live FRDs cleanly when mid-project change requests hit",
+          "body": "Incorporate new SSO, audit-export, or integration rules into an existing FRD while flagging downstream impacts across related sections and tests."
+        },
+        {
+          "role": "Solutions Architects & Engineering Leads",
+          "title": "Eliminate ambiguous requirements before sprint estimation",
+          "body": "Run a built-in requirements review checklist to catch vague language, missing API edge cases, and contradicting business rules before developers write code."
+        }
+      ],
+      "tableRows": [
+        {
+          "col1": "Approved BRD, workshop notes, and Slack/email decisions",
+          "col2": "Numbered Functional Requirements Document (.docx)",
+          "col3": "Each requirement carries a unique ID, actor, rule, and acceptance criterion"
+        },
+        {
+          "col1": "Existing FRD plus new buyer change request",
+          "col2": "Updated spec section with explicit change impact notes",
+          "col3": "Highlights every upstream and downstream clause affected by the edit"
+        },
+        {
+          "col1": "Interface and security constraints",
+          "col2": "Structured API contract, error states, and permission matrix",
+          "col3": "Ambiguous edge cases are flagged as open clarification items"
+        }
+      ],
+      "boundary": "Where human review stays required: final API schema contracts, database migration limits, and non-functional latency SLAs require engineering lead sign-off before committing to delivery.",
+      "crossLinks": [
+        {
+          "label": "Requirements Traceability Matrix Case",
+          "href": "/use-cases-library/requirements-traceability-matrix",
+          "kind": "Use Case"
+        },
+        {
+          "label": "Change Impact Analysis Use Case",
+          "href": "/use-cases-library/change-impact-analysis",
+          "kind": "Use Case"
+        },
+        {
+          "label": "External API Interface Spec Template",
+          "href": "/resources/external-api-interface-specification-template",
+          "kind": "Template"
+        }
+      ]
+    },
+    "prioritization-frameworks": {
+      "previewAlt": "Weighted scorecard comparing product features and total cost of ownership.",
+      "previewCaption": "With a weighted scorecard, reviewers can see how criteria and their weights change the rankings.",
+      "definition": "Prioritization Frameworks is a specialized AI skill inside Noumi (LangCore's specialized AI workspace for presales, bid, and delivery teams) that scores requested features, PoC scope items, and vendor options using transparent weighted evaluation models.",
+      "audienceLead": "Prioritization Frameworks gives presales, product, and BA teams objective scope discipline when every stakeholder treats their request as top priority.",
+      "tableLead": "Score candidate PoC features, integration options, or vendor shortlists in an editable weighted Excel matrix.",
+      "scenarios": [
+        {
+          "role": "Presales Consultants & Solutions Architects",
+          "title": "Lock tight Phase-1 PoC scope without saying no blindly",
+          "body": "Score 16 requested PoC features across buyer decision impact, integration effort, and security readiness so both sides agree on a lean, winnable pilot scope."
+        },
+        {
+          "role": "Business Analysts & IT Buyers",
+          "title": "Build an auditable vendor comparison matrix for steering committees",
+          "body": "Compare candidate integration approaches or vendor shortlists using weighted criteria so selection decisions hold up under procurement and executive scrutiny."
+        },
+        {
+          "role": "Product Managers",
+          "title": "Rank customer deal blockers objectively for roadmap trade-offs",
+          "body": "Combine ARR impact, frequency across Q4 deal notes, and engineering effort into a single weighted RICE or MoSCoW matrix."
+        }
+      ],
+      "tableRows": [
+        {
+          "col1": "Backlog of PoC asks, RFP features, or vendor candidates",
+          "col2": "Weighted Excel scorecard (.xlsx) using RICE, MoSCoW, or custom criteria",
+          "col3": "Formula-driven weights let stakeholders test priority shifts live"
+        },
+        {
+          "col1": "Buyer success criteria and delivery constraints",
+          "col2": "Phase-1 vs Phase-2 scope split with clear rationale",
+          "col3": "Every score links back to a stated buyer priority or risk"
+        },
+        {
+          "col1": "Multiple candidate technical architectures",
+          "col2": "Side-by-side trade-off table across cost, compliance, and speed",
+          "col3": "Highlights decisive tie-breakers for executive sign-off"
+        }
+      ],
+      "boundary": "Where human review stays required: final criterion weights and strategic overrides reflect organizational priorities and must be ratified by the project sponsor.",
+      "crossLinks": [
+        {
+          "label": "Competitor Comparison Use Case",
+          "href": "/use-cases-library/competitor-comparison",
+          "kind": "Use Case"
+        },
+        {
+          "label": "Weighted IT Vendor Evaluation Scorecard",
+          "href": "/resources/weighted-it-vendor-evaluation-scorecard",
+          "kind": "Template"
+        },
+        {
+          "label": "PoC & PoV Free Templates",
+          "href": "/resources/poc-pov",
+          "kind": "Category"
+        }
+      ]
+    },
+    "define-solution-and-scope-brd": {
+      "previewAlt": "LangHub CRM business requirements document page with a target-state process diagram and release boundaries.",
+      "previewCaption": "This BRD page places a target-state process beside the release boundaries it supports.",
+      "definition": "Solution Scope & BRD is a specialized AI skill inside Noumi (LangCore's specialized AI workspace for presales, bid, and delivery teams) that turns discovery findings into an executive-ready Business Requirements Document and statement of work template scope baseline.",
+      "audienceLead": "Solution Scope & BRD helps business analysts, presales leads, and project managers lock clear in-scope and out-of-scope boundaries before contracts are signed.",
+      "tableLead": "Translate discovery notes and RFP clauses into a formal BRD and SOW scope baseline with explicit milestones and exclusions.",
+      "scenarios": [
+        {
+          "role": "Business Analysts",
+          "title": "Draft a complete BRD aligned to business KPIs and traceability",
+          "body": "Translate stakeholder interviews into structured business objectives, target workflows, success metrics, and acceptance criteria ready to feed your requirements traceability matrix."
+        },
+        {
+          "role": "Presales & Delivery Managers",
+          "title": "Prevent post-sale scope creep with crystal-clear SOW boundaries",
+          "body": "Explicitly define in-scope deliverables, customer responsibilities, assumptions, and Phase-2 exclusions so your statement of work template protects margin and timeline."
+        },
+        {
+          "role": "Steering Committees & Project Sponsors",
+          "title": "Approve scope faster with one cohesive decision document",
+          "body": "Connect architecture choices, phased milestones, and quantified business value in one scannable document ready for formal sign-off."
+        }
+      ],
+      "tableRows": [
+        {
+          "col1": "Discovery findings, stakeholder notes, and RFP scope clauses",
+          "col2": "Executive Business Requirements Document (.docx)",
+          "col3": "Explicitly separates In-Scope, Out-of-Scope, and Customer Dependencies"
+        },
+        {
+          "col1": "Agreed target architecture and rollout phases",
+          "col2": "Milestone, deliverable, and acceptance criteria table",
+          "col3": "Maps every deliverable to a named owner and measurable exit criterion"
+        },
+        {
+          "col1": "Commercial and legal risk notes",
+          "col2": "Assumptions register feeding directly into your SOW",
+          "col3": "Unresolved dependencies remain highlighted before sign-off"
+        }
+      ],
+      "boundary": "Where human review stays required: legally binding Statement of Work terms, change-order billing rates, and formal acceptance sign-off clauses require legal and sponsor approval.",
+      "crossLinks": [
+        {
+          "label": "BRD Use Case Replay",
+          "href": "/use-cases-library/brd",
+          "kind": "Use Case"
+        },
+        {
+          "label": "Project Business Case & BRD Approval",
+          "href": "/resources/project-business-case-approval-document",
+          "kind": "Template"
+        },
+        {
+          "label": "Proposal, SOW & Handoff Templates",
+          "href": "/resources/proposal-sow-handoff",
+          "kind": "Category"
+        }
+      ]
+    },
+    "audience-first-deliverables": {
+      "previewAlt": "AsterVale decision memo that puts a conditional go recommendation and approval conditions at the top.",
+      "previewCaption": "This decision memo illustrates how to surface the recommendation and sign-off conditions for an executive reader.",
+      "definition": "Audience-First Review is a specialized AI skill inside Noumi (LangCore's specialized AI workspace for presales, bid, and delivery teams) that audits and rewrites technical proposals, RFP executive summaries, and project memos so every claim reads naturally for its specific decision-maker.",
+      "audienceLead": "Audience-First Review serves technical experts whose analysis is rock-solid, but whose final Word drafts get bogged down in jargon or multi-author repetition.",
+      "tableLead": "Submit any draft technical proposal, RFP executive summary, or architecture memo to sharpen clarity without altering facts.",
+      "scenarios": [
+        {
+          "role": "Presales & Solutions Engineers",
+          "title": "Translate dense engineering memos into CFO-ready executive summaries",
+          "body": "Keep technical accuracy intact while reframing architecture details around commercial payback, deployment risk reduction, and clear next decisions."
+        },
+        {
+          "role": "Bid & Proposal Managers",
+          "title": "Run a rapid red-team polish across multi-author RFP proposals",
+          "body": "When 4 contributors write different sections of an RFP proposal, Noumi unifies voice, cuts repetitive fluff, clarifies action owners, and makes every page scannable for tired evaluators."
+        },
+        {
+          "role": "Project & Delivery Leads",
+          "title": "Turn sprawling status notes into crisp executive briefings",
+          "body": "Lead with the headline status, surface the exact decision required from leadership, and remove vague passive phrasing."
+        }
+      ],
+      "tableRows": [
+        {
+          "col1": "Draft technical proposal, RFP executive summary, or architecture memo",
+          "col2": "Sharpened, scannable revision tailored to target reader role",
+          "col3": "Original facts and technical evidence stay intact with zero invented claims"
+        },
+        {
+          "col1": "Multi-author bid response draft",
+          "col2": "Consistent voice with concise paragraphs and clear ownership",
+          "col3": "Flags contradictory numbers or missing proof across sections"
+        },
+        {
+          "col1": "Dense technical specification",
+          "col2": "1-page executive briefing for procurement or C-suite reviewers",
+          "col3": "Separates confirmed capabilities from open buyer decisions"
+        }
+      ],
+      "boundary": "Where human review stays required: final tone calibration for sensitive commercial negotiations or legal escalations should always be reviewed by the account owner before sending.",
+      "crossLinks": [
+        {
+          "label": "AI Document Generator Case",
+          "href": "/use-cases-library/ai-document-generator",
+          "kind": "Use Case"
+        },
+        {
+          "label": "Executive Summary Writing & Revision",
+          "href": "/resources/executive-summary-writing-and-revision-skill",
+          "kind": "Template"
+        },
+        {
+          "label": "Proposals & Documents Hub",
+          "href": "/use-cases-library/proposals-documents",
+          "kind": "Category"
+        }
+      ]
+    },
+    "template-based-docx-xlsx": {
+      "previewAlt": "The AsterVale supplier checklist showing requirement rows, supplier responses, and instructions for filling the workbook.",
+      "previewCaption": "The supplier response keeps requirements and answers in the buyer’s workbook template.",
+      "definition": "Template-Based Word & Excel is a specialized AI skill inside Noumi (LangCore's specialized AI workspace for presales, bid, and delivery teams) that fills customer-supplied RFP response templates, sales quote templates, Excel quotation templates, bill of materials templates, and SOW forms without breaking original styles or formulas.",
+      "audienceLead": "Template-Based Word & Excel protects bid, presales, and delivery teams facing strict procurement rules that forbid altering a buyer's supplied Word or Excel file.",
+      "tableLead": "Provide any locked buyer Word or Excel template alongside verified product docs to populate answers with zero layout or formula breakage.",
+      "scenarios": [
+        {
+          "role": "Bid & Proposal Managers",
+          "title": "Populate strict buyer RFP response templates without formatting disasters",
+          "body": "Government and enterprise tenders often disqualify bids that break their supplied Word or Excel layout. Noumi writes verified answers directly into the exact cells and tables while leaving styles, numbering, and formulas untouched."
+        },
+        {
+          "role": "Presales & Security Engineers",
+          "title": "Complete 300-row Excel security questionnaires accurately",
+          "body": "Map your verified security and compliance docs straight into the customer's locked Excel workbook, preserving dropdown validations, conditional formatting, and summary tabs."
+        },
+        {
+          "role": "Delivery & Commercial Teams",
+          "title": "Auto-populate standard SOW, sales quote, and BOM templates",
+          "body": "Feed finalized phase dates, pricing lines, and deliverables into your statement of work template, sales quote template, Excel quotation template, or bill of materials template cleanly every time."
+        }
+      ],
+      "tableRows": [
+        {
+          "col1": "Buyer-supplied Excel questionnaire or quotation workbook (.xlsx)",
+          "col2": "Completed workbook preserving formulas, dropdowns, and sheet styles",
+          "col3": "Automated formula checks confirm zero #REF! or broken cell references"
+        },
+        {
+          "col1": "Customer Word vendor form or standard SOW template (.docx)",
+          "col2": "Populated Word document matching original fonts, headers, and tables",
+          "col3": "Unanswered commercial or legal fields stay clearly marked for manual entry"
+        },
+        {
+          "col1": "Approved knowledge base and prior bid answers",
+          "col2": "Consistent, source-traced responses across every template section",
+          "col3": "Avoids manual copy-paste errors and stale customer references"
+        }
+      ],
+      "boundary": "Where human review stays required: password-protected macro workbooks (.xlsm) and legally binding signature blocks must be reviewed and finalized directly in Microsoft Office.",
+      "crossLinks": [
+        {
+          "label": "RFP Compliance Matrix Use Case",
+          "href": "/use-cases-library/rfp-compliance-matrix",
+          "kind": "Use Case"
+        },
+        {
+          "label": "Multi-Domain SaaS RFP Matrix Template",
+          "href": "/resources/multi-domain-saas-rfp-requirements-matrix",
+          "kind": "Template"
+        },
+        {
+          "label": "RFP & Security Compliance Templates",
+          "href": "/resources/rfp-security-compliance",
+          "kind": "Category"
+        }
+      ]
+    },
+    "business-process-modeling": {
+      "previewAlt": "Langhub product architecture diagram showing user entry points, agent runtime, collaboration, and shared services.",
+      "previewCaption": "This reference architecture connects the layers and capabilities that support an end-to-end workflow.",
+      "definition": "Business Process Modeling is a specialized AI skill inside Noumi (LangCore's specialized AI workspace for presales, bid, and delivery teams) that models end-to-end enterprise workflows, approval boundaries, and cross-system operational handoffs in structured visual specifications.",
+      "audienceLead": "Business Process Modeling helps systems analysts and solution consultants align business stakeholders on multi-system operational flows before technical scoping.",
+      "tableLead": "Provide process rules, department roles, and system inventories to map clear swimlane and operational handoff models.",
+      "scenarios": [
+        {
+          "role": "Solutions Architects & Enterprise Architects",
+          "title": "Visualize cross-system data flows across CRM, ERP, and identity",
+          "body": "Show technical and business stakeholders on one page how authentication, data sync, and billing systems interact across the full customer lifecycle."
+        },
+        {
+          "role": "Business Systems Analysts",
+          "title": "Link process models directly to requirements traceability",
+          "body": "Ensure every modeled approval gate, exception rule, and data exchange maps cleanly into your functional requirements and requirements traceability matrix."
+        },
+        {
+          "role": "Presales & Implementation Leads",
+          "title": "Accelerate technical design reviews with clear layered blueprints",
+          "body": "Replace fragmented text descriptions with structured architectural models that surface integration dependencies early in the sales cycle."
+        }
+      ],
+      "tableRows": [
+        {
+          "col1": "Enterprise system inventory, workflow rules, and integration specs",
+          "col2": "Structured multi-layer visual process and stack model (.svg)",
+          "col3": "Every interface boundary labels data direction, trigger, and owning system"
+        },
+        {
+          "col1": "Cross-department approval and exception rules",
+          "col2": "Formal swimlane and escalation specification",
+          "col3": "Highlights unowned handoffs and integration bottlenecks"
+        },
+        {
+          "col1": "Target future-state architecture goals",
+          "col2": "Phased integration blueprint ready for technical proposals",
+          "col3": "Reconciles cleanly against your fit gap analysis and BRD"
+        }
+      ],
+      "boundary": "Where human review stays required: low-level network routing tables, proprietary middleware protocols, and regulatory data-residency boundaries require verification by enterprise IT architects.",
+      "crossLinks": [
+        {
+          "label": "Diagrams Use Case Collection",
+          "href": "/use-cases-library/diagrams",
+          "kind": "Category"
+        },
+        {
+          "label": "System Architecture Diagrams with Stack Icons",
+          "href": "/resources/system-architecture-diagrams-with-stack-icons",
+          "kind": "Template"
+        },
+        {
+          "label": "AI ERD Generator Use Case",
+          "href": "/use-cases-library/ai-erd-generator",
+          "kind": "Use Case"
+        }
+      ]
+    }
+  },
+  "packages": {
+    "official-sales-plugin": {
+      "previewAlt": "Robert Bosch account research page with an executive assessment, company profile, and discovery context.",
+      "previewCaption": "An executive assessment and company profile help the team prepare for a first conversation with Bosch.",
+      "definition": "The Sales Role Package inside Noumi (LangCore's specialized AI workspace for presales, bid, and delivery teams) coordinates 9 specialized skills covering account research, call prep, battlecards, outreach, and pipeline forecast defense.",
+      "boundary": "Scope note: Noumi grounds account briefs, battlecards, and forecasts in your connected mail, files, and public sources; final pricing discounts and commit calls always stay with the account owner.",
+      "crossLinks": [
+        {
+          "label": "Account Research Use Case",
+          "href": "/use-cases-library/account-research",
+          "kind": "Use Case"
+        },
+        {
+          "label": "Sales Battlecard Use Case",
+          "href": "/use-cases-library/battlecard",
+          "kind": "Use Case"
+        },
+        {
+          "label": "Account Research Brief Template",
+          "href": "/resources/account-research-brief-for-a-first-sales-call",
+          "kind": "Template"
+        }
+      ]
+    },
+    "official-product-management-plugin": {
+      "previewAlt": "Gantt chart showing milestones and dependencies by project phase.",
+      "previewCaption": "The product team can see which milestones depend on the previous phase finishing on time.",
+      "definition": "The Product Management Role Package inside Noumi (LangCore's specialized AI workspace for presales, bid, and delivery teams) bundles 9 skills for user research synthesis, feature specs, competitor briefs, and stakeholder roadmap alignment.",
+      "boundary": "Scope note: synthesized user insights and draft PRDs cite original feedback sources; engineering feasibility estimates and release dates always require R&D confirmation.",
+      "crossLinks": [
+        {
+          "label": "BRD & Scope Use Case",
+          "href": "/use-cases-library/brd",
+          "kind": "Use Case"
+        },
+        {
+          "label": "Technical Research Synthesis Template",
+          "href": "/resources/technical-research-synthesis-for-notion",
+          "kind": "Template"
+        },
+        {
+          "label": "Change Impact Analysis Guide",
+          "href": "/blog/how-to-conduct-change-impact-analysis-with-ai",
+          "kind": "Guide"
+        }
+      ]
+    },
+    "official-data-analyst-plugin": {
+      "previewAlt": "AsterVale win and loss rates by cohort with the outcome distribution and a dot plot.",
+      "previewCaption": "The analyst compares outcomes by cohort to see where deals stalled.",
+      "definition": "The Data Analyst Role Package inside Noumi (LangCore's specialized AI workspace for presales, bid, and delivery teams) bundles 10 skills for dataset profiling, SQL queries, variance diagnosis, and interactive executive dashboards.",
+      "boundary": "Scope note: SQL queries and dashboards reflect the exact schema and data quality of uploaded tables; warehouse permissions and production ETL governance remain with your data team.",
+      "crossLinks": [
+        {
+          "label": "Interactive Executive Dashboard Skill",
+          "href": "/resources/interactive-executive-dashboard-skill",
+          "kind": "Template"
+        },
+        {
+          "label": "Win-Loss Analysis Use Case",
+          "href": "/use-cases-library/win-loss-analysis",
+          "kind": "Use Case"
+        },
+        {
+          "label": "Quotes & Spreadsheets Collection",
+          "href": "/use-cases-library/quotes-spreadsheets",
+          "kind": "Category"
+        }
+      ]
+    },
+    "official-legal-plugin": {
+      "previewAlt": "AsterVale contract review workbook with approval gates, decision counts, and a clause review dashboard.",
+      "previewCaption": "A bid contract review tracks the clauses and exceptions that need sign-off before submission.",
+      "definition": "The Legal Role Package inside Noumi (LangCore's specialized AI workspace for presales, bid, and delivery teams) bundles 9 skills for NDA triage, MSA clause review, compliance checks, and fallback escalation memos.",
+      "boundary": "Scope note: contract triage and fallback memos accelerate internal preparation and are not formal legal advice; qualified legal counsel must approve final redlines and binding signatures.",
+      "crossLinks": [
+        {
+          "label": "Contract Review Checklist Case",
+          "href": "/use-cases-library/contract-review-checklist",
+          "kind": "Use Case"
+        },
+        {
+          "label": "SaaS MSA Review Skill Template",
+          "href": "/resources/saas-master-service-agreement-review-skill",
+          "kind": "Template"
+        },
+        {
+          "label": "RFP to Contract Traceability Guide",
+          "href": "/blog/requirements-traceability-rfp-to-contract",
+          "kind": "Guide"
+        }
+      ]
+    },
+    "official-finance-plugin": {
+      "previewAlt": "First-year economics slide with cost against budget and separate planning and downside cases.",
+      "previewCaption": "A business-case slide compares first-year costs with the buyer’s allocation and shows the planning and downside scenarios.",
+      "definition": "The Finance & Accounting Role Package inside Noumi (LangCore's specialized AI workspace for presales, bid, and delivery teams) bundles 8 skills for variance analysis, reconciliations, close checklists, and CFO investment packs.",
+      "boundary": "Scope note: financial models and reconciliations rely on source ledgers and assumptions provided; statutory filings, audit sign-off, and accounting policy judgments require certified finance review.",
+      "crossLinks": [
+        {
+          "label": "ROI Calculator Use Case",
+          "href": "/use-cases-library/roi-calculator",
+          "kind": "Use Case"
+        },
+        {
+          "label": "Executive Business Case & CFO Deck",
+          "href": "/resources/executive-business-case-and-cfo-approval-deck",
+          "kind": "Template"
+        },
+        {
+          "label": "Business Case & ROI Templates",
+          "href": "/resources/business-case-roi",
+          "kind": "Category"
+        }
+      ]
+    },
+    "official-design-plugin": {
+      "previewAlt": "Relay homepage with a webhook diagram, headline and two calls to action.",
+      "previewCaption": "In this Relay concept, a designer can check whether the diagram draws attention away from the primary button.",
+      "definition": "The Design Role Package inside Noumi (LangCore's specialized AI workspace for presales, bid, and delivery teams) bundles 7 skills covering user-research synthesis, structured UX critiques, WCAG accessibility checks, and engineering handoff specs.",
+      "boundary": "Scope note: automated WCAG and UX critiques catch structural issues quickly, but assistive-technology testing with real screen readers remains essential before production launch.",
+      "crossLinks": [
+        {
+          "label": "AI Prototype Generator Case",
+          "href": "/use-cases-library/ai-prototype-generator",
+          "kind": "Use Case"
+        },
+        {
+          "label": "Interactive HTML Prototype Skill",
+          "href": "/resources/interactive-html-prototype-for-design-review",
+          "kind": "Template"
+        },
+        {
+          "label": "App & Prototype Collection",
+          "href": "/use-cases-library/app-prototype",
+          "kind": "Category"
+        }
+      ]
+    },
+    "official-marketing-plugin": {
+      "previewAlt": "AsterVale sales battlecard with columns for competitor claims, suggested responses, and evidence to check.",
+      "previewCaption": "The marketing team can use this competitive brief to check claims before a sales meeting.",
+      "definition": "The Marketing Role Package inside Noumi (LangCore's specialized AI workspace for presales, bid, and delivery teams) bundles 8 skills for campaign planning, positioning audits, customer-facing messaging, and channel performance reviews.",
+      "boundary": "Scope note: campaign copy and positioning audits ground claims in your verified product assets; external customer quotes and benchmark numbers require brand and legal clearance.",
+      "crossLinks": [
+        {
+          "label": "Demo & Storytelling Templates",
+          "href": "/resources/demo-storytelling",
+          "kind": "Category"
+        },
+        {
+          "label": "Executive Demo Value Story Deck",
+          "href": "/resources/executive-demo-opening-and-value-story-deck",
+          "kind": "Template"
+        },
+        {
+          "label": "Competitive Battlecards Library",
+          "href": "/resources/competitive-battlecards",
+          "kind": "Category"
+        }
+      ]
+    },
+    "official-productivity-plugin": {
+      "previewAlt": "Updated AsterVale action plan workbook with follow-up actions, owners, dependencies, and working guidance.",
+      "previewCaption": "Meeting follow-up goes into a live action plan with one owner and clear dependencies for each commitment.",
+      "definition": "The Productivity Role Package inside Noumi (LangCore's specialized AI workspace for presales, bid, and delivery teams) bundles 4 skills for daily briefings, task capture, workspace memory, and weekly stakeholder updates.",
+      "boundary": "Scope note: daily briefings and mutual action plans stay synced with your connected tools; external target dates should always be confirmed directly with customer stakeholders.",
+      "crossLinks": [
+        {
+          "label": "Mutual Action Plan Use Case",
+          "href": "/use-cases-library/mutual-action-plan",
+          "kind": "Use Case"
+        },
+        {
+          "label": "Mutual Action Plan & Close Timeline",
+          "href": "/resources/mutual-action-plan-and-close-timeline",
+          "kind": "Template"
+        },
+        {
+          "label": "Implementation Timeline Case",
+          "href": "/use-cases-library/implementation-timeline",
+          "kind": "Use Case"
+        }
+      ]
+    },
+    "official-hr-plugin": {
+      "previewAlt": "Role workload table showing who owns the work, who signs off and where assignments are concentrated.",
+      "previewCaption": "Before assigning another project, HR can check the workload and sign-off duties for each role.",
+      "definition": "The HR Role Package inside Noumi (LangCore's specialized AI workspace for presales, bid, and delivery teams) bundles 9 skills for role charters, structured interview kits, compensation bands, and 30-60-90 onboarding schedules.",
+      "boundary": "Scope note: role charters, interview guides, and policy drafts accelerate HR execution; employment compliance and final compensation offers must be reviewed against local labor regulations.",
+      "crossLinks": [
+        {
+          "label": "Delivery RACI & Schedule Workbook",
+          "href": "/resources/delivery-raci-and-phase-schedule-workbook",
+          "kind": "Template"
+        },
+        {
+          "label": "Implementation Timeline Use Case",
+          "href": "/use-cases-library/implementation-timeline",
+          "kind": "Use Case"
+        },
+        {
+          "label": "Presales Playbook",
+          "href": "/use-cases",
+          "kind": "Playbook"
+        }
+      ]
+    }
+  },
+  "workflowCrossLinks": {
+    "insights": [
+      {
+        "label": "Account Research Use Case",
+        "href": "/use-cases-library/account-research",
+        "kind": "Use Case"
+      },
+      {
+        "label": "Discovery & Qualification Templates",
+        "href": "/resources/discovery-qualification",
+        "kind": "Templates"
+      },
+      {
+        "label": "Presales Playbook",
+        "href": "/use-cases",
+        "kind": "Playbook"
+      }
+    ],
+    "requirements": [
+      {
+        "label": "RFP Compliance Matrix Case",
+        "href": "/use-cases-library/rfp-compliance-matrix",
+        "kind": "Use Case"
+      },
+      {
+        "label": "Requirements Traceability Matrix",
+        "href": "/use-cases-library/requirements-traceability-matrix",
+        "kind": "Use Case"
+      },
+      {
+        "label": "RFP & Security Templates",
+        "href": "/resources/rfp-security-compliance",
+        "kind": "Templates"
+      }
+    ],
+    "solutions": [
+      {
+        "label": "Solution Architecture Diagram Case",
+        "href": "/use-cases-library/solution-architecture-diagram",
+        "kind": "Use Case"
+      },
+      {
+        "label": "AI Prototype Generator Case",
+        "href": "/use-cases-library/ai-prototype-generator",
+        "kind": "Use Case"
+      },
+      {
+        "label": "Architecture Diagrams Library",
+        "href": "/resources/architecture-diagrams",
+        "kind": "Templates"
+      }
+    ],
+    "proposals": [
+      {
+        "label": "Solution Proposal Use Case",
+        "href": "/use-cases-library/solution-proposal",
+        "kind": "Use Case"
+      },
+      {
+        "label": "Meeting Follow-Up Email Case",
+        "href": "/use-cases-library/meeting-follow-up-email",
+        "kind": "Use Case"
+      },
+      {
+        "label": "Proposal, SOW & Handoff Templates",
+        "href": "/resources/proposal-sow-handoff",
+        "kind": "Templates"
+      }
+    ],
+    "telegram": [
+      {
+        "label": "Noumi Telegram Integration Guide",
+        "href": "/blog/noumi-telegram-integration",
+        "kind": "Guide"
+      },
+      {
+        "label": "RFP Compliance Matrix Case",
+        "href": "/use-cases-library/rfp-compliance-matrix",
+        "kind": "Use Case"
+      },
+      {
+        "label": "Meeting Follow-Up Email Case",
+        "href": "/use-cases-library/meeting-follow-up-email",
+        "kind": "Use Case"
+      }
+    ]
+  },
+  "categories": {
+    "connectors": {
+      "heading": "How Noumi workplace connectors work across deal stages",
+      "definition": "Noumi Connectors bring emails, files, chat threads and CRM records into your work so you can prepare for calls, check requirements and write project updates with the right context.",
+      "rows": [
+        {
+          "c1": "CRM (Salesforce)",
+          "c2": "Check account context and the latest opportunity stage",
+          "c3": "A deal brief with open questions and next steps"
+        },
+        {
+          "c1": "Email & Calendar (Gmail, Outlook)",
+          "c2": "Extract buyer asks, redlines, and meeting contexts",
+          "c3": "Draft replies, morning deal reminders, and pre-call briefs"
+        },
+        {
+          "c1": "Docs & Cloud Drives (Drive, Notion, OneDrive, Dropbox)",
+          "c2": "Read multi-file RFP packages and company knowledge",
+          "c3": "Save traced compliance matrices and proposals back to folders"
+        },
+        {
+          "c1": "Team Chat & Projects (Slack, Teams, Basecamp)",
+          "c2": "Capture engineering answers and scope changes",
+          "c3": "Client-ready recaps, SOW alerts, and owner checklists"
+        }
+      ],
+      "boundary": "Review the access requested by each connector when you authorize it.",
+      "crossLinks": [
+        {
+          "label": "Explore Presales Use Cases",
+          "href": "/use-cases",
+          "kind": "Playbook"
+        },
+        {
+          "label": "Browse Free Templates & Skills",
+          "href": "/resources",
+          "kind": "Library"
+        },
+        {
+          "label": "Meeting Follow-Up Email Case",
+          "href": "/use-cases-library/meeting-follow-up-email",
+          "kind": "Use Case"
+        }
+      ]
+    },
+    "mcp": {
+      "heading": "How teams use MCP with their workplace tools",
+      "definition": "Pair an MCP server with a connector to check a specific question against the files, dates or decisions your team already has.",
+      "rows": [
+        {
+          "c1": "Calendly and Outlook Calendar",
+          "c2": "Find an available time for a customer demo",
+          "c3": "A proposed demo time"
+        },
+        {
+          "c1": "Box and Google Drive",
+          "c2": "Compare approved evidence with customer requirements",
+          "c3": "An RFP matrix with file references"
+        },
+        {
+          "c1": "Atlassian Rovo and Slack",
+          "c2": "Check scope decisions against Jira issues and team updates",
+          "c3": "A traceable list of changes and unresolved requirements"
+        },
+        {
+          "c1": "Asana and Microsoft Teams",
+          "c2": "Review dependencies before reporting the next milestone",
+          "c3": "A status update with owners and deadlines"
+        }
+      ],
+      "boundary": "Custom MCP servers require provider setup. Access depends on your account, workspace permissions and the provider’s configuration.",
+      "crossLinks": [
+        {
+          "label": "Integration & API Templates",
+          "href": "/resources/integration-api-migration",
+          "kind": "Templates"
+        },
+        {
+          "label": "Account Research Use Case",
+          "href": "/use-cases-library/account-research",
+          "kind": "Use Case"
+        },
+        {
+          "label": "Solution Architecture Diagram Case",
+          "href": "/use-cases-library/solution-architecture-diagram",
+          "kind": "Use Case"
+        }
+      ]
+    },
+    "skills": {
+      "heading": "How specialized AI skills differ from generic chat prompts",
+      "definition": "Noumi Skills are structured domain methods inside Noumi (LangCore's specialized AI workspace for presales, bid, and delivery teams) that follow proven presales and business-analysis frameworks to produce technical proposals, RFP response templates, requirements traceability matrices, fit gap analyses, statement of work templates, and sales quote workbooks.",
+      "rows": [
+        {
+          "c1": "Discovery & Research Skills",
+          "c2": "Account dossiers, visit prep, meeting minutes templates, stakeholder research, SWOT",
+          "c3": "Source-cited Word briefs and structured Excel maps"
+        },
+        {
+          "c1": "Requirements & Design Skills",
+          "c2": "RFP compliance matrix, requirements traceability matrix, fit gap analysis, BRD, statement of work template, draw.io",
+          "c3": "Traceable matrices, editable diagrams, and clickable HTML"
+        },
+        {
+          "c1": "Proposal & Commercial Skills",
+          "c2": "Technical proposals, RFP response templates, sales quote & Excel quotation templates, bill of materials & TCO models",
+          "c3": "Buyer-ready Word, PowerPoint, and formula-intact Excel files"
+        }
+      ],
+      "boundary": "Quality boundary: every skill flags missing source evidence and unconfirmed commercial commitments so human owners stay in control of final client deliverables.",
+      "crossLinks": [
+        {
+          "label": "RFP Compliance Matrix Use Case",
+          "href": "/use-cases-library/rfp-compliance-matrix",
+          "kind": "Use Case"
+        },
+        {
+          "label": "Requirements Traceability Guide",
+          "href": "/blog/requirements-traceability-rfp-to-contract",
+          "kind": "Guide"
+        },
+        {
+          "label": "Free Templates & AI Skills Library",
+          "href": "/resources/ai-skills",
+          "kind": "Library"
+        }
+      ]
+    },
+    "packages": {
+      "heading": "When to activate a Role Package instead of individual skills",
+      "definition": "Role Packages bundle 4 to 10 coordinated skills inside Noumi (LangCore's specialized AI workspace for presales, bid, and delivery teams) so Sales, Product, Legal, Finance, Design, Data, HR, and Marketing teams can activate an entire end-to-end workflow in one click.",
+      "rows": [
+        {
+          "c1": "Customer-Facing Packages (Sales, Marketing)",
+          "c2": "Account research, battlecards, call prep, pipeline review",
+          "c3": "Dossiers, follow-up drafts, battlecards, and weighted forecasts"
+        },
+        {
+          "c1": "Technical & Product Packages (Product, Design, Data)",
+          "c2": "Specs, UX critiques, prototypes, SQL, and dashboards",
+          "c3": "PRDs, WCAG audits, interactive prototypes, and KPI views"
+        },
+        {
+          "c1": "Commercial & Governance Packages (Legal, Finance, HR, Productivity)",
+          "c2": "MSA/NDA triage, CFO cases, hiring kits, mutual action plans",
+          "c3": "Redline memos, variance packs, scorecards, and close plans"
+        }
+      ],
+      "boundary": "Review boundary: role packages orchestrate skills automatically across connected workspace files, while binding legal, commercial, and executive approvals always require human sign-off.",
+      "crossLinks": [
+        {
+          "label": "Explore All Use Cases",
+          "href": "/use-cases-library",
+          "kind": "Library"
+        },
+        {
+          "label": "Mutual Action Plan Use Case",
+          "href": "/use-cases-library/mutual-action-plan",
+          "kind": "Use Case"
+        },
+        {
+          "label": "Contract Review Checklist Case",
+          "href": "/use-cases-library/contract-review-checklist",
+          "kind": "Use Case"
+        }
+      ]
+    },
+    "integrations": {
+      "heading": "How teams use Noumi in chat",
+      "definition": "Send Noumi a client question or a project update from a connected channel. Review the draft before you share it.",
+      "rows": [
+        {
+          "c1": "Telegram",
+          "c2": "Prepare for a client meeting",
+          "c3": "An account brief with supporting files"
+        },
+        {
+          "c1": "WhatsApp",
+          "c2": "Check a buyer request against the agreement",
+          "c3": "A reply that states the support hours"
+        },
+        {
+          "c1": "Discord (custom channel)",
+          "c2": "Share engineering updates before a pilot",
+          "c3": "A handoff with open issues"
+        }
+      ],
+      "boundary": "Access boundary: messaging bots and CLI tools inherit your workspace permissions and never send external client replies without your explicit approval.",
+      "crossLinks": [
+        {
+          "label": "Noumi Telegram Integration Guide",
+          "href": "/blog/noumi-telegram-integration",
+          "kind": "Guide"
+        },
+        {
+          "label": "RFP Compliance Matrix Use Case",
+          "href": "/use-cases-library/rfp-compliance-matrix",
+          "kind": "Use Case"
+        },
+        {
+          "label": "Explore Presales Playbook",
+          "href": "/use-cases",
+          "kind": "Playbook"
+        }
+      ]
+    }
+  }
+}

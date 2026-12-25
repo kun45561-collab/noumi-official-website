@@ -6,7 +6,8 @@ import { htmlSuffixRedirectPath } from './src/lib/site/html-suffix'
 import { legacyPageRedirectPath } from './src/lib/site/legacy-redirects'
 import { lightSystemsRedirectTarget } from './src/lib/site/product-deep-links'
 import { retiredUseCaseResponse } from './src/lib/site/retired-use-case'
-import { getCanonicalRedirectPath, PREFERRED_SITE_URL } from './src/lib/site/url'
+import { getCanonicalRedirectUrl } from './src/lib/site/plugin-paths'
+import { PREFERRED_SITE_URL } from './src/lib/site/url'
 import { INTRO_VIDEO_PATHS, serveIntroVideo } from './src/lib/site/intro-video-range'
 import { POSTHOG_INGEST_PATH, proxyPostHogIngest } from './src/lib/site/posthog-ingest-proxy'
 
@@ -821,14 +822,8 @@ const handler = {
       return serveIntroVideo(request, await env.ASSETS.fetch(request))
     }
 
-    const redirectPath = getCanonicalRedirectPath({
-      method: request.method,
-      pathname: url.pathname,
-    })
-    if (redirectPath) {
-      url.pathname = redirectPath
-      return Response.redirect(url.toString(), 301)
-    }
+    const redirect = getCanonicalRedirectUrl(url, request.method)
+    if (redirect) return Response.redirect(redirect.toString(), 301)
     const headers = new Headers(request.headers)
     headers.set('x-noumi-routing-checked', '1')
     if (!headers.get('user-agent')?.trim()) {

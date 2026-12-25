@@ -1,0 +1,172 @@
+{
+  "gmail": [
+    {
+      "label": "Draft a pilot reply",
+      "summary": "Check the seat limit before replying.",
+      "prompt": "Can we add Maya’s team to the pilot? Draft a reply in Gmail.",
+      "complete": "Read the pilot thread in Gmail",
+      "working": "Reading the email thread…",
+      "author": "Maya Chen",
+      "title": "Re: Northstar pilot",
+      "quote": "We’re up to 15 people. Is that still covered?",
+      "reference": "Pilot plan",
+      "detail": "10 seats included",
+      "result": "Hi Maya, the pilot covers 10 people. Would you like me to price the five extra seats before we add them?",
+      "draft": "Draft to Maya Chen"
+    },
+    {
+      "label": "Confirm delivery",
+      "summary": "Find the delivery date the customer accepted.",
+      "prompt": "Check the Westport email in Gmail. Which date did Ben agree to?",
+      "complete": "Checked 2 emails in Gmail",
+      "working": "Reading the email thread…",
+      "author": "Ben Wood",
+      "title": "Re: Delivery window",
+      "quote": "Thursday works, but we need the export by noon in Boston.",
+      "reference": "Ben’s earlier email",
+      "detail": "June 11 or 12, 2026",
+      "result": "Ben agreed to Thursday, June 11, by noon Boston time."
+    },
+    {
+      "label": "Request a missing file",
+      "summary": "Check the attachments against the email.",
+      "prompt": "Check the Grove bid in Gmail and ask for any missing files.",
+      "complete": "Checked 2 Gmail attachments",
+      "working": "Reading the email thread…",
+      "author": "Helen Park",
+      "title": "Grove Health tender",
+      "quote": "I’ve attached the scope, pricing workbook and site list.",
+      "reference": "Attachments",
+      "detail": "Scope.pdf, Pricing.xlsx",
+      "result": "Hi Helen, I received the scope and pricing workbook. Could you also send the site list so we can finish the quote?",
+      "draft": "Draft to Helen Park"
+    }
+  ],
+  "outlook-mail": [
+    {
+      "label": "Revise a quote",
+      "summary": "Price the extra seats in the buyer’s email.",
+      "prompt": "Draft a reply to Ethan in Outlook with the new monthly total.",
+      "complete": "Read the quote in Outlook Mail",
+      "working": "Reading the email thread…",
+      "author": "Ethan Brooks",
+      "title": "Re: Annual order",
+      "quote": "Could you quote another 20 seats at the same rate?",
+      "reference": "Current quote",
+      "detail": "60 seats at $25 per month each",
+      "result": "Hi Ethan, 80 seats at $25 each would come to $2,000 a month. That’s $500 more per month.",
+      "draft": "Draft to Ethan Brooks"
+    },
+    {
+      "label": "Check an approval",
+      "summary": "Separate approved terms from open requests.",
+      "prompt": "Did procurement approve both changes? Check Outlook.",
+      "complete": "Read the approval in Outlook",
+      "working": "Reading the email thread…",
+      "author": "Tara Shah",
+      "title": "Re: Contract changes",
+      "quote": "We can pay within 30 days. Our CFO still needs to review the discount.",
+      "reference": "Requested discount",
+      "detail": "8% on the annual fee",
+      "result": "Procurement approved 30-day payment terms. Keep the 8% discount out of the final quote until the CFO signs off."
+    },
+    {
+      "label": "Clarify the cutoff",
+      "summary": "Confirm the latest submission time.",
+      "prompt": "Draft a reply confirming the new bid deadline in Outlook.",
+      "complete": "Checked the Outlook thread",
+      "working": "Reading the email thread…",
+      "author": "Louis Reed",
+      "title": "Re: Tender extension",
+      "quote": "We’ve moved the cutoff to Friday, March 12 at 4 pm London time.",
+      "reference": "Earlier deadline",
+      "detail": "March 10, 2027 at 4 pm",
+      "result": "Hi Louis, thanks for the extension. We’ll submit by 4 pm London time on Friday, March 12.",
+      "draft": "Draft to Louis Reed"
+    }
+  ],
+  "slack": [
+    {
+      "label": "Check seat demand",
+      "summary": "Compare the pilot roster with IT’s allocation.",
+      "prompt": "Do we have enough seats for everyone in #pilot-rollout?",
+      "complete": "Read #pilot-rollout in Slack",
+      "working": "Checking the discussion…",
+      "author": "Priya Rao",
+      "title": "Pilot roster",
+      "quote": "We have 17 analysts and 8 leads on the final list.",
+      "reference": "Jordan, IT",
+      "detail": "20 accounts provisioned",
+      "result": "We’re five accounts short. The roster has 25 people, and IT has set up 20 accounts."
+    },
+    {
+      "label": "Resolve a blocker",
+      "summary": "Find the owner and the next handoff.",
+      "prompt": "Check Slack. Who’s holding up the import and what do they need?",
+      "complete": "Read #data-import in Slack",
+      "working": "Checking the discussion…",
+      "author": "Sam Osei",
+      "title": "Migration review",
+      "quote": "I can rerun the import as soon as Finance maps those 12 codes.",
+      "reference": "Nina, Finance",
+      "detail": "I’ll send the mapping by 2 pm.",
+      "result": "Nina will send the 12 missing code mappings by 2 pm. Sam can then rerun the import."
+    },
+    {
+      "label": "Draft a team recap",
+      "summary": "Turn a thread into a decision and next step.",
+      "prompt": "Draft a short recap for #release after the Slack discussion.",
+      "complete": "Read #release in Slack",
+      "working": "Checking the discussion…",
+      "author": "Alex Ford",
+      "title": "Release checklist",
+      "quote": "Let’s ship search on Friday and keep bulk editing off.",
+      "reference": "Ana, QA",
+      "detail": "I’ll test the new permissions on Monday.",
+      "result": "Search goes live Friday. Bulk editing stays off. Ana will test the new permissions on Monday.",
+      "draft": "Draft update"
+    }
+  ],
+  "microsoft-teams": [
+    {
+      "label": "Check the cutover",
+      "summary": "Find a weekday after the restore test.",
+      "prompt": "Read the Teams thread. Can we still cut over on Friday?",
+      "complete": "Checked the Teams cutover plan",
+      "working": "Checking the discussion…",
+      "author": "Marco Silva",
+      "title": "Production cutover",
+      "quote": "The restore test now runs through Friday evening, May 14, 2027.",
+      "reference": "Change policy",
+      "detail": "Cut over no earlier than the next business day after the test passes.",
+      "result": "No. Monday, May 17 is the earliest possible date, provided the restore test passes."
+    },
+    {
+      "label": "Prepare a handoff",
+      "summary": "Identify which site still needs approval.",
+      "prompt": "Check Teams. Which sites can we hand over to support?",
+      "complete": "Reviewed 3 sites in Teams",
+      "working": "Checking the discussion…",
+      "author": "Kira Chen",
+      "title": "Site acceptance",
+      "quote": "Boston and Denver passed. The client wants one more test in Austin.",
+      "reference": "Austin retest",
+      "detail": "Luis owns the May 18 retest.",
+      "result": "Boston and Denver are ready. Keep Austin with delivery until Luis completes the retest and the client signs off."
+    },
+    {
+      "label": "Draft a status update",
+      "summary": "Report what changed and who follows up.",
+      "prompt": "Write a Teams update about the delay in the training rollout.",
+      "complete": "Read the Teams training thread",
+      "working": "Checking the discussion…",
+      "author": "Dev Shah",
+      "title": "Training plan",
+      "quote": "The sandbox arrives Wednesday. We’ll need a day to load the sample data.",
+      "reference": "Leah, training",
+      "detail": "I can run the first class on Friday.",
+      "result": "Training moves to Friday. Dev gets the sandbox Wednesday and loads the data Thursday. Leah will run the first class.",
+      "draft": "Draft update"
+    }
+  ]
+}

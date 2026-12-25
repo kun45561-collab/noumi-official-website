@@ -1,0 +1,2453 @@
+{
+  "scenarios": [
+    {
+      "param": "insights",
+      "short": "Insights",
+      "label": "Customer & Business Insights"
+    },
+    {
+      "param": "requirements",
+      "short": "Requirements",
+      "label": "Requirements & Process Analysis"
+    },
+    {
+      "param": "solutions",
+      "short": "Solution Design",
+      "label": "Solution Design & Prototyping"
+    },
+    {
+      "param": "proposals",
+      "short": "Proposals",
+      "label": "Proposals & Bid Responses"
+    }
+  ],
+  "constellationOrder": [
+    "LinkedIn",
+    "Salesforce",
+    "QCC",
+    "Firecrawl",
+    "Calendly",
+    "Gmail",
+    "Outlook Calendar",
+    "Google Drive",
+    "Notion",
+    "Slack",
+    "Microsoft Teams",
+    "GitHub",
+    "Basecamp",
+    "Linear",
+    "Canva",
+    "Dropbox",
+    "OneDrive",
+    "Outlook Mail",
+    "Telegram",
+    "WhatsApp",
+    "Discord"
+  ],
+  "items": [
+    {
+      "id": "87a066de-2c5e-4070-b5c8-88716df62ada",
+      "slug": "official-sales-plugin",
+      "category": "packages",
+      "categoryLabel": "Package",
+      "name": "Sales",
+      "rawName": "Sales Plugin",
+      "summary": "Research accounts, prep discovery calls, build battlecards, and defend pipeline forecasts in one toolkit.",
+      "description": "Prospect, craft outreach, and build deal strategy faster. Prep for calls, manage your pipeline, and write personalized messaging that moves deals forward.",
+      "version": "1.3.0",
+      "updated": "2026-12-25",
+      "scenarios": ["insights", "proposals"],
+      "universal": false,
+      "tint": "#f4dcd6",
+      "accent": "#8a3b2a",
+      "connectors": ["LinkedIn", "Gmail", "Calendly", "Google Drive", "Slack"],
+      "deliverables": [
+        "Account brief",
+        "Call agenda",
+        "Follow-up email",
+        "Battlecard",
+        "Weighted forecast"
+      ],
+      "workflowTitle": "From first research to a forecast you can defend",
+      "workflowSteps": [
+        {
+          "t": "Research account",
+          "d": "Company profile, buyers & news"
+        },
+        {
+          "t": "Prep the call",
+          "d": "Agenda & tailored questions"
+        },
+        {
+          "t": "Summarize call",
+          "d": "Action items & recap draft"
+        },
+        {
+          "t": "Position rivals",
+          "d": "Battlecard & proof matrix"
+        },
+        {
+          "t": "Defend forecast",
+          "d": "Risk flags & weighted pipeline"
+        }
+      ],
+      "examplePrompts": [
+        "Research Acme Logistics ahead of Thursday's discovery call and map the buying committee.",
+        "Turn these call notes into a concise follow-up email, internal recap, and next-step checklist.",
+        "Build a competitive battlecard comparing our platform against Apex Cloud for this deal."
+      ],
+      "components": [
+        {
+          "name": "Account research",
+          "rawName": "account-research",
+          "type": "SKILL",
+          "description": "Research a company or person and get actionable sales intel. Works standalone with web search, and connects directly when you connect enrichment tools or your CRM."
+        },
+        {
+          "name": "Call prep",
+          "rawName": "call-prep",
+          "type": "SKILL",
+          "description": "Prepare for a sales call with account context, attendee research, and suggested agenda. Works standalone with user input and web research, and connects directly when you connect your CRM, email, chat, or transcripts."
+        },
+        {
+          "name": "Call summary",
+          "rawName": "call-summary",
+          "type": "SKILL",
+          "description": "Process call notes or a transcript: extract action items, draft follow-up email, generate internal summary."
+        },
+        {
+          "name": "Competitive intelligence",
+          "rawName": "competitive-intelligence",
+          "type": "SKILL",
+          "description": "Research your competitors and build an interactive battlecard. Outputs an HTML artifact with clickable competitor cards and a comparison matrix."
+        },
+        {
+          "name": "Create an asset",
+          "rawName": "create-an-asset",
+          "type": "SKILL",
+          "description": "Generate tailored sales assets (landing pages, decks, one-pagers, workflow demos) from your deal context. Describe your prospect, audience, and goal: get a polished, branded asset ready to share with customers."
+        },
+        {
+          "name": "Daily briefing",
+          "rawName": "daily-briefing",
+          "type": "SKILL",
+          "description": "Start your day with a prioritized sales briefing. Works standalone from your meetings and priorities, and connects directly when you connect your calendar, CRM, and email."
+        },
+        {
+          "name": "Draft outreach",
+          "rawName": "draft-outreach",
+          "type": "SKILL",
+          "description": "Research a prospect then draft personalized outreach. Uses web research by default, extended with enrichment and CRM."
+        },
+        {
+          "name": "Forecast",
+          "rawName": "forecast",
+          "type": "SKILL",
+          "description": "Generate a weighted sales forecast with best/likely/worst scenarios, commit vs. upside breakdown, and gap analysis."
+        },
+        {
+          "name": "Pipeline review",
+          "rawName": "pipeline-review",
+          "type": "SKILL",
+          "description": "Analyze pipeline health: prioritize deals, flag risks, get a weekly action plan."
+        }
+      ],
+      "cover": "/assets/usecases-gallery/assets/cases/client-research-1.jpg",
+      "detailImg": "/assets/usecases-gallery/assets/cases/client-research-1.jpg",
+      "orient": "landscape",
+      "format": "Report",
+      "previewFile": "Robert Bosch GmbH Research Report",
+      "order": 0,
+      "tags": [],
+      "caseSlug": "customer-discovery-research",
+      "crop": [134, 21.7, 0],
+      "detailCrop": [134, 21.7, 0]
+    },
+    {
+      "id": "9c4d83ce-49da-493d-a6ef-009d7325cbf3",
+      "slug": "official-product-management-plugin",
+      "category": "packages",
+      "categoryLabel": "Package",
+      "name": "Product Management",
+      "rawName": "Product Management Plugin",
+      "summary": "Write feature specs, synthesize user research, and align product roadmaps across stakeholders.",
+      "description": "Write feature specs, plan roadmaps, and synthesize user research faster. Keep stakeholders updated and stay ahead of the competitor positioning.",
+      "version": "1.2.0",
+      "updated": "2026-12-25",
+      "scenarios": ["insights", "requirements", "solutions"],
+      "universal": false,
+      "tint": "#e3dbf5",
+      "accent": "#4b3b9a",
+      "connectors": ["Notion", "Linear", "Slack", "GitHub", "Google Drive"],
+      "deliverables": ["Feature spec", "Roadmap update", "Competitive brief", "Research synthesis"],
+      "workflowTitle": "Turn customer evidence into specs and roadmap decisions",
+      "workflowSteps": [
+        {
+          "t": "Synthesize feedback",
+          "d": "Cluster interviews, tickets & call notes"
+        },
+        {
+          "t": "Scope features",
+          "d": "Structured PRD with goals & edge cases"
+        },
+        {
+          "t": "Assess rivals",
+          "d": "Feature-by-feature competitive brief"
+        },
+        {
+          "t": "Track metrics",
+          "d": "KPI review & release impact diagnosis"
+        },
+        {
+          "t": "Align stakeholders",
+          "d": "Crisp roadmap updates & launch briefs"
+        }
+      ],
+      "examplePrompts": [
+        "Synthesize these eight customer interview transcripts into top workflow pain points and feature themes.",
+        "Write a structured feature spec for workspace-level connector permissions with edge cases and success metrics.",
+        "Draft a monthly product roadmap update tailored for executive leadership and customer-facing teams."
+      ],
+      "components": [
+        {
+          "name": "Brainstorm",
+          "rawName": "brainstorm",
+          "type": "SKILL",
+          "description": "Brainstorm a product idea, problem space, or strategic question with a sharp thinking partner."
+        },
+        {
+          "name": "Competitive brief",
+          "rawName": "competitive-brief",
+          "type": "SKILL",
+          "description": "Create a competitive analysis brief for one or more competitors or a feature area."
+        },
+        {
+          "name": "Metrics review",
+          "rawName": "metrics-review",
+          "type": "SKILL",
+          "description": "Review and analyze product metrics with trend analysis and actionable insights."
+        },
+        {
+          "name": "Product brainstorming",
+          "rawName": "product-brainstorming",
+          "type": "SKILL",
+          "description": "Brainstorm product ideas, explore problem spaces, and challenge assumptions as a thinking partner."
+        },
+        {
+          "name": "Roadmap update",
+          "rawName": "roadmap-update",
+          "type": "SKILL",
+          "description": "Update, create, or reprioritize your product roadmap."
+        },
+        {
+          "name": "Sprint planning",
+          "rawName": "sprint-planning",
+          "type": "SKILL",
+          "description": "Plan a sprint: scope work, estimate capacity, set goals, and draft a sprint plan."
+        },
+        {
+          "name": "Stakeholder update",
+          "rawName": "stakeholder-update",
+          "type": "SKILL",
+          "description": "Generate a stakeholder update tailored to audience and cadence."
+        },
+        {
+          "name": "Synthesize research",
+          "rawName": "synthesize-research",
+          "type": "SKILL",
+          "description": "Synthesize user research from interviews, surveys, and feedback into structured insights."
+        },
+        {
+          "name": "Write spec",
+          "rawName": "write-spec",
+          "type": "SKILL",
+          "description": "Write a feature spec or PRD from a problem statement or feature idea."
+        }
+      ],
+      "cover": "/assets/usecase-library/project-gantt-chart-timeline-library.webp",
+      "detailImg": "/assets/usecases-gallery/assets/cases/gantt-chart.png",
+      "orient": "landscape",
+      "format": "DRAWIO",
+      "previewFile": "Intelligent Operations Support System - Gantt Chart.drawio",
+      "order": 1,
+      "tags": [],
+      "caseSlug": "project-gantt-chart-timeline"
+    },
+    {
+      "id": "f80cc0af-0a1a-442b-9d31-749838ac115c",
+      "slug": "official-data-analyst-plugin",
+      "category": "packages",
+      "categoryLabel": "Package",
+      "name": "Data Analyst",
+      "rawName": "Data Analyst Plugin",
+      "summary": "Explore datasets, write SQL, validate metrics, and turn raw numbers into executive dashboards.",
+      "description": "Write SQL, explore datasets, and generate insights faster. Build visualizations and dashboards, and turn raw data into clear stories for stakeholders.",
+      "version": "1.1.0",
+      "updated": "2026-12-25",
+      "scenarios": ["insights", "requirements"],
+      "universal": false,
+      "tint": "#d8ece5",
+      "accent": "#1e6145",
+      "connectors": ["Google Drive", "OneDrive", "Notion", "Slack"],
+      "deliverables": [
+        "SQL queries",
+        "Statistical diagnosis",
+        "Interactive dashboard",
+        "Validated dataset"
+      ],
+      "workflowTitle": "Move cleanly from raw data to validated executive insights",
+      "workflowSteps": [
+        {
+          "t": "Profile dataset",
+          "d": "Schema checks, nulls & data quality flags"
+        },
+        {
+          "t": "Write SQL",
+          "d": "Clean queries across joins & cohorts"
+        },
+        {
+          "t": "Analyze drivers",
+          "d": "Variance, retention & funnel breakdown"
+        },
+        {
+          "t": "Build visuals",
+          "d": "Charts & interactive HTML dashboards"
+        },
+        {
+          "t": "Validate findings",
+          "d": "Reconcile totals & executive summary"
+        }
+      ],
+      "examplePrompts": [
+        "Profile this exported usage CSV, flag missing records, and summarize weekly active trends by tier.",
+        "Write SQL to measure 90-day cohort retention and identify which onboarding step drives activation.",
+        "Turn these regional revenue tables into an executive dashboard with clear quarter-over-quarter takeaways."
+      ],
+      "components": [
+        {
+          "name": "Analyze",
+          "rawName": "analyze",
+          "type": "SKILL",
+          "description": "Answer data questions: from quick lookups to full analyses."
+        },
+        {
+          "name": "Build dashboard",
+          "rawName": "build-dashboard",
+          "type": "SKILL",
+          "description": "Build an interactive HTML dashboard with charts, filters, and tables."
+        },
+        {
+          "name": "Create viz",
+          "rawName": "create-viz",
+          "type": "SKILL",
+          "description": "Create publication-quality visualizations with Python."
+        },
+        {
+          "name": "Data context extractor",
+          "rawName": "data-context-extractor",
+          "type": "SKILL",
+          "description": "Inspect uploaded spreadsheets, schemas, and recurring KPI definitions to build a reusable data dictionary for accurate analysis and SQL generation."
+        },
+        {
+          "name": "Data visualization",
+          "rawName": "data-visualization",
+          "type": "SKILL",
+          "description": "Create effective data visualizations with Python (matplotlib, seaborn, plotly)."
+        },
+        {
+          "name": "Explore data",
+          "rawName": "explore-data",
+          "type": "SKILL",
+          "description": "Profile and explore a dataset to understand its shape, quality, and patterns."
+        },
+        {
+          "name": "SQL queries",
+          "rawName": "sql-queries",
+          "type": "SKILL",
+          "description": "Write correct, performant SQL across all major data warehouse dialects (Snowflake, BigQuery, Databricks, PostgreSQL, etc.)."
+        },
+        {
+          "name": "Statistical analysis",
+          "rawName": "statistical-analysis",
+          "type": "SKILL",
+          "description": "Apply statistical methods including descriptive stats, trend analysis, outlier detection, and hypothesis testing."
+        },
+        {
+          "name": "Validate data",
+          "rawName": "validate-data",
+          "type": "SKILL",
+          "description": "QA an analysis before sharing: methodology, accuracy, and bias checks."
+        },
+        {
+          "name": "Write query",
+          "rawName": "write-query",
+          "type": "SKILL",
+          "description": "Write optimized SQL for your dialect with best practices."
+        }
+      ],
+      "cover": "/assets/se-use-cases/assets/previews/pages/user-selected-02.webp",
+      "detailImg": "/assets/se-use-cases/assets/previews/pages/user-selected-02.webp",
+      "orient": "landscape",
+      "format": "HTML",
+      "previewFile": "AsterVale_CRM_Win_Loss_and_Competitive_Analysis.html",
+      "order": 2,
+      "tags": [],
+      "caseSlug": "historical-win-loss-analysis"
+    },
+    {
+      "id": "656ea539-182f-48ed-a072-9af4ee6067bd",
+      "slug": "official-legal-plugin",
+      "category": "packages",
+      "categoryLabel": "Package",
+      "name": "Legal",
+      "rawName": "Legal Productivity Plugin",
+      "summary": "Review MSAs, triage NDAs, flag non-standard clauses, and prepare crisp legal fallback memos.",
+      "description": "Speed up contract review, NDA triage, and compliance workflows for in-house legal teams. Draft legal briefs, organize precedent research, and manage institutional knowledge.",
+      "version": "1.3.0",
+      "updated": "2026-12-25",
+      "scenarios": ["requirements", "proposals"],
+      "universal": false,
+      "tint": "#e2e4f6",
+      "accent": "#344473",
+      "connectors": ["Dropbox", "Outlook Mail", "OneDrive", "Google Drive", "Gmail"],
+      "deliverables": [
+        "Contract redlines",
+        "NDA triage memo",
+        "Compliance check",
+        "Vendor risk brief"
+      ],
+      "workflowTitle": "Accelerate contract triage and clause review with full traceability",
+      "workflowSteps": [
+        {
+          "t": "Triage NDA",
+          "d": "Screen standard vs non-standard terms"
+        },
+        {
+          "t": "Review MSA",
+          "d": "Flag liability, IP & termination risks"
+        },
+        {
+          "t": "Draft fallbacks",
+          "d": "Playbook-aligned redline language"
+        },
+        {
+          "t": "Check compliance",
+          "d": "DPA, GDPR & security annex alignment"
+        },
+        {
+          "t": "Brief counsel",
+          "d": "Executive escalation memo & sign-off"
+        }
+      ],
+      "examplePrompts": [
+        "Triage this mutual NDA against our standard fallback rules and highlight clauses requiring counsel review.",
+        "Review the uploaded customer MSA for uncapped liability, broad IP assignment, and auto-renewal risks.",
+        "Summarize key data processing obligations from this DPA annex in a one-page business briefing."
+      ],
+      "components": [
+        {
+          "name": "Brief",
+          "rawName": "brief",
+          "type": "SKILL",
+          "description": "Generate contextual briefings for legal work: daily summary, topic research, or incident response."
+        },
+        {
+          "name": "Compliance check",
+          "rawName": "compliance-check",
+          "type": "SKILL",
+          "description": "Run a compliance check on a proposed action, product feature, or business initiative, surfacing applicable regulations, required approvals, and risk areas."
+        },
+        {
+          "name": "Legal response",
+          "rawName": "legal-response",
+          "type": "SKILL",
+          "description": "Generate a response to a common legal inquiry using configured templates, with built-in escalation checks for situations that shouldn't use a templated reply."
+        },
+        {
+          "name": "Legal risk assessment",
+          "rawName": "legal-risk-assessment",
+          "type": "SKILL",
+          "description": "Assess and classify legal risks using a severity-by-likelihood framework with escalation criteria."
+        },
+        {
+          "name": "Meeting briefing",
+          "rawName": "meeting-briefing",
+          "type": "SKILL",
+          "description": "Prepare structured briefings for meetings with legal relevance and track resulting action items."
+        },
+        {
+          "name": "Review contract",
+          "rawName": "review-contract",
+          "type": "SKILL",
+          "description": "Review a contract against your organization's negotiation playbook: flag deviations, generate redlines, provide business impact analysis."
+        },
+        {
+          "name": "Signature request",
+          "rawName": "signature-request",
+          "type": "SKILL",
+          "description": "Prepare a signature-ready document and routing instructions: check entity names, exhibits, signature blocks, and signing order."
+        },
+        {
+          "name": "Triage NDA",
+          "rawName": "triage-nda",
+          "type": "SKILL",
+          "description": "Rapidly triage an incoming NDA and classify it as GREEN (standard approval), YELLOW (counsel review), or RED (full legal review)."
+        },
+        {
+          "name": "Vendor check",
+          "rawName": "vendor-check",
+          "type": "SKILL",
+          "description": "Check the status of existing agreements with a vendor across all connected systems: CLM, CRM, email, and document storage: with gap analysis and upcoming deadlines."
+        }
+      ],
+      "cover": "/assets/se-use-cases/assets/previews/pages/astervale_clause_review-page-01.webp",
+      "detailImg": "/assets/se-use-cases/assets/previews/pages/astervale_clause_review-page-01.webp",
+      "orient": "landscape",
+      "format": "XLSX",
+      "previewFile": "AsterVale_Clause_Review.xlsx",
+      "order": 3,
+      "tags": [],
+      "caseSlug": "contract-review-bid-conditions",
+      "crop": [149, 0, 0]
+    },
+    {
+      "id": "94cf7769-acf0-41a2-88ad-1c33d840fb73",
+      "slug": "official-finance-plugin",
+      "category": "packages",
+      "categoryLabel": "Package",
+      "name": "Finance & Accounting",
+      "rawName": "Finance & Accounting Plugin",
+      "summary": "Build CFO investment cases, run variance analysis, and prepare structured financial review packs.",
+      "description": "Standardize finance and accounting workflows, from journal entries and reconciliation to financial statements and variance analysis. Speed up audit prep, month-end close, and keeping your books clean.",
+      "version": "1.3.0",
+      "updated": "2026-12-25",
+      "scenarios": ["requirements", "proposals"],
+      "universal": false,
+      "tint": "#dde9d2",
+      "accent": "#255e43",
+      "connectors": ["OneDrive", "Google Drive", "Dropbox", "Outlook Mail"],
+      "deliverables": [
+        "Variance analysis",
+        "Reconciliation sheet",
+        "CFO business case",
+        "Audit pack"
+      ],
+      "workflowTitle": "Close faster and back every commercial case with clean numbers",
+      "workflowSteps": [
+        {
+          "t": "Reconcile accounts",
+          "d": "Match ledger entries & spot variances"
+        },
+        {
+          "t": "Analyze variance",
+          "d": "Budget vs actual driver breakdown"
+        },
+        {
+          "t": "Model economics",
+          "d": "Pricing tiers, margin & payback cases"
+        },
+        {
+          "t": "Prepare close",
+          "d": "Journal checks & flux commentary"
+        },
+        {
+          "t": "Package review",
+          "d": "CFO summary & audit support files"
+        }
+      ],
+      "examplePrompts": [
+        "Run a budget-versus-actual variance analysis on Q3 operating expenses and explain the top five drivers.",
+        "Reconcile these two billing exports and isolate every unmatched invoice or timing difference.",
+        "Build a CFO investment approval brief modeling 3-year payback and net margin impact."
+      ],
+      "components": [
+        {
+          "name": "Audit support",
+          "rawName": "audit-support",
+          "type": "SKILL",
+          "description": "Support SOX 404 compliance with control testing methodology, sample selection, and documentation standards."
+        },
+        {
+          "name": "Close management",
+          "rawName": "close-management",
+          "type": "SKILL",
+          "description": "Manage the month-end close process with task sequencing, dependencies, and status tracking."
+        },
+        {
+          "name": "Financial statements",
+          "rawName": "financial-statements",
+          "type": "SKILL",
+          "description": "Generate financial statements (income statement, balance sheet, cash flow) with period-over-period comparison and variance analysis."
+        },
+        {
+          "name": "Journal entry",
+          "rawName": "journal-entry",
+          "type": "SKILL",
+          "description": "Prepare journal entries with proper debits, credits, and supporting detail."
+        },
+        {
+          "name": "Journal entry prep",
+          "rawName": "journal-entry-prep",
+          "type": "SKILL",
+          "description": "Prepare journal entries with proper debits, credits, and supporting documentation for month-end close."
+        },
+        {
+          "name": "Reconciliation",
+          "rawName": "reconciliation",
+          "type": "SKILL",
+          "description": "Reconcile accounts by comparing GL balances to subledgers, bank statements, or third-party data."
+        },
+        {
+          "name": "SOX testing",
+          "rawName": "sox-testing",
+          "type": "SKILL",
+          "description": "Generate SOX sample selections, testing workpapers, and control assessments."
+        },
+        {
+          "name": "Variance analysis",
+          "rawName": "variance-analysis",
+          "type": "SKILL",
+          "description": "Decompose financial variances into drivers with narrative explanations and waterfall analysis."
+        }
+      ],
+      "cover": "/assets/se-use-cases/assets/previews/evaluation/new-slide-08.jpg",
+      "detailImg": "/assets/se-use-cases/assets/previews/evaluation/new-slide-08.jpg",
+      "orient": "landscape",
+      "format": "PPTX",
+      "previewFile": "AsterVale_Evaluation_Brief.pptx",
+      "order": 4,
+      "tags": [],
+      "caseSlug": "customer-evaluation-deck"
+    },
+    {
+      "id": "429bb682-98d7-4ddd-a1f3-eacdb0a13056",
+      "slug": "official-design-plugin",
+      "category": "packages",
+      "categoryLabel": "Package",
+      "name": "Design",
+      "rawName": "Design Plugin",
+      "summary": "Run structured UX critiques, accessibility checks, and crisp engineering handoff specs.",
+      "description": "Accelerate design workflows: critique, design system management, UX writing, accessibility audits, research synthesis, and dev handoff. From exploration to exact specs.",
+      "version": "1.2.0",
+      "updated": "2026-12-25",
+      "scenarios": ["solutions"],
+      "universal": false,
+      "tint": "#d7e5f2",
+      "accent": "#1f4a73",
+      "connectors": ["Canva", "Notion", "Linear", "Slack"],
+      "deliverables": ["Design critique", "Accessibility audit", "UX copy deck", "Handoff spec"],
+      "workflowTitle": "Sharpen interface quality from critique through engineering handoff",
+      "workflowSteps": [
+        {
+          "t": "Synthesize research",
+          "d": "User journeys & friction evidence"
+        },
+        {
+          "t": "Critique flows",
+          "d": "Hierarchy, spacing & state coverage"
+        },
+        {
+          "t": "Audit WCAG",
+          "d": "Contrast, focus order & keyboard checks"
+        },
+        {
+          "t": "Refine UX copy",
+          "d": "Clear labels, empty states & errors"
+        },
+        {
+          "t": "Write handoff",
+          "d": "Tokens, edge states & QA checklist"
+        }
+      ],
+      "examplePrompts": [
+        "Run a structured UX critique on this onboarding flow covering visual hierarchy, empty states, and friction points.",
+        "Audit these interface specs for WCAG contrast, keyboard focus order, and mobile touch-target compliance.",
+        "Prepare an engineering handoff brief listing responsive breakpoints, interaction states, and copy strings."
+      ],
+      "components": [
+        {
+          "name": "Accessibility review",
+          "rawName": "accessibility-review",
+          "type": "SKILL",
+          "description": "Run a WCAG 2.1 AA accessibility audit on a design or page."
+        },
+        {
+          "name": "Design critique",
+          "rawName": "design-critique",
+          "type": "SKILL",
+          "description": "Get structured design feedback on usability, hierarchy, and consistency."
+        },
+        {
+          "name": "Design handoff",
+          "rawName": "design-handoff",
+          "type": "SKILL",
+          "description": "Generate developer handoff specs from a design."
+        },
+        {
+          "name": "Design system",
+          "rawName": "design-system",
+          "type": "SKILL",
+          "description": "Audit, document, or extend your design system."
+        },
+        {
+          "name": "Research synthesis",
+          "rawName": "research-synthesis",
+          "type": "SKILL",
+          "description": "Synthesize user research into themes, insights, and recommendations."
+        },
+        {
+          "name": "User research",
+          "rawName": "user-research",
+          "type": "SKILL",
+          "description": "Plan, conduct, and synthesize user research."
+        },
+        {
+          "name": "UX copy",
+          "rawName": "ux-copy",
+          "type": "SKILL",
+          "description": "Write or review UX copy: microcopy, error messages, empty states, CTAs."
+        }
+      ],
+      "cover": "/assets/free-library/art-direction-for-customer-demo-interfaces/page-1.webp",
+      "detailImg": "/assets/free-library/art-direction-for-customer-demo-interfaces/page-1.webp",
+      "orient": "landscape",
+      "format": "HTML",
+      "previewFile": "Relay / Homepage design",
+      "order": 5,
+      "tags": [],
+      "resourceSlug": "art-direction-for-customer-demo-interfaces"
+    },
+    {
+      "id": "aa51876f-af2b-4418-ae90-a226784b1c38",
+      "slug": "official-marketing-plugin",
+      "category": "packages",
+      "categoryLabel": "Package",
+      "name": "Marketing",
+      "rawName": "Marketing Plugin",
+      "summary": "Plan campaigns, audit positioning, and produce consistent customer-facing messaging across channels.",
+      "description": "Create content, plan campaigns, and analyze performance across marketing channels. Maintain brand voice consistency, track competitors, and report on what's working.",
+      "version": "1.2.0",
+      "updated": "2026-12-25",
+      "scenarios": ["insights", "proposals"],
+      "universal": false,
+      "tint": "#f1e4c9",
+      "accent": "#8a4b16",
+      "connectors": ["LinkedIn", "Twitter / X", "Canva", "Notion", "Google Drive"],
+      "deliverables": ["Campaign plan", "SEO audit", "Email sequence", "Performance report"],
+      "workflowTitle": "Keep positioning, campaigns, and channel results aligned",
+      "workflowSteps": [
+        {
+          "t": "Audit positioning",
+          "d": "Messaging gaps & competitive angles"
+        },
+        {
+          "t": "Plan campaigns",
+          "d": "Audience, channels & launch calendar"
+        },
+        {
+          "t": "Draft assets",
+          "d": "Landing copy, posts & email sequences"
+        },
+        {
+          "t": "Review brand fit",
+          "d": "Tone, clarity & claim consistency"
+        },
+        {
+          "t": "Report impact",
+          "d": "Channel performance & next iterations"
+        }
+      ],
+      "examplePrompts": [
+        "Build a four-week launch campaign plan for our new enterprise RFP workflow targeting solution engineers.",
+        "Audit our product landing page messaging against three top competitors and sharpen our value proposition.",
+        "Draft a three-email activation sequence for new free-trial signups with clear next actions."
+      ],
+      "components": [
+        {
+          "name": "Brand review",
+          "rawName": "brand-review",
+          "type": "SKILL",
+          "description": "Review content against your brand voice, style guide, and messaging pillars, flagging deviations by severity with specific before/after fixes."
+        },
+        {
+          "name": "Campaign plan",
+          "rawName": "campaign-plan",
+          "type": "SKILL",
+          "description": "Generate a full campaign brief with objectives, audience, messaging, channel strategy, content calendar, and success metrics."
+        },
+        {
+          "name": "Competitive brief",
+          "rawName": "competitive-brief",
+          "type": "SKILL",
+          "description": "Research competitors and generate a positioning and messaging comparison with content gaps, opportunities, and threats."
+        },
+        {
+          "name": "Content creation",
+          "rawName": "content-creation",
+          "type": "SKILL",
+          "description": "Draft marketing content across channels: blog posts, social media, email newsletters, landing pages, press releases, and case studies."
+        },
+        {
+          "name": "Draft content",
+          "rawName": "draft-content",
+          "type": "SKILL",
+          "description": "Draft blog posts, social media, email newsletters, landing pages, press releases, and case studies with channel-specific formatting and SEO recommendations."
+        },
+        {
+          "name": "Email sequence",
+          "rawName": "email-sequence",
+          "type": "SKILL",
+          "description": "Design and draft multi-email sequences with full copy, timing, branching logic, exit conditions, and performance benchmarks."
+        },
+        {
+          "name": "Performance report",
+          "rawName": "performance-report",
+          "type": "SKILL",
+          "description": "Build a marketing performance report with key metrics, trend analysis, wins and misses, and prioritized optimization recommendations."
+        },
+        {
+          "name": "SEO audit",
+          "rawName": "seo-audit",
+          "type": "SKILL",
+          "description": "Run a comprehensive SEO audit: keyword research, on-page analysis, content gaps, technical checks, and competitor comparison."
+        }
+      ],
+      "cover": "/assets/se-use-cases/assets/previews/pages/case-10-0-battlecard.webp",
+      "detailImg": "/assets/se-use-cases/assets/previews/pages/case-10-0-battlecard.webp",
+      "orient": "landscape",
+      "format": "MD",
+      "previewFile": "AsterVale_Competitive_Battlecard.md",
+      "order": 6,
+      "tags": [],
+      "caseSlug": "competitive-battlecard",
+      "crop": [149, 6, 4]
+    },
+    {
+      "id": "0dbd7c20-0edc-4058-9fb7-7b6c9f52b3b2",
+      "slug": "official-productivity-plugin",
+      "category": "packages",
+      "categoryLabel": "Package",
+      "name": "Productivity",
+      "rawName": "Productivity Plugin",
+      "summary": "Keep daily briefings, action plans, and multi-thread project memory organized across every deal.",
+      "description": "Manage tasks, plan your day, and build up memory of important context about your work. Syncs with your calendar, email, and chat to keep everything organized and on track.",
+      "version": "1.3.1",
+      "updated": "2026-12-25",
+      "scenarios": ["insights", "requirements", "solutions", "proposals"],
+      "universal": false,
+      "tint": "#f5e7c0",
+      "accent": "#705618",
+      "connectors": ["Gmail", "Outlook Calendar", "Slack", "Notion", "Microsoft Teams"],
+      "deliverables": [
+        "Mutual action plan",
+        "Daily briefing",
+        "Project memory log",
+        "Status update"
+      ],
+      "workflowTitle": "Stay ahead of priorities, follow-ups, and multi-thread context",
+      "workflowSteps": [
+        {
+          "t": "Start the day",
+          "d": "Prioritized briefing across mail & calendar"
+        },
+        {
+          "t": "Capture tasks",
+          "d": "Extract commitments & clear owners"
+        },
+        {
+          "t": "Track memory",
+          "d": "Retain key project facts & preferences"
+        },
+        {
+          "t": "Unblock work",
+          "d": "Flag overdue items & open dependencies"
+        },
+        {
+          "t": "Share recap",
+          "d": "Weekly status summary for stakeholders"
+        }
+      ],
+      "examplePrompts": [
+        "Prepare my morning briefing from today's calendar and urgent unread threads with top three priorities.",
+        "Turn these scattered project notes into a single task plan grouped by owner and target date.",
+        "Summarize all decisions and open commitments from this week into a clean Friday stakeholder update."
+      ],
+      "components": [
+        {
+          "name": "Memory management",
+          "rawName": "memory-management",
+          "type": "SKILL",
+          "description": "Persist deal facts, team terminology, and client preferences in Noumi workspace memory so project context carries cleanly across sessions."
+        },
+        {
+          "name": "Start",
+          "rawName": "start",
+          "type": "SKILL",
+          "description": "Initialize the productivity system and open the dashboard."
+        },
+        {
+          "name": "Task management",
+          "rawName": "task-management",
+          "type": "SKILL",
+          "description": "Simple task management using a shared TASKS.md file. Reference this when the user asks about their tasks, wants to add/complete tasks, or needs help tracking commitments."
+        },
+        {
+          "name": "Update",
+          "rawName": "update",
+          "type": "SKILL",
+          "description": "Sync tasks and refresh memory from your current activity."
+        }
+      ],
+      "cover": "/assets/se-use-cases/assets/previews/pages/case-12-2-action.webp",
+      "detailImg": "/assets/se-use-cases/assets/previews/pages/case-12-2-action.webp",
+      "orient": "landscape",
+      "format": "XLSX",
+      "previewFile": "AsterVale_Mutual_Action_Plan_updated.xlsx",
+      "order": 7,
+      "tags": [],
+      "caseSlug": "meeting-follow-up-action-plan",
+      "crop": [212, 0, 0]
+    },
+    {
+      "id": "f01d5e80-3595-4ca0-8ce0-a77cdbb029d4",
+      "slug": "official-hr-plugin",
+      "category": "packages",
+      "categoryLabel": "Package",
+      "name": "HR",
+      "rawName": "HR Plugin",
+      "summary": "Draft structured interview kits, role matrices, compensation analyses, and onboarding plans.",
+      "description": "Standardize people operations: recruiting, onboarding, performance reviews, compensation analysis, and policy guidance. Maintain compliance and keep your team running smoothly.",
+      "version": "1.3.0",
+      "updated": "2026-12-25",
+      "scenarios": ["insights"],
+      "universal": false,
+      "tint": "#f3dde8",
+      "accent": "#87335c",
+      "connectors": ["Gmail", "Outlook Calendar", "Slack", "Notion"],
+      "deliverables": ["Role charter", "Interview guide", "Comp benchmark", "Onboarding plan"],
+      "workflowTitle": "Standardize hiring, role calibration, and team onboarding",
+      "workflowSteps": [
+        {
+          "t": "Define role",
+          "d": "Job scope, leveling & core competencies"
+        },
+        {
+          "t": "Build interview kit",
+          "d": "Scorecards & structured rubrics"
+        },
+        {
+          "t": "Benchmark comp",
+          "d": "Band comparison & offer modeling"
+        },
+        {
+          "t": "Plan onboarding",
+          "d": "30-60-90 day milestones & owners"
+        },
+        {
+          "t": "Review policies",
+          "d": "Clear handbook updates & team FAQs"
+        }
+      ],
+      "examplePrompts": [
+        "Draft a role charter and structured interview rubric for a Senior Solutions Engineer in North America.",
+        "Build a 30-60-90 day onboarding plan with clear deliverables for a new enterprise presales hire.",
+        "Compare candidate compensation expectations against our internal leveling bands and summarize trade-offs."
+      ],
+      "components": [
+        {
+          "name": "Comp analysis",
+          "rawName": "comp-analysis",
+          "type": "SKILL",
+          "description": "Analyze compensation: benchmarking, band placement, and equity modeling."
+        },
+        {
+          "name": "Draft offer",
+          "rawName": "draft-offer",
+          "type": "SKILL",
+          "description": "Draft an offer letter with comp details and terms."
+        },
+        {
+          "name": "Interview prep",
+          "rawName": "interview-prep",
+          "type": "SKILL",
+          "description": "Create structured interview plans with competency-based questions and scorecards."
+        },
+        {
+          "name": "Onboarding",
+          "rawName": "onboarding",
+          "type": "SKILL",
+          "description": "Generate an onboarding checklist and first-week plan for a new hire."
+        },
+        {
+          "name": "Org planning",
+          "rawName": "org-planning",
+          "type": "SKILL",
+          "description": "Headcount planning, org design, and team structure optimization."
+        },
+        {
+          "name": "People report",
+          "rawName": "people-report",
+          "type": "SKILL",
+          "description": "Generate headcount, attrition, diversity, or org health reports."
+        },
+        {
+          "name": "Performance review",
+          "rawName": "performance-review",
+          "type": "SKILL",
+          "description": "Structure a performance review with self-assessment, manager template, and calibration prep."
+        },
+        {
+          "name": "Policy lookup",
+          "rawName": "policy-lookup",
+          "type": "SKILL",
+          "description": "Find and explain company policies in plain language."
+        },
+        {
+          "name": "Recruiting pipeline",
+          "rawName": "recruiting-pipeline",
+          "type": "SKILL",
+          "description": "Track and manage recruiting pipeline stages."
+        }
+      ],
+      "cover": "/assets/free-library/delivery-raci-and-phase-schedule-workbook/page-1.webp",
+      "detailImg": "/assets/free-library/delivery-raci-and-phase-schedule-workbook/page-1.webp",
+      "orient": "landscape",
+      "format": "XLSX",
+      "previewFile": "delivery-raci-and-phase-schedule-workbook.xlsx",
+      "order": 8,
+      "tags": [],
+      "crop": [190, 6, 51.1],
+      "detailCrop": [152, 6, 51],
+      "resourceSlug": "delivery-raci-and-phase-schedule-workbook"
+    },
+    {
+      "id": "1b458510-21f9-4fe7-b7fa-332d7ef7e37d",
+      "slug": "customer-requirements-analysis",
+      "h1": "RFP Requirements Analysis & Compliance Matrix",
+      "category": "skills",
+      "categoryLabel": "Skill",
+      "name": "Customer Requirements Analysis",
+      "rawName": "customer-requirements-analysis",
+      "summary": "Check every RFP clause against product capabilities to produce a source-traced compliance matrix.",
+      "description": "Analyze customer requirements against current product capabilities. Identify fit, gaps and uncertainties, and prepare an analysis report or customer clarification questions.",
+      "version": "Live",
+      "updated": "2026-12-25",
+      "scenarios": ["requirements"],
+      "universal": false,
+      "tint": "#d7e5f2",
+      "cover": "/assets/se-use-cases/assets/previews/case01-case06-versions/case01-requirements-matrix-v2-1440.webp",
+      "detailImg": "/assets/se-use-cases/assets/previews/case01-case06-versions/case01-requirements-matrix-v2-1440.webp",
+      "orient": "landscape",
+      "format": "XLSX",
+      "previewFile": "AsterVale_Requirements_Matrix_Case01_Initial.xlsx",
+      "examplePrompts": [
+        "Parse the uploaded 120-page RFP and generate a source-traced Excel compliance matrix against our capability sheet.",
+        "Identify every mandatory requirement with a partial fit or product gap and draft clarification questions for the buyer.",
+        "Cross-check these customer security and deployment clauses against our current architecture documentation."
+      ],
+      "components": [],
+      "tags": [],
+      "caseSlug": "rfp-compliance-matrix",
+      "crop": [206, 0, 0]
+    },
+    {
+      "id": "c9eef1fa-b1db-43d8-8899-18a5e42c4649",
+      "slug": "drawio-diagramming",
+      "category": "skills",
+      "categoryLabel": "Skill",
+      "name": "draw.io Diagramming",
+      "rawName": "drawio-diagramming",
+      "summary": "Generate clean, editable draw.io system architecture and integration diagrams ready for technical reviews.",
+      "description": "Create, edit and export editable draw.io diagrams for architecture, processes and data models. Refine existing diagrams, layouts and connectors.",
+      "version": "Live",
+      "updated": "2026-12-25",
+      "scenarios": ["requirements", "solutions"],
+      "universal": false,
+      "tint": "#d7e5f2",
+      "cover": "/assets/usecases-gallery/assets/cases/architecture-network-topology.svg",
+      "detailImg": "/assets/usecases-gallery/assets/cases/architecture-network-topology.svg",
+      "orient": "landscape",
+      "format": "SVG",
+      "previewFile": "On-premises deployment network topology.svg",
+      "examplePrompts": [
+        "Create an editable draw.io cloud deployment diagram with SSO, API gateway, and VPC peering.",
+        "Turn this integration specification into a clean draw.io sequence and data-flow diagram.",
+        "Refine the layout and routing of my uploaded draw.io diagram while keeping every node name."
+      ],
+      "components": [],
+      "tags": [],
+      "caseSlug": "architecture-deployment-diagrams"
+    },
+    {
+      "id": "a2368190-7a4e-44f2-a7a3-7f8ba0578f2e",
+      "slug": "customer-solution-word",
+      "category": "skills",
+      "categoryLabel": "Skill",
+      "name": "Customer Solution Proposal",
+      "rawName": "customer-solution-word",
+      "summary": "Draft a complete customer solution proposal with traceable evidence and structured commercial sections.",
+      "description": "Draft or revise a customer-facing Word proposal. Describe how the solution meets business goals and support delivery claims with relevant evidence.",
+      "version": "Live",
+      "updated": "2026-12-25",
+      "scenarios": ["proposals"],
+      "universal": false,
+      "tint": "#f4dcd6",
+      "cover": "/assets/plugins/proposal16.webp",
+      "detailImg": "/assets/se-use-cases/assets/previews/pages/astervale-solution-proposal-page-16.webp",
+      "orient": "landscape",
+      "format": "DOCX",
+      "previewFile": "AsterVale_RFP_Response_v1.1_Controlled_Draft.docx",
+      "examplePrompts": [
+        "Draft a full technical and commercial solution proposal in Word responding to all five volumes of the customer RFP.",
+        "Assemble an executive proposal document combining architecture overview, implementation plan, and SLA commitments.",
+        "Revise our standard solution proposal to highlight healthcare compliance, zero-downtime migration, and 10-week delivery."
+      ],
+      "components": [],
+      "tags": [],
+      "caseSlug": "solution-proposal"
+    },
+    {
+      "id": "b97fae93-09dd-4b87-b981-a6a1bcee0bf0",
+      "slug": "customer-solution-ppt",
+      "category": "skills",
+      "categoryLabel": "Skill",
+      "name": "Customer Solution Deck",
+      "rawName": "customer-solution-ppt",
+      "summary": "Build an executive solution deck tailored to buyer priorities, architecture proof, and commercial value.",
+      "description": "Create or revise a customer-facing solution deck. Explain how the proposal meets specific requirements and substantiate key claims with the customer's proof-of-concept results.",
+      "version": "Live",
+      "updated": "2026-12-25",
+      "scenarios": ["proposals"],
+      "universal": false,
+      "tint": "#f4dcd6",
+      "cover": "/assets/usecase-library/customer-evaluation-deck-library.webp",
+      "detailImg": "/assets/se-use-cases/assets/previews/evaluation/new-slide-04.jpg",
+      "orient": "landscape",
+      "format": "PPTX",
+      "previewFile": "AsterVale_Evaluation_Brief.pptx",
+      "examplePrompts": [
+        "Create a 12-slide executive solution presentation tailored to the CIO covering architecture, security, rollout, and ROI.",
+        "Turn our approved technical proposal into a clean customer-facing pitch deck for next week's finalist review.",
+        "Build a QBR value realization slide deck showing adoption metrics, completed milestones, and expansion opportunities."
+      ],
+      "components": [],
+      "tags": [],
+      "caseSlug": "customer-evaluation-deck"
+    },
+    {
+      "id": "fa0906ac-9ac5-4d7d-887c-f87117b7c68b",
+      "slug": "cost-benefit-analysis",
+      "category": "skills",
+      "categoryLabel": "Skill",
+      "name": "Cost-Benefit Analysis",
+      "rawName": "cost-benefit-analysis",
+      "summary": "Model 3-year TCO, payback period, and quantified ROI in an editable financial workbook.",
+      "description": "Cost-Benefit Analysis: Structurally break down cost and benefit items, calculate ROI, Net Present Value (NPV), and payback period, and output break-even point and decision recommendations. Applicable for investment decisions, project approvals, resource allocation, and budget planning. Trigger words: cost benefit, ROI, return on investment, break even, project value, whether to do this, NPV, net present value, resource allocation analysis.",
+      "version": "Live",
+      "updated": "2026-12-25",
+      "scenarios": ["solutions"],
+      "universal": false,
+      "tint": "#dde9d2",
+      "cover": "/assets/usecase-library/presales-roi-model-library.webp",
+      "detailImg": "/assets/se-use-cases/assets/previews/pages/case-09-0-roi.webp",
+      "orient": "landscape",
+      "format": "XLSX",
+      "previewFile": "AsterVale_ROI_Model.xlsx",
+      "examplePrompts": [
+        "Build a 3-year TCO and ROI Excel model comparing our managed SaaS platform against the customer's legacy stack.",
+        "Calculate payback period, annual labor savings, and sensitivity scenarios for a 500-seat enterprise rollout.",
+        "Prepare a CFO-ready cost-benefit summary table comparing build-in-house versus buying our platform."
+      ],
+      "components": [],
+      "tags": [],
+      "caseSlug": "presales-roi-model",
+      "coverAlt": "AsterVale business case showing expected returns for the pilot."
+    },
+    {
+      "id": "1d6e1fcf-263a-4bff-9b58-904ac6f45e19",
+      "slug": "prototype-system-generator",
+      "category": "skills",
+      "categoryLabel": "Skill",
+      "name": "Prototype Generator",
+      "rawName": "prototype-system-generator",
+      "summary": "Generate clickable web prototypes directly from requirements so buyers can test workflows live.",
+      "description": "Turn requirements, design exports and business data into interactive prototypes or light systems. Confirm scope, coordinate implementation and publish a verified system URL; support later changes to the system.",
+      "version": "Live",
+      "updated": "2026-12-25",
+      "scenarios": ["solutions"],
+      "universal": false,
+      "tint": "#dde9d2",
+      "cover": "/assets/usecase-library/interactive-prototype-from-frd-library.webp",
+      "detailImg": "/assets/usecases-gallery/assets/cases/projecthub-2.jpg",
+      "orient": "landscape",
+      "format": "HTML",
+      "previewFile": "ProjectHub web prototype",
+      "examplePrompts": [
+        "Generate a clickable HTML prototype of the customer's approval workbench directly from our uploaded FRD.",
+        "Build an interactive multi-screen demo flow showing exception triage, side-by-side clause proof, and audit sign-off.",
+        "Turn these three wireframe sketches and field requirements into a live browser prototype for Friday's design review."
+      ],
+      "components": [],
+      "tags": [],
+      "caseSlug": "interactive-prototype-from-frd"
+    },
+    {
+      "id": "342831e6-b693-452c-9fb5-2114ae6a0ac0",
+      "slug": "audience-first-deliverables",
+      "h1": "Proposal and Memo Review",
+      "category": "skills",
+      "categoryLabel": "Skill",
+      "name": "Audience-First Review",
+      "rawName": "audience-first-deliverables",
+      "summary": "Audit and rewrite proposals or memos so every claim reads naturally for its target decision-maker.",
+      "description": "Create, adapt, translate or review a deliverable for its intended readers. Check the saved artifact for audience fit, fidelity to sources and misplaced production commentary.",
+      "version": "Live",
+      "updated": "2026-12-25",
+      "scenarios": ["proposals"],
+      "universal": false,
+      "tint": "#f4dcd6",
+      "cover": "/assets/se-use-cases/assets/previews/pages/astervale_go_no_go_recommendation-page-01.webp",
+      "detailImg": "/assets/se-use-cases/assets/previews/pages/astervale_go_no_go_recommendation-page-01.webp",
+      "orient": "landscape",
+      "format": "DOCX",
+      "previewFile": "AsterVale_Go_No_Go_Recommendation.docx",
+      "examplePrompts": [
+        "Review this technical proposal from a CFO's perspective and tighten the executive summary around business outcomes.",
+        "Audit our draft bid response to remove repetitive filler, clarify ownership, and make every recommendation scannable.",
+        "Adapt this engineering architecture memo into a clear 1-page briefing for non-technical procurement stakeholders."
+      ],
+      "components": [],
+      "tags": [],
+      "caseSlug": "go-no-go-recommendation"
+    },
+    {
+      "id": "1d595812-3a6f-4b0e-a3be-dee1789060ca",
+      "slug": "map-business-process",
+      "category": "skills",
+      "categoryLabel": "Skill",
+      "name": "Business Process Mapping",
+      "rawName": "map-business-process",
+      "summary": "Document current-state operations, role handoffs, and automation targets across complex client workflows.",
+      "description": "Model business processes, role handoffs and current systems. Map the current state, an authorized target state or their differences to support requirements research.",
+      "version": "Live",
+      "updated": "2026-12-25",
+      "scenarios": ["requirements"],
+      "universal": false,
+      "tint": "#d7e5f2",
+      "cover": "/assets/usecases-gallery/assets/cases/bpmn-lead-governance.png",
+      "detailImg": "/assets/usecases-gallery/assets/cases/bpmn-lead-governance.png",
+      "orient": "landscape",
+      "format": "DRAWIO",
+      "previewFile": "CRM-Lead-Ownership-Followup-Governance-BPMN-Swimlane.drawio",
+      "examplePrompts": [
+        "Map the customer's current-state claims intake workflow, role handoffs, and manual bottlenecks from these transcripts.",
+        "Compare the As-Is order fulfillment process with our proposed To-Be automated flow and highlight time saved per step.",
+        "Document approval gates, exception paths, and system touchpoints across finance and procurement teams."
+      ],
+      "components": [],
+      "tags": [],
+      "caseSlug": "bpmn-swimlane-diagram"
+    },
+    {
+      "id": "27b33150-326b-4091-86a3-06a120dbc446",
+      "slug": "business-process-modeling",
+      "category": "skills",
+      "categoryLabel": "Skill",
+      "name": "Business Process Modeling",
+      "rawName": "business-process-modeling",
+      "summary": "Model end-to-end enterprise workflows and stack integrations in structured visual specifications.",
+      "description": "Model end-to-end enterprise workflows, approval handoffs, and cross-system business touchpoints in structured visual specifications.",
+      "version": "Live",
+      "updated": "2026-12-25",
+      "scenarios": ["requirements", "solutions"],
+      "universal": false,
+      "tint": "#d7e5f2",
+      "cover": "/assets/usecase-library/complex-solution-visualization-library.webp",
+      "detailImg": "/assets/usecases-gallery/assets/cases/langhub-product-architecture.jpg",
+      "orient": "landscape",
+      "format": "JPG",
+      "previewFile": "Langhub Product Architecture",
+      "examplePrompts": [
+        "Model an end-to-end enterprise reference architecture and operational handoff view across four core system layers.",
+        "Document the multi-department approval lifecycle and exception escalation rules in a structured process model.",
+        "Map how CRM, ERP, identity, and analytics services exchange data across onboarding and quarterly billing."
+      ],
+      "components": [],
+      "tags": [],
+      "caseSlug": "complex-solution-visualization"
+    },
+    {
+      "id": "ba2eaf1c-b35c-4a20-aa5e-4d6d6a7160d6",
+      "slug": "conduct-business-research",
+      "category": "skills",
+      "categoryLabel": "Skill",
+      "name": "Business Research",
+      "rawName": "conduct-business-research",
+      "summary": "Map buying stakeholders, market context, and operational workflows into a source-cited research brief.",
+      "description": "Investigate business users, needs, workflows and systems through stakeholder materials and planned research. Produce interview guides, evidence-based findings and targeted validation.",
+      "version": "Live",
+      "updated": "2026-12-25",
+      "scenarios": ["insights"],
+      "universal": false,
+      "tint": "#e3dbf5",
+      "cover": "/assets/se-use-cases/assets/previews/pages/astervale_product_comparison_noumi_vs_crestline-page-01.webp",
+      "detailImg": "/assets/se-use-cases/assets/previews/pages/astervale_product_comparison_noumi_vs_crestline-page-01.webp",
+      "orient": "landscape",
+      "format": "XLSX",
+      "previewFile": "AsterVale_Product_Comparison_Noumi_vs_Crestline.xlsx",
+      "examplePrompts": [
+        "Map the key business units, operational handoffs, and software dependencies from these uploaded discovery notes.",
+        "Investigate how this prospect handles multi-site procurement approvals and summarize the main process bottlenecks.",
+        "Synthesize five stakeholder interview transcripts into one source-cited business context report."
+      ],
+      "components": [],
+      "tags": [],
+      "caseSlug": "buyer-priority-competitive-comparison",
+      "crop": [184, 0, 0]
+    },
+    {
+      "id": "5a5158bc-ab6c-4dd4-951d-99aff73f7142",
+      "slug": "customer-background-research",
+      "category": "skills",
+      "categoryLabel": "Skill",
+      "name": "Customer Background Research",
+      "rawName": "customer-background-research",
+      "summary": "Build a verified account dossier covering business model, buying committee, and priorities before outreach.",
+      "description": "Research a customer or prospect's business, operating priorities and prior contact. Use available project materials, sales records and public sources to produce a traceable background brief.",
+      "version": "Live",
+      "updated": "2026-12-25",
+      "scenarios": ["insights"],
+      "universal": false,
+      "tint": "#e3dbf5",
+      "cover": "/assets/usecases-gallery/assets/cases/client-research-2.jpg",
+      "detailImg": "/assets/usecases-gallery/assets/cases/client-research-2.jpg",
+      "orient": "portrait",
+      "format": "Report",
+      "previewFile": "Robert Bosch GmbH Research Report",
+      "examplePrompts": [
+        "Research Meridian Freight ahead of our first discovery call and map their executive sponsors and logistics stack.",
+        "Build an account dossier for Helios Industrial Robotics covering recent funding, plant footprint, and open initiatives.",
+        "Summarize public announcements and technology signals for this prospect list before territory planning."
+      ],
+      "components": [],
+      "tags": [],
+      "caseSlug": "customer-discovery-research",
+      "crop": [134, 23, 11],
+      "detailCrop": [133, 23, 12]
+    },
+    {
+      "id": "b7ea3814-7e83-4ff6-86ad-4d1eaa2a1fb2",
+      "slug": "customer-visit-prep",
+      "h1": "Sales Meeting Preparation",
+      "category": "skills",
+      "categoryLabel": "Skill",
+      "name": "Customer Visit Prep",
+      "rawName": "customer-visit-prep",
+      "summary": "Turn account notes and calendars into a structured first-meeting agenda, talk track, and discovery questions.",
+      "description": "Prepare a first customer meeting. Choose a discussion focus, connect product capabilities to customer priorities and create a customer presentation and internal briefing.",
+      "version": "Live",
+      "updated": "2026-12-25",
+      "scenarios": ["insights"],
+      "universal": false,
+      "tint": "#e3dbf5",
+      "cover": "/assets/se-use-cases/assets/previews/pages/astervale_evaluation_meeting_agenda_and_talk_track_v1-1-page-01.webp",
+      "detailImg": "/assets/se-use-cases/assets/previews/pages/astervale_evaluation_meeting_agenda_and_talk_track_v1-1-page-01.webp",
+      "orient": "landscape",
+      "format": "DOCX",
+      "previewFile": "AsterVale_Evaluation_Meeting_Agenda_and_Talk_Track_v1.1.docx",
+      "examplePrompts": [
+        "Prepare a 45-minute discovery call agenda and tailored technical questions for Thursday's meeting with the VP of Operations.",
+        "Review our previous email threads and build a customer visit briefing with attendee backgrounds and red flags.",
+        "Draft a mutual discussion outline and talk track for an on-site executive workshop with three IT directors."
+      ],
+      "components": [],
+      "tags": [],
+      "caseSlug": "evaluation-meeting-agenda-talk-track",
+      "crop": [141, 6, 5]
+    },
+    {
+      "id": "5cf8bfea-4451-4008-8a90-3c77398834f8",
+      "slug": "data-report-studio",
+      "category": "skills",
+      "categoryLabel": "Skill",
+      "name": "Data Report Studio",
+      "rawName": "data-report-studio",
+      "summary": "Turn raw tables and deal records into visual analytical reports with executive takeaways.",
+      "description": "Analyze structured business data to answer operating questions, diagnose metrics and assess trends. Provide focused findings or a self-contained visual HTML report when requested.",
+      "version": "Live",
+      "updated": "2026-12-25",
+      "scenarios": ["insights"],
+      "universal": false,
+      "tint": "#e3dbf5",
+      "cover": "/assets/se-use-cases/assets/previews/pages/user-selected-01.webp",
+      "detailImg": "/assets/se-use-cases/assets/previews/pages/user-selected-01.webp",
+      "orient": "landscape",
+      "format": "HTML",
+      "previewFile": "AsterVale_CRM_Win_Loss_and_Competitive_Analysis.html",
+      "examplePrompts": [
+        "Analyze this quarterly pipeline CSV and generate an executive report highlighting win rates by segment and deal size.",
+        "Turn our regional SLA telemetry export into a clean visual report with top anomaly drivers and takeaways.",
+        "Summarize adoption trends across 18 customer sites from this spreadsheet and flag accounts at renewal risk."
+      ],
+      "components": [],
+      "tags": [],
+      "caseSlug": "historical-win-loss-analysis",
+      "crop": [133, 9, 0],
+      "detailCrop": [133, 9, 0]
+    },
+    {
+      "id": "55e726a7-5dec-442b-a217-6b5d2e38dbd8",
+      "slug": "write-and-update-requirements-frd",
+      "h1": "Functional Requirements Document (FRD)",
+      "category": "skills",
+      "categoryLabel": "Skill",
+      "name": "Functional Requirements (FRD)",
+      "rawName": "write-and-update-requirements-frd",
+      "summary": "Draft structured functional specifications with clear scope boundaries, interfaces, and acceptance criteria.",
+      "description": "Develop and update functional requirements from an established business scope. Specify functional behavior, business rules and acceptance criteria while preserving valid baselines.",
+      "version": "Live",
+      "updated": "2026-12-25",
+      "scenarios": ["requirements"],
+      "universal": false,
+      "tint": "#d7e5f2",
+      "cover": "/assets/usecases-gallery/assets/cases/BApackage-FRD.jpg",
+      "detailImg": "/assets/usecases-gallery/assets/cases/BApackage-FRD.jpg",
+      "orient": "landscape",
+      "format": "DOCX",
+      "previewFile": "LangHub-CRM-Functional-Requirements-Document.docx",
+      "examplePrompts": [
+        "Draft a complete Functional Requirements Document covering user roles, API contracts, error handling, and acceptance criteria.",
+        "Update section 4 of our existing FRD to incorporate the buyer's new SSO provisioning and audit export rules.",
+        "Convert these workshop whiteboards and Slack decisions into numbered functional requirements with clear scope limits."
+      ],
+      "components": [],
+      "tags": [],
+      "caseSlug": "requirements-document-package",
+      "crop": [168, 7, 4],
+      "detailCrop": [146, 7, 4]
+    },
+    {
+      "id": "d7e6cb8d-0232-49a7-b9be-08cc7d0890cf",
+      "slug": "prioritization-frameworks",
+      "h1": "Prioritization with Weighted Scoring",
+      "category": "skills",
+      "categoryLabel": "Skill",
+      "name": "Prioritization Frameworks",
+      "rawName": "prioritization-frameworks",
+      "summary": "Score features, trade-offs, and vendor criteria using weighted multi-factor evaluation models.",
+      "description": "Reference guide to 9 prioritization frameworks with formulas, when-to-use guidance, and templates: RICE, ICE, Kano, MoSCoW, Opportunity Score, and more.",
+      "version": "Live",
+      "updated": "2026-12-25",
+      "scenarios": ["requirements"],
+      "universal": false,
+      "tint": "#d7e5f2",
+      "cover": "/assets/free-library/weighted-competitor-feature-and-tco-evaluation/page-1.webp",
+      "detailImg": "/assets/free-library/weighted-competitor-feature-and-tco-evaluation/page-1.webp",
+      "orient": "landscape",
+      "format": "XLSX",
+      "previewFile": "weighted-competitor-feature-and-tco-evaluation.xlsx",
+      "examplePrompts": [
+        "Score these 16 requested PoC features using a weighted RICE and buyer-impact matrix to lock phase-one scope.",
+        "Compare three candidate integration approaches across effort, security compliance, and go-live speed.",
+        "Rank customer enhancement requests from Q4 deal notes so engineering and presales align on the roadmap."
+      ],
+      "components": [],
+      "tags": [],
+      "crop": [156, 5, 10],
+      "resourceSlug": "weighted-competitor-feature-and-tco-evaluation"
+    },
+    {
+      "id": "f182d5ff-565a-45a0-9763-5fda177cde52",
+      "slug": "swot-analysis",
+      "category": "skills",
+      "categoryLabel": "Skill",
+      "name": "SWOT Analysis",
+      "rawName": "swot-analysis",
+      "summary": "Structure competitive strengths, product gaps, and deal risks into a clear decision matrix.",
+      "description": "Perform a detailed SWOT analysis: strengths, weaknesses, opportunities, and threats with actionable recommendations.",
+      "version": "Live",
+      "updated": "2026-12-25",
+      "scenarios": ["insights"],
+      "universal": false,
+      "tint": "#e3dbf5",
+      "cover": "/assets/se-use-cases/assets/previews/evaluation/new-slide-07.jpg",
+      "detailImg": "/assets/se-use-cases/assets/previews/evaluation/new-slide-07.jpg",
+      "orient": "landscape",
+      "format": "PPTX",
+      "previewFile": "AsterVale_Evaluation_Brief.pptx",
+      "examplePrompts": [
+        "Run a deal-specific SWOT analysis comparing our cloud deployment against the incumbent on-premises vendor.",
+        "Evaluate strengths, product gaps, commercial risks, and differentiators for our upcoming enterprise bid.",
+        "Turn our competitive notes and buyer priorities into a structured SWOT matrix for internal bid review."
+      ],
+      "components": [],
+      "tags": [],
+      "caseSlug": "customer-evaluation-deck"
+    },
+    {
+      "id": "a0e6b27c-9608-4fef-8517-0f3d57b1e05e",
+      "slug": "define-solution-and-scope-brd",
+      "h1": "Business Requirements Document (BRD)",
+      "category": "skills",
+      "categoryLabel": "Skill",
+      "name": "Solution Scope & BRD",
+      "rawName": "define-solution-and-scope-brd",
+      "summary": "Align business objectives, target architecture, and delivery scope in an executive-ready BRD.",
+      "description": "Turn business goals and current-state evidence into a BRD, solution options and scope decisions. Compare trade-offs and update an existing business requirements baseline.",
+      "version": "Live",
+      "updated": "2026-12-25",
+      "scenarios": ["solutions"],
+      "universal": false,
+      "tint": "#dde9d2",
+      "cover": "/assets/usecases-gallery/assets/cases/BApackage-BRD.jpg",
+      "detailImg": "/assets/usecases-gallery/assets/cases/BApackage-BRD.jpg",
+      "orient": "portrait",
+      "format": "DOCX",
+      "previewFile": "LangHub-CRM-Business-Requirements-Document.docx",
+      "examplePrompts": [
+        "Write an executive Business Requirements Document defining project objectives, target scope, assumptions, and milestones.",
+        "Translate our discovery findings into a structured BRD with clear in-scope and out-of-scope boundaries for sign-off.",
+        "Align technical architecture choices with quantified business KPIs in a formal scope document for the steering committee."
+      ],
+      "components": [],
+      "tags": [],
+      "caseSlug": "requirements-document-package",
+      "crop": [128, 8, 4]
+    },
+    {
+      "id": "6dceb031-0b38-4181-8aa7-f989084a8df3",
+      "slug": "template-based-docx-xlsx",
+      "h1": "Questionnaire Completion in Word and Excel",
+      "category": "skills",
+      "categoryLabel": "Skill",
+      "name": "Template-Based Word & Excel",
+      "rawName": "template-based-docx-xlsx",
+      "summary": "Fill client-supplied Word and Excel questionnaires while preserving original layout, styles, and formulas.",
+      "description": "Create DOCX or XLSX files from supplied templates and content. Fill Word templates, match document styles, and fill or translate spreadsheets while preserving formatting and formulas.",
+      "version": "Live",
+      "updated": "2026-12-25",
+      "scenarios": ["proposals"],
+      "universal": false,
+      "tint": "#f4dcd6",
+      "cover": "/assets/se-use-cases/assets/previews/pages/user-selected-07.webp",
+      "detailImg": "/assets/se-use-cases/assets/previews/pages/user-selected-07.webp",
+      "orient": "landscape",
+      "format": "XLSX",
+      "previewFile": "AsterVale_Specifications_Checklist_Response_v1.1.xlsx",
+      "examplePrompts": [
+        "Complete the buyer's supplied Excel security questionnaire using our verified documentation while preserving every formula.",
+        "Fill out this customer-provided Word vendor response template without altering their styles, headers, or table formatting.",
+        "Populate our company's standard SOW template with the finalized phase dates, deliverables, and acceptance criteria."
+      ],
+      "components": [],
+      "tags": [],
+      "caseSlug": "solution-proposal",
+      "crop": [189, 0, 0]
+    },
+    {
+      "id": "d401dfe3-eb5e-42e7-b99d-cf148eec2e0f",
+      "slug": "linkedin",
+      "category": "connectors",
+      "categoryLabel": "Connector",
+      "name": "LinkedIn",
+      "rawName": "LinkedIn",
+      "summary": "Verify prospect profiles, role changes, and account context before discovery calls.",
+      "description": "Authorize LinkedIn once at workspace or project scope so Noumi reads live context and delivers updates right where your team collaborates.",
+      "version": "Live",
+      "updated": "2026-12-25",
+      "scenarios": ["insights"],
+      "universal": false,
+      "protocol": "OAuth 2.0 Connector",
+      "capabilities": [
+        "Read your basic LinkedIn identity and profile context",
+        "Publish personal text or link updates directly from approved drafts"
+      ],
+      "examplePrompts": [
+        "Read Leila’s announcement about the new offices. Write one specific question for our discovery call.",
+        "Turn our latest customer implementation win (cutting RFP compliance review from 2 weeks to 48 hours) into a grounded, practitioner-voiced LinkedIn post for solution engineers.",
+        "Research the 4 buying-committee members attending Friday's executive review and flag recent role changes or shared priorities I should anchor our value story around."
+      ],
+      "components": [],
+      "tags": ["linkedin", "social", "connector"],
+      "connectors": ["RSS Reader", "Twitter / X"]
+    },
+    {
+      "id": "catalog-salesforce",
+      "slug": "salesforce",
+      "category": "connectors",
+      "categoryLabel": "Connector",
+      "name": "Salesforce",
+      "rawName": "Salesforce",
+      "summary": "Use Salesforce account and opportunity context to prepare customer briefings and demo follow-ups.",
+      "description": "Pair the opportunity record with the latest buyer email so the sales engineer can see what changed and what to cover on the next call.",
+      "version": "",
+      "updated": "2026-12-25",
+      "scenarios": ["insights", "requirements", "proposals"],
+      "universal": false,
+      "connectors": ["Gmail", "Outlook Mail", "Calendly"],
+      "capabilities": [
+        "Review account and opportunity context before a discovery call.",
+        "Compare a recorded next step with the buyer’s latest email."
+      ],
+      "examplePrompts": [
+        "Read the Northstar Health opportunity in Salesforce. I have 15 minutes to show how revoking access works in Okta. Plan the demo around the customer’s question."
+      ],
+      "components": [],
+      "tags": ["crm", "pipeline", "account research", "presales", "sales engineer"]
+    },
+    {
+      "id": "9d6a53ff-9532-49d5-a87c-4904a52e99ab",
+      "slug": "gmail",
+      "category": "connectors",
+      "categoryLabel": "Connector",
+      "name": "Gmail",
+      "rawName": "Gmail",
+      "summary": "Pull client email threads into deal context, extract asks, and draft follow-ups.",
+      "description": "Authorize Gmail once at workspace or project scope so Noumi reads live context and delivers updates right where your team collaborates.",
+      "version": "Live",
+      "updated": "2026-12-25",
+      "scenarios": ["insights", "proposals"],
+      "universal": false,
+      "protocol": "OAuth 2.0 Connector",
+      "capabilities": [
+        "Search and read customer email threads and attachments for deal context",
+        "Create tailored email drafts and send approved follow-ups"
+      ],
+      "examplePrompts": [
+        "Read the Northstar pilot thread and compare each request with the pilot plan. Draft a reply for each person and leave it in Gmail for review.",
+        "A buyer just emailed 14 security and deployment objections in the Helios pilot thread. Cross-check every question against our architecture docs and save a polite, citation-backed reply directly into Gmail Drafts.",
+        "Pull every pricing revision, redline attachment, and verbal commitment buried across my last 6 weeks of Meridian Logistics emails and compile a single pre-signoff risk checklist."
+      ],
+      "components": [],
+      "tags": ["google", "gmail", "connector"],
+      "connectors": ["Calendly", "RSS Reader", "Twitter / X", "Salesforce", "HubSpot"]
+    },
+    {
+      "id": "14df4269-e518-4452-ac45-e5b73ce9e9bd",
+      "slug": "google-drive",
+      "category": "connectors",
+      "categoryLabel": "Connector",
+      "name": "Google Drive",
+      "rawName": "Google Drive",
+      "summary": "Read RFP files, decks, and sheets from Drive, then save deliverables back.",
+      "description": "Authorize Google Drive once at workspace or project scope so Noumi reads live context and delivers updates right where your team collaborates.",
+      "version": "Live",
+      "updated": "2026-12-25",
+      "scenarios": ["insights", "requirements"],
+      "universal": false,
+      "protocol": "OAuth 2.0 Connector",
+      "capabilities": [
+        "Search and read RFP documents, sheets, and decks across Drive folders",
+        "Create and update project files directly inside shared folders"
+      ],
+      "examplePrompts": [
+        "Compare the client’s addendum with our proposal in Google Drive. Flag any differences in payment terms and show me both clauses.",
+        "Compare the buyer's newly uploaded v2 specification PDF in Google Drive against last month's draft and highlight every modified requirement that affects our scope or pricing.",
+        "Scan our team's Reference Case Studies folder in Google Drive, pull the 3 strongest manufacturing proof points for Helios Robotics, and save a tailored 1-page value brief back into the active deal folder."
+      ],
+      "components": [],
+      "tags": ["google", "drive", "connector"],
+      "connectors": ["GitHub", "Firecrawl", "arXiv", "Box", "Miro"]
+    },
+    {
+      "id": "2a5bf129-2d86-4753-9f12-41260744db25",
+      "slug": "notion",
+      "category": "connectors",
+      "categoryLabel": "Connector",
+      "name": "Notion",
+      "rawName": "Notion",
+      "summary": "Search project specs and meeting notes in Notion, then publish updated briefs.",
+      "description": "Authorize Notion once at workspace or project scope so Noumi reads live context and delivers updates right where your team collaborates.",
+      "version": "Live",
+      "updated": "2026-12-25",
+      "scenarios": ["insights", "requirements", "solutions"],
+      "universal": false,
+      "protocol": "OAuth 2.0 Connector",
+      "capabilities": [
+        "Search workspace wikis, meeting notes, and requirement specs",
+        "Create and update structured Notion pages without manual copy-paste"
+      ],
+      "examplePrompts": [
+        "Compare the checkout spec with the launch notes. Test free shipping at $49, $50 and $51, then flag any decision the team still needs to make.",
+        "Take today's messy 45-minute discovery call transcript, structure it into Buying Committee, Pain Points, Technical Risks, and Next Steps, and update our live Notion deal workspace without manual copy-paste.",
+        "Audit our Notion competitive battlecard against recent Q4 win-loss notes, flag outdated competitor claims, and publish a clean updated section for the field team."
+      ],
+      "components": [],
+      "tags": ["notion", "connector"],
+      "connectors": ["Linear", "GitHub", "Firecrawl", "Atlassian Rovo", "Miro"]
+    },
+    {
+      "id": "87c3bd6e-c9a0-42e3-9e05-819313bd6707",
+      "slug": "outlook-calendar",
+      "category": "connectors",
+      "categoryLabel": "Connector",
+      "name": "Outlook Calendar",
+      "rawName": "Outlook Calendar",
+      "summary": "Review upcoming client meetings, attendee lists, and scheduling conflicts.",
+      "description": "Authorize Outlook Calendar once at workspace or project scope so Noumi reads live context and delivers updates right where your team collaborates.",
+      "version": "Live",
+      "updated": "2026-12-25",
+      "scenarios": ["insights"],
+      "universal": false,
+      "protocol": "OAuth 2.0 Connector",
+      "capabilities": [
+        "Read upcoming meetings, participant lists, and agenda notes",
+        "Detect scheduling conflicts before proposing customer call slots"
+      ],
+      "examplePrompts": [
+        "My client call ends at 10:15. Find the earliest time I can start the 30-minute pricing review without a conflict.",
+        "Check my Outlook Calendar and our solutions architect's schedule next week, find 3 conflict-free 60-minute slots for the Helios technical workshop, and draft the invite note with an agenda.",
+        "Audit my recurring client check-ins for the next two weeks, flag which accounts have unresolved blockers or approaching renewal dates, and prioritize prep time accordingly."
+      ],
+      "components": [],
+      "tags": ["microsoft", "outlook", "calendar", "connector"],
+      "connectors": ["Calendly", "Asana"]
+    },
+    {
+      "id": "75c9e6f9-b5be-449e-acd0-ef5613847964",
+      "slug": "slack",
+      "category": "connectors",
+      "categoryLabel": "Connector",
+      "name": "Slack",
+      "rawName": "Slack",
+      "summary": "Gather engineering answers from Slack threads and post clear action recaps.",
+      "description": "Authorize Slack once at workspace or project scope so Noumi reads live context and delivers updates right where your team collaborates.",
+      "version": "Live",
+      "updated": "2026-12-25",
+      "scenarios": ["requirements"],
+      "universal": false,
+      "protocol": "OAuth 2.0 Connector",
+      "capabilities": [
+        "Search and read channel discussions and technical engineering threads",
+        "Send concise summaries or follow-up replies back to channels and threads"
+      ],
+      "examplePrompts": [
+        "Compare the request in #pilot-rollout with the 20 seats IT has provisioned. How many more do we need?",
+        "Scan #deal-helios-pilot for every scope addition raised by the client this week, compare them against our signed SOW, and post a clean risk recap tagging the AE and delivery lead.",
+        "Turn today's rough discovery call notes plus open engineering answers from Slack into a clear next-steps recap with owners and dates, ready to post back to the deal channel."
+      ],
+      "components": [],
+      "tags": ["slack", "connector"],
+      "connectors": ["Linear", "GitHub", "Atlassian Rovo"]
+    },
+    {
+      "id": "45ee9519-6310-4a50-bf5f-fe01f886e02b",
+      "slug": "microsoft-teams",
+      "category": "connectors",
+      "categoryLabel": "Connector",
+      "name": "Microsoft Teams",
+      "rawName": "Microsoft Teams",
+      "summary": "Review client project channels in Teams and keep delivery teams aligned.",
+      "description": "Authorize Microsoft Teams once at workspace or project scope so Noumi reads live context and delivers updates right where your team collaborates.",
+      "version": "Live",
+      "updated": "2026-12-25",
+      "scenarios": ["requirements"],
+      "universal": false,
+      "protocol": "OAuth 2.0 Connector",
+      "capabilities": [
+        "List and read project channels and direct deal conversations",
+        "Post structured updates and meeting recaps to team channels"
+      ],
+      "examplePrompts": [
+        "Check the Teams update on restore testing. When can we cut over if testing runs through Friday and we need a weekday?",
+        "Summarize this week's technical blockers and unresolved sign-offs across our Teams implementation channel into a Friday executive status update ready for leadership.",
+        "Extract every security and integration question raised by the customer's IT team in Teams over the past 10 days and map them to verified answers from our project workspace."
+      ],
+      "components": [],
+      "tags": ["microsoft", "teams", "connector"],
+      "connectors": ["Calendly", "Atlassian Rovo", "Asana"]
+    },
+    {
+      "id": "19e10bea-5347-4826-859e-f4154f537d13",
+      "slug": "basecamp",
+      "category": "connectors",
+      "categoryLabel": "Connector",
+      "name": "Basecamp",
+      "rawName": "Basecamp",
+      "summary": "Track client project milestones, to-dos, and review comments in one place.",
+      "description": "Authorize Basecamp once at workspace or project scope so Noumi reads live context and delivers updates right where your team collaborates.",
+      "version": "Live",
+      "updated": "2026-12-25",
+      "scenarios": ["requirements", "solutions"],
+      "universal": false,
+      "protocol": "OAuth 2.0 Connector",
+      "capabilities": [
+        "Read project boards, schedules, and client milestone updates",
+        "Manage to-dos and post review comments within scoped projects"
+      ],
+      "examplePrompts": [
+        "Check our Basecamp tasks. What is the next working day we can publish if legal review finishes Friday evening?",
+        "Turn today's client workshop comments on Basecamp into an organized checklist of follow-up to-dos with explicit owners and due dates across presales and delivery.",
+        "Synthesize two weeks of scattered Basecamp project threads and file updates into a single clean executive progress report before Thursday's steering committee."
+      ],
+      "components": [],
+      "tags": ["basecamp", "connector"],
+      "connectors": ["Linear"]
+    },
+    {
+      "id": "eba48bb6-1e12-4f54-a018-7cc1268fc864",
+      "slug": "dropbox",
+      "category": "connectors",
+      "categoryLabel": "Connector",
+      "name": "Dropbox",
+      "rawName": "Dropbox",
+      "summary": "Access shared customer folders and bid packages alongside active project files.",
+      "description": "Authorize Dropbox once at workspace or project scope so Noumi reads live context and delivers updates right where your team collaborates.",
+      "version": "Live",
+      "updated": "2026-12-25",
+      "scenarios": ["solutions", "proposals"],
+      "universal": false,
+      "protocol": "OAuth 2.0 Connector",
+      "capabilities": [
+        "Browse and retrieve shared customer bid packages and reference files",
+        "Keep proposal drafts aligned with files stored in Dropbox folders"
+      ],
+      "examplePrompts": [
+        "Check section 7 of the bid instructions against the pricing schedule in Dropbox. Flag anything missing before we submit.",
+        "Compare the two RFP versions in Dropbox. Which answers do we need to revise?",
+        "Check the prices in the proposal against the final spreadsheet in Dropbox. List any differences."
+      ],
+      "components": [],
+      "tags": ["dropbox", "connector"],
+      "connectors": ["QCC", "Docusign"]
+    },
+    {
+      "id": "e8731a85-0411-4ce8-865d-47d15911dd02",
+      "slug": "canva",
+      "category": "connectors",
+      "categoryLabel": "Connector",
+      "name": "Canva",
+      "rawName": "Canva",
+      "summary": "Create presentations, check figures and export selected Canva slides from Noumi.",
+      "description": "Ask Noumi to turn notes into a Canva presentation, check a chart or export just the slides your client needs.",
+      "version": "Live",
+      "updated": "2026-12-25",
+      "scenarios": ["solutions"],
+      "universal": false,
+      "protocol": "OAuth 2.0 Connector",
+      "capabilities": [
+        "Create a presentation from meeting notes or import an existing file into Canva",
+        "Find designs and reuse charts or brand assets in a client brief",
+        "Copy a design or export selected slides as a PDF"
+      ],
+      "examplePrompts": [
+        "Can you turn my AsterVale kickoff notes into three slides in Canva?",
+        "Check the AsterVale deck in Canva. How much budget do we have left?",
+        "Can you save just the solution and rollout slides from Canva as a PDF?"
+      ],
+      "components": [],
+      "tags": ["canva", "design", "connector"],
+      "connectors": []
+    },
+    {
+      "id": "d722b864-d14d-47f2-8f43-ebac71824cab",
+      "slug": "onedrive",
+      "category": "connectors",
+      "categoryLabel": "Connector",
+      "name": "OneDrive",
+      "rawName": "OneDrive",
+      "summary": "Pull enterprise Word, Excel, and PowerPoint files into requirement analysis.",
+      "description": "Authorize OneDrive once at workspace or project scope so Noumi reads live context and delivers updates right where your team collaborates.",
+      "version": "Live",
+      "updated": "2026-12-25",
+      "scenarios": ["proposals"],
+      "universal": false,
+      "protocol": "OAuth 2.0 Connector",
+      "capabilities": [
+        "Read enterprise Word, Excel, and PowerPoint files stored in OneDrive",
+        "Bring Microsoft 365 project documents straight into requirement workflows"
+      ],
+      "examplePrompts": [
+        "Compare the order form with Pricing.xlsx in OneDrive. Update the seat count and monthly total, keeping the price per seat.",
+        "Compare the customer's Word MSA redlines stored in OneDrive against our approved fallback playbook and isolate every non-standard liability or SLA penalty clause.",
+        "Consolidate metrics from 3 regional enterprise decks stored in OneDrive into a unified quarterly executive review briefing with consistent numbers."
+      ],
+      "components": [],
+      "tags": ["microsoft", "onedrive", "connector"],
+      "connectors": ["Firecrawl", "QCC", "arXiv"]
+    },
+    {
+      "id": "907a7510-f7d2-493f-abbd-e19a9efca60d",
+      "slug": "outlook-mail",
+      "category": "connectors",
+      "categoryLabel": "Connector",
+      "name": "Outlook Mail",
+      "rawName": "Outlook Mail",
+      "summary": "Search enterprise customer email threads, pull files, and draft replies.",
+      "description": "Authorize Outlook Mail once at workspace or project scope so Noumi reads live context and delivers updates right where your team collaborates.",
+      "version": "Live",
+      "updated": "2026-12-25",
+      "scenarios": ["proposals"],
+      "universal": false,
+      "protocol": "OAuth 2.0 Connector",
+      "capabilities": [
+        "Search enterprise mail threads for customer questions and approvals",
+        "Draft and send polished responses grounded in workspace context"
+      ],
+      "examplePrompts": [
+        "Use the client’s Outlook request for 20 more seats to revise the 60-seat quote. Keep the rate at $25 per seat.",
+        "Scan my Outlook Mail inbox every morning for unread procurement and security threads, highlight deadline changes or missing attachments, and list the top 3 responses I need to send today.",
+        "Extract every verbal commitment, pricing concession, and delivery assumption scattered across 5 weeks of Outlook Mail threads with Contoso before we lock the final SOW."
+      ],
+      "components": [],
+      "tags": ["microsoft", "outlook", "mail", "connector"],
+      "connectors": ["QCC", "Salesforce", "Box", "Docusign", "HubSpot"]
+    },
+    {
+      "id": "14cc8c6a-9b62-45a6-808e-6e26ecea92e2",
+      "slug": "calendly",
+      "h1": "Calendly MCP Integration",
+      "category": "mcp",
+      "categoryLabel": "MCP",
+      "name": "Calendly",
+      "rawName": "Calendly",
+      "summary": "Check demo bookings against the team calendar and find time for a client walkthrough.",
+      "description": "Connect the managed Calendly MCP server inside Noumi to pull live structured context directly into research, architecture, and proposal workflows.",
+      "version": "Live",
+      "updated": "2026-12-25",
+      "scenarios": ["insights", "solutions"],
+      "universal": false,
+      "protocol": "Managed Remote MCP",
+      "capabilities": [
+        "Inspect scheduling links, event types, and upcoming customer bookings",
+        "Coordinate discovery calls and technical demos with less back-and-forth"
+      ],
+      "examplePrompts": [
+        "Check the Calendly request against Outlook. Which afternoon slot fits a 45-minute demo?",
+        "Review all enterprise discovery calls booked via our team Calendly links this week, cluster recurring buyer objections from intake forms, and flag accounts needing solutions architect backup.",
+        "Check my open Calendly availability and intake notes for Kestrel Bio so I can follow up with a targeted 60-minute deep-dive invite focused on their 400-row RFP bottleneck."
+      ],
+      "components": [],
+      "tags": ["Outlook Calendar", "Gmail", "Microsoft Teams", "Calendly"],
+      "connectors": ["Outlook Calendar", "Gmail", "Microsoft Teams", "Salesforce"]
+    },
+    {
+      "id": "catalog-atlassian-rovo",
+      "slug": "atlassian-rovo",
+      "h1": "Atlassian Rovo MCP Integration",
+      "category": "mcp",
+      "categoryLabel": "Custom MCP",
+      "name": "Atlassian Rovo",
+      "rawName": "Atlassian Rovo",
+      "summary": "Trace requirements from Confluence decisions to Jira issues before scope and delivery reviews.",
+      "description": "Use the Atlassian Rovo MCP server to compare approved scope in Confluence with Jira work. Bring the result into a change log or milestone review.",
+      "version": "",
+      "updated": "2026-12-25",
+      "scenarios": ["requirements", "solutions"],
+      "universal": false,
+      "connectors": ["Slack", "Notion", "Microsoft Teams"],
+      "capabilities": [
+        "Find a decision in Confluence and match it to linked Jira work.",
+        "Check issue owners, release targets and outstanding acceptance criteria."
+      ],
+      "examplePrompts": [
+        "Compare Jira issue OPS-214 with the rollout scope in Confluence. Estimate the extra days and cost, then check who needs to approve the change."
+      ],
+      "components": [],
+      "tags": [
+        "jira",
+        "confluence",
+        "requirements traceability",
+        "business analyst",
+        "project manager",
+        "rovo"
+      ],
+      "protocol": "Remote MCP",
+      "setup": {
+        "provider": "Atlassian",
+        "guide": "https://developer.atlassian.com/cloud/rovo-mcp/guides/getting-started/",
+        "requirements": "Use an authorized Atlassian Cloud site and follow your organization’s sign-in and app access settings."
+      }
+    },
+    {
+      "id": "catalog-box-mcp",
+      "slug": "box-mcp",
+      "h1": "Box MCP Integration",
+      "category": "mcp",
+      "categoryLabel": "Custom MCP",
+      "name": "Box",
+      "rawName": "Box",
+      "summary": "Find approved evidence in Box and use it to answer RFP questions.",
+      "description": "Pair the customer’s requirements workbook with approved policies and certificates in Box. Cite the relevant file in each response and flag missing evidence.",
+      "version": "",
+      "updated": "2026-12-25",
+      "scenarios": ["requirements", "proposals"],
+      "universal": false,
+      "connectors": ["Google Drive", "Outlook Mail"],
+      "capabilities": [
+        "Find approved policies, certificate files and customer documents you can access.",
+        "Check which RFP requirements still lack source evidence."
+      ],
+      "examplePrompts": [
+        "Use the approved evidence folder in Box to answer the security questions in the RFP workbook. Cite each file and mark questions without evidence for review."
+      ],
+      "components": [],
+      "tags": ["bid", "tender", "rfp", "proposal manager", "evidence", "document management"],
+      "protocol": "Remote MCP",
+      "setup": {
+        "provider": "Box",
+        "guide": "https://developer.box.com/guides/box-mcp/setup",
+        "requirements": "Ask your Box administrator to enable MCP access and configure the OAuth credentials for your organization."
+      }
+    },
+    {
+      "id": "catalog-asana-mcp",
+      "slug": "asana-mcp",
+      "h1": "Asana MCP Integration",
+      "category": "mcp",
+      "categoryLabel": "Custom MCP",
+      "name": "Asana",
+      "rawName": "Asana",
+      "summary": "Check project dependencies and owners in Asana before reporting a milestone to the client.",
+      "description": "Use Asana task context alongside the last project update to prepare a status report that explains what moved, who owns the next step and when it is due.",
+      "version": "",
+      "updated": "2026-12-25",
+      "scenarios": ["requirements", "solutions"],
+      "universal": false,
+      "connectors": ["Microsoft Teams", "Outlook Calendar"],
+      "capabilities": [
+        "Review task owners, deadlines and dependencies for a delivery milestone.",
+        "Identify overdue blockers before a steering meeting."
+      ],
+      "examplePrompts": [
+        "Check which Asana tasks block next week’s acceptance test. Draft a status update that names the owner and due date for each blocker."
+      ],
+      "components": [],
+      "tags": ["project manager", "delivery", "dependency", "milestone", "project status"],
+      "protocol": "Remote MCP",
+      "setup": {
+        "provider": "Asana",
+        "guide": "https://developers.asana.com/docs/using-asanas-mcp-server",
+        "requirements": "Follow Asana’s client registration instructions and sign in with access to the project you want to use."
+      }
+    },
+    {
+      "id": "catalog-miro-mcp",
+      "slug": "miro-mcp",
+      "h1": "Miro MCP Integration",
+      "category": "mcp",
+      "categoryLabel": "Custom MCP",
+      "name": "Miro",
+      "rawName": "Miro",
+      "summary": "Turn a Miro discovery board into requirements that business analysts can review with stakeholders.",
+      "description": "Use workshop notes and process maps as source material for a requirements draft. Keep open decisions visible so stakeholders can confirm them.",
+      "version": "",
+      "updated": "2026-12-25",
+      "scenarios": ["requirements", "solutions"],
+      "universal": false,
+      "connectors": ["Notion", "Google Drive"],
+      "capabilities": [
+        "Find the workshop notes and process maps your team agreed to use.",
+        "Trace a requirement back to the relevant board item."
+      ],
+      "examplePrompts": [
+        "Use the returns workshop board to draft business requirements for approval routing. Link the relevant notes and list decisions still open."
+      ],
+      "components": [],
+      "tags": ["workshop", "business analyst", "whiteboard", "process mapping", "discovery"],
+      "protocol": "Remote MCP",
+      "setup": {
+        "provider": "Miro",
+        "guide": "https://developers.miro.com/docs/connecting-to-miro-mcp",
+        "requirements": "Sign in with a Miro account that can access the boards you want to use."
+      }
+    },
+    {
+      "id": "catalog-docusign-mcp",
+      "slug": "docusign-mcp",
+      "h1": "Docusign MCP Integration",
+      "category": "mcp",
+      "categoryLabel": "Custom MCP",
+      "name": "Docusign",
+      "rawName": "Docusign",
+      "summary": "Check outstanding signatures in Docusign before submitting a bid or handing work over.",
+      "description": "Compare envelope status with the bid checklist. Flag the missing signature and identify who needs to follow up before submission.",
+      "version": "",
+      "updated": "2026-12-25",
+      "scenarios": ["proposals"],
+      "universal": false,
+      "connectors": ["Outlook Mail", "Dropbox"],
+      "capabilities": [
+        "Review envelope and recipient status for documents awaiting signature.",
+        "Flag unsigned bids, approval forms or SOWs for follow-up."
+      ],
+      "examplePrompts": [
+        "Check the signing order on the Northstar pricing schedule. Who needs a reminder before the bid deadline, and who is still waiting for access?"
+      ],
+      "components": [],
+      "tags": ["signature", "proposal manager", "bid approval", "sow", "envelope"],
+      "protocol": "Remote MCP",
+      "setup": {
+        "provider": "Docusign",
+        "guide": "https://developers.docusign.com/platform/mcp-server/",
+        "requirements": "Follow Docusign’s setup guide for your environment and request the account administrator’s approval for the scopes you need."
+      }
+    },
+    {
+      "id": "catalog-hubspot-mcp",
+      "slug": "hubspot-mcp",
+      "h1": "HubSpot MCP Integration",
+      "category": "mcp",
+      "categoryLabel": "Custom MCP",
+      "name": "HubSpot",
+      "rawName": "HubSpot",
+      "summary": "Use HubSpot company and deal records to prepare a discovery call or qualify an opportunity.",
+      "description": "Compare deal properties with recent buyer correspondence to capture the next step, missing details and topics for the presales team to validate.",
+      "version": "",
+      "updated": "2026-12-25",
+      "scenarios": ["insights", "requirements"],
+      "universal": false,
+      "connectors": ["Gmail", "Outlook Mail"],
+      "capabilities": [
+        "Look up companies, contacts and deals within allowed scopes.",
+        "Find missing deal details before the discovery call."
+      ],
+      "examplePrompts": [
+        "Review the AsterVale deal and Gmail thread. Summarize the buyer’s goals and list what the sales engineer still needs to confirm."
+      ],
+      "components": [],
+      "tags": ["crm", "presales", "discovery", "forecast", "qualification"],
+      "protocol": "Remote MCP",
+      "setup": {
+        "provider": "HubSpot",
+        "guide": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/integrate-with-the-remote-hubspot-mcp-server",
+        "requirements": "Create an MCP connector in HubSpot, configure OAuth and ask your account administrator for access if needed."
+      }
+    },
+    {
+      "id": "9f4f815b-caa8-43c7-870c-b8956d043cd1",
+      "slug": "linear",
+      "h1": "Linear MCP Integration",
+      "category": "mcp",
+      "categoryLabel": "MCP",
+      "name": "Linear",
+      "rawName": "Linear",
+      "summary": "Check open issues against the launch plan before promising a delivery date.",
+      "description": "Connect the managed Linear MCP server inside Noumi to pull live structured context directly into research, architecture, and proposal workflows.",
+      "version": "Live",
+      "updated": "2026-12-25",
+      "scenarios": ["requirements", "solutions", "proposals"],
+      "universal": false,
+      "protocol": "Managed Remote MCP",
+      "capabilities": [
+        "Inspect product roadmaps, active cycles, and engineering issue status",
+        "Verify delivery timelines and feature readiness before committing to buyers"
+      ],
+      "examplePrompts": [
+        "Check our Linear issues. Can we launch on Thursday if rollback testing runs through Friday? Suggest the next working day.",
+        "Audit all customer-requested enterprise issues in Linear tagged for Q1 readiness and build a buyer-safe roadmap update separating shipped features from in-progress milestones.",
+        "Capture the 2 technical gaps surfaced in today's Helios RFP, verify whether Linear already tracks them, and draft a crisp product feedback issue with deal ARR context."
+      ],
+      "components": [],
+      "tags": ["Notion", "Slack", "Basecamp", "Linear"],
+      "connectors": ["Notion", "Slack", "Basecamp"]
+    },
+    {
+      "id": "c8146e8f-2aa4-40d2-b3f5-75154c80a2c9",
+      "slug": "github",
+      "h1": "GitHub MCP Integration",
+      "category": "mcp",
+      "categoryLabel": "MCP",
+      "name": "GitHub",
+      "rawName": "GitHub",
+      "summary": "Check release notes before marking a feature as supported in an RFP.",
+      "description": "Connect the managed GitHub MCP server inside Noumi to pull live structured context directly into research, architecture, and proposal workflows.",
+      "version": "Live",
+      "updated": "2026-12-25",
+      "scenarios": ["requirements", "solutions", "proposals"],
+      "universal": false,
+      "protocol": "Managed Remote MCP",
+      "capabilities": [
+        "Search repositories, inspect technical documentation, and read code files",
+        "Review open issues and release history to verify technical answers"
+      ],
+      "examplePrompts": [
+        "Check issue #418 and the release notes for version 2.6. Can I promise CSV export in the RFP?",
+        "Before Friday's enterprise security review, check our GitHub release notes and open issues for SAML, SCIM, and audit-log fixes so I never over-promise an unshipped capability.",
+        "Read the authentication middleware and rate-limit config in our reference GitHub repository and generate a buyer-ready integration sequence guide with verified payload examples."
+      ],
+      "components": [],
+      "tags": ["Google Drive", "Slack", "Notion", "GitHub"],
+      "connectors": ["Google Drive", "Slack", "Notion"]
+    },
+    {
+      "id": "3ebb61cd-1b89-4018-ab87-757ebc35534b",
+      "slug": "firecrawl",
+      "h1": "Firecrawl MCP Integration",
+      "category": "mcp",
+      "categoryLabel": "MCP",
+      "name": "Firecrawl",
+      "rawName": "Firecrawl",
+      "summary": "Compare a vendor’s published plan limits with the requirements in a bid.",
+      "description": "Connect the managed Firecrawl MCP server inside Noumi to pull live structured context directly into research, architecture, and proposal workflows.",
+      "version": "Live",
+      "updated": "2026-12-25",
+      "scenarios": ["insights", "requirements", "proposals"],
+      "universal": false,
+      "protocol": "Managed Remote MCP",
+      "capabilities": [
+        "Crawl public customer sites, help centers, and product docs into clean Markdown",
+        "Extract structured specifications and pricing pages for competitive research"
+      ],
+      "examplePrompts": [
+        "Check the pricing page against our export requirement. Which plan includes scheduled reports?",
+        "Extract current pricing tiers, SSO paywalls, and positioning claims across 3 rival vendor websites via Firecrawl so our competitive battlecard reflects today's real market.",
+        "Crawl a prospect's recent press releases, investor briefings, and help center before discovery to surface the 3 strategic initiatives our solution directly accelerates."
+      ],
+      "components": [],
+      "tags": ["Google Drive", "Notion", "OneDrive", "Firecrawl"],
+      "connectors": ["Google Drive", "Notion", "OneDrive"]
+    },
+    {
+      "id": "a2538572-add7-49d3-9149-4c9f2a4d45a0",
+      "slug": "qcc",
+      "h1": "QCC MCP Integration",
+      "category": "mcp",
+      "categoryLabel": "MCP",
+      "name": "QCC",
+      "rawName": "QCC",
+      "summary": "Verify the legal entity on a bid against company registration records.",
+      "description": "Connect the managed QCC MCP server inside Noumi to pull live structured context directly into research, architecture, and proposal workflows.",
+      "version": "Live",
+      "updated": "2026-12-25",
+      "scenarios": ["insights", "proposals"],
+      "universal": false,
+      "protocol": "Managed Remote MCP",
+      "capabilities": [
+        "Retrieve official company registration, shareholders, and subsidiary trees",
+        "Surface legal, compliance, and credit risk signals before customer meetings"
+      ],
+      "examplePrompts": [
+        "Compare the bidder’s address with the registered office on QCC and flag any mismatch.",
+        "Screen these 3 enterprise accounts entering final procurement on QCC for equity changes, litigation history, and credit risk signals so commercial terms stay protected.",
+        "Build a verified corporate ownership and subsidiary footprint brief from QCC so our AE knows which legal entity holds IT budget authority above $250K."
+      ],
+      "components": [],
+      "tags": ["OneDrive", "Dropbox", "Outlook Mail", "QCC"],
+      "connectors": ["OneDrive", "Dropbox", "Outlook Mail"]
+    },
+    {
+      "id": "16994d44-bd83-4a7b-8f3b-5874d7fa2974",
+      "slug": "rss-reader",
+      "h1": "RSS Reader MCP Integration",
+      "category": "mcp",
+      "categoryLabel": "MCP",
+      "name": "RSS Reader",
+      "rawName": "RSS Reader",
+      "summary": "Find customer announcements that could change the agenda for a discovery call.",
+      "description": "Connect the managed RSS Reader MCP server inside Noumi to pull live structured context directly into research, architecture, and proposal workflows.",
+      "version": "Live",
+      "updated": "2026-12-25",
+      "scenarios": ["insights"],
+      "universal": false,
+      "protocol": "Managed MCP Server",
+      "capabilities": [
+        "Pull latest posts from industry blogs, vendor changelogs, and press feeds",
+        "Track ongoing customer and competitor announcements automatically"
+      ],
+      "examplePrompts": [
+        "Scan the Northwind feed for expansion plans and draft a question for our operations call.",
+        "Monitor industry trade and compliance RSS feeds for new EU AI Act and procurement rulings this month, and summarize what changes for our enterprise RFP security answers.",
+        "Compile a 2-minute field briefing of target account news and rival product launches from our subscribed RSS feeds before the weekly pipeline call."
+      ],
+      "components": [],
+      "tags": ["Gmail", "Notion", "LinkedIn", "RSS Reader"],
+      "connectors": ["Gmail", "Notion", "LinkedIn"]
+    },
+    {
+      "id": "d3c34197-eda6-4594-bb6d-e066322019e7",
+      "slug": "twitter-x",
+      "h1": "Twitter / X MCP Integration",
+      "category": "mcp",
+      "categoryLabel": "MCP",
+      "name": "Twitter / X",
+      "rawName": "Twitter / X",
+      "summary": "Turn customer announcements into questions for your next account meeting.",
+      "description": "Connect the managed Twitter / X MCP server inside Noumi to pull live structured context directly into research, architecture, and proposal workflows.",
+      "version": "Live",
+      "updated": "2026-12-25",
+      "scenarios": ["insights"],
+      "universal": false,
+      "protocol": "Managed MCP Server",
+      "capabilities": [
+        "Search public posts, product launch threads, and executive commentary",
+        "Monitor real-time market reactions around target accounts and competitors"
+      ],
+      "examplePrompts": [
+        "Review the beta announcement on X. What should we ask about bulk onboarding?",
+        "Analyze live developer and buyer reactions on X after our top competitor's latest launch, surfacing recurring complaints we can address proactively in upcoming demos.",
+        "Monitor public X threads discussing enterprise RFP bottlenecks and compliance automation this week to capture real buyer language for our next pitch deck."
+      ],
+      "components": [],
+      "tags": ["LinkedIn", "Gmail", "Notion", "Twitter / X"],
+      "connectors": ["LinkedIn", "Gmail", "Notion"]
+    },
+    {
+      "id": "2a56d332-20d0-4e60-a447-1033f26ed815",
+      "slug": "arxiv",
+      "h1": "arXiv MCP Integration",
+      "category": "mcp",
+      "categoryLabel": "MCP",
+      "name": "arXiv",
+      "rawName": "arXiv",
+      "summary": "Check whether a published benchmark covers the languages in your pilot.",
+      "description": "Connect the managed arXiv MCP server inside Noumi to pull live structured context directly into research, architecture, and proposal workflows.",
+      "version": "Live",
+      "updated": "2026-12-25",
+      "scenarios": ["solutions"],
+      "universal": false,
+      "protocol": "Managed MCP Server",
+      "capabilities": [
+        "Find preprints and benchmark studies by topic or author",
+        "Extract methodology findings and citations for technical proposals"
+      ],
+      "examplePrompts": [
+        "Which languages in this pilot are missing from the benchmark? Add them to the test plan.",
+        "Compare evaluation methodologies across recent agent-orchestration papers on arXiv to back up our architectural trade-offs for a healthcare CIO review.",
+        "Extract credible empirical citations from arXiv on reducing LLM hallucination in long-document compliance reviews to strengthen Section 5 of our technical proposal."
+      ],
+      "components": [],
+      "tags": ["Google Drive", "Notion", "OneDrive", "arXiv"],
+      "connectors": ["Google Drive", "Notion", "OneDrive"]
+    },
+    {
+      "id": "int:lark-cli",
+      "slug": "lark-cli",
+      "category": "integrations",
+      "categoryLabel": "CLI",
+      "subType": "CLI",
+      "name": "Lark CLI",
+      "rawName": "lark-cli",
+      "summary": "Work across Lark & Feishu Docs, Wiki, Base tables, calendar, mail, and meeting minutes.",
+      "description": "Connect Noumi directly to your Lark or Feishu workspace through the official managed CLI. Search documents, update Base records, summarize meeting minutes, check schedules, and send messages without switching tools.",
+      "version": "1.0.100",
+      "updated": "2026-12-25",
+      "scenarios": [],
+      "universal": true,
+      "protocol": "Managed Official CLI",
+      "capabilities": [
+        "Read, create, and edit Feishu Docs, Wiki pages, and Sheets",
+        "Query, filter, and update Feishu Base (Bitable) records",
+        "Search chats, mail threads, calendars, tasks, and meeting minutes"
+      ],
+      "examplePrompts": [
+        "Check when pilot access will be approved. Update the launch plan.",
+        "Every Friday at 4 PM, audit our Feishu Base RFP tracker for missing security sign-offs or slipping deadlines, update risk tags automatically, and send a concise summary to our bid channel.",
+        "Read tomorrow's client reviews from Lark Calendar, pull each account's linked Feishu Docs and prior meeting minutes, and assemble a single executive pre-call packet."
+      ],
+      "components": [],
+      "tags": ["cli", "lark", "feishu"]
+    },
+    {
+      "id": "int:telegram",
+      "slug": "telegram",
+      "category": "integrations",
+      "categoryLabel": "IM",
+      "subType": "IM",
+      "name": "Telegram",
+      "rawName": "telegram",
+      "summary": "Message Noumi on Telegram between meetings to research accounts and check mail.",
+      "description": "Your AI teammate wherever you are. Pair Noumi with Telegram in one scan so you can ask quick questions between meetings, catch up on emails and draft replies away from your desk, or forward client requirements and let Noumi get to work.",
+      "version": "Live",
+      "updated": "2026-12-25",
+      "scenarios": [],
+      "universal": true,
+      "protocol": "Instant Messenger Bot",
+      "capabilities": [
+        "Ask quick client questions or research an account between meetings",
+        "Catch up on urgent email threads and draft clean replies from mobile",
+        "Forward client requirements on the go so Noumi starts building deliverables"
+      ],
+      "examplePrompts": [
+        "When a buyer emails a new pilot RFP or urgent redline while I am commuting, alert me on Telegram with the 3 key asks, deadline, and an instant 1-page account brief I can open on my phone.",
+        "I just stepped out of a client workshop with 5 rough takeaways. Turn them into a structured follow-up email draft in Gmail and flag the 2 requirements needing engineering sign-off.",
+        "Before my 2 PM executive meeting with Helios Industrial GmbH, send me a 60-second Telegram cheat sheet covering their recent financials, attending stakeholders, and open commercial risks."
+      ],
+      "components": [],
+      "tags": ["im", "telegram", "mobile"]
+    },
+    {
+      "id": "int:whatsapp",
+      "slug": "whatsapp",
+      "category": "integrations",
+      "categoryLabel": "IM",
+      "subType": "IM",
+      "name": "WhatsApp",
+      "rawName": "whatsapp",
+      "summary": "Forward client questions on WhatsApp to check requirements and draft replies.",
+      "description": "Stay connected to your project workspace from WhatsApp. Forward client questions or voice notes, check requirements against your knowledge base, and receive clean draft replies ready to send.",
+      "version": "Live",
+      "updated": "2026-12-25",
+      "scenarios": [],
+      "universal": true,
+      "protocol": "Instant Messenger",
+      "capabilities": [
+        "Forward client questions for instant source-backed technical answers",
+        "Verify new customer asks against your project scope and documentation",
+        "Draft follow-ups and post-meeting recaps directly from your phone"
+      ],
+      "examplePrompts": [
+        "Compare the client’s WhatsApp request for weekend support with the signed scope. Does it need a change request?",
+        "I just forwarded a 90-second voice note from a procurement lead outlining 4 scope changes. Compare them against our signed SOW and draft a clear, diplomatic WhatsApp response protecting our timeline.",
+        "Pull our approved SLA credit caps and security sheet from the project workspace so I can answer the buyer's legal question directly from WhatsApp between flights."
+      ],
+      "components": [],
+      "tags": ["im", "whatsapp", "mobile"]
+    },
+    {
+      "id": "int:lark-im",
+      "slug": "lark-im",
+      "category": "integrations",
+      "categoryLabel": "IM",
+      "subType": "IM",
+      "name": "Lark / Feishu IM",
+      "rawName": "lark-im",
+      "summary": "Mention Noumi inside Lark and Feishu threads to pull project context and draft deliverables.",
+      "description": "Bring Noumi into your team's Lark and Feishu group chats and direct threads. Ask Noumi to summarize thread decisions, look up prior project specs, or spin up a fresh deliverable without switching windows.",
+      "version": "Live",
+      "updated": "2026-12-25",
+      "scenarios": [],
+      "universal": true,
+      "protocol": "Workplace IM Bot",
+      "capabilities": [
+        "Collaborate inside group threads with persistent project memory",
+        "Turn chat discussions into structured requirement briefs or follow-up lists",
+        "Keep deliverables and team updates synchronized with Feishu Docs and Base"
+      ],
+      "examplePrompts": [
+        "Check when the delivery team can start and correct the kickoff date in our brief.",
+        "@Noumi our client just asked in this group whether EU data residency covers sandbox pilots too. Verify against our latest Security Annex and post a concise, client-ready answer here.",
+        "@Noumi turn the requirements and pricing adjustments agreed above into a structured Scope Summary linked to our Feishu Base deal record before tomorrow's submission."
+      ],
+      "components": [],
+      "tags": ["im", "lark", "feishu"]
+    },
+    {
+      "id": "int:discord",
+      "slug": "discord",
+      "category": "integrations",
+      "categoryLabel": "IM",
+      "subType": "IM",
+      "name": "Discord",
+      "rawName": "discord",
+      "summary": "Connect Discord as a custom channel to turn team updates into a handoff.",
+      "description": "Choose Add custom channel in Noumi and select Discord (Gateway). Share the relevant engineering updates with Noumi and ask for a handoff your project team can review.",
+      "version": "Custom channel",
+      "updated": "2026-12-25",
+      "scenarios": [],
+      "universal": true,
+      "protocol": "Discord Gateway",
+      "capabilities": [
+        "Summarize the release notes you share",
+        "Flag unresolved pilot blockers in a handoff"
+      ],
+      "examplePrompts": [
+        "Check the notes shared on Discord. Recommend an export format for the pilot that does not need beta access.",
+        "QA approved the import but has not tested rollback. What should I flag for the pilot lead?",
+        "Summarize these Discord updates for the project manager. Separate confirmed dates from estimates."
+      ],
+      "components": [],
+      "tags": ["im", "discord", "gateway", "delivery"]
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "onedrive": [
+    {
+      "label": "Reprice the order",
+      "summary": "Check the seat count against the quote.",
+      "prompt": "Check the order in OneDrive. How much should we quote per month?",
+      "working": "Reading the order and rate sheet…",
+      "complete": "Compared 2 OneDrive files",
+      "result": "Quote $2,000 a month for 80 seats. The old quote used 60 seats at the same $25 rate.",
+      "title": "Northstar seat reconciliation",
+      "focus": [47.55, 57.11, 3.64, 4.4],
+      "second": [80.52, 74.7, 13.23, 5.2],
+      "emphasis": "$2,000",
+      "reveal": [
+        [4.5, 72.7, 91.1, 10.9],
+        [4.5, 89.3, 91.1, 6.4]
+      ]
+    },
+    {
+      "label": "Review a redline",
+      "summary": "Compare the liability cap with our fallback.",
+      "prompt": "Check the MSA in OneDrive. Which edit needs legal review?",
+      "working": "Reading the revised MSA…",
+      "complete": "Compared the MSA and playbook",
+      "result": "The buyer wants a cap of 24 months’ fees. Our fallback allows 12. Ask legal before accepting.",
+      "title": "Liability cap · Marked copy",
+      "focus": [75.8, 36.5, 13.4, 5.2],
+      "second": [4.75, 43.11, 20.25, 4.8],
+      "mark": "underline"
+    },
+    {
+      "label": "Combine three reports",
+      "summary": "Reconcile regional totals for the Q3 review.",
+      "prompt": "Use the regional slides in OneDrive. What was our Q3 activation rate?",
+      "working": "Reading the regional decks…",
+      "complete": "Read 3 decks in OneDrive",
+      "result": "905 of 1,000 accounts activated, or 90.5%. The West had the most inactive accounts, with 45.",
+      "title": "Q3 activation report",
+      "focus": [50.34, 74.5, 8, 4.6],
+      "reveal": [
+        [69.5, 47.5, 20, 24.5],
+        [4.5, 72.3, 91.1, 9.3]
+      ]
+    }
+  ],
+  "dropbox": [
+    {
+      "label": "Check signatures",
+      "summary": "Catch an unsigned form before submission.",
+      "prompt": "Check the Dropbox bid folder. Are we ready to submit?",
+      "working": "Reviewing the bid package…",
+      "complete": "Checked 2 files in Dropbox",
+      "result": "Not yet. Section 7 requires a signed price schedule. The name is there, but the signature is missing.",
+      "title": "Tender 24-16 · Price schedule",
+      "focus": [47.1, 67.9, 49, 12],
+      "mark": "ring"
+    },
+    {
+      "label": "Compare revisions",
+      "summary": "Find the answers affected by an addendum.",
+      "prompt": "Compare the two RFPs in Dropbox. What should I rewrite?",
+      "working": "Comparing tender revisions…",
+      "complete": "Compared 2 RFPs in Dropbox",
+      "result": "Revise Q12 for daily backups and Q19 for weekend support. The response time in Q15 hasn’t changed.",
+      "title": "RFP amendments · Response log",
+      "focus": [73.88, 48.12, 6.58, 4.6],
+      "second": [73.88, 65.71, 11.56, 4.6]
+    },
+    {
+      "label": "Audit the price",
+      "summary": "Check the total against the final rate sheet.",
+      "prompt": "Does the price in our Dropbox proposal match the final workbook?",
+      "working": "Checking the final workbook…",
+      "complete": "Compared 2 Dropbox files",
+      "result": "The proposal is $1,200 too low. It uses $140 per hour for migration. The approved rate is $150.",
+      "title": "Bid price reconciliation",
+      "focus": [82.69, 74.7, 11.06, 5.2],
+      "emphasis": "$1,200",
+      "reveal": [[4.5, 72.3, 91.1, 11.3]]
+    }
+  ],
+  "notion": [
+    {
+      "label": "Test a boundary",
+      "summary": "Check whether a $50 order ships free.",
+      "prompt": "Compare the shipping rules in Notion. What happens at exactly $50?",
+      "working": "Comparing the checkout rules…",
+      "complete": "Read 2 Notion pages",
+      "result": "The spec charges shipping at $50. The launch notes waive it. Ask product whether the threshold includes $50.",
+      "title": "Checkout · Boundary tests",
+      "focus": [32.26, 52.74, 18.56, 4.4],
+      "second": [64.85, 52.74, 15.54, 4.4]
+    },
+    {
+      "label": "Prepare a handoff",
+      "summary": "Turn discovery notes into assigned actions.",
+      "prompt": "Use the Larch call notes in Notion to draft a handoff for delivery.",
+      "working": "Reading discovery notes…",
+      "complete": "Read the Larch notes in Notion",
+      "result": "Sam confirms the CSV format and sends 500 rows. Kira tests the import, then Mia reviews rejected codes with Larch.",
+      "title": "Larch · Migration handoff",
+      "focus": [24.6, 51.4, 57.9, 24.1],
+      "mark": "trace"
+    },
+    {
+      "label": "Locate a decision",
+      "summary": "Trace a change back to the review notes.",
+      "prompt": "Check Notion. Did the team agree to support guest checkout?",
+      "working": "Reading the checkout history…",
+      "complete": "Reviewed 3 Notion entries",
+      "result": "Yes, for one-time purchases only. Subscriptions still require an account. The original spec needs an update.",
+      "title": "Guest checkout · Decision history",
+      "focus": [43.91, 60.85, 36.91, 4.4],
+      "reveal": [[4.5, 68, 91.1, 15.3]]
+    }
+  ],
+  "outlook-calendar": [
+    {
+      "label": "Find a free slot",
+      "summary": "Fit a pricing review around two calendars.",
+      "prompt": "Check Outlook. When can Jo and I meet for 30 minutes after my call?",
+      "working": "Checking availability…",
+      "complete": "Compared 2 Outlook calendars",
+      "result": "You’re both free from 10:30 to 11 am Eastern. Your call ends at 10:15, but Jo’s review runs until 10:30.",
+      "title": "Pricing review · Shared availability",
+      "focus": [17.4, 52.1, 38.6, 15.9],
+      "second": [56, 52.1, 38.8, 15.9],
+      "mark": "trace"
+    },
+    {
+      "label": "Spot a conflict",
+      "summary": "Find the overlap and offer a new time.",
+      "prompt": "Can I take the 2 pm walkthrough on Thursday? Check Outlook.",
+      "working": "Checking Thursday’s meetings…",
+      "complete": "Read your Outlook calendar",
+      "result": "Your bid review ends at 2:15 pm. A 30-minute walkthrough would fit from 2:15 to 2:45, with no break before training.",
+      "title": "Thursday · Conflict check",
+      "focus": [57.13, 45.82, 21.59, 4]
+    },
+    {
+      "label": "Plan a workshop",
+      "summary": "Build an agenda from the invite notes.",
+      "prompt": "Review the Outlook invite and plan our hour with Harbor Transit.",
+      "working": "Reading the invite notes…",
+      "complete": "Read the Harbor Transit invite",
+      "result": "Spend 15 minutes on roles, 30 on the import demo and 15 on sign-off. Dana needs to leave at 10 am.",
+      "title": "Harbor Transit · Workshop agenda",
+      "focus": [16.42, 57.11, 25.16, 4.4],
+      "reveal": [[4.5, 37.7, 91.1, 36.9]]
+    }
+  ],
+  "basecamp": [
+    {
+      "label": "Check a deadline",
+      "summary": "Trace the impact of a late legal review.",
+      "prompt": "Look at Basecamp. Can we publish the guide on Friday?",
+      "working": "Reading Basecamp milestones…",
+      "complete": "Checked 3 Basecamp tasks",
+      "result": "No. Legal finishes after Friday’s cutoff. Monday, April 12 at 9 am is the next publishing window.",
+      "title": "Field guide · Release schedule",
+      "focus": [51.66, 54.63, 13.6, 4.6],
+      "second": [51.66, 63.43, 15.12, 4.6]
+    },
+    {
+      "label": "Assign follow-ups",
+      "summary": "Turn client comments into an action list.",
+      "prompt": "Read the Basecamp review. Who needs to do what by Thursday?",
+      "working": "Reviewing client comments…",
+      "complete": "Read 3 Basecamp comments",
+      "result": "Lin needs to update the diagram and replace two photos by Wednesday. Andy checks the links Thursday.",
+      "title": "Client comments · Action list",
+      "focus": [47.6, 45.8, 26, 13.8],
+      "second": [47.6, 63.4, 26, 4.7],
+      "mark": "trace"
+    },
+    {
+      "label": "Report progress",
+      "summary": "Turn the project log into a client update.",
+      "prompt": "Summarize this week’s Basecamp progress for the client.",
+      "working": "Reading the project log…",
+      "complete": "Reviewed 18 Basecamp tasks",
+      "result": "We’ve finished 15 of 18 tasks. Two copy edits remain. Could you confirm the image license by April 9 so we can publish Monday?",
+      "title": "Field guide · Weekly report",
+      "focus": [56.91, 74.43, 19.96, 4.6],
+      "reveal": [[4.5, 35.8, 91.2, 9.3]]
+    }
+  ]
+}

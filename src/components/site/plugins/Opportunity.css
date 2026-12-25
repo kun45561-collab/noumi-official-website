@@ -1,0 +1,242 @@
+.pl-example.sf-call {
+  container: sf-call / inline-size;
+  scroll-margin-top: 68px;
+  color: var(--ink);
+  font: 400 15px/1.4 var(--ff-body);
+}
+.sf-brief {
+  background: #f0f6fc;
+  color: #183856;
+  padding: 22px 4.6cqw 24px;
+}
+.sf-brief div {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  font-size: 14px;
+  color: #48627e;
+}
+.sf-brief div > span svg {
+  display: block;
+  width: 32px;
+  height: 32px;
+}
+.sf-brief strong {
+  font-weight: 600;
+  color: #193755;
+}
+.sf-brief p {
+  font: 480 clamp(18px, 2.65cqw, 24px)/1.36 var(--ff-display);
+  margin: 9px 0 0;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.sf-brief mark {
+  color: inherit;
+  background: linear-gradient(#cee4fb, #cee4fb) left bottom / 100% 78% no-repeat;
+}
+.sf-plan {
+  display: grid;
+  grid-template-columns: 38% 1fr;
+  gap: 8cqw;
+  padding: 18px 5cqw 47px 6.7cqw;
+  align-items: center;
+}
+.sf-dial {
+  --sf-offset: max(3%, calc(26px - 7%));
+  position: relative;
+  width: min(100%, 300px);
+  aspect-ratio: 1;
+  justify-self: center;
+}
+.sf-dial svg {
+  display: block;
+  width: 100%;
+}
+.sf-duration {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-weight: 460;
+  font-size: clamp(13px, 1.9cqw, 16px);
+  color: var(--ink-2);
+}
+.sf-duration strong {
+  font: 530 clamp(44px, 7.2cqw, 63px)/1 var(--ff-display);
+  letter-spacing: -0.05em;
+  color: var(--ink);
+}
+.sf-dial button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #ebe9f5;
+  color: #403479;
+  font-weight: 600;
+}
+.sf-dial button:nth-of-type(1) {
+  left: calc(100% + var(--sf-offset));
+  top: 50%;
+}
+.sf-dial button:nth-of-type(2) {
+  left: 50%;
+  top: calc(100% + var(--sf-offset));
+}
+.sf-dial button:nth-of-type(3) {
+  left: calc(-1 * var(--sf-offset));
+  top: 50%;
+}
+.sf-dial button:hover {
+  background: #dcd7f0;
+}
+.sf-dial button[aria-pressed='true'] {
+  background: var(--accent);
+  color: white;
+}
+.sf-agenda {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 540 clamp(20px, 3cqw, 26px)/1.22 var(--ff-display);
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+}
+.sf-call li {
+  display: flex;
+  position: relative;
+  align-items: center;
+  gap: 11px;
+  padding-block: clamp(8px, 1.36cqw, 12px);
+  font-size: clamp(14px, 2cqw, 17px);
+}
+.sf-call li + li {
+  border-top: 1px solid #e9e9ee;
+}
+.sf-call li::before {
+  content: '';
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  flex: none;
+  background: var(--tone);
+}
+.sf-call li b {
+  font-size: 0.93em;
+  font-weight: 520;
+  white-space: nowrap;
+  margin-left: auto;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.sf-call :is(g circle, li):nth-child(1) {
+  --tone: #7287c7;
+  --delay: 0.66s;
+}
+.sf-call :is(g circle, li):nth-child(2) {
+  --tone: #206c61;
+  --delay: 1.14s;
+}
+.sf-call :is(g circle, li):nth-child(3) {
+  --tone: #e5904f;
+  --delay: 1.62s;
+}
+.sf-call :is(g circle, li):nth-child(4) {
+  --tone: #9a76bd;
+  --delay: 2.1s;
+}
+.sf-call :is(g circle, li):nth-child(5) {
+  --tone: #dc7184;
+  --delay: 2.58s;
+}
+.sf-dial g circle {
+  stroke: var(--tone);
+}
+@container sf-call (min-width:601px) {
+  .sf-call .nw-answer {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: calc(160px + 15cqw);
+  }
+}
+@container sf-call (max-width:600px) {
+  .sf-brief {
+    padding: 16px 5cqw 18px;
+  }
+  .sf-brief div {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .sf-brief div > span svg {
+    width: 26px;
+    height: 26px;
+  }
+  .sf-plan {
+    grid-template-columns: 1fr;
+    padding: 2px 5.5cqw 12px;
+    gap: 48px;
+  }
+  .sf-dial {
+    width: min(72cqw, 220px);
+  }
+  .sf-call ol {
+    display: grid;
+    grid-auto-rows: 1fr;
+    height: 174px;
+  }
+  .sf-agenda {
+    margin-bottom: 10px;
+  }
+  .sf-call li {
+    padding-block: 0;
+    font-size: clamp(12px, 4.1cqw, 15px);
+    gap: 7px;
+  }
+  .sf-call li::before {
+    width: 9px;
+    height: 9px;
+  }
+}
+@container sf-call (max-width:304px) {
+  .sf-brief {
+    padding-block: 10px 13px;
+  }
+  .sf-dial {
+    width: 68cqw;
+  }
+  .sf-call ol {
+    height: 156px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sf-call[data-entered] .sf-brief mark {
+    animation: sf-identify 0.6s ease-out 0.12s backwards;
+  }
+  .sf-call[data-entered] .sf-dial g circle {
+    animation: sf-trace 0.5s linear var(--delay) backwards;
+  }
+  .sf-call[data-entered] li {
+    animation: sf-place 0.44s ease-out var(--delay) backwards;
+  }
+}
+@keyframes sf-identify {
+  from {
+    background-size: 0 78%;
+  }
+}
+@keyframes sf-trace {
+  from {
+    stroke-dasharray: 0 60;
+  }
+}
+@keyframes sf-place {
+  from {
+    opacity: 0.15;
+    transform: translateX(-10px);
+  }
+}

@@ -1,0 +1,288 @@
+{
+  "linkedin": [
+    {
+      "label": "Plan the first call",
+      "summary": "Ask how two new offices will be staffed.",
+      "prompt": "Use Leila’s LinkedIn announcement to write an opening question for our staffing call.",
+      "working": "Reading Leila’s announcement…",
+      "complete": "Reviewed the LinkedIn post",
+      "result": "“Will Lisbon and Dublin hire their own teams, or will London staff both offices at first?”",
+      "title": "Meridian · Office expansion",
+      "focus": [4.6, 39.7, 46.4, 28.4],
+      "reveal": [[57.1, 38.6, 37.6, 47.8]]
+    },
+    {
+      "label": "Refresh my intro",
+      "summary": "Use your current role in a client bio.",
+      "prompt": "Use my LinkedIn profile to update my intro for a client workshop.",
+      "working": "Checking your profile…",
+      "complete": "Read your LinkedIn profile",
+      "result": "“I’m Ana, Meridian’s new delivery lead. I’ll help your team plan the move from pilot to rollout.”",
+      "title": "Client workshop · Speaker introduction",
+      "focus": [4.6, 67.1, 90.8, 14],
+      "reveal": [
+        [44.5, 31.2, 51.1, 25.4],
+        [4.4, 62, 91.1, 21]
+      ]
+    },
+    {
+      "label": "Draft a post",
+      "summary": "Share a bid team’s review results.",
+      "prompt": "Draft a LinkedIn post from our RFP review notes. Leave it unsent.",
+      "working": "Writing your post…",
+      "complete": "Drafted a LinkedIn post",
+      "result": "The draft explains how reviewers worked in parallel to finish in 48 hours. It hasn’t been published.",
+      "title": "Meridian · Post for review",
+      "focus": [4.6, 23.9, 55.1, 14],
+      "reveal": [[66.7, 17.1, 28.8, 68.2]]
+    }
+  ],
+  "salesforce": [
+    {
+      "label": "Time the demo",
+      "summary": "Fit the buyer’s request into 15 minutes.",
+      "prompt": "Plan a 15-minute demo around Northstar’s latest request in Salesforce.",
+      "working": "Reviewing the opportunity…",
+      "complete": "Read the Salesforce call notes",
+      "result": "Show current access for 3 minutes, revoke it and retry sign-in for 8, then spend 4 checking the audit log.",
+      "title": "Northstar Health · Demo agenda",
+      "focus": [4.6, 70.1, 90.8, 7.4],
+      "reveal": [[4.5, 42, 91, 11.8]]
+    },
+    {
+      "label": "Catch a date change",
+      "summary": "Check the close date against a buyer’s email.",
+      "prompt": "Check Northstar’s Salesforce close date against the buyer’s latest email.",
+      "working": "Comparing dates…",
+      "complete": "Checked Salesforce and email",
+      "result": "The buyer moved approval to May 21, seven days after the planned close. Ask for a new close date.",
+      "title": "Northstar Health · Approval schedule",
+      "focus": [4.6, 63.3, 90.8, 19.1],
+      "reveal": [[43.8, 42.8, 51.8, 17.8]]
+    },
+    {
+      "label": "Check the quote",
+      "summary": "Reconcile seat counts before renewal.",
+      "prompt": "Does our Salesforce renewal quote cover Northstar’s new staffing plan?",
+      "working": "Comparing seat counts…",
+      "complete": "Checked the Salesforce quote",
+      "result": "The quote is short by 30 seats. At $24 per seat per month, that adds $8,640 a year.",
+      "title": "Northstar Health · Seat reconciliation",
+      "focus": [82.6, 78, 12.2, 5],
+      "reveal": [[4.4, 76, 91.3, 9.8]]
+    }
+  ],
+  "hubspot-mcp": [
+    {
+      "label": "Qualify the pilot",
+      "summary": "Find the missing decision maker.",
+      "prompt": "What should I confirm before moving the AsterVale deal to proposal in HubSpot?",
+      "working": "Reviewing deal fields…",
+      "complete": "Checked the HubSpot deal",
+      "result": "Maya leads the pilot, but the budget approver is missing. Ask who can sign off on $42,000.",
+      "title": "AsterVale · Deal qualification",
+      "focus": [51.2, 79.6, 44.2, 5.7]
+    },
+    {
+      "label": "Map the stakeholders",
+      "summary": "Match open questions to the right people.",
+      "prompt": "Check HubSpot. Who should join our AsterVale pilot review and why?",
+      "working": "Reading contact notes…",
+      "complete": "Found 3 HubSpot contacts",
+      "result": "Invite Maya for site readiness, Arun for data access and Jo for contract terms.",
+      "title": "AsterVale · Review attendees",
+      "focus": [11.9, 39, 20, 48]
+    },
+    {
+      "label": "Confirm the target",
+      "summary": "Find out how the buyer will measure success.",
+      "prompt": "Read the latest HubSpot notes. How will AsterVale measure pilot success?",
+      "working": "Checking meeting notes…",
+      "complete": "Read 2 HubSpot activities",
+      "result": "The goal is to cut average review time from 12 hours to 8 across both sites within six weeks.",
+      "title": "AsterVale · Pilot success measure",
+      "focus": [4.6, 47, 90.8, 7.8],
+      "reveal": [
+        [27, 39.9, 59.6, 5],
+        [27, 48.2, 59.6, 5]
+      ]
+    }
+  ],
+  "firecrawl": [
+    {
+      "label": "Compare plans",
+      "summary": "Find the lowest tier with daily exports.",
+      "prompt": "Use Firecrawl to find the cheapest Fieldwork plan with scheduled daily exports.",
+      "working": "Comparing pricing tiers…",
+      "complete": "Read the pricing page",
+      "result": "You’ll need Pro at $29 per user per month. Team only supports weekly exports.",
+      "emphasis": "Pro",
+      "title": "Fieldwork · Report exports",
+      "focus": [4.6, 60, 90.8, 8.2]
+    },
+    {
+      "label": "Size the API limit",
+      "summary": "Check whether 9,000 rows fit in 10 minutes.",
+      "prompt": "Read Fieldwork’s API docs via Firecrawl. Can we import 9,000 rows in ten minutes?",
+      "working": "Reading import limits…",
+      "complete": "Checked the API documentation",
+      "result": "No. At 750 rows a minute, allow 12 minutes for 9,000 rows before any retries.",
+      "title": "Fieldwork · Import capacity",
+      "focus": [51.6, 72.3, 38.3, 6.2],
+      "reveal": [[4.6, 44.4, 91, 10.4]]
+    },
+    {
+      "label": "Price the rollout",
+      "summary": "Include the minimum seat commitment.",
+      "prompt": "Check the Fieldwork order terms. What would 32 Pro seats actually cost?",
+      "working": "Reading billing terms…",
+      "complete": "Checked pricing and terms",
+      "result": "Pro has a 40-seat minimum. You’d pay $1,160 a month, or $232 more than the 32-seat estimate.",
+      "title": "Fieldwork · Monthly order estimate",
+      "focus": [4.6, 78.6, 90.8, 8.2],
+      "reveal": [[4.4, 78.2, 91.3, 9.4]]
+    }
+  ],
+  "qcc": [
+    {
+      "label": "Check the address",
+      "summary": "Catch a discrepancy before filing a bid.",
+      "prompt": "Check the bidder’s registered address on QCC against the submission form.",
+      "working": "Checking QCC records…",
+      "complete": "Compared both addresses",
+      "result": "The form lists Suite 302. QCC lists Suite 502 at the same address. Confirm the suite before filing.",
+      "title": "Eastbank · Registered office comparison",
+      "focus": [4.6, 49.3, 16.5, 5.6],
+      "second": [51.5, 49.3, 16.5, 5.6]
+    },
+    {
+      "label": "Trace ownership",
+      "summary": "Follow two ownership links to the bidder.",
+      "prompt": "Use QCC to trace Eastbank Holdings’ indirect stake in Qiyun Field Systems.",
+      "working": "Tracing shareholders…",
+      "complete": "Reviewed 2 QCC filings",
+      "result": "Through Eastbank Services, Eastbank Holdings has a 48% indirect stake in the bidder.",
+      "emphasis": "48%",
+      "title": "Eastbank · Ownership path",
+      "focus": [54.7, 76, 40.7, 7.8],
+      "reveal": [
+        [26, 42.3, 69.4, 21.8],
+        [53, 75.3, 42.6, 9.7]
+      ]
+    },
+    {
+      "label": "Spot a name change",
+      "summary": "Match an old certificate to a bidder.",
+      "prompt": "Check QCC. Why do the certificate and bid show different company names?",
+      "working": "Checking name history…",
+      "complete": "Read QCC change history",
+      "result": "Qiyun changed its name in March. Ask for a current certificate or proof of the name change.",
+      "title": "Eastbank · Bidder name history",
+      "focus": [4.6, 54.4, 90.8, 7.4]
+    }
+  ],
+  "rss-reader": [
+    {
+      "label": "Prepare for expansion",
+      "summary": "Ask about staffing a second shift.",
+      "prompt": "Scan Northwind’s RSS feed. What should I ask on our staffing call?",
+      "working": "Reading Northwind’s feed…",
+      "complete": "Reviewed 2 RSS updates",
+      "result": "“How many new hires will need training before the second shift starts in Leeds?”",
+      "title": "Northwind · Expansion briefing",
+      "focus": [4.6, 36.6, 49.9, 18.2],
+      "reveal": [[59.35, 30.95, 36.1, 55.1]]
+    },
+    {
+      "label": "Track a deadline",
+      "summary": "Flag a vendor change that affects testing.",
+      "prompt": "Check the vendor RSS feed for deadline changes that affect our migration.",
+      "working": "Reading release notices…",
+      "complete": "Compared 2 RSS notices",
+      "result": "The old export API closes on June 30, a month earlier than planned. Move testing into June.",
+      "title": "Fieldwork · Retirement date change",
+      "focus": [4.6, 52.9, 90.8, 8.2]
+    },
+    {
+      "label": "Filter the news",
+      "summary": "Separate a new win from repeat coverage.",
+      "prompt": "Which Northwind RSS stories are distinct contract wins?",
+      "working": "Grouping related stories…",
+      "complete": "Reviewed 4 feed items",
+      "result": "Two contracts are new. Three outlets covered the same Leeds deal, and one reported the York award.",
+      "title": "Northwind · Awards digest",
+      "focus": [80.7, 46.2, 14.5, 8.2],
+      "second": [80.7, 70.3, 14.5, 8.2]
+    }
+  ],
+  "twitter-x": [
+    {
+      "label": "Check a beta limit",
+      "summary": "Verify the batch size for onboarding.",
+      "prompt": "What should I ask after Luma’s beta announcement on X? We need 500 users.",
+      "working": "Reading the launch thread…",
+      "complete": "Read the beta thread on X",
+      "result": "“Can we import 500 users in five batches, or does the 100-user limit apply to the whole account?”",
+      "title": "Luma · Bulk onboarding",
+      "focus": [4.6, 68.6, 90.8, 14],
+      "reveal": [[4.6, 37.6, 90.8, 13.2]]
+    },
+    {
+      "label": "Group launch feedback",
+      "summary": "Find the issue buyers mention most.",
+      "prompt": "What keeps coming up in replies to Luma’s launch on X?",
+      "working": "Grouping public replies…",
+      "complete": "Read 12 replies on X",
+      "result": "Six of 12 replies mention failed imports. I’d show how to spot bad rows and retry them.",
+      "title": "Luma · Reply analysis",
+      "focus": [4.6, 36.1, 90.8, 7.8],
+      "reveal": [[26.5, 37.4, 57, 30.2]]
+    },
+    {
+      "label": "Check availability",
+      "summary": "Separate a waitlist from a launch.",
+      "prompt": "Review the Luma thread on X. Can we offer the new dashboard to clients yet?",
+      "working": "Reading launch updates…",
+      "complete": "Checked 3 posts on X",
+      "result": "Only invited beta customers have access. Luma hasn’t announced a public release date.",
+      "title": "Luma · Availability update",
+      "focus": [4.6, 69.3, 90.8, 16.2]
+    }
+  ],
+  "arxiv": [
+    {
+      "label": "Check language gaps",
+      "summary": "Match pilot languages to XNLI.",
+      "prompt": "Check XNLI on arXiv. Which of our four pilot languages need separate test sets?",
+      "working": "Reading the XNLI paper…",
+      "complete": "Checked XNLI on arXiv",
+      "result": "Add Japanese and Korean test sets. XNLI includes French and Hindi but neither of the other two.",
+      "title": "XNLI · Language coverage",
+      "focus": [4.6, 64.1, 90.8, 18.4]
+    },
+    {
+      "label": "Design a context test",
+      "summary": "Move the same clause within a long bid.",
+      "prompt": "Use Lost in the Middle on arXiv to design a test for missed clauses in long bids.",
+      "working": "Reviewing the study…",
+      "complete": "Read Lost in the Middle",
+      "result": "Move the same clause from the start to the middle and end. Check accuracy at all three positions.",
+      "title": "Long bids · Clause retrieval test",
+      "focus": [4.6, 49.4, 90.8, 6.4],
+      "reveal": [[22.3, 38, 60.4, 29.7]],
+      "mark": "trace"
+    },
+    {
+      "label": "Verify a citation",
+      "summary": "Check a retrieval score before quoting it.",
+      "prompt": "Can we cite 0.665 as BM25’s overall BEIR score? Check the paper on arXiv.",
+      "working": "Checking the results table…",
+      "complete": "Read Table 2 on arXiv",
+      "result": "No. In Table 2, 0.665 is BM25’s nDCG@10 on SciFact alone.",
+      "emphasis": "0.665",
+      "title": "BEIR · Benchmark citation check",
+      "focus": [4.6, 38.6, 90.8, 7.8],
+      "reveal": [[26.6, 39.5, 55.9, 30.2]]
+    }
+  ]
+}

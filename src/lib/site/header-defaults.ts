@@ -1,3 +1,4 @@
+import { PLUGINS_MENU_LINKS, PLUGINS_PATH } from './plugin-navigation'
 import { featureLinks, featureReplacement } from './feature-routes'
 import { USECASE_LIBRARY_PATH, USECASE_MENU_LINKS } from './usecase-library-routes'
 import type { MenuSetting } from '@/payload-types'
@@ -45,6 +46,7 @@ export function featureMenuChildren(existing: MenuChild[] = []): MenuChild[] {
 
 export const headerDefaults = [
   { label: 'Features', href: '/features', children: featureMenu },
+  { label: 'Plugins', href: PLUGINS_PATH, children: [...PLUGINS_MENU_LINKS] },
   { label: 'Use Cases', href: USECASE_LIBRARY_PATH, children: USECASE_MENU_LINKS },
   {
     label: 'Resources',

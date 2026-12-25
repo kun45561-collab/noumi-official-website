@@ -11,6 +11,8 @@ import styles from './OfficialFinalCTA.module.css'
 /** Shared closing invitation, rendered once before the global footer. */
 export function OfficialFinalCTA() {
   const pathname = usePathname()
+  // Plugin pages provide a closing CTA specific to the current category or tool.
+  if (pathname === '/plugins' || pathname?.startsWith('/plugins/')) return null
   return (
     <section className={styles.section} id="final-cta" aria-labelledby="final-cta-title">
       <div className={styles.card}>

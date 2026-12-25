@@ -1,0 +1,214 @@
+/* Plugins: one featured connector link above four task categories. */
+.site-nav .managed-nav-group--plugins .managed-nav-children,
+.site-nav .managed-nav-group--plugins[open]::after {
+  left: -12px;
+  width: min(560px, calc(100vw - 32px));
+}
+.site-nav .managed-nav-group--plugins .managed-nav-children {
+  padding: 10px;
+  border-radius: 18px;
+  box-shadow:
+    0 2px 6px #261e130c,
+    0 23px 60px -20px #261e1340;
+}
+.pl-dd-list {
+  --nav-icon-size: 36px;
+  --nav-icon-radius: 10px;
+  --nav-icon-surface: #efefef;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.site-header--home :is(.site-nav, .mobile-nav) .managed-nav-group--plugins a.pl-dd-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+  padding: 13px 16px;
+  border-radius: 11px;
+  color: #201e29;
+  text-align: left;
+  background-color: rgb(47 42 68 / 2.5%);
+}
+.site-header--home
+  :is(.site-nav, .mobile-nav)
+  .managed-nav-group--plugins
+  .pl-dd-row[data-category='connectors'] {
+  --nav-icon-surface: #e8e7f0;
+  --pl-dd-hover: #e5e3f3;
+  --pl-dd-active: #dcd9ed;
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  padding-block: 16px;
+  background-color: #f0eff7;
+}
+.site-header--home
+  :is(.site-nav, .mobile-nav)
+  .managed-nav-group--plugins
+  a.pl-dd-row:is(:hover, :focus-visible) {
+  --nav-icon-surface: inherit;
+  background-color: var(--pl-dd-hover, #f0ede9);
+}
+.site-header--home :is(.site-nav, .mobile-nav) .managed-nav-group--plugins a.pl-dd-row:active {
+  background-color: var(--pl-dd-active, #e9e6e2);
+}
+.pl-dd-title {
+  display: grid;
+  gap: 3px;
+  font:
+    600 16px/1.35 Inter,
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.02em;
+}
+.pl-dd-title small {
+  font:
+    400 13px/1.4 Inter,
+    system-ui,
+    sans-serif;
+  color: #605e6b;
+  letter-spacing: -0.012em;
+  text-wrap: pretty;
+}
+.pl-dd-list .pl-dd-row > .pl-dd-samples {
+  flex: none;
+}
+.pl-dd-row[data-category='connectors'] .pl-dd-title {
+  flex: 1 1 135px;
+}
+.pl-dd-samples {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 26px;
+  align-items: center;
+  padding-inline: 6px;
+  height: 32px;
+  border-radius: var(--nav-icon-radius);
+  background-color: var(--nav-icon-surface);
+}
+.pl-dd-samples > span {
+  display: grid;
+  place-items: center;
+}
+.pl-dd-samples :is(svg, img) {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+.pl-dd-samples [title='Salesforce'] svg,
+.pl-dd-samples [title='Atlassian Rovo'] img {
+  width: 22px;
+  height: 22px;
+}
+.pl-dd-samples .use-case-nav-icon {
+  width: 23px;
+  height: 23px;
+}
+@media (min-width: 601px) {
+  .pl-dd-row[data-category='connectors'] .pl-dd-samples {
+    grid-auto-columns: 30px;
+    height: var(--nav-icon-size);
+  }
+  .pl-dd-row[data-category='connectors'] svg {
+    width: 22px;
+    height: 22px;
+  }
+  .pl-dd-row[data-category='connectors'] [title='Salesforce'] svg {
+    width: 25px;
+    height: 25px;
+  }
+}
+/* Give each mark a fixed grid slot. Only the marks fan out, never the link. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .site-nav .pl-dd-samples {
+    --step: -8px;
+    --angle: 7deg;
+    --lift: -1px;
+  }
+  .site-nav .pl-dd-samples > span {
+    --slot: 0;
+    z-index: 1;
+    transform: translate(calc(var(--slot) * var(--step)), var(--lift))
+      rotate(calc(var(--slot) * var(--angle)));
+    transition: transform 250ms cubic-bezier(0.22, 0.72, 0.22, 1);
+  }
+  .site-nav .pl-dd-samples > span:not(:first-child, :last-child) {
+    filter: drop-shadow(1px 0 0 #f2f1f6) drop-shadow(-1px 0 0 #f2f1f6);
+  }
+  .site-nav .pl-dd-samples > span:first-child {
+    --slot: -1;
+    --lift: 1px;
+    z-index: 0;
+  }
+  .site-nav .pl-dd-samples > span:last-child {
+    --slot: 1;
+    --lift: 1px;
+    z-index: 0;
+  }
+  .site-nav .pl-dd-row[data-category='connectors'] .pl-dd-samples {
+    --angle: 4deg;
+  }
+  .site-nav .pl-dd-row[data-category='connectors'] .pl-dd-samples > :first-child {
+    --slot: -2;
+  }
+  .site-nav .pl-dd-row[data-category='connectors'] .pl-dd-samples > :nth-child(2) {
+    --slot: -1;
+  }
+  .site-nav .pl-dd-row[data-category='connectors'] .pl-dd-samples > :nth-child(3) {
+    z-index: 2;
+  }
+  .site-nav .pl-dd-row[data-category='connectors'] .pl-dd-samples > :nth-child(4) {
+    --slot: 1;
+  }
+  .site-nav .pl-dd-row[data-category='connectors'] .pl-dd-samples > :last-child {
+    --slot: 2;
+  }
+  .site-nav .pl-dd-row:is(:hover, :focus-visible) .pl-dd-samples {
+    --step: 1px;
+    --lift: -3px;
+    --angle: 9deg;
+  }
+  .site-nav .pl-dd-row[data-category='connectors']:is(:hover, :focus-visible) .pl-dd-samples {
+    --step: 0px;
+    --angle: 5deg;
+  }
+}
+.mobile-nav .managed-nav-group--plugins .managed-nav-children {
+  padding: 6px;
+}
+@media (max-width: 600px) {
+  .mobile-nav .managed-nav-group--plugins .managed-nav-children {
+    padding: 5px;
+    margin-bottom: 2px;
+  }
+  .pl-dd-list {
+    gap: 6px;
+  }
+  .site-header--home .mobile-nav .managed-nav-group--plugins .pl-dd-list a.pl-dd-row {
+    padding: 8px 10px;
+    gap: 7px;
+  }
+  .pl-dd-title {
+    font-size: 15px;
+    gap: 2px;
+  }
+  .pl-dd-title small {
+    text-wrap: balance;
+  }
+  .pl-dd-samples {
+    grid-auto-columns: 24px;
+    padding-inline: 4px;
+    height: 28px;
+  }
+  .pl-dd-samples :is(img, svg) {
+    width: 18px;
+    height: 18px;
+  }
+  .pl-dd-samples .use-case-nav-icon {
+    width: 20px;
+    height: 20px;
+  }
+}

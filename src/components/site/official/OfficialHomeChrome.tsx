@@ -77,12 +77,16 @@ export function OfficialHomeHeader(props: {
       const isFeatureMenu = item.href === '/features'
       const isPluginsMenu = item.href === PLUGINS_PATH
       const hasOverview = isUseCaseMenu || isFeatureMenu || isPluginsMenu
-      const links = isFeatureMenu ? featureMenuChildren(item.children ?? []) : item.children ?? []
+      const links = isFeatureMenu ? featureMenuChildren(item.children ?? []) : (item.children ?? [])
       const children = links.filter(
-        (child) => !child.hidden && safeHref(child.href) && (!isUseCaseMenu || child.href !== USECASE_LIBRARY_PATH),
+        (child) =>
+          !child.hidden &&
+          safeHref(child.href) &&
+          (!isUseCaseMenu || child.href !== USECASE_LIBRARY_PATH),
       )
       const isComparison = (href: string) => href === '/compare' || href.startsWith('/compare/')
-      const isFreeLibrary = (href: string) => href === '/resources' || href.startsWith('/resources/')
+      const isFreeLibrary = (href: string) =>
+        href === '/resources' || href.startsWith('/resources/')
       const resourceColumns =
         (item.href === '/blog' || item.label.toLowerCase() === 'resources') &&
         children.some((child) => isComparison(child.href) || isFreeLibrary(child.href))
@@ -202,9 +206,17 @@ export function OfficialHomeHeader(props: {
               />
             ) : resourceColumns ? (
               <>
-                <div data-resource-nav-group="blog">{children.filter((child) => !isComparison(child.href) && !isFreeLibrary(child.href)).map(renderChild)}</div>
-                <div data-resource-nav-group="comparisons">{children.filter((child) => isComparison(child.href)).map(renderChild)}</div>
-                <div data-resource-nav-group="free-library">{children.filter((child) => isFreeLibrary(child.href)).map(renderChild)}</div>
+                <div data-resource-nav-group="blog">
+                  {children
+                    .filter((child) => !isComparison(child.href) && !isFreeLibrary(child.href))
+                    .map(renderChild)}
+                </div>
+                <div data-resource-nav-group="comparisons">
+                  {children.filter((child) => isComparison(child.href)).map(renderChild)}
+                </div>
+                <div data-resource-nav-group="free-library">
+                  {children.filter((child) => isFreeLibrary(child.href)).map(renderChild)}
+                </div>
               </>
             ) : (
               children.map(renderChild)
@@ -213,11 +225,17 @@ export function OfficialHomeHeader(props: {
         </details>
       )
       return hasOverview ? (
-        <div className={isUseCaseMenu ? 'use-cases-nav' : 'features-nav'} key={item.id || item.href} {...(mobile ? {} : desktopHover)}>
+        <div
+          className={isUseCaseMenu ? 'use-cases-nav' : 'features-nav'}
+          key={item.id || item.href}
+          {...(mobile ? {} : desktopHover)}
+        >
           {link}
           {disclosure}
         </div>
-      ) : disclosure
+      ) : (
+        disclosure
+      )
     })
 
   return (
@@ -252,7 +270,8 @@ export function OfficialHomeHeader(props: {
           className="mobile-nav"
           onKeyDown={(event) => {
             if (event.key !== 'Escape') return
-            const toggle = event.currentTarget.querySelector<HTMLInputElement>('.mobile-nav__toggle')
+            const toggle =
+              event.currentTarget.querySelector<HTMLInputElement>('.mobile-nav__toggle')
             if (toggle?.checked) {
               toggle.checked = false
               toggle.focus()
@@ -260,7 +279,8 @@ export function OfficialHomeHeader(props: {
           }}
           onBlur={(event) => {
             if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
-              const toggle = event.currentTarget.querySelector<HTMLInputElement>('.mobile-nav__toggle')
+              const toggle =
+                event.currentTarget.querySelector<HTMLInputElement>('.mobile-nav__toggle')
               if (toggle) toggle.checked = false
             }
           }}
@@ -319,8 +339,18 @@ export function OfficialHomeFooter({ menu }: { menu?: MenuSetting | null } = {})
       : menu.copyright
   const savedColumns: NonNullable<MenuSetting['footer']> = menu?.footer ?? footerDefaults.footer
   const columns = savedColumns.map((column) => {
-    if (column.title !== 'Company' || column.links?.some((link) => link.href === '/open-source-notices')) return column
-    return { ...column, links: [...(column.links ?? []), { label: 'Open Source Notices', href: '/open-source-notices', hidden: false }] }
+    if (
+      column.title !== 'Company' ||
+      column.links?.some((link) => link.href === '/open-source-notices')
+    )
+      return column
+    return {
+      ...column,
+      links: [
+        ...(column.links ?? []),
+        { label: 'Open Source Notices', href: '/open-source-notices', hidden: false },
+      ],
+    }
   })
   return (
     <footer className="site-footer" id="footer">

@@ -35,7 +35,10 @@ describe('comparison menu synchronization', () => {
   it('upgrades the published Blog menu and adds Compare immediately after Product', () => {
     const result = withComparisonMenuLinks({
       header: [{ id: 'blog', label: 'Blog', href: '/blog' }],
-      footer: [{ title: 'Product', links: [] }, { title: 'Company', links: [] }],
+      footer: [
+        { title: 'Product', links: [] },
+        { title: 'Company', links: [] },
+      ],
     })
     expect(result.header[0]).toMatchObject({ id: 'blog', label: 'Resources' })
     expect(hrefs(result.header[0].children!)).toEqual(topLinks)

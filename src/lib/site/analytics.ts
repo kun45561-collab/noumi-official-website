@@ -271,7 +271,13 @@ export function normalizeOfficialPagePath(value: string): string {
 export function officialPageGroup(value: string): string {
   const pagePath = normalizeOfficialPagePath(value)
   if (pagePath === '/') return 'home'
-  if (pagePath === USECASE_LIBRARY_PATH || pagePath.startsWith(USECASE_LIBRARY_PATH + '/') || pagePath === '/usecase' || pagePath.startsWith('/usecase/')) return 'use-cases'
+  if (
+    pagePath === USECASE_LIBRARY_PATH ||
+    pagePath.startsWith(USECASE_LIBRARY_PATH + '/') ||
+    pagePath === '/usecase' ||
+    pagePath.startsWith('/usecase/')
+  )
+    return 'use-cases'
   if (pagePath === '/privacy' || pagePath === '/terms') return 'legal'
   return pagePath.split('/')[1] || 'other'
 }

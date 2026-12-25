@@ -43,21 +43,40 @@ export const getMenuSettings = cache(async (): Promise<MenuSetting | null> => {
     })
     product.links = links
   }
-  const hasResources = resolved.header.some(item => /^resources$/i.test(item.label.trim()) || item.href === '/blog')
-  const header = resolved.header.map(item => {
+  const hasResources = resolved.header.some(
+    (item) => /^resources$/i.test(item.label.trim()) || item.href === '/blog',
+  )
+  const header = resolved.header.map((item) => {
     if (!/^resources$/i.test(item.label.trim()) && item.href !== '/blog') return item
     const published = item.children ?? []
-    const other = published.filter(link => !freeLibraryMenuLinks.some(free => free.href === link.href))
-    const comparisonIndex = other.findIndex(link => link.href.startsWith('/compare/'))
-    if (!other.some(link => link.href === '/compare') && comparisonIndex >= 0)
+    const other = published.filter(
+      (link) => !freeLibraryMenuLinks.some((free) => free.href === link.href),
+    )
+    const comparisonIndex = other.findIndex((link) => link.href.startsWith('/compare/'))
+    if (!other.some((link) => link.href === '/compare') && comparisonIndex >= 0)
       other.splice(comparisonIndex, 0, { label: 'Comparisons', href: '/compare' })
-    return { ...item, label:'Resources', children:[...other, ...freeLibraryMenuLinks.map(link=>({
-      ...link, ...published.find(existing=>existing.href === link.href),
-    }))] }
+    return {
+      ...item,
+      label: 'Resources',
+      children: [
+        ...other,
+        ...freeLibraryMenuLinks.map((link) => ({
+          ...link,
+          ...published.find((existing) => existing.href === link.href),
+        })),
+      ],
+    }
   })
-  if (!hasResources) header.push({ label:'Resources', href:'/blog', children: [
-    {label:'Blog',href:'/blog'}, {label:'Comparisons',href:'/compare'}, ...freeLibraryMenuLinks,
-  ] })
+  if (!hasResources)
+    header.push({
+      label: 'Resources',
+      href: '/blog',
+      children: [
+        { label: 'Blog', href: '/blog' },
+        { label: 'Comparisons', href: '/compare' },
+        ...freeLibraryMenuLinks,
+      ],
+    })
   return { ...menu, ...resolved, header }
 })
 
@@ -89,7 +108,7 @@ const getSeo = cache(async (path: string): Promise<SeoConfig | undefined> => {
 })
 
 // Replace only previously reviewed titles, leaving later CMS edits intact.
-const blogSearchCopy: Record<string, {original:string;title:string;description?:string}> = {
+const blogSearchCopy: Record<string, { original: string; title: string; description?: string }> = {
   '/blog/ai-for-solution-engineers-learning-new-technology': {
     original: 'AI for Solutions Engineers: Learning New Tech on the Job',
     title: 'How Solution Engineers Learn New Tech with AI | Noumi',
@@ -109,12 +128,14 @@ const blogSearchCopy: Record<string, {original:string;title:string;description?:
   '/blog/how-to-handle-technical-objections-in-sales-calls-with-ai': {
     original: 'How to Handle Technical Objections in Sales Calls with AI',
     title: 'Handling Technical Sales Objections with AI | Noumi',
-    description: 'Prepare for technical sales calls by researching the account, identifying constraints and planning questions. See the FAQ for handling technical objections.',
+    description:
+      'Prepare for technical sales calls by researching the account, identifying constraints and planning questions. See the FAQ for handling technical objections.',
   },
   '/blog/how-to-prepare-for-a-technical-discovery-call-with-ai': {
     original: 'How to Prepare for a Technical Discovery Call with AI',
     title: 'Technical Discovery Call Preparation with AI | Noumi',
-    description: 'Prepare for a technical discovery call in six steps. Use AI to research the account, map stakeholders and plan questions about requirements and constraints.',
+    description:
+      'Prepare for a technical discovery call in six steps. Use AI to research the account, map stakeholders and plan questions about requirements and constraints.',
   },
 }
 
@@ -122,18 +143,32 @@ export async function createManagedMetadata(
   options: Parameters<typeof defaults>[0] & { supersededImage?: string },
 ): Promise<Metadata> {
   const seo = await getSeo(options.pathname.replace(/\/+$/, '') || '/')
-  const edited = { ...options, title: seo?.title?.trim() || options.title, description: seo?.description?.trim() || options.description }
-  const previous = options.pathname === '/' ? 'Noumi.ai | Trustworthy AI for Presales & Solution Consultants'
-    : options.pathname === '/security' ? 'Security & Compliance — Noumi' : undefined
-  const oldSummary = options.pathname === '/security' ? 'How Noumi protects user data: infrastructure, isolation, encryption, and compliance.' : undefined
+  const edited = {
+    ...options,
+    title: seo?.title?.trim() || options.title,
+    description: seo?.description?.trim() || options.description,
+  }
+  const previous =
+    options.pathname === '/'
+      ? 'Noumi.ai | Trustworthy AI for Presales & Solution Consultants'
+      : options.pathname === '/security'
+        ? 'Security & Compliance — Noumi'
+        : undefined
+  const oldSummary =
+    options.pathname === '/security'
+      ? 'How Noumi protects user data: infrastructure, isolation, encryption, and compliance.'
+      : undefined
   if (edited.title === previous) edited.title = options.title
   if (edited.description === oldSummary) edited.description = options.description
   if (options.pathname.startsWith('/blog/')) {
     const original = edited.title
-    if (original && !/\bnoumi\b/i.test(original) && original.length <= 52) edited.title = original + ' | Noumi'
+    if (original && !/\bnoumi\b/i.test(original) && original.length <= 52)
+      edited.title = original + ' | Noumi'
     const fix = blogSearchCopy[options.pathname]
-    if (fix && (original === fix.original || original === fix.original + ' | Noumi')) edited.title = fix.title
-    if (fix?.description && edited.description.startsWith('Generic discovery calls waste')) edited.description = fix.description
+    if (fix && (original === fix.original || original === fix.original + ' | Noumi'))
+      edited.title = fix.title
+    if (fix?.description && edited.description.startsWith('Generic discovery calls waste'))
+      edited.description = fix.description
   }
   const changedTitle = edited.title !== (seo?.title?.trim() || options.title)
   const changedSummary = edited.description !== (seo?.description?.trim() || options.description)
@@ -149,8 +184,12 @@ export async function createManagedMetadata(
     image: useReplacement ? options.image : image || options.image,
   })
   const canonical = seo.canonical?.trim() || new URL(options.pathname, OFFICIAL_SITE_URL).href
-  const title = changedTitle && seo.ogTitle === seo.title ? edited.title : seo.ogTitle?.trim() || edited.title
-  const description = changedSummary && seo.ogDescription === seo.description ? edited.description : seo.ogDescription?.trim() || edited.description
+  const title =
+    changedTitle && seo.ogTitle === seo.title ? edited.title : seo.ogTitle?.trim() || edited.title
+  const description =
+    changedSummary && seo.ogDescription === seo.description
+      ? edited.description
+      : seo.ogDescription?.trim() || edited.description
   return {
     ...base,
     keywords: seo.keywords

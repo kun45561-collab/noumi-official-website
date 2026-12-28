@@ -1109,10 +1109,18 @@ body a.noumi-modern-cta:is(:hover, :focus-visible) {
 :is(.managed-nav-group--use-cases, .managed-nav-group--features) .managed-nav-children a > span {
   flex: 1;
 }
-.use-case-nav-icon {
-  --use-case-icon-tint: #edf0fc;
+.site-header--home :is(.site-nav, .mobile-nav) .use-cases-nav .managed-nav-children a {
+  gap: 12px;
+  padding: 7px 10px;
+}
+.use-cases-nav .use-case-nav-icon {
   flex: none;
-  color: #43558f;
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  padding: 5px;
+  border-radius: 10px;
+  background-color: rgb(47 42 68 / 5.5%);
 }
 .mobile-nav :is(.use-cases-nav, .features-nav) {
   display: grid;

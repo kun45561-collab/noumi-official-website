@@ -5,6 +5,10 @@ import tsconfigPaths from 'vite-tsconfig-paths'
 export default defineConfig({
   resolve: {
     alias: [
+      {
+        find: /^.*\/\.next\/build-manifest\.json$/,
+        replacement: new URL('./tests/fixtures/next-build-manifest.json', import.meta.url).pathname,
+      },
       // The worker entry is generated after this test gate in Cloudflare Builds.
       {
         find: /^.*\/\.open-next\/worker\.js$/,

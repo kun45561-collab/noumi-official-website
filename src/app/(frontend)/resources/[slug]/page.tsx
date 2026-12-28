@@ -1,6 +1,12 @@
 import { permanentRedirect } from 'next/navigation'
 import { FreeResourcePage, FreeScenarioPage } from '@/components/site/free-library/FreeLibraryPage'
-import { resourceMeta, resources, scenarioMeta, activeScenarios, type LibraryQuery } from '@/lib/site/free-library'
+import {
+  resourceMeta,
+  resources,
+  scenarioMeta,
+  activeScenarios,
+  type LibraryQuery,
+} from '@/lib/site/free-library'
 
 import { moved } from '@/lib/site/free-library-redirects'
 import ResourceNotFound, { metadata as missingMetadata } from './not-found'
@@ -18,7 +24,8 @@ export async function generateMetadata({ params, searchParams }: Props) {
 }
 export default async function Page({ params, searchParams }: Props) {
   const { slug } = await params
-  if (Object.prototype.hasOwnProperty.call(moved, slug)) permanentRedirect('/resources/' + moved[slug])
+  if (Object.prototype.hasOwnProperty.call(moved, slug))
+    permanentRedirect('/resources/' + moved[slug])
   const scenario = activeScenarios().find((entry) => entry.slug === slug)
   if (scenario) return <FreeScenarioPage scenario={scenario} params={await searchParams} />
   const item = resources.find((r) => r.slug === slug)

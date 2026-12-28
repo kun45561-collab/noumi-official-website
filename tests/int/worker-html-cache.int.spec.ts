@@ -67,7 +67,9 @@ const SNAPSHOT_REVISION = 'rev-1'
 const STALE_SCRIPT_SNAPSHOT_HTML = `<!doctype html><html><head><title>About | Noumi</title>${Array.from(
   { length: 5 },
   (_, index) => `<link rel="stylesheet" href="/_next/static/css/style-${index}.css">`,
-).join('')}<script src="/_next/static/chunks/old-main-app.js"></script></head><body>Cached snapshot</body></html>`
+).join(
+  '',
+)}<script src="/_next/static/chunks/old-main-app.js"></script></head><body>Cached snapshot</body></html>`
 
 /** 让 R2 返回当前版本的内容版本与页面快照，dirty marker 不存在。 */
 function r2WithSnapshot(html = SNAPSHOT_HTML) {
@@ -105,8 +107,7 @@ describe('HTML snapshot edge cache', () => {
     const env = createEnv(r2Get)
     for (const [old, current] of Object.entries(renamedResources)) {
       const url = 'https://noumi.ai/resources/' + old
-      const key =
-        url + '?__official_snapshot_revision=' + SNAPSHOT_REVISION
+      const key = url + '?__official_snapshot_revision=' + SNAPSHOT_REVISION
       memoryCache.entries.set(key, new Response(SNAPSHOT_HTML))
       const response = await worker.fetch(new Request(url), env, createContext().ctx)
       expect(response.status).toBe(301)
@@ -128,7 +129,6 @@ describe('HTML snapshot edge cache', () => {
     expect(get).not.toHaveBeenCalled()
     expect(openNext.fetch).not.toHaveBeenCalled()
   })
-
 
   it('stores a snapshot hit in the edge cache', async () => {
     const { ctx, tasks } = createContext()

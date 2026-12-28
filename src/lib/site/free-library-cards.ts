@@ -1,5 +1,13 @@
 import { createHash } from 'node:crypto'
-import { credit, fileExt, orderResources, resources, scenarioFor, searchRow, type Resource } from './free-library'
+import {
+  credit,
+  fileExt,
+  orderResources,
+  resources,
+  scenarioFor,
+  searchRow,
+  type Resource,
+} from './free-library'
 import type { BrowseRow } from './free-library-browse'
 import type { CardData } from '@/components/site/free-library/FreeLibraryControls'
 
@@ -7,18 +15,27 @@ import type { CardData } from '@/components/site/free-library/FreeLibraryControl
 // source records and original skill instructions on the server.
 export function coverFor(item: Resource) {
   const { format, cover, coverAlt, coverOrient, body } = item
-  return { format, cover, coverAlt, coverOrient, body: item.kind === 'prompt' ? body : '', tint: scenarioFor(item).tint }
+  return {
+    format,
+    cover,
+    coverAlt,
+    coverOrient,
+    body: item.kind === 'prompt' ? body : '',
+    tint: scenarioFor(item).tint,
+  }
 }
-
 
 export function cardFor(item: Resource): CardData {
   return {
-    slug: item.slug, stage: item.stage, ...coverFor(item),
+    slug: item.slug,
+    stage: item.stage,
+    ...coverFor(item),
     title: item.title,
     kind: item.kind,
     author: credit(item),
     download: item.kind === 'prompt' ? null : item.skill?.zip || item.file,
-    downloadLabel: item.edition?.action ?? (item.skill ? 'Download skill (.zip)' : 'Download ' + fileExt(item)),
+    downloadLabel:
+      item.edition?.action ?? (item.skill ? 'Download skill (.zip)' : 'Download ' + fileExt(item)),
     companionAction: item.edition?.companionAction,
     shareSource: item.shareParam ?? item.companion?.shareParam,
   }
@@ -27,14 +44,15 @@ export function cardFor(item: Resource): CardData {
 // Only include public card data and search tokens. One immutable library
 // snapshot can serve the grid, its search route and every type or stage.
 function createCatalogue() {
-  const rows: BrowseRow[] = orderResources(resources).map(item => {
+  const rows: BrowseRow[] = orderResources(resources).map((item) => {
     const card = cardFor(item)
     const alternatives = [
       ...(item.companion ? [item.companion.file] : []),
-      ...(item.skill?.outputs.map(output => output.href) ?? []),
-    ].filter(file => file !== card.download && !file.endsWith('.zip'))
+      ...(item.skill?.outputs.map((output) => output.href) ?? []),
+    ].filter((file) => file !== card.download && !file.endsWith('.zip'))
     return {
-      ...card, ...searchRow(item),
+      ...card,
+      ...searchRow(item),
       ...(alternatives.length ? { alternatives: [...new Set(alternatives)] } : {}),
     }
   })

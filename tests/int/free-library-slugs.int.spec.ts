@@ -40,8 +40,14 @@ describe('Free Library URLs', () => {
       const date = libraryModifiedAt(pathFor(item.slug))
       const graph = detailSchema(item)['@graph']
       // These three editorial pages deliberately omit the modification date in JSON-LD.
-      if (['deal-desk-approval-request-template', 'it-request-for-quotation-pricing-schedule', 'rfp-bid-no-bid'].includes(item.slug)) {
-        expect(graph.filter(node => 'dateModified' in node)).toHaveLength(0)
+      if (
+        [
+          'deal-desk-approval-request-template',
+          'it-request-for-quotation-pricing-schedule',
+          'rfp-bid-no-bid',
+        ].includes(item.slug)
+      ) {
+        expect(graph.filter((node) => 'dateModified' in node)).toHaveLength(0)
         continue
       }
       for (const suffix of ['#webpage', '#resource']) {

@@ -8,14 +8,44 @@ import type { Resource } from '@/lib/site/free-library'
 import { previousSlug } from '@/lib/site/free-library-slugs'
 import { assetFor, pathFor } from '@/lib/site/free-library-paths'
 import { usePathname, useSearchParams } from 'next/navigation'
-import { listingGraph, type ListingContext, type ListingPage, selectCards, type BrowseFlags, type BrowseRow, type BrowseView } from '@/lib/site/free-library-browse'
+import {
+  listingGraph,
+  type ListingContext,
+  type ListingPage,
+  selectCards,
+  type BrowseFlags,
+  type BrowseRow,
+  type BrowseView,
+} from '@/lib/site/free-library-browse'
 import { needsAnotherTool, prepareTerms } from '@/lib/site/free-library-search'
 import { fileFormat } from '@/lib/site/free-library-formats'
-import { createContext, useContext, memo, useCallback, useEffect, useLayoutEffect, useId, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import {
+  createContext,
+  useContext,
+  memo,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type CSSProperties,
+  type ReactNode,
+} from 'react'
 import { createPortal } from 'react-dom'
 import { useOfficialAnalytics } from '@/components/site/OfficialAnalyticsProvider'
 import { parseOfficialResourceSource } from '@/lib/site/analytics'
-import { IconArrow, IconCheck, IconChevron, IconDownload, IconCopy, IconExternal, IconShare } from './icons'
+import {
+  IconArrow,
+  IconCheck,
+  IconChevron,
+  IconDownload,
+  IconCopy,
+  IconExternal,
+  IconShare,
+} from './icons'
 
 type ResourceEventData = { slug: string; stage: string; format: string }
 function eventProps(item: ResourceEventData) {
@@ -57,7 +87,18 @@ function savedExample(slug: string, file: string) {
   return match ? slug + '-' + match[1] : undefined
 }
 
-export function ResourceAction({ item, href, action, placement, className, onAction, notice, label, saveAs, children }: {
+export function ResourceAction({
+  item,
+  href,
+  action,
+  placement,
+  className,
+  onAction,
+  notice,
+  label,
+  saveAs,
+  children,
+}: {
   item: ResourceEventData
   href: string
   action: 'download' | 'try'
@@ -77,18 +118,20 @@ export function ResourceAction({ item, href, action, placement, className, onAct
   const trigger = useRef<HTMLAnchorElement>(null)
   const requested = useRef(false)
   function notifyDownload() {
-    if (placement !== 'post_download') showNotice?.({ item, ...notice, trigger: trigger.current ?? undefined })
+    if (placement !== 'post_download')
+      showNotice?.({ item, ...notice, trigger: trigger.current ?? undefined })
   }
   function track(step?: DownloadStep, outcome?: 'invalid_email') {
     // A single event covers the funnel. Only action=download represents a file request.
     const requestsFile = download && !outcome && (!step || step === 'subscribe' || step === 'only')
-    const eventAction = requestsFile ? 'download' : outcome ?? step ?? action
+    const eventAction = requestsFile ? 'download' : (outcome ?? step ?? action)
     // Pair the catalog-relative filename with resource_id. Never collect URL parameters.
     const path = href.split(/[?#]/, 1)[0]
     const prefix = assetFor(item.slug + '/')
-    const assetId = download && path.startsWith(assetFor(''))
-      ? path.slice(path.startsWith(prefix) ? prefix.length : assetFor('').length)
-      : undefined
+    const assetId =
+      download && path.startsWith(assetFor(''))
+        ? path.slice(path.startsWith(prefix) ? prefix.length : assetFor('').length)
+        : undefined
     capture(download ? 'free_resource_download_requested' : 'free_resource_try_clicked', {
       ...eventProps(item),
       action: eventAction,
@@ -109,7 +152,7 @@ export function ResourceAction({ item, href, action, placement, className, onAct
   return (
     <>
       <a
-        className={className ?? ('fl-btn ' + (download ? 'fl-btn-primary' : 'fl-btn-secondary'))}
+        className={className ?? 'fl-btn ' + (download ? 'fl-btn-primary' : 'fl-btn-secondary')}
         href={href}
         ref={trigger}
         download={download ? (filename ?? true) : undefined}
@@ -292,31 +335,55 @@ const keepEarlySearch = `(function () {
 
 const subscribe = () => () => {}
 function useHydrated() {
-  return useSyncExternalStore(subscribe, () => true, () => false)
+  return useSyncExternalStore(
+    subscribe,
+    () => true,
+    () => false,
+  )
 }
 
 // A deliberate hover or keyboard pause can warm a single route. Leave scrolling,
 // data saver, touch and typed searches alone. File and share actions use plain links.
-function BrowseLink({ href, ...props }: Omit<React.ComponentProps<typeof Link>, 'href' | 'prefetch'> & { href: string }) {
+function BrowseLink({
+  href,
+  ...props
+}: Omit<React.ComponentProps<typeof Link>, 'href' | 'prefetch'> & { href: string }) {
   const [intent, setIntent] = useState('')
   function prepare(link: HTMLAnchorElement) {
     if (intent === href || constrainedConnection() || props['aria-current'] === 'page') return
     const target = new URL(link.href)
-    if (target.origin !== location.origin || target.searchParams.has('q') || new URL(location.href).searchParams.has('q')) return
+    if (
+      target.origin !== location.origin ||
+      target.searchParams.has('q') ||
+      new URL(location.href).searchParams.has('q')
+    )
+      return
     window.setTimeout(() => {
-      if (link.isConnected && link.href === target.href && link.matches(':hover, :focus-visible')
-          && !document.hidden && !constrainedConnection() && !new URL(location.href).searchParams.has('q')) {
+      if (
+        link.isConnected &&
+        link.href === target.href &&
+        link.matches(':hover, :focus-visible') &&
+        !document.hidden &&
+        !constrainedConnection() &&
+        !new URL(location.href).searchParams.has('q')
+      ) {
         setIntent(href)
       }
     }, 105)
   }
   return (
-    <Link {...props} href={href} prefetch={intent === href}
-      onPointerEnter={event => {
-        if (event.pointerType === 'mouse' || event.pointerType === 'pen') prepare(event.currentTarget)
+    <Link
+      {...props}
+      href={href}
+      prefetch={intent === href}
+      onPointerEnter={(event) => {
+        if (event.pointerType === 'mouse' || event.pointerType === 'pen')
+          prepare(event.currentTarget)
       }}
       onPointerLeave={() => setIntent('')}
-      onFocus={event => { if (event.currentTarget.matches(':focus-visible')) prepare(event.currentTarget) }}
+      onFocus={(event) => {
+        if (event.currentTarget.matches(':focus-visible')) prepare(event.currentTarget)
+      }}
       onBlur={() => setIntent('')}
     />
   )
@@ -329,28 +396,80 @@ function ResourcePager({ page, pages, filters }: { page: number; pages: number; 
     if (target > 1) params.set('page', String(target))
     return pathname + (params.size ? '?' + params.toString() : '') + '#resource-list'
   }
-  const previous = <><IconArrow size={18} /><span>Previous</span></>
-  const next = <><span>Next</span><IconArrow size={18} /></>
+  const previous = (
+    <>
+      <IconArrow size={18} />
+      <span>Previous</span>
+    </>
+  )
+  const next = (
+    <>
+      <span>Next</span>
+      <IconArrow size={18} />
+    </>
+  )
   return (
     <nav className="fl-pager" aria-label="Resource pages">
       {page > 1 ? (
-        <BrowseLink className="fl-page-step" href={href(page - 1)} rel="prev" aria-label="Previous page" scroll={false}>{previous}</BrowseLink>
-      ) : <span className="fl-page-step" aria-hidden="true">{previous}</span>}
+        <BrowseLink
+          className="fl-page-step"
+          href={href(page - 1)}
+          rel="prev"
+          aria-label="Previous page"
+          scroll={false}
+        >
+          {previous}
+        </BrowseLink>
+      ) : (
+        <span className="fl-page-step" aria-hidden="true">
+          {previous}
+        </span>
+      )}
       <div className="fl-page-numbers">
-        {Array.from({ length: pages }, (_, i) => i + 1).map((n) => n === page
-          ? <span key={n} aria-current="page" aria-label={'Page ' + n}>{n}</span>
-          : <BrowseLink key={n} href={href(n)} aria-label={'Page ' + n} scroll={false}>{n}</BrowseLink>)}
+        {Array.from({ length: pages }, (_, i) => i + 1).map((n) =>
+          n === page ? (
+            <span key={n} aria-current="page" aria-label={'Page ' + n}>
+              {n}
+            </span>
+          ) : (
+            <BrowseLink key={n} href={href(n)} aria-label={'Page ' + n} scroll={false}>
+              {n}
+            </BrowseLink>
+          ),
+        )}
       </div>
-      <span className="fl-page-position">Page {page} of {pages}</span>
+      <span className="fl-page-position">
+        Page {page} of {pages}
+      </span>
       {page < pages ? (
-        <BrowseLink className="fl-page-step" href={href(page + 1)} rel="next" aria-label="Next page" scroll={false}>{next}</BrowseLink>
-      ) : <span className="fl-page-step" aria-hidden="true">{next}</span>}
+        <BrowseLink
+          className="fl-page-step"
+          href={href(page + 1)}
+          rel="next"
+          aria-label="Next page"
+          scroll={false}
+        >
+          {next}
+        </BrowseLink>
+      ) : (
+        <span className="fl-page-step" aria-hidden="true">
+          {next}
+        </span>
+      )}
     </nav>
   )
 }
 
-export function CollectionHeading({ title, description, pageTitle, pageDescription }: {
-  title: string; description: string; pageTitle?: string; pageDescription?: string
+export function CollectionHeading({
+  title,
+  description,
+  pageTitle,
+  pageDescription,
+}: {
+  title: string
+  description: string
+  pageTitle?: string
+  pageDescription?: string
 }) {
   const paged = useSearchParams().has('page')
   return (
@@ -362,8 +481,14 @@ export function CollectionHeading({ title, description, pageTitle, pageDescripti
 }
 
 function constrainedConnection() {
-  const { connection } = navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }
-  return navigator.onLine === false || connection?.saveData || /[23]g$/.test(connection?.effectiveType ?? '')
+  const { connection } = navigator as Navigator & {
+    connection?: { saveData?: boolean; effectiveType?: string }
+  }
+  return (
+    navigator.onLine === false ||
+    connection?.saveData ||
+    /[23]g$/.test(connection?.effectiveType ?? '')
+  )
 }
 
 // Each page is complete without JavaScript. Share one index between client-side
@@ -374,7 +499,9 @@ type EarlyIndex = { version: string; result: Promise<BrowseRow[] | null | false>
 class StaleIndex extends Error {}
 
 async function fetchRows(version: string) {
-  const root = document.getElementById('browse') as (HTMLElement & { earlyCatalogue?: EarlyIndex }) | null
+  const root = document.getElementById('browse') as
+    | (HTMLElement & { earlyCatalogue?: EarlyIndex })
+    | null
   const early = root?.earlyCatalogue
   if (root) delete root.earlyCatalogue
   if (early?.version === version) {
@@ -390,7 +517,8 @@ async function fetchRows(version: string) {
   try {
     if (navigator.onLine === false) throw new Error('Offline')
     const response = await fetch('/resources/search-index?v=' + version, {
-      referrerPolicy: 'no-referrer', signal: controller.signal,
+      referrerPolicy: 'no-referrer',
+      signal: controller.signal,
     })
     if (response.status === 404) throw new StaleIndex()
     if (!response.ok) throw new Error('Catalogue unavailable')
@@ -405,7 +533,7 @@ async function fetchRows(version: string) {
 
 function loadRows(version: string) {
   if (request?.version !== version) {
-    const rows: Promise<BrowseRow[]> = fetchRows(version).catch(error => {
+    const rows: Promise<BrowseRow[]> = fetchRows(version).catch((error) => {
       if (request?.rows === rows) request = undefined
       throw error
     })
@@ -431,10 +559,19 @@ function prepareSearch(rows: BrowseRow[]) {
   return () => window.cancelIdleCallback(idle)
 }
 
-function useResults(initial: BrowseView, version: string, flags: BrowseFlags, preset: string, stage: string) {
+function useResults(
+  initial: BrowseView,
+  version: string,
+  flags: BrowseFlags,
+  preset: string,
+  stage: string,
+) {
   const [loaded, setLoaded] = useState<{ version: string; rows: BrowseRow[] } | null>(null)
   const rows = loaded?.version === version ? loaded.rows : undefined
-  const original = initial.query === flags.query && initial.type === flags.type && initial.rawPage === flags.rawPage
+  const original =
+    initial.query === flags.query &&
+    initial.type === flags.type &&
+    initial.rawPage === flags.rawPage
   const pending = !original && !rows
   const { type, query, rawPage } = flags
 
@@ -449,9 +586,11 @@ function useResults(initial: BrowseView, version: string, flags: BrowseFlags, pr
     let current = true
     function warm() {
       if (document.hidden || constrainedConnection()) return
-      void loadRows(version).then(rows => {
-        if (current) setLoaded({ version, rows })
-      }).catch(() => {})
+      void loadRows(version)
+        .then((rows) => {
+          if (current) setLoaded({ version, rows })
+        })
+        .catch(() => {})
     }
     // On a stage page, give the visible cards and the first navigation
     // priority over the full-library index. Focus, typing or filtering
@@ -484,21 +623,24 @@ function useResults(initial: BrowseView, version: string, flags: BrowseFlags, pr
       setSlow(false)
       window.clearTimeout(timer)
       timer = window.setTimeout(() => setSlow(true), 4000)
-      loadRows(version).then(rows => {
-        if (current) {
-          window.clearTimeout(timer)
-          setInterrupted(false)
-          setSlow(false)
-          setLoaded({ version, rows })
-        }
-      }, error => {
-        if (!current) return
-        if (error instanceof StaleIndex && navigator.onLine !== false) {
-          // Only an obsolete catalogue requires the server's current GET.
-          window.history.replaceState(window.history.state, '', '#browse')
-          window.location.reload()
-        } else offline()
-      })
+      loadRows(version).then(
+        (rows) => {
+          if (current) {
+            window.clearTimeout(timer)
+            setInterrupted(false)
+            setSlow(false)
+            setLoaded({ version, rows })
+          }
+        },
+        (error) => {
+          if (!current) return
+          if (error instanceof StaleIndex && navigator.onLine !== false) {
+            // Only an obsolete catalogue requires the server's current GET.
+            window.history.replaceState(window.history.state, '', '#browse')
+            window.location.reload()
+          } else offline()
+        },
+      )
     }
     window.addEventListener('offline', offline)
     window.addEventListener('online', online)
@@ -513,15 +655,29 @@ function useResults(initial: BrowseView, version: string, flags: BrowseFlags, pr
   }, [version, pending, attempt])
 
   const view = useMemo(
-    () => original || !rows ? initial : selectCards(rows, { query, type, rawPage }, preset, stage),
+    () =>
+      original || !rows ? initial : selectCards(rows, { query, type, rawPage }, preset, stage),
     [original, initial, rows, query, type, rawPage, preset, stage],
   )
-  return { view, interrupted: pending && interrupted, slow: pending && slow, tryAgain: () => retry(n => n + 1) }
+  return {
+    view,
+    interrupted: pending && interrupted,
+    slow: pending && slow,
+    tryAgain: () => retry((n) => n + 1),
+  }
 }
 
 // Keep every destination available as a normal link, including without JS.
-function BrowseMenu({ group, className, label, children }: {
-  group: string; className: string; label: ReactNode; children: ReactNode
+function BrowseMenu({
+  group,
+  className,
+  label,
+  children,
+}: {
+  group: string
+  className: string
+  label: ReactNode
+  children: ReactNode
 }) {
   const menu = useRef<HTMLDetailsElement>(null)
   useEffect(() => {
@@ -541,18 +697,23 @@ function BrowseMenu({ group, className, label, children }: {
         node.style.removeProperty('--fl-thumb-offset')
         return
       }
-      const thumb = Math.max(16, Math.round(track * height / nav.scrollHeight))
+      const thumb = Math.max(16, Math.round((track * height) / nav.scrollHeight))
       const progress = Math.min(1, Math.max(0, nav.scrollTop / overflow))
       node.style.setProperty('--fl-thumb-height', thumb + 'px')
-      node.style.setProperty('--fl-thumb-offset', 13 + Math.round((track - thumb) * progress) + 'px')
+      node.style.setProperty(
+        '--fl-thumb-offset',
+        13 + Math.round((track - thumb) * progress) + 'px',
+      )
     }
-    const resize = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(updatePosition)
+    const resize =
+      typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(updatePosition)
     resize?.observe(nav)
     node.addEventListener('toggle', updatePosition)
     nav.addEventListener('scroll', updatePosition, { passive: true })
     updatePosition()
     function dismiss(event: Event) {
-      if (node?.open && event.target instanceof Node && !node.contains(event.target)) node.open = false
+      if (node?.open && event.target instanceof Node && !node.contains(event.target))
+        node.open = false
     }
     document.addEventListener('pointerdown', dismiss)
     document.addEventListener('focusin', dismiss)
@@ -565,8 +726,11 @@ function BrowseMenu({ group, className, label, children }: {
     }
   }, [])
   return (
-    <details ref={menu} name={group} className={'fl-chooser ' + className}
-      onToggle={event => {
+    <details
+      ref={menu}
+      name={group}
+      className={'fl-chooser ' + className}
+      onToggle={(event) => {
         const node = event.currentTarget
         if (!node.open) return
         const nav = node.querySelector('nav')
@@ -580,7 +744,7 @@ function BrowseMenu({ group, className, label, children }: {
           node.scrollIntoView({ block: 'start', behavior: 'instant' })
         }
       }}
-      onKeyDown={event => {
+      onKeyDown={(event) => {
         const node = event.currentTarget
         if (!node.open) return
         if (event.key === 'Escape') {
@@ -589,13 +753,23 @@ function BrowseMenu({ group, className, label, children }: {
           node.querySelector('summary')?.focus({ preventScroll: true })
         }
       }}
-      onClick={event => {
-        if (event.target instanceof Element && event.target.closest('a') &&
-            !event.ctrlKey && !event.metaKey && !event.altKey && !event.shiftKey) {
+      onClick={(event) => {
+        if (
+          event.target instanceof Element &&
+          event.target.closest('a') &&
+          !event.ctrlKey &&
+          !event.metaKey &&
+          !event.altKey &&
+          !event.shiftKey
+        ) {
           event.currentTarget.open = false
         }
-      }}>
-      <summary>{label}<IconChevron size={16} aria-hidden="true" /></summary>
+      }}
+    >
+      <summary>
+        {label}
+        <IconChevron size={16} aria-hidden="true" />
+      </summary>
       {children}
     </details>
   )
@@ -620,14 +794,22 @@ function syncListingHead(page: ListingPage, robots: string) {
   if (title && title.textContent !== page.title) {
     const previous = title.textContent
     title.textContent = page.title
-    undo.push(() => { if (title.textContent === page.title) title.textContent = previous })
+    undo.push(() => {
+      if (title.textContent === page.title) title.textContent = previous
+    })
   }
   set('meta[name="robots"]', 'content', robots)
   set('link[rel="canonical"],link[rel="alternate"][hreflang="x-default"]', 'href', page.canonical)
   set('meta[property="og:url"]', 'content', page.canonical)
   set('meta[property="og:title"],meta[name="twitter:title"]', 'content', page.title)
-  set('meta[name="description"],meta[property="og:description"],meta[name="twitter:description"]', 'content', page.description)
-  return () => { for (const restore of undo) restore() }
+  set(
+    'meta[name="description"],meta[property="og:description"],meta[name="twitter:description"]',
+    'content',
+    page.description,
+  )
+  return () => {
+    for (const restore of undo) restore()
+  }
 }
 
 function useListingHead(page: ListingPage, robots: string) {
@@ -667,7 +849,9 @@ function rememberCard(event: React.MouseEvent<HTMLDivElement>) {
   const card = link?.closest<HTMLElement>('[data-resource-slug]')
   if (!link || !card || link.pathname !== pathFor(card.dataset.resourceSlug!)) return
   const flCard = {
-    slug: card.dataset.resourceSlug, y: card.getBoundingClientRect().top, width: innerWidth,
+    slug: card.dataset.resourceSlug,
+    y: card.getBoundingClientRect().top,
+    width: innerWidth,
     keyboard: event.detail === 0,
   }
   window.history.replaceState({ ...window.history.state, flCard }, '')
@@ -680,17 +864,25 @@ function useReturningCard(pending: boolean) {
     const saved = state?.flCard
     if (!saved || saved.width !== innerWidth || window.location.hash) return
     if (typeof saved.slug !== 'string' || !Number.isFinite(saved.y)) return
-    const card = document.querySelector<HTMLElement>('.fl-results [data-resource-slug="' + CSS.escape(saved.slug) + '"]')
+    const card = document.querySelector<HTMLElement>(
+      '.fl-results [data-resource-slug="' + CSS.escape(saved.slug) + '"]',
+    )
     const events = ['wheel', 'pointerdown', 'touchstart', 'keydown'] as const
     if (pending) {
       moved.current = false
-      const mark = () => { moved.current = true }
+      const mark = () => {
+        moved.current = true
+      }
       for (const name of events) window.addEventListener(name, mark, { passive: true })
-      return () => { for (const name of events) window.removeEventListener(name, mark) }
+      return () => {
+        for (const name of events) window.removeEventListener(name, mark)
+      }
     }
     if (moved.current || !card) return
     let cancelled = false
-    const cancel = () => { cancelled = true }
+    const cancel = () => {
+      cancelled = true
+    }
     for (const name of events) window.addEventListener(name, cancel, { passive: true })
     const restore = () => {
       if (cancelled || !card.isConnected || saved.width !== innerWidth) return
@@ -719,13 +911,29 @@ function useReturningCard(pending: boolean) {
 // Only a regular click owns the next commit. Hash links, history traversal,
 // and a reader who scrolled while waiting keep their usual behaviour.
 type FilterPosition = {
-  path: string; at: number; top: number; width: number; y: number; left: number
-  keyboard: boolean; stage: boolean; format: string | null; page: string | null
+  path: string
+  at: number
+  top: number
+  width: number
+  y: number
+  left: number
+  keyboard: boolean
+  stage: boolean
+  format: string | null
+  page: string | null
 }
 let nextFilter: FilterPosition | undefined
 
 function rememberFilter(event: React.MouseEvent<HTMLAnchorElement>, native = false) {
-  if (event.defaultPrevented || event.button || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return
+  if (
+    event.defaultPrevented ||
+    event.button ||
+    event.ctrlKey ||
+    event.metaKey ||
+    event.altKey ||
+    event.shiftKey
+  )
+    return
   const link = event.currentTarget
   const strip = link.parentElement
   const bar = link.closest('.fl-toolbar')
@@ -738,9 +946,16 @@ function rememberFilter(event: React.MouseEvent<HTMLAnchorElement>, native = fal
   // Never persist search text or attribution parameters.
   const params = new URLSearchParams(link.search)
   const position = {
-    format: params.get('type'), page: params.get('page'),
-    path: link.pathname, at: Date.now(), top: bar.getBoundingClientRect().top, width: innerWidth, y: scrollY,
-    left: strip.scrollLeft, keyboard: event.detail === 0, stage: strip.classList.contains('fl-stage-chips'),
+    format: params.get('type'),
+    page: params.get('page'),
+    path: link.pathname,
+    at: Date.now(),
+    top: bar.getBoundingClientRect().top,
+    width: innerWidth,
+    y: scrollY,
+    left: strip.scrollLeft,
+    keyboard: event.detail === 0,
+    stage: strip.classList.contains('fl-stage-chips'),
   }
   if (native) {
     try {
@@ -749,18 +964,40 @@ function rememberFilter(event: React.MouseEvent<HTMLAnchorElement>, native = fal
       target.hash = 'fl-filter'
       event.preventDefault()
       location.assign(target)
-    } catch { /* Leave the original link usable if tab storage is unavailable. */ }
+    } catch {
+      /* Leave the original link usable if tab storage is unavailable. */
+    }
   } else {
     nextFilter = position
   }
 }
 
-export function FilterResources({ context, initial, stage, version, stages, formats, sections, placeholder, preset = '', typeLinks, intro, allTitle = 'All resources' }: {
-  context: ListingContext; initial: BrowseView; stage: string; version: string
+export function FilterResources({
+  context,
+  initial,
+  stage,
+  version,
+  stages,
+  formats,
+  sections,
+  placeholder,
+  preset = '',
+  typeLinks,
+  intro,
+  allTitle = 'All resources',
+}: {
+  context: ListingContext
+  initial: BrowseView
+  stage: string
+  version: string
   typeLinks: Record<string, string>
   intro?: ReactNode
   allTitle?: string
-  stages: readonly StageLink[]; formats: readonly FormatOption[]; sections: readonly Section[]; placeholder: string; preset?: string
+  stages: readonly StageLink[]
+  formats: readonly FormatOption[]
+  sections: readonly Section[]
+  placeholder: string
+  preset?: string
 }) {
   const routeParams = useSearchParams()
   // A second keystroke can arrive before Next has published the previous URL.
@@ -779,7 +1016,9 @@ export function FilterResources({ context, initial, stage, version, stages, form
   const filterPage = routeParams.get('page')
 
   useEffect(() => {
-    const forget = () => { nextFilter = undefined }
+    const forget = () => {
+      nextFilter = undefined
+    }
     window.addEventListener('popstate', forget)
     window.addEventListener('pagehide', forget)
     return () => {
@@ -793,27 +1032,43 @@ export function FilterResources({ context, initial, stage, version, stages, form
     const root = filtersRef.current
     if (!root) return
     const current = new URLSearchParams(location.search)
-    if (!saved || location.pathname !== saved.path ||
-        saved.format !== current.get('type') || saved.page !== current.get('page')) {
+    if (
+      !saved ||
+      location.pathname !== saved.path ||
+      saved.format !== current.get('type') ||
+      saved.page !== current.get('page')
+    ) {
       const bar = root as HTMLElement & { releaseHeight?: () => void }
-      return () => { bar.releaseHeight?.() }
+      return () => {
+        bar.releaseHeight?.()
+      }
     }
     nextFilter = undefined
-    if (location.hash || Date.now() - saved.at > 30000 ||
-        saved.width !== innerWidth || Math.abs(scrollY - saved.y) > 1) return
+    if (
+      location.hash ||
+      Date.now() - saved.at > 30000 ||
+      saved.width !== innerWidth ||
+      Math.abs(scrollY - saved.y) > 1
+    )
+      return
     const bar = root.querySelector<HTMLElement>('.fl-toolbar')
     const strip = bar?.querySelector<HTMLElement>(saved.stage ? '.fl-stage-chips' : '.fl-seg')
     if (!bar || !strip) return
     strip.scrollLeft = saved.left
-    if (saved.keyboard) strip.querySelector<HTMLElement>('[aria-current="page"]')?.focus({ preventScroll: true })
+    if (saved.keyboard)
+      strip.querySelector<HTMLElement>('[aria-current="page"]')?.focus({ preventScroll: true })
     const delta = bar.getBoundingClientRect().top - saved.top
     // At the top of the document the browser cannot scroll up any further.
     // Reserve only that shortfall, until the viewport or the hero changes.
     const hero = root.closest('main')?.querySelector<HTMLElement>('.fl-hero')
     if (hero && scrollY + delta < -1) {
       hero.style.minBlockSize = saved.top + 'px'
-      const reset = () => { hero.style.removeProperty('min-block-size') }
-      const resize = () => { if (innerWidth !== saved.width) reset() }
+      const reset = () => {
+        hero.style.removeProperty('min-block-size')
+      }
+      const resize = () => {
+        if (innerWidth !== saved.width) reset()
+      }
       window.addEventListener('resize', resize)
       if (scrollY) window.scrollTo({ top: 0, behavior: 'instant' })
       return () => {
@@ -829,7 +1084,9 @@ export function FilterResources({ context, initial, stage, version, stages, form
     if (!bar) return
     if (ready) bar.dispatchEvent(new Event('fl-ready'))
     for (const strip of bar.querySelectorAll<HTMLElement>('.fl-seg, .fl-stage-chips')) {
-      const active = strip.querySelector<HTMLElement>('[aria-current="page"], [aria-pressed="true"]')
+      const active = strip.querySelector<HTMLElement>(
+        '[aria-current="page"], [aria-pressed="true"]',
+      )
       if (!active || strip.scrollWidth <= strip.clientWidth) continue
       const bounds = strip.getBoundingClientRect()
       const pos = active.getBoundingClientRect()
@@ -839,20 +1096,23 @@ export function FilterResources({ context, initial, stage, version, stages, form
     }
   }, [type, stages, ready])
 
-  const applyFilters = useCallback((value: string, format = type, reset = false) => {
-    if (input.current && input.current.value !== value) input.current.value = value
-    const url = new URL(window.location.href)
-    if (value) url.searchParams.set('q', value)
-    else url.searchParams.delete('q')
-    if (format && format !== preset) url.searchParams.set('type', format)
-    else url.searchParams.delete('type')
-    if (reset) url.searchParams.delete('stage')
-    url.searchParams.delete('page')
-    url.hash = ''
-    // Next exposes the new query to useSearchParams without fetching on each keystroke.
-    window.history.replaceState(null, '', url)
-    setEdit({ base: routeParams, value: url.searchParams })
-  }, [preset, routeParams, type])
+  const applyFilters = useCallback(
+    (value: string, format = type, reset = false) => {
+      if (input.current && input.current.value !== value) input.current.value = value
+      const url = new URL(window.location.href)
+      if (value) url.searchParams.set('q', value)
+      else url.searchParams.delete('q')
+      if (format && format !== preset) url.searchParams.set('type', format)
+      else url.searchParams.delete('type')
+      if (reset) url.searchParams.delete('stage')
+      url.searchParams.delete('page')
+      url.hash = ''
+      // Next exposes the new query to useSearchParams without fetching on each keystroke.
+      window.history.replaceState(null, '', url)
+      setEdit({ base: routeParams, value: url.searchParams })
+    },
+    [preset, routeParams, type],
+  )
 
   const didSyncSearch = useRef(false)
   useEffect(() => {
@@ -866,16 +1126,26 @@ export function FilterResources({ context, initial, stage, version, stages, form
       if (!composing.current && draft !== field.defaultValue && draft !== query) {
         const address = window.location.href
         queueMicrotask(() => {
-          if (input.current === field && field.value === draft &&
-              !composing.current && window.location.href === address) applyFilters(draft)
+          if (
+            input.current === field &&
+            field.value === draft &&
+            !composing.current &&
+            window.location.href === address
+          )
+            applyFilters(draft)
         })
         return
       }
     }
     // Clear keeps focus, including after Back. Restore the query only after
     // the router catches up, without overwriting newer input or moving its caret.
-    if (field && !composing.current && field.value !== query &&
-        (new URLSearchParams(window.location.search).get('q') || '') === query) field.value = query
+    if (
+      field &&
+      !composing.current &&
+      field.value !== query &&
+      (new URLSearchParams(window.location.search).get('q') || '') === query
+    )
+      field.value = query
     const hash = window.location.hash
     if (hash !== '#resource-list' && hash !== '#browse' && hash !== '#fl-start') return
     // Page one includes the featured sections. Wait until the new grid is in
@@ -892,7 +1162,13 @@ export function FilterResources({ context, initial, stage, version, stages, form
 
   const id = useId()
   const rawPage = params.get('page')
-  const { view, interrupted, slow, tryAgain } = useResults(initial, version, { query, type, rawPage }, preset, stage)
+  const { view, interrupted, slow, tryAgain } = useResults(
+    initial,
+    version,
+    { query, type, rawPage },
+    preset,
+    stage,
+  )
   const { cards, counts, total, count, filtered: filtering, page, pages, start, end } = view
   const personal = Boolean(query || params.get('type') || params.get('stage') || (stage && rawPage))
   const info = !personal && rawPage && context.numbered ? context.numbered : context.base
@@ -911,10 +1187,16 @@ export function FilterResources({ context, initial, stage, version, stages, form
     return groups
   }, [sections, cards, view.filtered])
   const graph = useMemo(() => {
-    const list = sections.length && !view.filtered
-      ? sections.flatMap(section => grouped.get(section.key) ?? [])
-      : view.cards
-    const graph = listingGraph(context, info, !view.filtered && view.page === 1, list.map(item => item.card))
+    const list =
+      sections.length && !view.filtered
+        ? sections.flatMap((section) => grouped.get(section.key) ?? [])
+        : view.cards
+    const graph = listingGraph(
+      context,
+      info,
+      !view.filtered && view.page === 1,
+      list.map((item) => item.card),
+    )
     return { __html: JSON.stringify(graph).replace(/</g, '\\u003c') }
   }, [context, info, view, sections, grouped])
   const pending = view.query !== query || view.type !== type || view.rawPage !== rawPage
@@ -940,12 +1222,16 @@ export function FilterResources({ context, initial, stage, version, stages, form
   // navigation deliberately has no fragment so it never triggers #browse.
   const filterAnchor = ready ? '' : '#browse'
   const collectionHref = (key: string) =>
-    typeLinks[key] + (query.trim() ? (typeLinks[key].includes('?') ? '&' : '?') + 'q=' + encodeURIComponent(query.trim()) : '') + filterAnchor
+    typeLinks[key] +
+    (query.trim()
+      ? (typeLinks[key].includes('?') ? '&' : '?') + 'q=' + encodeURIComponent(query.trim())
+      : '') +
+    filterAnchor
   const stageHref = (s: StageLink) => {
     if (!s.key) return collectionHref(type)
     return s.href + (stageFilters.size ? '?' + stageFilters.toString() : '') + filterAnchor
   }
-  const currentStage = stages.find(entry => entry.current)
+  const currentStage = stages.find((entry) => entry.current)
   const filterHref = (value: string, format = preset) => {
     const local = new URLSearchParams()
     if (value.trim()) local.set('q', value.trim())
@@ -964,51 +1250,136 @@ export function FilterResources({ context, initial, stage, version, stages, form
     window.history.replaceState(window.history.state, '', url)
     window.location.reload()
   }
-  function follow(event: React.MouseEvent<HTMLAnchorElement>, value: string, format = preset, focus = false) {
+  function follow(
+    event: React.MouseEvent<HTMLAnchorElement>,
+    value: string,
+    format = preset,
+    focus = false,
+  ) {
     if (event.button || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return
-    if (interrupted && !focus && navigator.onLine !== false && format !== type) return rememberFilter(event, true)
+    if (interrupted && !focus && navigator.onLine !== false && format !== type)
+      return rememberFilter(event, true)
     event.preventDefault()
     if (interrupted && navigator.onLine !== false) tryAgain()
     applyFilters(value, format, format === preset)
     if (focus) input.current?.focus({ preventScroll: true })
   }
-  const grid = (list: typeof cards) => <div className="fl-grid">{list.map((item) => <div key={item.slug} className="fl-cell"><Card item={item.card} priority={item.priority && view.filtered} anchor /></div>)}</div>
+  const grid = (list: typeof cards) => (
+    <div className="fl-grid">
+      {list.map((item) => (
+        <div key={item.slug} className="fl-cell">
+          <Card item={item.card} priority={item.priority && view.filtered} anchor />
+        </div>
+      ))}
+    </div>
+  )
   return (
     <div ref={filtersRef} className="fl-browse" id="browse" tabIndex={-1}>
-      <script data-index={stage ? undefined : version} dangerouslySetInnerHTML={{ __html: keepEarlySearch }} />
+      <script
+        data-index={stage ? undefined : version}
+        dangerouslySetInnerHTML={{ __html: keepEarlySearch }}
+      />
       <script type="application/ld+json" dangerouslySetInnerHTML={graph} />
       <div className="fl-toolbar">
         <div className="fl-search-row">
-          <form className="fl-search-field" role="search" method="get" action="#browse"
-            onSubmit={event => {
+          <form
+            className="fl-search-field"
+            role="search"
+            method="get"
+            action="#browse"
+            onSubmit={(event) => {
               event.preventDefault()
               const value = input.current?.value ?? ''
               if (pending && navigator.onLine !== false) openResults(value)
               else applyFilters(value)
-            }}>
+            }}
+          >
             {type && type !== preset && <input type="hidden" name="type" value={type} />}
-            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="6.6" stroke="currentColor" strokeWidth="1.7" /><path d="m16 16 4 4" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" /></svg>
-            <label className="fl-search-hit" htmlFor={id}><span className="fl-sr">{placeholder}</span></label>
-            <input id={id} type="search" ref={input} placeholder={stage ? placeholder : 'Search resources'} defaultValue={query} autoComplete="off" name="q"
-              onFocus={warmSearch} onPointerEnter={hoverSearch} onCompositionStart={() => { composing.current = true }}
-              onCompositionEnd={e => { composing.current = false; editSearch(e.currentTarget.value) }}
-              onChange={e => { if (!composing.current) editSearch(e.currentTarget.value) }} data-resource-search />
-            {query && <a className="fl-field-clear" aria-label="Clear search" href={filterHref('', type)} onClick={event => follow(event, '', type, true)}><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg></a>}
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <circle cx="10.8" cy="10.8" r="6.6" stroke="currentColor" strokeWidth="1.7" />
+              <path d="m16 16 4 4" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+            </svg>
+            <label className="fl-search-hit" htmlFor={id}>
+              <span className="fl-sr">{placeholder}</span>
+            </label>
+            <input
+              id={id}
+              type="search"
+              ref={input}
+              placeholder={stage ? placeholder : 'Search resources'}
+              defaultValue={query}
+              autoComplete="off"
+              name="q"
+              onFocus={warmSearch}
+              onPointerEnter={hoverSearch}
+              onCompositionStart={() => {
+                composing.current = true
+              }}
+              onCompositionEnd={(e) => {
+                composing.current = false
+                editSearch(e.currentTarget.value)
+              }}
+              onChange={(e) => {
+                if (!composing.current) editSearch(e.currentTarget.value)
+              }}
+              data-resource-search
+            />
+            {query && (
+              <a
+                className="fl-field-clear"
+                aria-label="Clear search"
+                href={filterHref('', type)}
+                onClick={(event) => follow(event, '', type, true)}
+              >
+                <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12">
+                  <path
+                    d="M2 2l8 8M10 2l-8 8"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </a>
+            )}
           </form>
           <div className="fl-seg" role="group" aria-label="Filter by type">
-            {[{ key: '', label: 'All' }, ...formats].map((f) => !stage ? (
-              <BrowseLink key={f.key} href={collectionHref(f.key)} scroll={false} onClick={rememberFilter} aria-current={type === f.key ? 'page' : undefined}>{f.label}</BrowseLink>
-            ) : (
-              <a key={f.key} href={filterHref(query, type === f.key ? '' : f.key)} aria-current={type === f.key ? 'page' : undefined}
-                onFocus={interrupted ? undefined : warmSearch} onPointerEnter={hoverSearch}
-                onClick={event => follow(event, query, type === f.key ? '' : f.key)}>{f.label}</a>
-            ))}
+            {[{ key: '', label: 'All' }, ...formats].map((f) =>
+              !stage ? (
+                <BrowseLink
+                  key={f.key}
+                  href={collectionHref(f.key)}
+                  scroll={false}
+                  onClick={rememberFilter}
+                  aria-current={type === f.key ? 'page' : undefined}
+                >
+                  {f.label}
+                </BrowseLink>
+              ) : (
+                <a
+                  key={f.key}
+                  href={filterHref(query, type === f.key ? '' : f.key)}
+                  aria-current={type === f.key ? 'page' : undefined}
+                  onFocus={interrupted ? undefined : warmSearch}
+                  onPointerEnter={hoverSearch}
+                  onClick={(event) => follow(event, query, type === f.key ? '' : f.key)}
+                >
+                  {f.label}
+                </a>
+              ),
+            )}
           </div>
         </div>
         <nav className="fl-stage-chips" aria-label="Browse by stage">
           {stages.map((s) => (
-            <BrowseLink key={s.href} href={stageHref(s)} scroll={false} onClick={rememberFilter} aria-current={s.current ? 'page' : undefined}>
-              {s.label}<span className="fl-chip-count">{s.key ? (counts[s.key] || 0) : total}</span>
+            <BrowseLink
+              key={s.href}
+              href={stageHref(s)}
+              scroll={false}
+              onClick={rememberFilter}
+              aria-current={s.current ? 'page' : undefined}
+            >
+              {s.label}
+              <span className="fl-chip-count">{s.key ? counts[s.key] || 0 : total}</span>
             </BrowseLink>
           ))}
         </nav>
@@ -1016,54 +1387,111 @@ export function FilterResources({ context, initial, stage, version, stages, form
       {interrupted ? (
         <div className="fl-status" role="status">
           <span>Search interrupted. We’ll try again when you reconnect.</span>
-          <button type="button" className="fl-reset" onClick={tryAgain}>Retry</button>
+          <button type="button" className="fl-reset" onClick={tryAgain}>
+            Retry
+          </button>
         </div>
       ) : slow ? (
         <div className="fl-status" role="status">
           <span>Still searching…</span>
-          <a className="fl-reset" href={filterHref(query, type)} onClick={event => {
-            if (event.button || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return
-            event.preventDefault()
-            openResults(query)
-          }}>Open results</a>
+          <a
+            className="fl-reset"
+            href={filterHref(query, type)}
+            onClick={(event) => {
+              if (event.button || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey)
+                return
+              event.preventDefault()
+              openResults(query)
+            }}
+          >
+            Open results
+          </a>
         </div>
       ) : pending ? (
-        <div className="fl-status" role="status">Searching resources…</div>
-      ) : filtering && (
-        <div className="fl-status" role="status" aria-live="polite">
-          <span>{count} {count === 1 ? 'result' : 'results'}{query.trim() ? <> for <strong>{query.trim()}</strong></> : null}</span>
-          <a className="fl-reset" href={filterHref('')} onClick={event => follow(event, '', preset, true)}>Reset</a>
+        <div className="fl-status" role="status">
+          Searching resources…
         </div>
+      ) : (
+        filtering && (
+          <div className="fl-status" role="status" aria-live="polite">
+            <span>
+              {count} {count === 1 ? 'result' : 'results'}
+              {query.trim() ? (
+                <>
+                  {' '}
+                  for <strong>{query.trim()}</strong>
+                </>
+              ) : null}
+            </span>
+            <a
+              className="fl-reset"
+              href={filterHref('')}
+              onClick={(event) => follow(event, '', preset, true)}
+            >
+              Reset
+            </a>
+          </div>
+        )
       )}
       <div className="fl-results" onClickCapture={rememberCard} aria-busy={pending || undefined}>
         {pending && count === 0 ? null : count === 0 ? (
           <div className="fl-empty">
             <h2>No matching resources found</h2>
-            <p>{needsAnotherTool(query)
-              ? 'You can download templates, skills, guides and examples here. The library cannot process files, write or send proposals for you, or recommend a purchase.'
-              : /\b(?:editable|blank|can (?:edit|modify|customi[sz]e))\b/i.test(query)
-                ? 'No editable template matches this search. Try a different title or clear the filters.'
-                : 'Try a broader search or clear the filters to see more resources.'}</p>
-            {view.suggestions?.length ? <div className="fl-empty-actions">
-              {view.suggestions.map(w => <a key={w} href={filterHref(w)} onClick={event => follow(event, w, preset, true)}>{w}</a>)}
-            </div> : null}
+            <p>
+              {needsAnotherTool(query)
+                ? 'You can download templates, skills, guides and examples here. The library cannot process files, write or send proposals for you, or recommend a purchase.'
+                : /\b(?:editable|blank|can (?:edit|modify|customi[sz]e))\b/i.test(query)
+                  ? 'No editable template matches this search. Try a different title or clear the filters.'
+                  : 'Try a broader search or clear the filters to see more resources.'}
+            </p>
+            {view.suggestions?.length ? (
+              <div className="fl-empty-actions">
+                {view.suggestions.map((w) => (
+                  <a
+                    key={w}
+                    href={filterHref(w)}
+                    onClick={(event) => follow(event, w, preset, true)}
+                  >
+                    {w}
+                  </a>
+                ))}
+              </div>
+            ) : null}
           </div>
         ) : !filtering && sections.length > 0 ? (
           <>
             {sections.length > 1 && (
-              <BrowseMenu group={id} className="fl-jump" label={<>
-                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" fill="none" strokeWidth="1.5" strokeLinecap="round">
-                  <path d="M7 5h10M7 10h10M7 15h10M3 5h.1M3 10h.1M3 15h.1" />
-                </svg>
-                Jump to section
-              </>}>
+              <BrowseMenu
+                group={id}
+                className="fl-jump"
+                label={
+                  <>
+                    <svg
+                      aria-hidden="true"
+                      width="18"
+                      height="18"
+                      viewBox="0 0 20 20"
+                      stroke="currentColor"
+                      fill="none"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                    >
+                      <path d="M7 5h10M7 10h10M7 15h10M3 5h.1M3 10h.1M3 15h.1" />
+                    </svg>
+                    Jump to section
+                  </>
+                }
+              >
                 <nav className="fl-subnav" aria-label="Jump to section">
                   {sections.map((sec) => {
                     const size = grouped.get(sec.key)?.length ?? 0
-                    return size > 0 && (
-                      <a key={sec.key} href={'#' + sec.key.replace('.', '-')}>
-                        {sec.title}<span className="fl-chip-count">{size}</span>
-                      </a>
+                    return (
+                      size > 0 && (
+                        <a key={sec.key} href={'#' + sec.key.replace('.', '-')}>
+                          {sec.title}
+                          <span className="fl-chip-count">{size}</span>
+                        </a>
+                      )
                     )
                   })}
                 </nav>
@@ -1073,8 +1501,19 @@ export function FilterResources({ context, initial, stage, version, stages, form
               const list = grouped.get(sec.key) ?? []
               if (!list.length) return null
               return (
-                <section className="fl-group" tabIndex={-1} aria-labelledby={id + sec.key} key={sec.key} id={sec.key.replace('.', '-')}>
-                  <header className="fl-group-head"><div><h2 id={id + sec.key}>{sec.title}</h2><p>{sec.text}</p></div></header>
+                <section
+                  className="fl-group"
+                  tabIndex={-1}
+                  aria-labelledby={id + sec.key}
+                  key={sec.key}
+                  id={sec.key.replace('.', '-')}
+                >
+                  <header className="fl-group-head">
+                    <div>
+                      <h2 id={id + sec.key}>{sec.title}</h2>
+                      <p>{sec.text}</p>
+                    </div>
+                  </header>
                   {grid(list)}
                 </section>
               )
@@ -1083,15 +1522,38 @@ export function FilterResources({ context, initial, stage, version, stages, form
         ) : (
           <>
             {!filtering && page === 1 && intro}
-            <section className="fl-group" id="resource-list" tabIndex={-1} aria-labelledby={id + 'all'}>
+            <section
+              className="fl-group"
+              id="resource-list"
+              tabIndex={-1}
+              aria-labelledby={id + 'all'}
+            >
               {(pending && filtering) || (!filtering && intro) || pages > 1 ? (
                 <header className="fl-group-head fl-list-heading">
-                  <h2 id={id + 'all'}>{pending && filtering ? 'Previous results' : view.query.trim() ? 'Search results' : filtering ? formats.find((f) => f.key === view.type)?.label ?? allTitle : allTitle}</h2>
-                  {!pending && pages > 1 && <span className="fl-range">{start + 1}–{end} of {count}</span>}
+                  <h2 id={id + 'all'}>
+                    {pending && filtering
+                      ? 'Previous results'
+                      : view.query.trim()
+                        ? 'Search results'
+                        : filtering
+                          ? (formats.find((f) => f.key === view.type)?.label ?? allTitle)
+                          : allTitle}
+                  </h2>
+                  {!pending && pages > 1 && (
+                    <span className="fl-range">
+                      {start + 1}–{end} of {count}
+                    </span>
+                  )}
                 </header>
-              ) : <h2 id={id + 'all'} className="fl-sr">Results</h2>}
+              ) : (
+                <h2 id={id + 'all'} className="fl-sr">
+                  Results
+                </h2>
+              )}
               {grid(cards)}
-              {!pending && pages > 1 && <ResourcePager page={page} pages={pages} filters={filters.toString()} />}
+              {!pending && pages > 1 && (
+                <ResourcePager page={page} pages={pages} filters={filters.toString()} />
+              )}
             </section>
           </>
         )}
@@ -1125,9 +1587,12 @@ function recoverThumb(image: HTMLImageElement | null, original: string, spare?: 
 
 // Retry failed thumbnails in their original order after a disconnect.
 function retryThumbs(root: HTMLElement | null) {
-  root?.querySelectorAll<HTMLImageElement>('.fl-thumb-frame img[data-unavailable]').forEach(image => {
-    if (image.complete && !image.naturalWidth) image.src = image.dataset.retryPreview || image.dataset.thumbnail || image.src
-  })
+  root
+    ?.querySelectorAll<HTMLImageElement>('.fl-thumb-frame img[data-unavailable]')
+    .forEach((image) => {
+      if (image.complete && !image.naturalWidth)
+        image.src = image.dataset.retryPreview || image.dataset.thumbnail || image.src
+    })
 }
 
 // Track the displayed image only. Cached previews need no state update or
@@ -1135,56 +1600,68 @@ function retryThumbs(root: HTMLElement | null) {
 function usePreviewImage(src: string) {
   const [broken, setBroken] = useState('')
   const [pending, setPending] = useState('')
-  const watch = useCallback((image: HTMLImageElement | null) => {
-    if (!image) return
-    // Use only a loaded thumbnail of this exact page and aspect ratio.
-    // No new transfer, no old page under a new page number.
-    if (!image.complete) {
-      const thumbURL = image.src.replace(/\.webp$/, '-thumb.webp')
-      const gallery = image.closest('.fl-gallery')
-      const thumbs = gallery?.querySelectorAll<HTMLImageElement>('.fl-thumb-frame img')
-      const width = Number(image.getAttribute('width'))
-      const height = Number(image.getAttribute('height'))
-      const thumb = thumbs && Array.from(thumbs).find(t =>
-        t.complete && t.naturalWidth && t.currentSrc === thumbURL &&
-        Math.abs(t.naturalWidth - t.naturalHeight * width / height) < 2)
-      if (thumb) {
-        image.style.background = 'center / contain no-repeat url(' + JSON.stringify(thumb.currentSrc) + ')'
-        image.style.color = 'transparent'
+  const watch = useCallback(
+    (image: HTMLImageElement | null) => {
+      if (!image) return
+      // Use only a loaded thumbnail of this exact page and aspect ratio.
+      // No new transfer, no old page under a new page number.
+      if (!image.complete) {
+        const thumbURL = image.src.replace(/\.webp$/, '-thumb.webp')
+        const gallery = image.closest('.fl-gallery')
+        const thumbs = gallery?.querySelectorAll<HTMLImageElement>('.fl-thumb-frame img')
+        const width = Number(image.getAttribute('width'))
+        const height = Number(image.getAttribute('height'))
+        const thumb =
+          thumbs &&
+          Array.from(thumbs).find(
+            (t) =>
+              t.complete &&
+              t.naturalWidth &&
+              t.currentSrc === thumbURL &&
+              Math.abs(t.naturalWidth - (t.naturalHeight * width) / height) < 2,
+          )
+        if (thumb) {
+          image.style.background =
+            'center / contain no-repeat url(' + JSON.stringify(thumb.currentSrc) + ')'
+          image.style.color = 'transparent'
+        }
       }
-    }
-    let waiting = false
-    const settled = () => {
-      image.style.removeProperty('background')
-      image.style.removeProperty('color')
-      window.clearTimeout(timer)
-      if (waiting) {
-        waiting = false
-        setPending('')
+      let waiting = false
+      const settled = () => {
+        image.style.removeProperty('background')
+        image.style.removeProperty('color')
+        window.clearTimeout(timer)
+        if (waiting) {
+          waiting = false
+          setPending('')
+        }
       }
-    }
-    const failed = () => {
-      // The original is still available if the small rendition is missing.
-      if (image.srcset && image.currentSrc !== image.src) {
-        image.removeAttribute('srcset')
-        return
+      const failed = () => {
+        // The original is still available if the small rendition is missing.
+        if (image.srcset && image.currentSrc !== image.src) {
+          image.removeAttribute('srcset')
+          return
+        }
+        settled()
+        setBroken(src)
       }
-      settled()
-      setBroken(src)
-    }
-    const timer = image.complete ? undefined : window.setTimeout(() => {
-      waiting = true
-      setPending(src)
-    }, 280)
-    image.addEventListener('load', settled)
-    image.addEventListener('error', failed)
-    if (image.complete && !image.naturalWidth) failed()
-    return () => {
-      image.removeEventListener('load', settled)
-      image.removeEventListener('error', failed)
-      settled()
-    }
-  }, [src])
+      const timer = image.complete
+        ? undefined
+        : window.setTimeout(() => {
+            waiting = true
+            setPending(src)
+          }, 280)
+      image.addEventListener('load', settled)
+      image.addEventListener('error', failed)
+      if (image.complete && !image.naturalWidth) failed()
+      return () => {
+        image.removeEventListener('load', settled)
+        image.removeEventListener('error', failed)
+        settled()
+      }
+    },
+    [src],
+  )
   return {
     failed: broken === src,
     message: pending === src ? 'Loading preview…' : '',
@@ -1197,14 +1674,27 @@ function RetryPreview({ onRetry, ratio }: { onRetry: () => void; ratio?: string 
   return (
     <div className="fl-retry" role="status" style={ratio ? { aspectRatio: ratio } : undefined}>
       <p>We couldn’t load this page.</p>
-      <button type="button" className="fl-btn fl-btn-secondary" onClick={onRetry}>Retry preview</button>
+      <button type="button" className="fl-btn fl-btn-secondary" onClick={onRetry}>
+        Retry preview
+      </button>
     </div>
   )
 }
 
-function PreviewReader({ pages, alts, sizes, labels, start, onDismiss }: {
-  pages: string[]; alts: string[]; sizes: [number, number][]; labels: string[]
-  start: number; onDismiss: (page: number) => void
+function PreviewReader({
+  pages,
+  alts,
+  sizes,
+  labels,
+  start,
+  onDismiss,
+}: {
+  pages: string[]
+  alts: string[]
+  sizes: [number, number][]
+  labels: string[]
+  start: number
+  onDismiss: (page: number) => void
 }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const viewport = useRef<HTMLDivElement>(null)
@@ -1213,7 +1703,9 @@ function PreviewReader({ pages, alts, sizes, labels, start, onDismiss }: {
   const [page, setPage] = useState(start)
   const [width, height] = sizes[page]
   const wide = width >= height
-  const [zoom, setZoom] = useState<number | null>(wide ? 100 : Math.min(100, Math.max(65, Math.ceil(94000 / width))))
+  const [zoom, setZoom] = useState<number | null>(
+    wide ? 100 : Math.min(100, Math.max(65, Math.ceil(94000 / width))),
+  )
   const count = pages.length
   const prevButton = useRef<HTMLButtonElement>(null)
   const nextButton = useRef<HTMLButtonElement>(null)
@@ -1230,7 +1722,8 @@ function PreviewReader({ pages, alts, sizes, labels, start, onDismiss }: {
     const target = page + delta
     if (target < 0 || target >= count) return
     if (target === 0 && document.activeElement === prevButton.current) returnFocus.current = 'next'
-    if (target === count - 1 && document.activeElement === nextButton.current) returnFocus.current = 'previous'
+    if (target === count - 1 && document.activeElement === nextButton.current)
+      returnFocus.current = 'previous'
     setPage(target)
   }
   const previous = () => turnPage(-1)
@@ -1246,7 +1739,8 @@ function PreviewReader({ pages, alts, sizes, labels, start, onDismiss }: {
     return () => {
       el.close()
       root.style.overflow = overflow
-      if (trigger instanceof HTMLElement && trigger.isConnected) trigger.focus({ preventScroll: true })
+      if (trigger instanceof HTMLElement && trigger.isConnected)
+        trigger.focus({ preventScroll: true })
     }
   }, [])
 
@@ -1260,7 +1754,7 @@ function PreviewReader({ pages, alts, sizes, labels, start, onDismiss }: {
 
   function changeZoom(delta: number) {
     const box = viewport.current!
-    const current = zoom ?? Math.round(100 * box.clientWidth / width)
+    const current = zoom ?? Math.round((100 * box.clientWidth) / width)
     const target = delta ? Math.max(20, Math.min(200, current + delta)) : zoom === null ? 100 : null
     if (target === zoom) return
     center.current = {
@@ -1271,74 +1765,186 @@ function PreviewReader({ pages, alts, sizes, labels, start, onDismiss }: {
   }
 
   return (
-    <dialog ref={dialog} className="fl-reader" aria-label="Document reader"
-      onCancel={e => { e.preventDefault(); onDismiss(page) }}
-      onClick={e => { if (e.target === e.currentTarget) onDismiss(page) }}
-      onKeyDown={e => {
+    <dialog
+      ref={dialog}
+      className="fl-reader"
+      aria-label="Document reader"
+      onCancel={(e) => {
+        e.preventDefault()
+        onDismiss(page)
+      }}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onDismiss(page)
+      }}
+      onKeyDown={(e) => {
         if (e.altKey || e.metaKey || e.ctrlKey) return
         if (e.key === 'ArrowLeft' && e.target !== viewport.current) previous()
         if (e.key === 'ArrowRight' && e.target !== viewport.current) next()
         if (e.key === '+' || e.key === '=') changeZoom(15)
         if (e.key === '-') changeZoom(-15)
-      }}>
+      }}
+    >
       <div className="fl-reader-head">
-        <span className="fl-reader-title" aria-live="polite">{labels[page]}</span>
+        <span className="fl-reader-title" aria-live="polite">
+          {labels[page]}
+        </span>
         {count > 1 && (
           <div className="fl-reader-pager">
-            <button ref={prevButton} {...intent(pages[page - 1])} type="button" aria-label="Previous page" disabled={!page} onClick={previous}><IconChevron size={18} /></button>
-            <span>{page + 1} / {count}</span>
-            <button ref={nextButton} {...intent(pages[page + 1])} type="button" aria-label="Next page" disabled={page === count - 1} onClick={next}><IconChevron size={18} /></button>
+            <button
+              ref={prevButton}
+              {...intent(pages[page - 1])}
+              type="button"
+              aria-label="Previous page"
+              disabled={!page}
+              onClick={previous}
+            >
+              <IconChevron size={18} />
+            </button>
+            <span>
+              {page + 1} / {count}
+            </span>
+            <button
+              ref={nextButton}
+              {...intent(pages[page + 1])}
+              type="button"
+              aria-label="Next page"
+              disabled={page === count - 1}
+              onClick={next}
+            >
+              <IconChevron size={18} />
+            </button>
           </div>
         )}
         <div className="fl-reader-scale">
           {/* Keep keyboard focus at the limits. changeZoom ignores requests past them. */}
-          <button type="button" aria-label="Zoom out" aria-disabled={zoom === 20} onClick={() => changeZoom(-15)}>−</button>
-          <button type="button" aria-label={zoom === null ? 'Actual size' : 'Fit to width'} title={zoom === null ? 'Actual size' : 'Fit to width'}
-            onClick={() => changeZoom(0)}>{zoom === null ? 'Fit' : zoom + '%'}</button>
-          <button type="button" aria-label="Zoom in" aria-disabled={zoom === 200} onClick={() => changeZoom(15)}>+</button>
+          <button
+            type="button"
+            aria-label="Zoom out"
+            aria-disabled={zoom === 20}
+            onClick={() => changeZoom(-15)}
+          >
+            −
+          </button>
+          <button
+            type="button"
+            aria-label={zoom === null ? 'Actual size' : 'Fit to width'}
+            title={zoom === null ? 'Actual size' : 'Fit to width'}
+            onClick={() => changeZoom(0)}
+          >
+            {zoom === null ? 'Fit' : zoom + '%'}
+          </button>
+          <button
+            type="button"
+            aria-label="Zoom in"
+            aria-disabled={zoom === 200}
+            onClick={() => changeZoom(15)}
+          >
+            +
+          </button>
         </div>
-        <a className="fl-reader-original" href={pages[page]} target="_blank" rel="noopener" aria-label="Open original image in new tab">Image <IconExternal /></a>
-        <button type="button" className="fl-reader-close" aria-label="Close preview" onClick={() => onDismiss(page)}>
-          <svg aria-hidden="true" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="M4 4l12 12M16 4 4 16" /></svg>
+        <a
+          className="fl-reader-original"
+          href={pages[page]}
+          target="_blank"
+          rel="noopener"
+          aria-label="Open original image in new tab"
+        >
+          Image <IconExternal />
+        </a>
+        <button
+          type="button"
+          className="fl-reader-close"
+          aria-label="Close preview"
+          onClick={() => onDismiss(page)}
+        >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 20 20"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+          >
+            <path d="M4 4l12 12M16 4 4 16" />
+          </svg>
         </button>
       </div>
-      <div className="fl-reader-viewport" tabIndex={0} aria-label="Scroll to read" ref={viewport}
-        onPointerDown={e => {
-          if (e.pointerType !== 'mouse' || e.button || !(e.target instanceof HTMLImageElement)) return
+      <div
+        className="fl-reader-viewport"
+        tabIndex={0}
+        aria-label="Scroll to read"
+        ref={viewport}
+        onPointerDown={(e) => {
+          if (e.pointerType !== 'mouse' || e.button || !(e.target instanceof HTMLImageElement))
+            return
           const box = e.currentTarget
           drag.current = { x: box.scrollLeft + e.clientX, y: box.scrollTop + e.clientY }
           box.setPointerCapture(e.pointerId)
         }}
-        onPointerMove={e => {
+        onPointerMove={(e) => {
           if (!drag.current || !e.currentTarget.hasPointerCapture(e.pointerId)) return
           e.currentTarget.scrollLeft = drag.current.x - e.clientX
           e.currentTarget.scrollTop = drag.current.y - e.clientY
         }}
-        onLostPointerCapture={() => { drag.current = null }}>
-        {preview.failed ? <RetryPreview onRetry={() => {
-          viewport.current?.focus({ preventScroll: true })
-          preview.retry()
-        }} /> : (
+        onLostPointerCapture={() => {
+          drag.current = null
+        }}
+      >
+        {preview.failed ? (
+          <RetryPreview
+            onRetry={() => {
+              viewport.current?.focus({ preventScroll: true })
+              preview.retry()
+            }}
+          />
+        ) : (
           // eslint-disable-next-line @next/next/no-img-element
-          <img key={pages[page]} {...preview.image} src={pages[page]} alt={alts[page]} fetchPriority="high" decoding="async" draggable={false} width={width} height={height}
-            style={{ width: zoom === null ? '100%' : width * zoom / 100 }} />
+          <img
+            key={pages[page]}
+            {...preview.image}
+            src={pages[page]}
+            alt={alts[page]}
+            fetchPriority="high"
+            decoding="async"
+            draggable={false}
+            width={width}
+            height={height}
+            style={{ width: zoom === null ? '100%' : (width * zoom) / 100 }}
+          />
         )}
       </div>
-      <span className="fl-preview-status" role="status" aria-atomic="true">{preview.message}</span>
+      <span className="fl-preview-status" role="status" aria-atomic="true">
+        {preview.message}
+      </span>
     </dialog>
   )
 }
 
 /* ---------- detail gallery: the real file, with page thumbnails ---------- */
 type PreviewPage = {
-  src: string; alt: string; size: [number, number]; viewHeight?: number
-  filename: string; format: string; sheet?: string
+  src: string
+  alt: string
+  size: [number, number]
+  viewHeight?: number
+  filename: string
+  format: string
+  sheet?: string
 }
 type PreviewFile = { name: string; pages: PreviewPage[] }
 
 // A file selector changes the document. A thumbnail changes the page in that document.
 // Images from the same gallery stay together, even when their source names differ.
-function previewFiles({ pages, alts, sizes, viewHeights, files, labels, chrome }: GalleryProps): PreviewFile[] {
+function previewFiles({
+  pages,
+  alts,
+  sizes,
+  viewHeights,
+  files,
+  labels,
+  chrome,
+}: GalleryProps): PreviewFile[] {
   // Pages of the same size share the tallest measured content extent.
   // Switching files must not move the caption or clip content on a longer page.
   const sharedHeight = new Map<string, number>()
@@ -1351,19 +1957,33 @@ function previewFiles({ pages, alts, sizes, viewHeights, files, labels, chrome }
     const filename = files?.[index] || chrome.file
     const format = files?.[index]?.split('.').pop()?.toUpperCase() || chrome.format
     const [title, sheetName] = labels?.[index]?.split(' · ') ?? []
-    const name = title?.replace(/ [0-9]+$/, '')
+    const name = title
+      ?.replace(/ [0-9]+$/, '')
       .replace(/^(Example|Filled example)$/, 'Worked example')
       .replace(/^(Template|Original \(blank\))$/, 'Blank template')
     const key = name ? filename : chrome.file
     const group = groups.get(key) ?? { name: name || 'Preview', pages: [] as PreviewPage[] }
     group.pages.push({
-      src, alt: alts[index], size: sizes[index], viewHeight: sharedHeight.get(sizes[index].join('/')), filename, format,
-      sheet: format === 'XLSX' ? sheetName || (filename === chrome.file ? chrome.activeSheet ?? undefined : undefined) : undefined,
+      src,
+      alt: alts[index],
+      size: sizes[index],
+      viewHeight: sharedHeight.get(sizes[index].join('/')),
+      filename,
+      format,
+      sheet:
+        format === 'XLSX'
+          ? sheetName || (filename === chrome.file ? (chrome.activeSheet ?? undefined) : undefined)
+          : undefined,
     })
     groups.set(key, group)
   }
   const result = Array.from(groups.values())
-  const example = result.findIndex(group => group.name === 'Worked example' || group.name === 'Worked brief' || group.name === 'Worked analysis')
+  const example = result.findIndex(
+    (group) =>
+      group.name === 'Worked example' ||
+      group.name === 'Worked brief' ||
+      group.name === 'Worked analysis',
+  )
   if (example > 0) result.unshift(...result.splice(example, 1))
   return result
 }
@@ -1378,8 +1998,13 @@ function previewCandidates(src: string) {
 // A single pending timer and low-priority image serve the visible gallery.
 // Explicit intent supersedes the automatic next page. The modal uses the
 // same scheduler without automatic reads or compact renditions.
-function usePreviewIntent(current: string, frame?: React.RefObject<HTMLDivElement | null>,
-  next?: string, compact = false, suspended = false) {
+function usePreviewIntent(
+  current: string,
+  frame?: React.RefObject<HTMLDivElement | null>,
+  next?: string,
+  compact = false,
+  suspended = false,
+) {
   const queue = useRef<{
     enter: (element: HTMLElement, src: string, full: boolean, immediate: boolean) => void
     leave: (element: HTMLElement) => void
@@ -1392,7 +2017,8 @@ function usePreviewIntent(current: string, frame?: React.RefObject<HTMLDivElemen
     let owner: HTMLElement | undefined
     let visible = false
     let observer: IntersectionObserver | undefined
-    const canPrepare = () => !document.hidden && !constrainedConnection() && navigator.onLine !== false
+    const canPrepare = () =>
+      !document.hidden && !constrainedConnection() && navigator.onLine !== false
     const release = () => {
       prepared?.removeAttribute('src')
       prepared?.removeAttribute('srcset')
@@ -1425,7 +2051,8 @@ function usePreviewIntent(current: string, frame?: React.RefObject<HTMLDivElemen
       owner = undefined
       if (!next || !visible || !canPrepare()) return
       const shown = displayed()
-      if (shown?.complete && shown.naturalWidth) timer = window.setTimeout(() => prepare(next, false), 100)
+      if (shown?.complete && shown.naturalWidth)
+        timer = window.setTimeout(() => prepare(next, false), 100)
     }
     queue.current = {
       enter(element, src, full, immediate) {
@@ -1454,7 +2081,7 @@ function usePreviewIntent(current: string, frame?: React.RefObject<HTMLDivElemen
     }
     if (target && next && !constrainedConnection() && typeof IntersectionObserver !== 'undefined') {
       target.addEventListener('load', onPreviewLoad, true)
-      observer = new IntersectionObserver(entries => {
+      observer = new IntersectionObserver((entries) => {
         visible = entries[entries.length - 1].isIntersecting
         if (!owner) schedule()
       })
@@ -1479,8 +2106,9 @@ function usePreviewIntent(current: string, frame?: React.RefObject<HTMLDivElemen
       // A click may have just adopted this request. Only cancel stale work.
       if (prepared) {
         const gallery = target?.closest('.fl-gallery')
-        const active = gallery?.querySelector<HTMLImageElement>('.fl-reader[open] .fl-reader-viewport img')
-          ?? gallery?.querySelector<HTMLImageElement>('.fl-window-body img')
+        const active =
+          gallery?.querySelector<HTMLImageElement>('.fl-reader[open] .fl-reader-viewport img') ??
+          gallery?.querySelector<HTMLImageElement>('.fl-window-body img')
         if (active?.src !== prepared.src) release()
       }
     }
@@ -1489,17 +2117,32 @@ function usePreviewIntent(current: string, frame?: React.RefObject<HTMLDivElemen
     if (!src || (src === current && (!full || !compact))) return {}
     return {
       onPointerEnter: (event: React.PointerEvent<HTMLElement>) => {
-        if (event.pointerType === 'mouse') queue.current?.enter(event.currentTarget, src, full, false)
+        if (event.pointerType === 'mouse')
+          queue.current?.enter(event.currentTarget, src, full, false)
       },
       onPointerDown: (event: React.PointerEvent<HTMLElement>) => {
-        if (event.button || event.altKey || event.metaKey || event.ctrlKey || event.shiftKey || !event.isPrimary) return
+        if (
+          event.button ||
+          event.altKey ||
+          event.metaKey ||
+          event.ctrlKey ||
+          event.shiftKey ||
+          !event.isPrimary
+        )
+          return
         // A finger on the large preview is frequently the start of a scroll.
-        if (event.pointerType === 'touch' && event.currentTarget.classList.contains('fl-window-body')) return
+        if (
+          event.pointerType === 'touch' &&
+          event.currentTarget.classList.contains('fl-window-body')
+        )
+          return
         queue.current?.enter(event.currentTarget, src, full, true)
       },
-      onPointerLeave: (event: React.PointerEvent<HTMLElement>) => queue.current?.leave(event.currentTarget),
+      onPointerLeave: (event: React.PointerEvent<HTMLElement>) =>
+        queue.current?.leave(event.currentTarget),
       onFocus: (event: React.FocusEvent<HTMLElement>) => {
-        if (event.currentTarget.matches(':focus-visible')) queue.current?.enter(event.currentTarget, src, full, true)
+        if (event.currentTarget.matches(':focus-visible'))
+          queue.current?.enter(event.currentTarget, src, full, true)
       },
       onBlur: (event: React.FocusEvent<HTMLElement>) => queue.current?.leave(event.currentTarget),
     }
@@ -1508,8 +2151,13 @@ function usePreviewIntent(current: string, frame?: React.RefObject<HTMLDivElemen
 
 type GalleryProps = {
   hasCompactPreview: boolean
-  item: ResourceEventData; pages: string[]; alts: string[]; sizes: [number, number][]
-  files?: string[]; labels?: string[]; viewHeights?: number[]
+  item: ResourceEventData
+  pages: string[]
+  alts: string[]
+  sizes: [number, number][]
+  files?: string[]
+  labels?: string[]
+  viewHeights?: number[]
   chrome: { file: string; format: string; activeSheet: string | null }
 }
 
@@ -1521,18 +2169,32 @@ export function Gallery(props: GalleryProps) {
   const frame = useRef<HTMLDivElement>(null)
   const { name, pages } = files[file]
   const current = pages[page]
-  const { filename, format, src, size: [width, height], viewHeight } = current
+  const {
+    filename,
+    format,
+    src,
+    size: [width, height],
+    viewHeight,
+  } = current
   const label = (p: PreviewPage, index: number) => {
     if (pages.length === 1) return 'Preview'
     if (p.sheet) return p.sheet
     const unit = p.format === 'PPTX' ? 'Slide' : /^(PNG|SVG|JPG)$/.test(p.format) ? 'View' : 'Page'
     return unit + ' ' + (index + 1)
   }
-  const caption = (p: PreviewPage, index: number) => p.sheet ? (name === 'Preview' ? p.filename : name) + ' · ' + p.sheet
-    : (name === 'Preview' ? p.filename : name) + (pages.length > 1 ? ' · ' + label(p, index) : '')
+  const caption = (p: PreviewPage, index: number) =>
+    p.sheet
+      ? (name === 'Preview' ? p.filename : name) + ' · ' + p.sheet
+      : (name === 'Preview' ? p.filename : name) + (pages.length > 1 ? ' · ' + label(p, index) : '')
   const savedName = savedExample(props.item.slug, filename)
-  const shortName = name.replace(/^Worked example$/, 'Example').replace(/^Blank template$/, 'Template')
-    .replace(/^Worked brief$/, 'Brief').replace(/^Original (pack|PDF)$/, 'Original') + '.' + format.toLowerCase()
+  const shortName =
+    name
+      .replace(/^Worked example$/, 'Example')
+      .replace(/^Blank template$/, 'Template')
+      .replace(/^Worked brief$/, 'Brief')
+      .replace(/^Original (pack|PDF)$/, 'Original') +
+    '.' +
+    format.toLowerCase()
   const preview = usePreviewImage(src)
   const { hasCompactPreview } = props
   useEffect(() => {
@@ -1542,11 +2204,18 @@ export function Gallery(props: GalleryProps) {
   }, [])
   function retryPreview() {
     retryThumbs(frame.current)
-    frame.current?.querySelector<HTMLAnchorElement>('.fl-window-tools a')?.focus({ preventScroll: true })
+    frame.current
+      ?.querySelector<HTMLAnchorElement>('.fl-window-tools a')
+      ?.focus({ preventScroll: true })
     preview.retry()
   }
-  const intent = usePreviewIntent(src, frame, pages[page + 1]?.src, hasCompactPreview,
-    reading || (props.pages.length === 1 && !hasCompactPreview))
+  const intent = usePreviewIntent(
+    src,
+    frame,
+    pages[page + 1]?.src,
+    hasCompactPreview,
+    reading || (props.pages.length === 1 && !hasCompactPreview),
+  )
   const ratio = viewHeight && viewHeight < height ? width + ' / ' + viewHeight : undefined
 
   function openReader(e: React.MouseEvent<HTMLAnchorElement>) {
@@ -1556,7 +2225,7 @@ export function Gallery(props: GalleryProps) {
     setReading(true)
   }
   function pageForFile(next: number) {
-    const match = current.sheet ? files[next].pages.findIndex(p => p.sheet === current.sheet) : -1
+    const match = current.sheet ? files[next].pages.findIndex((p) => p.sheet === current.sheet) : -1
     return Math.max(0, match)
   }
   function chooseFile(e: React.MouseEvent<HTMLAnchorElement>, next: number) {
@@ -1579,77 +2248,161 @@ export function Gallery(props: GalleryProps) {
       {files.length > 1 && (
         <div className="fl-file-choice" role="group" aria-label="Preview file">
           {files.map((group, i) => (
-            <a key={group.pages[0].filename} href={group.pages[0].src} target="_blank" rel="noopener" role="button" aria-pressed={file === i}
-              {...intent(i === file ? undefined : group.pages[pageForFile(i)].src)} onClick={e => chooseFile(e, i)}
-              onKeyDown={e => { if (e.key === ' ') { e.preventDefault(); e.currentTarget.click() } }}>
+            <a
+              key={group.pages[0].filename}
+              href={group.pages[0].src}
+              target="_blank"
+              rel="noopener"
+              role="button"
+              aria-pressed={file === i}
+              {...intent(i === file ? undefined : group.pages[pageForFile(i)].src)}
+              onClick={(e) => chooseFile(e, i)}
+              onKeyDown={(e) => {
+                if (e.key === ' ') {
+                  e.preventDefault()
+                  e.currentTarget.click()
+                }
+              }}
+            >
               {group.name}
             </a>
           ))}
         </div>
       )}
       <div ref={frame} className="fl-stage-frame">
-        <div className="fl-thumbs" data-count={pages.length} role="group" aria-label="Document preview pages">
+        <div
+          className="fl-thumbs"
+          data-count={pages.length}
+          role="group"
+          aria-label="Document preview pages"
+        >
           {pages.map((p, i) => {
             const sameAsPreview = hasCompactPreview && pages.length === 1
             const thumbnail = p.src.replace(/\.webp$/, '-thumb.webp')
-            const spare = pages.length === 1 && props.pages.length > 1 && thumbnail !== p.src ? thumbnail : undefined
+            const spare =
+              pages.length === 1 && props.pages.length > 1 && thumbnail !== p.src
+                ? thumbnail
+                : undefined
             const thumb = (
               <>
                 <span className="fl-thumb-frame" data-wide={p.size[0] >= p.size[1] || undefined}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img sizes={sameAsPreview ? previewSizes : undefined}
+                  <img
+                    sizes={sameAsPreview ? previewSizes : undefined}
                     srcSet={sameAsPreview ? previewCandidates(p.src) : undefined}
-                    src={pages.length === 1 ? p.src : thumbnail} alt="" loading="lazy"
-                    ref={image => recoverThumb(image, p.src, spare)}
-                    onLoad={event => { delete event.currentTarget.dataset.unavailable }}
-                    onError={event => recoverThumb(event.currentTarget, p.src, spare)}
-                    width={p.size[0]} height={p.size[1]} />
+                    src={pages.length === 1 ? p.src : thumbnail}
+                    alt=""
+                    loading="lazy"
+                    ref={(image) => recoverThumb(image, p.src, spare)}
+                    onLoad={(event) => {
+                      delete event.currentTarget.dataset.unavailable
+                    }}
+                    onError={(event) => recoverThumb(event.currentTarget, p.src, spare)}
+                    width={p.size[0]}
+                    height={p.size[1]}
+                  />
                 </span>
                 <span className="fl-thumb-caption">{label(p, i)}</span>
               </>
             )
-            return pages.length === 1
-              ? <span key={p.src} className="fl-thumb" aria-current="page">{thumb}</span>
-              : <button key={p.src} type="button" className="fl-thumb" aria-pressed={page === i}
-                  aria-label={label(p, i)} {...intent(p.src)} onClick={() => choosePage(i)}>{thumb}</button>
+            return pages.length === 1 ? (
+              <span key={p.src} className="fl-thumb" aria-current="page">
+                {thumb}
+              </span>
+            ) : (
+              <button
+                key={p.src}
+                type="button"
+                className="fl-thumb"
+                aria-pressed={page === i}
+                aria-label={label(p, i)}
+                {...intent(p.src)}
+                onClick={() => choosePage(i)}
+              >
+                {thumb}
+              </button>
+            )
           })}
         </div>
         <div className="fl-window">
           <div className="fl-window-bar">
             <FormatMark format={format} size={16} />
-            <span className="fl-window-name" title={(savedName ?? filename) + (current.sheet ? ' · ' + current.sheet : '')}>
-              <span className="fl-name-full">{savedName ? shortName + ' · ' + format : filename}</span>
+            <span
+              className="fl-window-name"
+              title={(savedName ?? filename) + (current.sheet ? ' · ' + current.sheet : '')}
+            >
+              <span className="fl-name-full">
+                {savedName ? shortName + ' · ' + format : filename}
+              </span>
               <span className="fl-name-short">{shortName}</span>
             </span>
             <span className="fl-window-tools">
               {pages.length > 1 && (
                 <span className="fl-window-page" aria-live="polite" title="Position in preview">
-                  <span className={name === 'Preview' ? 'fl-preview-prefix' : 'fl-sr'}>Preview </span>{page + 1} / {pages.length}
+                  <span className={name === 'Preview' ? 'fl-preview-prefix' : 'fl-sr'}>
+                    Preview{' '}
+                  </span>
+                  {page + 1} / {pages.length}
                 </span>
               )}
-              <a href={src} target="_blank" rel="noopener" aria-haspopup="dialog" {...intent(src, true)} onClick={openReader}>Full size <IconExternal /></a>
+              <a
+                href={src}
+                target="_blank"
+                rel="noopener"
+                aria-haspopup="dialog"
+                {...intent(src, true)}
+                onClick={openReader}
+              >
+                Full size <IconExternal />
+              </a>
             </span>
           </div>
-          <span className="fl-preview-status" role="status" aria-atomic="true">{preview.message}</span>
-          {preview.failed ? <RetryPreview onRetry={retryPreview} ratio={ratio ?? width + ' / ' + height} /> : (
-            <a className="fl-window-body" style={ratio ? { aspectRatio: ratio, overflow: 'clip' } : undefined}
-              href={src} target="_blank" rel="noopener" aria-haspopup="dialog" {...intent(src, true)} onClick={openReader} aria-label={'Enlarge ' + caption(current, page)}>
+          <span className="fl-preview-status" role="status" aria-atomic="true">
+            {preview.message}
+          </span>
+          {preview.failed ? (
+            <RetryPreview onRetry={retryPreview} ratio={ratio ?? width + ' / ' + height} />
+          ) : (
+            <a
+              className="fl-window-body"
+              style={ratio ? { aspectRatio: ratio, overflow: 'clip' } : undefined}
+              href={src}
+              target="_blank"
+              rel="noopener"
+              aria-haspopup="dialog"
+              {...intent(src, true)}
+              onClick={openReader}
+              aria-label={'Enlarge ' + caption(current, page)}
+            >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img key={src} {...preview.image}
+              <img
+                key={src}
+                {...preview.image}
                 sizes={hasCompactPreview ? previewSizes : undefined}
                 srcSet={hasCompactPreview ? previewCandidates(src) : undefined}
-                src={src} alt={current.alt} width={width} height={height} fetchPriority="high" decoding="async" />
+                src={src}
+                alt={current.alt}
+                width={width}
+                height={height}
+                fetchPriority="high"
+                decoding="async"
+              />
             </a>
           )}
         </div>
       </div>
       {reading && (
-        <PreviewReader start={page} pages={pages.map(p => p.src)} alts={pages.map(p => p.alt)}
-          sizes={pages.map(p => p.size)} labels={pages.map(caption)}
-          onDismiss={currentPage => {
+        <PreviewReader
+          start={page}
+          pages={pages.map((p) => p.src)}
+          alts={pages.map((p) => p.alt)}
+          sizes={pages.map((p) => p.size)}
+          labels={pages.map(caption)}
+          onDismiss={(currentPage) => {
             if (currentPage !== page) select({ file, page: currentPage })
             setReading(false)
-          }} />
+          }}
+        />
       )}
     </div>
   )
@@ -1659,8 +2412,14 @@ export function Gallery(props: GalleryProps) {
 export function FormatMark({ format, size = 18 }: { format: string; size?: number }) {
   const { glyph, color } = fileFormat(format)
   return (
-    <span className="fl-mark" aria-hidden="true" style={{ '--fl-mark': color, '--fl-mark-size': size + 'px' } as CSSProperties}
-      data-long={glyph.length > 1 ? 'true' : undefined}>{glyph}</span>
+    <span
+      className="fl-mark"
+      aria-hidden="true"
+      style={{ '--fl-mark': color, '--fl-mark-size': size + 'px' } as CSSProperties}
+      data-long={glyph.length > 1 ? 'true' : undefined}
+    >
+      {glyph}
+    </span>
   )
 }
 
@@ -1672,16 +2431,19 @@ function PromptSheet({ item, lines = 9 }: { item: CoverData; lines?: number }) {
   )
 }
 
-type CoverData = Pick<Resource, 'cover' | 'format' | 'coverOrient' | 'coverAlt' | 'body'> & { tint: string }
-export type CardData = CoverData & ResourceEventData & {
-  title: string
-  author: string
-  kind: Resource['kind']
-  download: string | null
-  companionAction?: string
-  downloadLabel: string
-  shareSource?: 'share_link'
+type CoverData = Pick<Resource, 'cover' | 'format' | 'coverOrient' | 'coverAlt' | 'body'> & {
+  tint: string
 }
+export type CardData = CoverData &
+  ResourceEventData & {
+    title: string
+    author: string
+    kind: Resource['kind']
+    download: string | null
+    companionAction?: string
+    downloadLabel: string
+    shareSource?: 'share_link'
+  }
 
 // Preserve the position of the two tracks while the reader is below the hero.
 export function CoverMotion({ children }: { children: ReactNode }) {
@@ -1702,7 +2464,11 @@ export function CoverMotion({ children }: { children: ReactNode }) {
       document.removeEventListener('visibilitychange', update)
     }
   }, [])
-  return <div className="fl-waterfall" ref={wall} aria-hidden="true">{children}</div>
+  return (
+    <div className="fl-waterfall" ref={wall} aria-hidden="true">
+      {children}
+    </div>
+  )
 }
 
 // Explicit slot widths keep a lazy image on its responsive candidate when
@@ -1712,41 +2478,80 @@ const coverSlots = {
   wall: '(max-width: 1024px) 40vw, 195px',
   // Mini sheets occupy 46% of a stage card, with 24px between cards.
   mini: {
-    portrait: '(max-width: 760px) calc(29.44vw - 11.77px), (max-width: 1024px) calc(13.55vw - 3.53px), min(114px, 9.03vw - 4.7px)',
-    landscape: '(max-width: 760px) calc(39.56vw - 15.82px), (max-width: 1024px) calc(18.2vw - 4.74px), min(152px, 12.14vw - 6.32px)',
+    portrait:
+      '(max-width: 760px) calc(29.44vw - 11.77px), (max-width: 1024px) calc(13.55vw - 3.53px), min(114px, 9.03vw - 4.7px)',
+    landscape:
+      '(max-width: 760px) calc(39.56vw - 15.82px), (max-width: 1024px) calc(18.2vw - 4.74px), min(152px, 12.14vw - 6.32px)',
   },
   // Stage covers span 60% of the right-hand column (1fr of 2.1fr).
   // In the one-column layout the stack is capped at 520px.
   stack: {
-    portrait: '(max-width: 1024px) min(200px, 38.4vw - 15.36px), calc((min(1200px, 92vw) - min(6vw, 96px)) * 0.18286)',
-    landscape: '(max-width: 1024px) min(269px, 51.6vw - 20.64px), calc((min(1200px, 92vw) - min(6vw, 96px)) * 0.24572)',
+    portrait:
+      '(max-width: 1024px) min(200px, 38.4vw - 15.36px), calc((min(1200px, 92vw) - min(6vw, 96px)) * 0.18286)',
+    landscape:
+      '(max-width: 1024px) min(269px, 51.6vw - 20.64px), calc((min(1200px, 92vw) - min(6vw, 96px)) * 0.24572)',
   },
   next: '(max-width: 760px) 80vw, 460px',
   // .fl-shell, 32px grid gaps and the portrait/landscape sheet insets.
-  portrait: '(max-width: 760px) calc(64vw - 25px), (max-width: 1100px) calc(29.45vw - 10px), min(243px, 19.63vw - 13px)',
-  landscape: '(max-width: 760px) calc(86vw - 34px), (max-width: 1100px) calc(39.57vw - 13px), min(326px, 26.38vw - 18px)',
+  portrait:
+    '(max-width: 760px) calc(64vw - 25px), (max-width: 1100px) calc(29.45vw - 10px), min(243px, 19.63vw - 13px)',
+  landscape:
+    '(max-width: 760px) calc(86vw - 34px), (max-width: 1100px) calc(39.57vw - 13px), min(326px, 26.38vw - 18px)',
 }
 
-export function Cover({ item, priority = false, slot }: {
-  item: CoverData; priority?: boolean; slot?: 'wall' | 'mini' | 'stack' | 'next'
+export function Cover({
+  item,
+  priority = false,
+  slot,
+}: {
+  item: CoverData
+  priority?: boolean
+  slot?: 'wall' | 'mini' | 'stack' | 'next'
 }) {
   const source = item.cover && assetFor(item.cover)
   const orientation = item.coverOrient === 'portrait' ? 'portrait' : 'landscape'
-  const sizes = slot === 'mini' || slot === 'stack' ? coverSlots[slot][orientation] : coverSlots[slot ?? orientation]
+  const sizes =
+    slot === 'mini' || slot === 'stack'
+      ? coverSlots[slot][orientation]
+      : coverSlots[slot ?? orientation]
   return (
-    <div className="fl-cover" style={{ '--tint': item.tint } as CSSProperties} data-format={item.format} data-orient={item.coverOrient}>
+    <div
+      className="fl-cover"
+      style={{ '--tint': item.tint } as CSSProperties}
+      data-format={item.format}
+      data-orient={item.coverOrient}
+    >
       {source ? (
         <div className="fl-cover-sheet">
           {/* Curated from the actual downloadable file or a bundled example. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img ref={recoverCover} onError={(event) => recoverCover(event.currentTarget)} src={source}
-            srcSet={source.endsWith('/cover.webp') ? [240, 480, 800, 1200].map((width) =>
-              (width === 1200 ? source : source.replace('cover.webp', 'cover-' + width + '.webp')) + ' ' + width + 'w',
-            ).join(', ') : undefined}
+          <img
+            ref={recoverCover}
+            onError={(event) => recoverCover(event.currentTarget)}
+            src={source}
+            srcSet={
+              source.endsWith('/cover.webp')
+                ? [240, 480, 800, 1200]
+                    .map(
+                      (width) =>
+                        (width === 1200
+                          ? source
+                          : source.replace('cover.webp', 'cover-' + width + '.webp')) +
+                        ' ' +
+                        width +
+                        'w',
+                    )
+                    .join(', ')
+                : undefined
+            }
             sizes={sizes}
-            alt={item.coverAlt} width={1200} height={item.coverOrient === 'portrait' ? 920 : 800}
+            alt={item.coverAlt}
+            width={1200}
+            height={item.coverOrient === 'portrait' ? 920 : 800}
             loading={priority || slot === 'stack' ? 'eager' : 'lazy'}
-            fetchPriority={priority ? 'high' : slot === 'stack' || slot === 'wall' ? 'auto' : 'low'} decoding="async" />
+            fetchPriority={priority ? 'high' : slot === 'stack' || slot === 'wall' ? 'auto' : 'low'}
+            decoding="async"
+          />
         </div>
       ) : (
         <PromptSheet item={item} />
@@ -1756,28 +2561,71 @@ export function Cover({ item, priority = false, slot }: {
 }
 
 export function PrimaryAction({ item, compact = false }: { item: CardData; compact?: boolean }) {
-  if (!item.download) return <CopyResource item={item} body={item.body} fallback={pathFor(item.slug) + '#fl-prompt'} compact={compact} />
+  if (!item.download)
+    return (
+      <CopyResource
+        item={item}
+        body={item.body}
+        fallback={pathFor(item.slug) + '#fl-prompt'}
+        compact={compact}
+      />
+    )
   return (
-    <ResourceAction item={item} label={compact ? item.downloadLabel + ', ' + item.title : undefined} notice={{ kind: item.kind, title: item.title, shareSource: item.shareSource }} action="download" placement={compact ? 'card' : 'detail'} href={assetFor(item.download)}>
-      {compact ? <span className="fl-quick-label">Download</span> : item.downloadLabel} <IconDownload />
+    <ResourceAction
+      item={item}
+      label={compact ? item.downloadLabel + ', ' + item.title : undefined}
+      notice={{ kind: item.kind, title: item.title, shareSource: item.shareSource }}
+      action="download"
+      placement={compact ? 'card' : 'detail'}
+      href={assetFor(item.download)}
+    >
+      {compact ? <span className="fl-quick-label">Download</span> : item.downloadLabel}{' '}
+      <IconDownload />
     </ResourceAction>
   )
 }
 
-const orgColors: Record<string, string> = { NIST: '#1f4f7a', Noumi: '#2b2357', Anthropic: '#b2593a', Microsoft: '#2f6fb8', OWASP: '#3c3c46', 'Common Paper': '#2e7d5b', 'Cloud Security Alliance': '#2a5d9a', 'State of Maine': '#4a6b3a' }
+const orgColors: Record<string, string> = {
+  NIST: '#1f4f7a',
+  Noumi: '#2b2357',
+  Anthropic: '#b2593a',
+  Microsoft: '#2f6fb8',
+  OWASP: '#3c3c46',
+  'Common Paper': '#2e7d5b',
+  'Cloud Security Alliance': '#2a5d9a',
+  'State of Maine': '#4a6b3a',
+}
 const publisherTones = ['#5c517f', '#41644c', '#85503b', '#4e637c', '#735071', '#78622e']
-const orgColor = (name: string) => orgColors[name] ||
-  publisherTones[Array.from(name).reduce((sum, char) => sum + char.charCodeAt(0), 0) % publisherTones.length]
+const orgColor = (name: string) =>
+  orgColors[name] ||
+  publisherTones[
+    Array.from(name).reduce((sum, char) => sum + char.charCodeAt(0), 0) % publisherTones.length
+  ]
 
-export const Card = memo(function Card({ item, priority = false, anchor = false }: { item: CardData; priority?: boolean; anchor?: boolean }) {
+export const Card = memo(function Card({
+  item,
+  priority = false,
+  anchor = false,
+}: {
+  item: CardData
+  priority?: boolean
+  anchor?: boolean
+}) {
   const href = pathFor(item.slug)
   const oldSlug = anchor && previousSlug.get(item.slug)
   return (
-    <article className="fl-card" id={anchor ? 'item-' + item.slug : undefined} data-resource-slug={item.slug} data-scenario={item.stage}>
+    <article
+      className="fl-card"
+      id={anchor ? 'item-' + item.slug : undefined}
+      data-resource-slug={item.slug}
+      data-scenario={item.stage}
+    >
       <div className="fl-card-media" id={oldSlug ? 'item-' + oldSlug : undefined}>
         <BrowseLink href={href} tabIndex={-1} aria-hidden="true">
           <Cover item={item} priority={priority} />
-          <span className="fl-sticker" title={fileFormat(item.format).name}><FormatMark format={item.format} size={18} /></span>
+          <span className="fl-sticker" title={fileFormat(item.format).name}>
+            <FormatMark format={item.format} size={18} />
+          </span>
         </BrowseLink>
         <span className="fl-sr">{fileFormat(item.format).name}</span>
         <div className="fl-quick" role="group" aria-label={'Get or share ' + item.title}>
@@ -1785,23 +2633,49 @@ export const Card = memo(function Card({ item, priority = false, anchor = false 
           <ShareResource item={item} targetPath={href} shareSource={item.shareSource} compact />
         </div>
       </div>
-      <h3 className="fl-card-title"><BrowseLink href={href}>{item.title}</BrowseLink></h3>
-      <p className="fl-card-meta"><span className="fl-avatar" aria-hidden="true" style={{ '--org': orgColor(item.author) } as CSSProperties}>{item.author.charAt(0)}</span><span>by <b>{item.author}</b></span></p>
+      <h3 className="fl-card-title">
+        <BrowseLink href={href}>{item.title}</BrowseLink>
+      </h3>
+      <p className="fl-card-meta">
+        <span
+          className="fl-avatar"
+          aria-hidden="true"
+          style={{ '--org': orgColor(item.author) } as CSSProperties}
+        >
+          {item.author.charAt(0)}
+        </span>
+        <span>
+          by <b>{item.author}</b>
+        </span>
+      </p>
     </article>
   )
 })
 
 async function copyText(value: string) {
   try {
-    if (navigator.clipboard?.writeText) { await navigator.clipboard.writeText(value); return true }
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(value)
+      return true
+    }
   } catch {}
   const focus = document.activeElement
   const field = document.createElement('textarea')
   field.value = value
   field.setAttribute('readonly', '')
-  Object.assign(field.style, { position: 'fixed', opacity: '0', inset: '0 auto auto 0', pointerEvents: 'none' })
+  Object.assign(field.style, {
+    position: 'fixed',
+    opacity: '0',
+    inset: '0 auto auto 0',
+    pointerEvents: 'none',
+  })
   document.body.appendChild(field)
-  try { field.select(); return document.execCommand('copy') } catch { return false } finally {
+  try {
+    field.select()
+    return document.execCommand('copy')
+  } catch {
+    return false
+  } finally {
     field.remove()
     if (focus instanceof HTMLElement) focus.focus()
   }
@@ -1810,7 +2684,10 @@ async function copyText(value: string) {
 function PasteHint({ show }: { show: boolean }) {
   return (
     <span className="fl-paste" data-show={show ? 'true' : 'false'} aria-hidden="true">
-      <i>Paste into</i><b>Claude</b><b>ChatGPT</b><b>Gemini</b>
+      <i>Paste into</i>
+      <b>Claude</b>
+      <b>ChatGPT</b>
+      <b>Gemini</b>
     </span>
   )
 }
@@ -1824,21 +2701,47 @@ function useFlash() {
   return [state, setState] as const
 }
 
-export function CopyResource({ body, item, fallback, compact = false }: { body: string; item: ResourceEventData; fallback?: string; compact?: boolean }) {
+export function CopyResource({
+  body,
+  item,
+  fallback,
+  compact = false,
+}: {
+  body: string
+  item: ResourceEventData
+  fallback?: string
+  compact?: boolean
+}) {
   const [result, setResult] = useFlash()
   const ready = useHydrated()
   const { capture } = useOfficialAnalytics()
   return (
     <>
-      <button className="fl-btn fl-btn-primary" type="button" disabled={!ready} data-resource-action="copy" data-copy-state={result}
+      <button
+        className="fl-btn fl-btn-primary"
+        type="button"
+        disabled={!ready}
+        data-resource-action="copy"
+        data-copy-state={result}
         onClick={async () => {
-          if (await copyText(body)) { setResult('copied'); capture('free_resource_copy_completed', eventProps(item)) } else setResult('failed')
-        }}>
-        {result === 'copied' ? <IconCheck /> : <IconCopy />}{result === 'copied' ? 'Copied' : compact ? 'Copy' : 'Copy prompt'}
+          if (await copyText(body)) {
+            setResult('copied')
+            capture('free_resource_copy_completed', eventProps(item))
+          } else setResult('failed')
+        }}
+      >
+        {result === 'copied' ? <IconCheck /> : <IconCopy />}
+        {result === 'copied' ? 'Copied' : compact ? 'Copy' : 'Copy prompt'}
       </button>
       {!compact && <PasteHint show={result === 'copied'} />}
-      <span className="fl-sr" role="status">{result === 'copied' ? 'Prompt copied.' : ''}</span>
-      {result === 'failed' && <a className="fl-copy-fallback" href={fallback || '#fl-prompt'}>Open the prompt to copy it</a>}
+      <span className="fl-sr" role="status">
+        {result === 'copied' ? 'Prompt copied.' : ''}
+      </span>
+      {result === 'failed' && (
+        <a className="fl-copy-fallback" href={fallback || '#fl-prompt'}>
+          Open the prompt to copy it
+        </a>
+      )}
     </>
   )
 }
@@ -1852,13 +2755,34 @@ function ManualCopyLink({ url, close }: { url: string; close: () => void }) {
     return () => el.close()
   }, [])
   return createPortal(
-    <dialog ref={dialog} aria-label="Copy link manually" className="fl-manual-copy"
-      onCancel={event => { event.preventDefault(); event.stopPropagation(); close() }}
-      onKeyDown={event => { if (event.key === 'Escape') event.stopPropagation() }}>
-      <form method="dialog" onSubmit={event => { event.preventDefault(); close() }}>
+    <dialog
+      ref={dialog}
+      aria-label="Copy link manually"
+      className="fl-manual-copy"
+      onCancel={(event) => {
+        event.preventDefault()
+        event.stopPropagation()
+        close()
+      }}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape') event.stopPropagation()
+      }}
+    >
+      <form
+        method="dialog"
+        onSubmit={(event) => {
+          event.preventDefault()
+          close()
+        }}
+      >
         <label>
           Clipboard access is unavailable. Copy this link manually.
-          <input type="text" readOnly value={url} onFocus={event => event.currentTarget.select()} />
+          <input
+            type="text"
+            readOnly
+            value={url}
+            onFocus={(event) => event.currentTarget.select()}
+          />
         </label>
         <button type="submit">Done</button>
       </form>
@@ -1928,11 +2852,27 @@ export function ShareResource({
           }
         }}
       >
-        {isCopied ? <IconCheck size={hideIdleIcon ? 14 : undefined} /> : !hideIdleIcon ? <IconShare /> : null}
-        <span className={compact ? 'fl-quick-label' : undefined}>{result === 'failed' ? 'Retry copy' : isCopied ? (copiedLabel ?? (compact ? 'Copied' : 'Link copied')) : (label ?? 'Share')}</span>
+        {isCopied ? (
+          <IconCheck size={hideIdleIcon ? 14 : undefined} />
+        ) : !hideIdleIcon ? (
+          <IconShare />
+        ) : null}
+        <span className={compact ? 'fl-quick-label' : undefined}>
+          {result === 'failed'
+            ? 'Retry copy'
+            : isCopied
+              ? (copiedLabel ?? (compact ? 'Copied' : 'Link copied'))
+              : (label ?? 'Share')}
+        </span>
       </button>
       {manual && <ManualCopyLink url={manual} close={() => setManual('')} />}
-      <span className="fl-sr" role="status">{result === 'failed' ? 'Could not copy the link. Please retry.' : isCopied ? 'Link copied.' : ''}</span>
+      <span className="fl-sr" role="status">
+        {result === 'failed'
+          ? 'Could not copy the link. Please retry.'
+          : isCopied
+            ? 'Link copied.'
+            : ''}
+      </span>
     </>
   )
 }
@@ -1956,7 +2896,11 @@ export function DetailActions({
 }) {
   const shareParam = companion?.shareParam ?? item.shareSource
   const exampleLabel = item.companionAction ?? companion?.label
-  const notice = { title: item.title, kind: isThirdPartySkill ? 'skill' as const : kind, shareSource: shareParam }
+  const notice = {
+    title: item.title,
+    kind: isThirdPartySkill ? ('skill' as const) : kind,
+    shareSource: shareParam,
+  }
   return (
     <div className="fl-actions" role="group" aria-label="Get or share this resource">
       {item.download ? (
@@ -1969,7 +2913,9 @@ export function DetailActions({
         >
           {companion?.originalLabel || item.downloadLabel} <IconDownload />
         </ResourceAction>
-      ) : <PrimaryAction item={item} />}
+      ) : (
+        <PrimaryAction item={item} />
+      )}
       {companion && (
         <ResourceAction
           item={{ slug: item.slug, stage: item.stage, format: companion.format }}
@@ -1981,12 +2927,22 @@ export function DetailActions({
         >
           {exampleLabel?.startsWith('Download ') ? (
             <span className="fl-download-label">
-              <span className="fl-download-prefix">Download </span><span>{exampleLabel.slice(9)}</span>
+              <span className="fl-download-prefix">Download </span>
+              <span>{exampleLabel.slice(9)}</span>
             </span>
-          ) : exampleLabel} <IconDownload />
+          ) : (
+            exampleLabel
+          )}{' '}
+          <IconDownload />
         </ResourceAction>
       )}
-      <ShareResource item={item} targetPath={pathFor(item.slug)} shareSource={shareParam} placement="detail" copiedLabel="Copied" />
+      <ShareResource
+        item={item}
+        targetPath={pathFor(item.slug)}
+        shareSource={shareParam}
+        placement="detail"
+        copiedLabel="Copied"
+      />
     </div>
   )
 }
@@ -2000,7 +2956,9 @@ function revealLibraryFocus(target: Element | null) {
   const top = Math.max(0, header?.getBoundingClientRect().bottom ?? 0) + 6
   let bottom = window.innerHeight - 8
   const box = target.getBoundingClientRect()
-  for (const overlay of document.querySelectorAll<HTMLElement>('.cookie-consent, .fl-share-nudge')) {
+  for (const overlay of document.querySelectorAll<HTMLElement>(
+    '.cookie-consent, .fl-share-nudge',
+  )) {
     const rect = overlay.getBoundingClientRect()
     if (rect.right > box.left && rect.left < box.right) {
       // During the entrance animation the panel is still moving upwards.
@@ -2013,7 +2971,9 @@ function revealLibraryFocus(target: Element | null) {
   }
   if (box.height > bottom - top) return
   // Keep the next file reachable when downloading a group of exercises on a phone.
-  const next = target.closest('.fl-package-file')?.parentElement?.nextElementSibling?.getBoundingClientRect()
+  const next = target
+    .closest('.fl-package-file')
+    ?.parentElement?.nextElementSibling?.getBoundingClientRect()
   const end = next && next.bottom - box.top <= bottom - top ? next.bottom : box.bottom
   const delta = box.top < top ? box.top - top : end > bottom ? end - bottom : 0
   if (delta) window.scrollBy({ top: delta, behavior: 'instant' })
@@ -2048,7 +3008,13 @@ export function DownloadFeedback({ children }: { children: ReactNode }) {
   )
 }
 
-function ShareNotice({ notice, onClose }: { notice: DownloadNotice; onClose: (value: null) => void }) {
+function ShareNotice({
+  notice,
+  onClose,
+}: {
+  notice: DownloadNotice
+  onClose: (value: null) => void
+}) {
   const { item, title, kind, example, shareSource: shareParam = 'share_link' } = notice
   const [leaving, setLeaving] = useState<DownloadNotice | null>(null)
   const panel = useRef<HTMLElement>(null)
@@ -2080,11 +3046,18 @@ function ShareNotice({ notice, onClose }: { notice: DownloadNotice; onClose: (va
   }, [notice, nudgeLeaving, onClose])
   const closeNudge = () => setLeaving(notice)
   const isChecklist = /checklist/i.test(title ?? item.slug)
-  const nudgeTitle = kind === 'example' ? 'Share this case study'
-    : kind === 'skill' ? 'Share this AI skill'
-    : kind === 'guide' ? 'Share this guide'
-    : isChecklist ? 'Share this checklist'
-    : kind === 'template' ? 'Share this template' : 'Share this resource'
+  const nudgeTitle =
+    kind === 'example'
+      ? 'Share this case study'
+      : kind === 'skill'
+        ? 'Share this AI skill'
+        : kind === 'guide'
+          ? 'Share this guide'
+          : isChecklist
+            ? 'Share this checklist'
+            : kind === 'template'
+              ? 'Share this template'
+              : 'Share this resource'
   return createPortal(
     <section
       ref={panel}
@@ -2124,7 +3097,7 @@ function ShareNotice({ notice, onClose }: { notice: DownloadNotice; onClose: (va
           </h2>
           {example ? (
             <p>
-              <span>Send your team one link to both files.{' '}</span>
+              <span>Send your team one link to both files. </span>
               <ResourceAction
                 item={{ ...item, format: example.format }}
                 action="download"
@@ -2224,22 +3197,40 @@ function SkillButton({ item, href }: { item: ResourceEventData; href: string }) 
   }, [copied])
   return (
     <>
-      <button className="fl-btn fl-btn-secondary" type="button" data-resource-action="skill-copy" data-copy-state={copied ? 'copied' : 'idle'}
-        disabled={!body && !failed} onClick={async () => {
+      <button
+        className="fl-btn fl-btn-secondary"
+        type="button"
+        data-resource-action="skill-copy"
+        data-copy-state={copied ? 'copied' : 'idle'}
+        disabled={!body && !failed}
+        onClick={async () => {
           if (!body) {
             setFailed(false)
-            retry(n => n + 1)
+            retry((n) => n + 1)
             return
           }
           const success = await copyText(body)
-          setCopied(success); setFailed(!success)
-          if (success) capture('free_resource_copy_completed', { ...eventProps(item), asset_subtype: 'SKILL.md' })
-        }}>
-        {copied ? <IconCheck /> : <IconCopy />}{copied ? 'SKILL.md copied' : failed && !body ? 'Retry loading SKILL.md' : 'Copy SKILL.md'}
+          setCopied(success)
+          setFailed(!success)
+          if (success)
+            capture('free_resource_copy_completed', {
+              ...eventProps(item),
+              asset_subtype: 'SKILL.md',
+            })
+        }}
+      >
+        {copied ? <IconCheck /> : <IconCopy />}
+        {copied ? 'SKILL.md copied' : failed && !body ? 'Retry loading SKILL.md' : 'Copy SKILL.md'}
       </button>
       <PasteHint show={copied} />
-      <span role="status" className="fl-sr">{copied ? 'Skill instructions copied.' : ''}</span>
-      {failed && <a className="fl-copy-fallback" href={href}>Open SKILL.md to copy it</a>}
+      <span role="status" className="fl-sr">
+        {copied ? 'Skill instructions copied.' : ''}
+      </span>
+      {failed && (
+        <a className="fl-copy-fallback" href={href}>
+          Open SKILL.md to copy it
+        </a>
+      )}
     </>
   )
 }

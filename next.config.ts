@@ -22,7 +22,9 @@ const resourceRoutes = readdirSync('src/app/(frontend)/resources', { withFileTyp
   .map((entry) => entry.name)
 
 const nextConfig: NextConfig = {
-  env: { NOUMI_RESOURCE_ROUTES: JSON.stringify([...new Set([...resourceEntries, ...resourceRoutes])]) },
+  env: {
+    NOUMI_RESOURCE_ROUTES: JSON.stringify([...new Set([...resourceEntries, ...resourceRoutes])]),
+  },
   experimental: { cpus: 3 },
   // 本地快速构建(build:quick)跳过类型检查以提速;不设 QUICK_BUILD 的生产/CI 构建保持完整检查。
   ...(process.env.QUICK_BUILD === 'true' ? { typescript: { ignoreBuildErrors: true } } : {}),
@@ -123,17 +125,20 @@ const siteHeaders = config.headers
 // Public library HTML is identical in either theme. Keep the CMS hint and every
 // other header, but avoid that extra round trip for library visitors.
 if (siteHeaders) {
-  config.headers = async () => (await siteHeaders()).flatMap((rule) => {
-    if (rule.source !== '/:path*') return [rule]
-    const critical = rule.headers.filter(({ key, value }) =>
-      key.toLowerCase() === 'critical-ch' && value.toLowerCase() === 'sec-ch-prefers-color-scheme',
-    )
-    if (!critical.length) return [rule]
-    return [
-      { ...rule, headers: rule.headers.filter(header => !critical.includes(header)) },
-      { ...rule, source: '/((?!resources(?:/|$)).*)', headers: critical },
-    ]
-  })
+  config.headers = async () =>
+    (await siteHeaders()).flatMap((rule) => {
+      if (rule.source !== '/:path*') return [rule]
+      const critical = rule.headers.filter(
+        ({ key, value }) =>
+          key.toLowerCase() === 'critical-ch' &&
+          value.toLowerCase() === 'sec-ch-prefers-color-scheme',
+      )
+      if (!critical.length) return [rule]
+      return [
+        { ...rule, headers: rule.headers.filter((header) => !critical.includes(header)) },
+        { ...rule, source: '/((?!resources(?:/|$)).*)', headers: critical },
+      ]
+    })
 }
 
 export default config

@@ -43,7 +43,9 @@ it('accepts the canonical slug for a proposal download and rejects its retired a
   const resource = 'software-pilot-approval-brief'
   expect((await submit({ resource })).status).toBe(204)
   expect(bind).toHaveBeenCalledWith('test@example.org', resource, 'card', libraryConsent)
-  expect((await submit({ resource: 'executive-approval-brief-for-a-software-proposal' })).status).toBe(400)
+  expect(
+    (await submit({ resource: 'executive-approval-brief-for-a-software-proposal' })).status,
+  ).toBe(400)
   expect(bind).toHaveBeenCalledTimes(1)
 })
 

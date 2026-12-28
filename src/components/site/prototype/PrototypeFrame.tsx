@@ -4,7 +4,12 @@ import { PrototypeEffects } from './PrototypeEffects'
 import { MissingPageEffects } from './MissingPageEffects'
 
 /** Only build-time reviewed local HTML is accepted, never CMS or request-supplied markup. */
-export function PrototypeFrame({ route, className, children, after }: {
+export function PrototypeFrame({
+  route,
+  className,
+  children,
+  after,
+}: {
   route: string
   className?: string
   children?: ReactNode
@@ -51,11 +56,7 @@ export function PrototypeFrame({ route, className, children, after }: {
           dangerouslySetInnerHTML={{ __html: html }}
         />
         {after}
-        <Effects
-          key={route}
-          motion={getPageMotion(page)}
-          allowMultipleFaqs={route === '/faqs'}
-        />
+        <Effects key={route} motion={getPageMotion(page)} allowMultipleFaqs={route === '/faqs'} />
       </main>
     </div>
   )

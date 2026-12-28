@@ -815,12 +815,15 @@ export function OfficialAnalyticsProvider(props: {
       if (analyticsElement && isOfficialClientEventName(analyticsEventName)) {
         capture(analyticsEventName, {
           action: analyticsElement.dataset.analyticsAction || undefined,
-          ...(analyticsEventName === 'free_resource_try_clicked' && analyticsElement.dataset.analyticsResourceId ? {
-            resource_id: analyticsElement.dataset.analyticsResourceId,
-            asset_subtype: analyticsElement.dataset.analyticsResourceFormat,
-            content_cluster: analyticsElement.dataset.analyticsResourceStage,
-            page_type: 'free_resource',
-          } : {}),
+          ...(analyticsEventName === 'free_resource_try_clicked' &&
+          analyticsElement.dataset.analyticsResourceId
+            ? {
+                resource_id: analyticsElement.dataset.analyticsResourceId,
+                asset_subtype: analyticsElement.dataset.analyticsResourceFormat,
+                content_cluster: analyticsElement.dataset.analyticsResourceStage,
+                page_type: 'free_resource',
+              }
+            : {}),
           cta_id: analyticsElement.dataset.analyticsCtaId || undefined,
           placement: analyticsElement.dataset.analyticsPlacement || undefined,
           source_path: analyticsElement.dataset.analyticsSourcePath || window.location.pathname,

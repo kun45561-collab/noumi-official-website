@@ -25,7 +25,13 @@ function playbookPicks() {
   ].map(({ slug, ...copy }) => {
     const item = exampleBySlug(slug)
     if (!item) throw new Error('Unknown playbook example ' + slug)
-    return { ...copy, slug: item.slug, cover: libraryCover(item.slug), alt: item.alt, outputs: cardOutputs(item) }
+    return {
+      ...copy,
+      slug: item.slug,
+      cover: libraryCover(item.slug),
+      alt: item.alt,
+      outputs: cardOutputs(item),
+    }
   })
 }
 
@@ -34,7 +40,13 @@ export function PrototypePage({ route, className }: { route: string; className?:
     <PrototypeFrame
       route={route}
       className={className}
-      after={route === '/privacy' ? <NextSteps page="privacy" /> : route === '/terms' ? <NextSteps page="terms" /> : null}
+      after={
+        route === '/privacy' ? (
+          <NextSteps page="privacy" />
+        ) : route === '/terms' ? (
+          <NextSteps page="terms" />
+        ) : null
+      }
     >
       {route === '/use-cases' && <OfficialUseCasesGallery picks={playbookPicks()} />}
     </PrototypeFrame>

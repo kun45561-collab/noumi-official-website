@@ -1,5 +1,6 @@
 // @ts-ignore OpenNext 在构建后生成该入口，本地可能存在也可能不存在。
 import openNextWorker from './.open-next/worker.js'
+import { missingResourceHeader } from './src/lib/site/free-library-redirects'
 import { resolveManagedRedirect } from './src/lib/site/managed-routing'
 import { allowsHtmlSnapshot } from './src/lib/site/html-snapshot-policy'
 import { htmlSuffixRedirectPath } from './src/lib/site/html-suffix'
@@ -20,6 +21,21 @@ type SnapshotWorkerEnv = Cloudflare.Env & {
   OFFICIAL_SNAPSHOT_REFRESH_ORIGIN?: string
   /** Payload 主密钥，未配置独立 token 时作为刷新 token 兜底。 */
   PAYLOAD_SECRET?: string
+}
+
+// Restore the middleware's 404 before existence probes or HTML snapshot writes see a 200.
+async function fetchOpenNext(
+  request: Request,
+  env: SnapshotWorkerEnv,
+  ctx: ExecutionContext,
+): Promise<Response> {
+  const response = await openNextWorker.fetch(request, env, ctx)
+  if (response.headers.get(missingResourceHeader) !== '1') return response
+
+  const headers = new Headers(response.headers)
+  headers.delete(missingResourceHeader)
+  const status = response.status === 200 ? 404 : response.status
+  return new Response(response.body, { status, headers })
 }
 
 /** R2 中官网快照的默认目录前缀。 */
@@ -604,7 +620,7 @@ async function renderOfficialHtmlSnapshotRoute(
     return
   }
 
-  const response = await openNextWorker.fetch(
+  const response = await fetchOpenNext(
     new Request(url, {
       headers: {
         [OFFICIAL_HTML_SNAPSHOT_BYPASS_HEADER]: '1',
@@ -695,7 +711,7 @@ async function refreshOfficialSnapshotsFromCron(
   url.searchParams.set('mode', 'stale')
   url.searchParams.set('reason', `cron:${controller.cron}`)
 
-  const response = await openNextWorker.fetch(
+  const response = await fetchOpenNext(
     new Request(url, {
       headers: {
         Authorization: `Bearer ${token}`,
@@ -792,7 +808,7 @@ const handler = {
         // 带上 routing 标记：探测只是一次存在性检查，不需要再查托管重定向。
         const probeHeaders = new Headers(request.headers)
         probeHeaders.set('x-noumi-routing-checked', '1')
-        const probe = await openNextWorker.fetch(
+        const probe = await fetchOpenNext(
           new Request(target, { method: 'HEAD', headers: probeHeaders }),
           env,
           ctx,
@@ -830,7 +846,7 @@ const handler = {
       headers.set('user-agent', OFFICIAL_HTML_SNAPSHOT_USER_AGENT)
     }
     request = new Request(request, { headers })
-    if (env.NOUMI_DISABLE_SNAPSHOTS === 'true') return openNextWorker.fetch(request, env, ctx)
+    if (env.NOUMI_DISABLE_SNAPSHOTS === 'true') return fetchOpenNext(request, env, ctx)
 
     // 快照版本与托管重定向并行读取；重定向仍然优先于缓存命中。
     const snapshotVersionPromise: null | Promise<OfficialSnapshotVersion> =
@@ -893,7 +909,7 @@ const handler = {
       return snapshotResponse
     }
 
-    const response = await openNextWorker.fetch(request, env, ctx)
+    const response = await fetchOpenNext(request, env, ctx)
 
     scheduleOfficialHtmlSnapshotBackfill(
       request,

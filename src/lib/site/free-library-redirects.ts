@@ -1,6 +1,9 @@
 import { assetFor, pathFor, root } from './free-library-paths'
 import { renamedResources } from './free-library-slugs'
 
+// OpenNext keeps middleware response headers but can drop NextResponse.next's status.
+export const missingResourceHeader = 'x-noumi-missing-resource'
+
 // Earlier pilot addresses now point at the library's final, licence-cleared versions.
 export const moved: Record<string, string> = {
   'rfp-requirements-extraction': 'rfp-compliance-matrix-excel-skill',

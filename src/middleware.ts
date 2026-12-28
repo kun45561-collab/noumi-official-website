@@ -1,4 +1,4 @@
-import { moved } from '@/lib/site/free-library-redirects'
+import { missingResourceHeader, moved } from '@/lib/site/free-library-redirects'
 import { retiredUseCaseResponse } from '@/lib/site/retired-use-case'
 import type { NextRequest } from 'next/server'
 import { NextResponse } from 'next/server'
@@ -106,6 +106,7 @@ export async function middleware(request: NextRequest) {
     headers.set('x-noumi-pathname', request.nextUrl.pathname)
     if (['GET', 'HEAD'].includes(request.method) && missingResource(request.nextUrl.pathname)) {
       const response = NextResponse.next({ request: { headers }, status: 404 })
+      response.headers.set(missingResourceHeader, '1')
       response.headers.set('Cache-Control', 'private, no-store')
       response.headers.set('X-Robots-Tag', 'noindex')
       return response

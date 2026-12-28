@@ -102,6 +102,36 @@ afterEach(() => {
 })
 
 describe('HTML snapshot edge cache', () => {
+  it.each([
+    ['GET', '/resources/unknown'],
+    ['HEAD', '/resources/unknown'],
+    ['GET', '/resources/unknown.html'],
+  ])(
+    'restores missing resource status for %s %s before caching or redirecting',
+    async (method, path) => {
+      openNext.fetch.mockImplementation(
+        async (req: Request) =>
+          new Response(req.method === 'HEAD' ? null : 'Resource not found', {
+            headers: {
+              'content-type': 'text/html',
+              'x-noumi-missing-resource': '1',
+              'x-robots-tag': 'noindex',
+              'cache-control': 'private, no-store',
+            },
+          }),
+      )
+      const env = createEnv(async () => null)
+      const request = new Request('https://noumi.ai' + path, { method })
+      const result = await worker.fetch(request, env, createContext().ctx)
+      expect(result.status).toBe(404)
+      expect(result.headers.get('x-robots-tag')).toBe('noindex')
+      expect(result.headers.get('cache-control')).toContain('no-store')
+      expect(result.headers.has('x-noumi-missing-resource')).toBe(false)
+      expect(await result.text()).toBe(method === 'HEAD' ? '' : 'Resource not found')
+      expect(memoryCache.put).not.toHaveBeenCalled()
+    },
+  )
+
   it('never replays a warm cache entry for a retired resource URL', async () => {
     const r2Get = r2WithSnapshot()
     const env = createEnv(r2Get)

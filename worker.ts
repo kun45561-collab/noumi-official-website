@@ -1,5 +1,6 @@
 // @ts-ignore OpenNext 在构建后生成该入口，本地可能存在也可能不存在。
 import openNextWorker from './.open-next/worker.js'
+import buildManifest from './.next/build-manifest.json'
 import { missingResourceHeader } from './src/lib/site/free-library-redirects'
 import { resolveManagedRedirect } from './src/lib/site/managed-routing'
 import { allowsHtmlSnapshot } from './src/lib/site/html-snapshot-policy'
@@ -87,6 +88,12 @@ const OFFICIAL_HTML_EDGE_CACHE_SECONDS = 300
  */
 const OFFICIAL_HTML_SNAPSHOT_CACHE_CONTROL = `public, max-age=60, s-maxage=${OFFICIAL_HTML_EDGE_CACHE_SECONDS}, stale-while-revalidate=86400`
 
+// Next names these files static/<build id>/_buildManifest.js. CMS content can stay
+// identical across deploys even when the scripts and styles of every page change.
+const htmlBuildId = buildManifest.lowPriorityFiles
+  ?.find((file) => file.endsWith('/_buildManifest.js'))
+  ?.split('/')[1]
+
 /**
  * 生成 HTML 边缘缓存 key。
  * 内容版本进入 key：刷新后自然落到新 key，不依赖 dirty marker 的清除时机。
@@ -97,6 +104,7 @@ const OFFICIAL_HTML_SNAPSHOT_CACHE_CONTROL = `public, max-age=60, s-maxage=${OFF
 function createOfficialHtmlEdgeCacheKey(request: Request, revision: null | string): Request {
   const url = new URL(request.url)
 
+  if (htmlBuildId) url.searchParams.set('__official_build', htmlBuildId)
   if (revision) {
     url.searchParams.set('__official_snapshot_revision', revision)
   }
@@ -129,7 +137,7 @@ function isCacheLike(value: unknown): value is Cache {
  * @returns Cache 实例或 null
  */
 function getOfficialHtmlEdgeCache(): Cache | null {
-  if (typeof caches === 'undefined' || !('default' in caches)) {
+  if (!htmlBuildId || typeof caches === 'undefined' || !('default' in caches)) {
     return null
   }
 

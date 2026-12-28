@@ -137,7 +137,8 @@ describe('HTML snapshot edge cache', () => {
     const env = createEnv(r2Get)
     for (const [old, current] of Object.entries(renamedResources)) {
       const url = 'https://noumi.ai/resources/' + old
-      const key = url + '?__official_snapshot_revision=' + SNAPSHOT_REVISION
+      const key =
+        url + '?__official_build=current-build&__official_snapshot_revision=' + SNAPSHOT_REVISION
       memoryCache.entries.set(key, new Response(SNAPSHOT_HTML))
       const response = await worker.fetch(new Request(url), env, createContext().ctx)
       expect(response.status).toBe(301)
@@ -173,9 +174,26 @@ describe('HTML snapshot edge cache', () => {
     expect(await response.text()).toContain('Cached snapshot')
     expect(memoryCache.put).toHaveBeenCalledTimes(1)
     expect([...memoryCache.entries.keys()]).toEqual([
-      `https://noumi.ai/about?__official_snapshot_revision=${SNAPSHOT_REVISION}`,
+      `https://noumi.ai/about?__official_build=current-build&__official_snapshot_revision=${SNAPSHOT_REVISION}`,
     ])
   })
+
+  it.each(['', '__official_build=previous-build&'])(
+    'does not serve HTML from an earlier build with unchanged CMS content (%s)',
+    async (prefix) => {
+      const url = 'https://noumi.ai/resources'
+      memoryCache.entries.set(
+        url + '?' + prefix + '__official_snapshot_revision=' + SNAPSHOT_REVISION,
+        new Response('Stale menu'),
+      )
+      const response = await worker.fetch(
+        new Request(url),
+        createEnv(r2WithSnapshot()),
+        createContext().ctx,
+      )
+      expect(await response.text()).toBe(SNAPSHOT_HTML)
+    },
+  )
 
   it('serves the second request from cache without reading the R2 snapshot', async () => {
     const warm = createContext()

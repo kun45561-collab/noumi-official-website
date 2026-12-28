@@ -491,7 +491,8 @@ async function readOfficialHtmlSnapshot(
     return null
   }
 
-  const snapshotKey = createOfficialHtmlSnapshotKey(env, new URL(request.url).pathname)
+  const { pathname } = new URL(request.url)
+  const snapshotKey = createOfficialHtmlSnapshotKey(env, pathname)
   // dirty/revision 与快照正文并行读取，避免串行 RTT。
   const [version, object] = await Promise.all([versionPromise, env.R2.get(snapshotKey)])
 
@@ -509,7 +510,7 @@ async function readOfficialHtmlSnapshot(
   }
 
   const html = await object.text()
-  if (!allowsHtmlSnapshot(html)) {
+  if (!allowsHtmlSnapshot(html, pathname)) {
     await env.R2.delete(snapshotKey)
 
     return null
@@ -557,7 +558,7 @@ async function writeOfficialHtmlSnapshot(
   }
 
   const html = await response.text()
-  if (!allowsHtmlSnapshot(html)) return
+  if (!allowsHtmlSnapshot(html, pathname)) return
 
   await env.R2.put(createOfficialHtmlSnapshotKey(env, pathname), html, {
     customMetadata: {

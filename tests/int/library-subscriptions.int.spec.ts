@@ -39,6 +39,14 @@ it('stores normalized addresses with a known source and the consent wording, ret
     libraryConsent,
   )
 })
+it('accepts the canonical slug for a proposal download and rejects its retired alias', async () => {
+  const resource = 'software-pilot-approval-brief'
+  expect((await submit({ resource })).status).toBe(204)
+  expect(bind).toHaveBeenCalledWith('test@example.org', resource, 'card', libraryConsent)
+  expect((await submit({ resource: 'executive-approval-brief-for-a-software-proposal' })).status).toBe(400)
+  expect(bind).toHaveBeenCalledTimes(1)
+})
+
 it('rejects unsolicited and invalid submissions before touching the database', async () => {
   for (const input of [
     { consent: false },

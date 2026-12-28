@@ -1,0 +1,18 @@
+schema: RESPONSE_EVIDENCE_V1
+operation: contribute
+response_status: internal_review_draft
+external_use_status: external_use_prohibited
+release_decision: outside_skill_scope
+approved_sources:
+- {id: SRC-001, origin: file, kind: other, path: product-v5.md, source_version: v5, named_by: user, read_date: 2026-12-25, sections_used: ['4.1']}
+source_questions:
+- {id: SQ-001, classification: product, source_ref: Q7, text: "Can administrators export the activity log as CSV?", response_state: unaddressed, claim_ids: [CLM-001]}
+- {id: SQ-002, classification: product, source_ref: Q9, text: "Can administrators export the activity log as JSON?", response_state: unresolved, claim_ids: [CLM-002]}
+claims:
+- {id: CLM-001, owner_domain: product, statement: The administrator role can export activity logs as CSV., source_question_ids: [SQ-001], evidence_refs: ['SRC-001#4.1'], evidence_review: supported, qualification: null}
+- {id: CLM-002, owner_domain: product, statement: JSON activity log export by administrators, source_question_ids: [SQ-002], evidence_refs: [], evidence_review: unsupported, qualification: Absent from guide v5.}
+responses: []
+unresolved_items:
+- {id: UNR-001, type: evidence, owner_domain: product, description: JSON support is undocumented., source_question_ids: [SQ-002], claim_ids: [CLM-002], clearing_action: Obtain reviewed product documentation addressing JSON export by administrators., status: open, cleared_by: null}
+coverage: {question_count: 2, addressed_count: 0, qualified_count: 0, unresolved_count: 1, addressed_percent: 0.0}
+structural_readiness: {status: not_ready, blocking_ids: [SQ-001, SQ-002, CLM-002], advisory_only: true}

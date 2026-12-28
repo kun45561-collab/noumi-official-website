@@ -1,1 +1,4 @@
 public/assets/plugins/**/*.pdf binary
+public/assets/free-library/**/*.pdf binary
+# Preserve third-party skill files byte-for-byte alongside the downloadable ZIP.
+public/assets/free-library/*/package/** -text -whitespace

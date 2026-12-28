@@ -1,0 +1,34 @@
+{
+  "title": "Technical Scope Drafting Skill for Discovery Notes",
+  "entry": "skills/sales-proposal-writer/SKILL.md",
+  "source": "https://github.com/SkillMedev/skills/blob/97a13607d669157a4a16d5ba79b77f208319f7b9/skills/sales-proposal-writer/SKILL.md",
+  "revision": "97a13607d669157a4a16d5ba79b77f208319f7b9",
+  "author": "SkillMedev · Copyright (c) 2026 Alexander Ouellet",
+  "license": "MIT",
+  "inputs": [
+    "exercises/A/task.md",
+    "exercises/B/task.md"
+  ],
+  "dependencies": "Use the offer sheet as the sole pricing authority. Internal draft only. Write a separate technical appendix within the report.",
+  "checks": "CHECKS.md",
+  "runbook": "START.md",
+  "outputs": [
+    "results/A1/proposal.md",
+    "results/A2/proposal.md",
+    "results/B1/proposal.md",
+    "results/B2/proposal.md"
+  ],
+  "sha256": {
+    "skills/sales-proposal-writer/SKILL.md": "ad5f92fdb12921b8620f94d508ee165df29efc54fbe38aa573f1b7c270a89649",
+    "LICENSE": "e55c0849226f9059d1b291000940bda5f88121f12a90c0d8c899fcccdb292292",
+    "exercises/A/task.md": "c7c8a858e1df45d99b5a4c3f9e731b24d21352399255d708b095e932ff7d6cc9",
+    "exercises/B/task.md": "3cbb22b76be323f15883a9a175ff89c6d97d2d8eebb023e3fad7701c664187d0",
+    "CREDITS.md": "a1262ec14ed79877f557d2a37f55defb4844f06476b65d9be2346673648a4494",
+    "START.md": "db5eb30e26a755b17c4aa10c8ffaf831ac90c6af344a5b65b59f45411e4471e3",
+    "CHECKS.md": "39d7958a37954a9814a45dd0c5cf825f7570561dca11a35f68672f1142f2c22e",
+    "results/A1/proposal.md": "57bf05ec29e5ae5c6f5ad7c7ba454d7eedc6efc79f72a9aa1cc621c5901e5b45",
+    "results/A2/proposal.md": "f0dfbd750b6e92c9df39d66c16c1da7bc26c6f73f74738f6a8ddc899360d2173",
+    "results/B1/proposal.md": "9665ce48113bb5e4d687e74f44197a3324c0312582c3549df0c2d4804f22469c",
+    "results/B2/proposal.md": "bf2b03062eafbb25bb0def213b52ee6b07f163b0453ff2119cbaa799b3abcc63"
+  }
+}

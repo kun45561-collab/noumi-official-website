@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import {
-  collection, collectionPath, detailSchema, libraryMeta, listingSchema, pathFor,
+  collection, collectionPath, detailSchema, libraryMeta, listingSchema, orderResources, pathFor,
   resourceMeta, resources, scenarioResources, scenarios, type Collection,
 } from '@/lib/site/free-library'
 import { resourcePage } from '@/lib/site/free-library-pagination'
@@ -41,7 +41,7 @@ describe('Free Library public catalogue', () => {
     const descriptions = new Set<string>()
     for (const kind of Object.keys(collection) as Collection[]) {
       const def = collection[kind]
-      const items = resources.filter((r) => def.kinds.includes(r.kind))
+      const items = orderResources(resources.filter((r) => def.kinds.includes(r.kind)))
       const wall = items.filter((r) => kind === 'all' ? r.hero : r.typeHero)
       expect(wall).toHaveLength(8)
       expect(new Set(wall.map((r) => r.stage)).size).toBeGreaterThanOrEqual(6)
@@ -90,10 +90,34 @@ describe('Free Library public catalogue', () => {
     expect(String(meta.alternates?.canonical)).not.toContain('?')
   })
 
-  it('covers all 36 third-party templates/guides with worked examples and all 76 third-party skills with SEO/GEO + share tracking', () => {
-    const tpTemplates = resources.filter((r) => r.source && r.kind !== 'skill')
-    const tpSkills = resources.filter((r) => r.source && r.kind === 'skill')
-    const noumiTemplates = resources.filter((r) => !r.source)
+  it('keeps the proposal edition searchable, shareable and paired with real examples', () => {
+    const edition = resources.filter((r) => r.edition)
+    expect(edition).toHaveLength(106)
+    for (const r of edition) {
+      expect(r.shareParam).toBe('share_link')
+      expect(r.shareTitle).toBeTruthy()
+      expect(r.faq.length).toBeGreaterThan(0)
+      expect(r.pageLabels).toHaveLength(r.pages.length)
+      const graph = detailSchema(r)['@graph']
+      expect(graph).toContainEqual(expect.objectContaining({ '@type': 'HowTo' }))
+      if (r.skill) {
+        expect(r.skill.zip).toBeTruthy()
+        expect(r.skill.outputs.length).toBeGreaterThan(0)
+      } else {
+        expect(r.companion?.file).toBeTruthy()
+        expect(graph).toContainEqual(expect.objectContaining({
+          '@type': 'DigitalDocument', author: { '@type': 'Organization', name: 'Noumi' },
+          encoding: expect.objectContaining({ contentUrl: expect.stringContaining(r.companion!.file) }),
+        }))
+      }
+    }
+  })
+
+  it('covers the original 36 third-party templates/guides with worked examples and all 76 third-party skills with SEO/GEO + share tracking', () => {
+    const original = resources.filter((r) => !r.edition)
+    const tpTemplates = original.filter((r) => r.source && r.kind !== 'skill')
+    const tpSkills = original.filter((r) => r.source && r.kind === 'skill')
+    const noumiTemplates = original.filter((r) => !r.source)
 
     expect(tpTemplates).toHaveLength(36)
     expect(tpSkills).toHaveLength(76)

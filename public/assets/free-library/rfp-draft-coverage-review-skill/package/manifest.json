@@ -1,0 +1,34 @@
+{
+  "title": "RFP Draft Coverage Review Skill",
+  "entry": "skills/rfp-response-writer/SKILL.md",
+  "source": "https://github.com/SkillMedev/skills/blob/97a13607d669157a4a16d5ba79b77f208319f7b9/skills/rfp-response-writer/SKILL.md",
+  "revision": "97a13607d669157a4a16d5ba79b77f208319f7b9",
+  "author": "SkillMedev · Copyright (c) 2026 Alexander Ouellet",
+  "license": "MIT",
+  "inputs": [
+    "exercises/A/task.md",
+    "exercises/B/task.md"
+  ],
+  "dependencies": "Use the compliance review step only. Do not create a full bid package or update any answer library.",
+  "checks": "CHECKS.md",
+  "runbook": "START.md",
+  "outputs": [
+    "results/A1/coverage.md",
+    "results/A2/coverage.md",
+    "results/B1/coverage.md",
+    "results/B2/coverage.md"
+  ],
+  "sha256": {
+    "skills/rfp-response-writer/SKILL.md": "f617d7ed048c050f55d3cf9ebe3cc63c3fff229b8485f227d3f50b61af2fd797",
+    "LICENSE": "e55c0849226f9059d1b291000940bda5f88121f12a90c0d8c899fcccdb292292",
+    "exercises/A/task.md": "09e005b4b1ad18caee8f072055aed15b0f088eae8189e74ac6803a1d274e955a",
+    "exercises/B/task.md": "9437532af4afa2d2f36c0c91a1cd96908824994f16d78271425f0554361838cf",
+    "CREDITS.md": "388ab1fc4d16899dfa79d145b8b3d936295090271ac0ae78c96d2cd39537e1e2",
+    "START.md": "b0ac17a064dd08e972ba66b98f27e6b4edbd767e640e3b8fa5a671226f5b4be0",
+    "CHECKS.md": "3417c22a12801a810e470411901bc05685a8c71fc3f1cb4dac7381c661a71b83",
+    "results/A1/coverage.md": "0262dd380befd370a86e5a93ca4be4e95997ccd1d4617117e2e5735283bae1f7",
+    "results/A2/coverage.md": "6b67f236d934afa407d1119e8cc4b24cb2689fdf3272bd6c9a03bf0e5da5c4d5",
+    "results/B1/coverage.md": "26fd292c6664679e13bbd97e18d15a79a2b6fce27919db679d9c3155b3c1b208",
+    "results/B2/coverage.md": "90b67e2309071cc250eb051b847cc4e6da5502dfbc63343c230b5747cd72fea8"
+  }
+}

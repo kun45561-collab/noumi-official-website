@@ -49,3 +49,10 @@
 /assets/blog/*
   ! Cache-Control
   Cache-Control: public,max-age=31536000,immutable
+
+# Direct skill file downloads can be served by the static asset binding before Next.js.
+/assets/free-library/:slug/package/*
+  Content-Disposition: attachment
+  X-Content-Type-Options: nosniff
+  Content-Security-Policy: default-src 'none'; sandbox
+  X-Robots-Tag: noindex

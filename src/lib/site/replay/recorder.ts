@@ -1,4 +1,5 @@
 import { createBrowserUuid } from '../browser-uuid'
+import { registerReplayHandler } from './dispatch'
 import { readStoredConsent } from '../consent'
 import { readSharedVisitorId } from '../shared-visitor'
 import {
@@ -18,12 +19,9 @@ import {
 } from './shared'
 
 type Client = typeof import('@rrweb/browser-client')
-let active: ((name: string, properties: Record<string, unknown>) => void) | null = null
 
-/** 现有业务埋点的唯一回放出口；页面浏览由录制控制器负责，避免重复。 */
-export function trackOfficialReplay(name: string, properties: Record<string, unknown>) {
-  if (name !== 'official_page_viewed') active?.(name, properties)
-}
+export { trackOfficialReplay } from './dispatch'
+export { replayConfigSchema } from './shared'
 
 function read(storage: Storage, key: string): unknown {
   try {
@@ -49,8 +47,7 @@ export class OfficialRecorder {
   private page = ''
   private consent = false
   private disposed = false
-  private readonly track = (name: string, properties: Record<string, unknown>) =>
-    this.event(name, properties)
+  private readonly unregister: () => void
 
   constructor(
     private client: Client,
@@ -58,7 +55,7 @@ export class OfficialRecorder {
   ) {
     // 每个页面加载建立独立片段，防止 opener 复制 SDK 的 sessionStorage 后交错写入。
     client.stop(true)
-    active = this.track
+    this.unregister = registerReplayHandler((name, properties) => this.event(name, properties))
   }
 
   private allowed() {
@@ -259,6 +256,6 @@ export class OfficialRecorder {
   dispose() {
     this.disposed = true
     this.stop()
-    if (active === this.track) active = null
+    this.unregister()
   }
 }

@@ -1,0 +1,34 @@
+{
+  "title": "Discovery Follow-Up Question Skill",
+  "entry": "skills/discovery-call-prep/SKILL.md",
+  "source": "https://github.com/SkillMedev/skills/blob/97a13607d669157a4a16d5ba79b77f208319f7b9/skills/discovery-call-prep/SKILL.md",
+  "revision": "97a13607d669157a4a16d5ba79b77f208319f7b9",
+  "author": "SkillMedev · Copyright (c) 2026 Alexander Ouellet",
+  "license": "MIT",
+  "inputs": [
+    "exercises/A/task.md",
+    "exercises/B/task.md"
+  ],
+  "dependencies": "Use the local account file as the research source. Skip web and CRM lookups. No account integration is needed.",
+  "checks": "CHECKS.md",
+  "runbook": "START.md",
+  "outputs": [
+    "results/A1/prep.md",
+    "results/A2/prep.md",
+    "results/B1/prep.md",
+    "results/B2/prep.md"
+  ],
+  "sha256": {
+    "skills/discovery-call-prep/SKILL.md": "b7033a5d24185507da6e9a42c489836457c2bc909df5c1962cd4c0787a532655",
+    "LICENSE": "e55c0849226f9059d1b291000940bda5f88121f12a90c0d8c899fcccdb292292",
+    "exercises/A/task.md": "0d7d8ee01fba55107632ff2defbc94d60e66f88acb6f159e1dc4241ad6f5635e",
+    "exercises/B/task.md": "bb2b30662dbb64f31ce0918f6ed89633260d55b538a72e43de967a806211cd1f",
+    "CREDITS.md": "17e00435a208d9c7dfde06bb0813de0cbe706e5b07d605b6d7018eca9313ace0",
+    "START.md": "647b8a7cd8a3cf5c26b03a5bbdd4b3722bc8dda99372434d80c92f144ed4c09c",
+    "CHECKS.md": "8a7d89c0c30d5f65c5e4d8ca0360e719283e45d245dfccbd165afe824fb2d325",
+    "results/A1/prep.md": "4d02f55b61cb48df0f878fa46376ba42a5e1d33294e0625e11b170e2cc1caf37",
+    "results/A2/prep.md": "86330a4e3fc54c9e9c87364a0cc63da3ff7121346d9d8bf6874b4c8f2b0041f7",
+    "results/B1/prep.md": "fea7db99095c8b131ea74a1137d74bde575978a2e9c1dc6b2f059b97a010e97f",
+    "results/B2/prep.md": "caee1d80ccb65c4a85ee1db25ef4c2a6030045d015161226becf74220d046519"
+  }
+}

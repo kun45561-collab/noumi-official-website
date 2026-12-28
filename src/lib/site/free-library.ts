@@ -1,10 +1,14 @@
 import { presalesRevisions } from './presales-revisions'
+import { listingGraph, type ListingContext } from './free-library-browse'
 import { SITE_ENTITIES } from './json-ld'
 import data from './free-library-catalog.json'
+import previewBounds from './free-library-preview-heights.json'
+import edition from './proposal-edition.json'
 import type { Metadata } from 'next'
 import { createOfficialMetadata, OFFICIAL_SITE_URL } from './official-site'
 
 import { assetFor, pathFor, root } from './free-library-paths'
+import { articleTerms, matchesResourceType, rankResources, resourceIndex, resourceTerms } from './free-library-search'
 import { resourcePage } from './free-library-pagination'
 import { fileFormat } from './free-library-formats'
 
@@ -262,7 +266,19 @@ export type ResourceCompanion = {
 export type Resource = {
   slug: string
   title: string
-  kind: 'template' | 'prompt' | 'skill' | 'guide'
+  kind: 'template' | 'prompt' | 'skill' | 'guide' | 'example'
+  edition?: {
+    batch: string
+    action: string
+    companionAction: string
+    published: string
+    modified?: string
+    audience: string
+    lead: string
+    limitHeading: string
+    purposeHeading?: string
+    comparison?: { caption: string; headers: string[]; rows: string[][] }
+  }
   format: string
   stage: string
   sub: string
@@ -288,6 +304,8 @@ export type Resource = {
   pages: string[]
   pageAlts: string[]
   pageSizes: [number, number][]
+  /** Rendered content extent with a safe bottom margin, in source pixels. */
+  pageViewHeights?: number[]
   pageFiles?: string[]
   pageLabels?: string[]
   inside: string[]
@@ -307,7 +325,11 @@ export type Resource = {
   companion?: ResourceCompanion
   skill: {
     zip: string
-    skillMd: string
+    skillMd?: string
+    entry?: string
+    instructions?: string
+    limit?: string
+    resultPaths?: string[]
     outputs: { label: string; format: string; href: string }[]
     files: string[]
     tools: string[]
@@ -315,16 +337,59 @@ export type Resource = {
   skillFolder?: { name: string; entries: SkillEntry[] }
 }
 
-export const resources = data as Resource[]
-export const scenarioFor = (item: { stage: string }) => scenarios.find((entry) => entry.slug === item.stage)!
-export const scenarioResources = (slug: string) => resources.filter((item) => item.stage === slug)
+const proposals = edition as unknown as Resource[]
+// Display only. The original catalog, downloads and full-size images are unchanged.
+// Each entry records source width, source height and the end of the padded content.
+// Fall back to the full height when the source has been resized or has no measurement.
+const bounds: Record<string, number[]> = previewBounds
+// Use the labels in the worked documents even when the legacy catalog
+// describes the check instead of the outcome of the decision.
+const workedStatuses: Record<string, Record<string, string>> = {
+  'saas-pilot-and-design-partner-agreements': { 'Section 2.2': 'Negotiated' },
+  'markdown-architectural-decision-record-template': { 'Option 3': 'Rejected' },
+  'owasp-threat-dragon-stride-model-examples': { 'Message Queue': 'Verified' },
+  'aws-threat-composer-model-for-a-genai-chatbot': { 'Threat #35': 'Verified', 'Threat #34': 'Verified', 'Threat #37': 'Verified' },
+}
+function exampleFor(item: Resource) {
+  const status = workedStatuses[item.slug]
+  if (!item.companion || !status) return item.companion
+  return {
+    ...item.companion,
+    items: item.companion.items.map(entry => ({ ...entry, status: status[entry.row] ?? entry.status })),
+  }
+}
+const catalog = (data as Resource[]).map(item => ({
+  ...item,
+  companion: exampleFor(item),
+  pageViewHeights: item.pages.map((path, i) => {
+    const [width, height] = item.pageSizes[i]
+    const measured = bounds[path]
+    return measured && measured[0] === width && measured[1] === height ? measured[2] : height
+  }),
+}))
+export const resources = [...catalog, ...proposals]
+export const releaseDate = proposals[0].edition!.published
+// The catalogue is immutable for a build. Keep its original order, including
+// the order within each stage, when returning a fresh list to callers.
+const stagesBySlug = new Map(scenarios.map(stage => [stage.slug, stage]))
+const resourcesBySlug = new Map(resources.map(item => [item.slug, item]))
+const resourcesByStage = new Map<string, Resource[]>()
+for (const item of resources) {
+  const items = resourcesByStage.get(item.stage)
+  if (items) items.push(item)
+  else resourcesByStage.set(item.stage, [item])
+}
+export const scenarioFor = (item: { stage: string }) => stagesBySlug.get(item.stage)!
+export const scenarioResources = (slug: string) => resourcesByStage.get(slug)?.slice() ?? []
 export const scenarioPath = (slug: string) => root + '/' + slug
-export const activeScenarios = () => scenarios.filter((entry) => scenarioResources(entry.slug).length > 0)
+export const activeScenarios = () => scenarios.filter((entry) => resourcesByStage.has(entry.slug))
 export const resourceAuthor = 'Noumi'
-export const bySlug = (slug: string) => resources.find((r) => r.slug === slug)
+export const bySlug = (slug: string) => resourcesBySlug.get(slug)
 
-export const kindLabels: Record<Resource['kind'], string> = { template: 'Template', guide: 'Guide', prompt: 'Prompt', skill: 'AI skill' }
-export const credit = (item: Resource) => item.source?.by || resourceAuthor
+export const kindLabels: Record<Resource['kind'], string> = { example: 'Case study', template: 'Template', guide: 'Guide', prompt: 'Prompt', skill: 'AI skill' }
+export const credit = (item: Resource) => item.edition
+  ? item.kind === 'skill' ? item.source!.by.split(' · Copyright')[0] : resourceAuthor
+  : item.source?.by || resourceAuthor
 export const fileExt = (item: Resource) => (item.file ? item.file.split('.').pop()!.toUpperCase() : item.format)
 export const fileName = (item: Resource) => (item.file ? item.file.split('/').pop()! : item.slug)
 
@@ -334,12 +399,12 @@ export const collection = {
     nav: 'Free Library',
     description: 'Draft RFP responses, proposals and handoff plans with free resources from Noumi, an AI workspace for presales teams. No sign-up required.',
     path: root,
-    kinds: ['template', 'guide', 'prompt', 'skill'] as Resource['kind'][],
+    kinds: ['template', 'guide', 'prompt', 'skill', 'example'] as Resource['kind'][],
   },
   templates: {
     title: 'Free document templates',
     nav: 'Templates',
-    description: 'Free Excel, Word, PowerPoint, and diagram templates give you editable models, decks, and docs to adapt. Two original reference guides are included.',
+    description: 'Free Excel, Word, PowerPoint, and diagram templates give you editable models, decks, and docs to adapt. Includes practical guides with worked examples.',
     path: root + '/templates',
     kinds: ['template', 'guide'] as Resource['kind'][],
   },
@@ -354,7 +419,16 @@ export const collection = {
 export type Collection = keyof typeof collection
 export const libraryLinks = (Object.keys(collection) as Collection[]).map((key) => ({ label: collection[key].nav, href: collection[key].path }))
 
+// Each numbered collection page has its own heading, description and canonical.
+// Filter and search combinations are intentionally absent from the sitemap.
+const collectionPages = Object.values(collection).flatMap(({ path, kinds }) => {
+  const count = resources.filter(item => kinds.includes(item.kind)).length
+  const { pages } = resourcePage(undefined, count)
+  return Array.from({ length: pages - 1 }, (_, i) => path + '?page=' + (i + 2))
+})
+
 export const resourcePaths = [
+  ...collectionPages,
   root,
   collection.templates.path,
   collection['ai-skills'].path,
@@ -362,6 +436,33 @@ export const resourcePaths = [
   ...resources.map(({ slug }) => pathFor(slug)),
 ]
 export const resourceLastModified = '2026-12-14'
+
+// Only routes displaying material in this edition share its revision date.
+const revisedPaths = new Set([
+  ...collectionPages,
+  root, collection.templates.path, collection['ai-skills'].path, '/open-source-notices',
+  ...proposals.flatMap(item => [pathFor(item.slug), scenarioPath(item.stage)]),
+])
+// The December 28 URL and title changes also changed cards on these specific pages.
+const pageRevisions = new Map<string, string>([
+  ['/resources/demo-storytelling', '2026-12-18'],
+  ['/resources/sales-demo-environment-checklist', '2026-12-18'],
+  ['/open-source-notices', '2026-12-28'],
+  ['/resources/ai-skills?page=4', '2026-12-28'],
+  ['/resources/architecture-diagrams', '2026-12-28'],
+  ['/resources/business-case-roi', '2026-12-28'],
+  ['/resources/proposal-sow-handoff', '2026-12-28'],
+  ['/resources/templates?page=5', '2026-12-28'],
+  ['/resources?page=10', '2026-12-28'],
+  ['/resources?page=4', '2026-12-28'],
+  ['/resources?page=8', '2026-12-28'],
+  ['/resources?page=9', '2026-12-28'],
+])
+for (const item of proposals) {
+  if (item.edition?.modified) pageRevisions.set(pathFor(item.slug), item.edition.modified)
+}
+export const libraryModifiedAt = (path: string) =>
+  pageRevisions.get(path) ?? (revisedPaths.has(path) ? releaseDate : presalesRevisions[path] ?? resourceLastModified)
 
 /* ---------- metadata: one helper so every page gets a specific share image and alt text ---------- */
 const LIBRARY_SHARE = '_share/library.jpg'
@@ -381,78 +482,110 @@ const collectionMeta: Record<Collection, { title: string; description: string }>
   },
   'templates': {
     title: 'Excel, Word and PowerPoint Presales Templates — Noumi',
-    description: 'Get 88 editable workbooks, decks, and diagrams plus 2 reference guides for ROI, RFP scoring, and architecture. Start from a structured file.',
+    description: 'Get editable workbooks, decks, diagrams and reference guides for ROI, RFP scoring, and architecture. Start from a structured file.',
   },
   'ai-skills': {
     title: 'AI Skills and SKILL.md ZIPs for Presales — Noumi',
-    description: 'Inspect 76 AI skill ZIPs with SKILL.md files and worked examples for discovery, security reviews, and handoff. Reuse structured instructions.',
+    description: 'Inspect AI skill ZIPs with SKILL.md files and worked examples for discovery, security reviews, and handoff. Reuse structured instructions.',
   },
 }
 
 // Indexed by collection and page so the browser and search result describe the visible slice.
 const pageMeta: Record<string, { title: string; description: string }> = {
   'all-2': {
-    title: 'Free PoC plans and diagram templates',
-    description: 'Plan technical deals with clear scope. Preview and download a PoC charter and go/no-go memo, mutual action plans, and AWS Draw.io diagrams.',
+    title: 'Demo planning and PoC resources',
+    description: 'Plan the opening of a customer demo, set success criteria for a SaaS pilot and use a mutual action plan to work back from the go-live date.',
   },
   'all-3': {
-    title: 'Free architecture and threat templates',
-    description: 'System designs and threat reviews need clear artifacts. Preview and download PlantUML C4 templates, OWASP STRIDE models, and Entra SSO guides.',
+    title: 'System diagrams and design decisions',
+    description: 'Compare architecture options, draw an AWS network, record a design trade-off and check your data flows against a worked STRIDE threat model.',
   },
   'all-4': {
-    title: 'Free cloud migration and RFP resources',
-    description: 'Prepare technical bids and migration plans in one place. Inspect an Azure SQL migration checklist, cloud RFP templates, and Excel matrix skills.',
+    title: 'Migration planning and RFP qualification',
+    description: 'Review an Azure landing zone, map data to the target system and check cutover readiness. Use the bid checklist to decide whether to pursue an RFP.',
   },
   'all-5': {
-    title: 'Free SaaS TCO and compliance templates',
-    description: 'Model deal economics and compliance controls. Preview and download a three-year SaaS TCO calculator, SOC 2 policy files, and HIPAA BAA templates.',
+    title: 'RFP compliance and security reviews',
+    description: 'Match RFP requirements to evidence in a compliance matrix, answer a security questionnaire and check which product capabilities still need proof.',
   },
   'all-6': {
-    title: 'Free SOW, UAT and business case files',
-    description: 'Commercial sign-off and delivery handoffs depend on clear scope. Download a CFO business case deck, software SOW, and UAT sign-off workbook.',
+    title: 'Bid evidence and proposal reviews',
+    description: 'Trace product claims to sources, model a joint bid and test how a score changes with the weights. Check the submission for missing signatures.',
   },
   'all-7': {
-    title: 'Free QBR decks and win-loss scorecards',
-    description: 'Support competitive evaluations and customer renewals. Preview and download a TCO comparison, QBR adoption deck, and renewal risk scorecard.',
+    title: 'Bid pricing and software cost models',
+    description: 'Explain a low software bid, compare lifecycle costs or calculate support fees. Inspect the assumptions behind each quote before choosing an option.',
+  },
+  'all-8': {
+    title: 'Pilot approvals, quotes and handoffs',
+    description: 'Write a pilot approval brief, check the claims in an executive summary and price extra seats. Record what the delivery team needs from sales.',
+  },
+  'all-9': {
+    title: 'Technical proposals and sign-off',
+    description: 'Define API capacity, set a review date and ask engineering to sign off on a technical proposal. Check whether past work qualifies as a reference.',
+  },
+  'all-10': {
+    title: 'Scope changes and change orders',
+    description: 'Allocate space in a technical proposal, log a revised requirement and price a scope change. Record which terms still need the customer’s approval.',
+  },
+  'all-11': {
+    title: 'SOWs and competitor comparisons',
+    description: 'Check a deployment statement of work, estimate the cost of restarting a project and compare competing offers using annual cost and feature weights.',
+  },
+  'all-12': {
+    title: 'Account reviews and renewal planning',
+    description: 'Review seat adoption across sites, flag renewal risks for the next 90 days and map possible expansion opportunities in an enterprise account.',
   },
   'templates-2': {
-    title: 'Free Azure, migration and RFI templates',
-    description: 'Standardize technical assessments with editable workbooks. Download an Azure API gateway checklist, VMware migration review, and RFI log.',
+    title: 'Architecture and migration templates',
+    description: 'Document open design questions, check a Microsoft Entra ID integration and plan a migration cutover. Review the pricing schedule for an IT quote.',
   },
   'templates-3': {
-    title: 'Free ROI models, SLA and SSP templates',
-    description: 'Security, finance, and delivery reviews require structured files. Download FedRAMP SSP templates, a five-year AI cost model, and a SaaS SLA.',
+    title: 'RFP and security review templates',
+    description: 'Record customer security answers, document a product gap and check a joint bid. Test how a change in scoring weights affects the bid decision.',
   },
   'templates-4': {
-    title: 'Free delivery RACI and battlecard files',
-    description: 'Coordinate project handoffs and live competitive deals. Preview and download a delivery RACI workbook, AKS readiness checklists, and battlecards.',
+    title: 'Bid review and business case templates',
+    description: 'Check signatures and file versions before submitting a bid. Compare the cost of SaaS over three years or choose a service tier for implementation.',
+  },
+  'templates-5': {
+    title: 'Pricing, SLA and handoff templates',
+    description: 'Calculate optional maintenance costs, fill out an RFQ price schedule or assign an owner to each delivery milestone in a project RACI matrix.',
+  },
+  'templates-6': {
+    title: 'Technical scope and handover templates',
+    description: 'Set API limits, estimate space for a proposal and list client dependencies. Check the signed commitments before handing a project to delivery.',
+  },
+  'templates-7': {
+    title: 'Service SOW and account review files',
+    description: 'Draft an hourly services SOW, respond to a client delay and estimate restart costs. Prepare for an account review with a competitor comparison.',
   },
   'ai-skills-2': {
-    title: 'Free architecture and RFP AI skills',
-    description: 'Assess designs and bids using AI skills with worked examples. Preview and download skills for Google Cloud reviews, VPN migration, and PDF forms.',
+    title: 'PoC and architecture AI skills',
+    description: 'Draft an MCP specification, present a proof of concept and build an editable Draw.io diagram. Compare the output with the included examples.',
   },
   'ai-skills-3': {
-    title: 'Free TCO, redlining and deal AI skills',
-    description: 'Reusable AI skills with worked examples support cost and legal reviews. Download skills for Azure TCO estimation, Word SOW redlining, and NDAs.',
+    title: 'AI skills for bids and deal review',
+    description: 'Check an RFP response against the evidence, review claims from a prior offer and mark up a statement of work with downloadable AI skills.',
   },
   'ai-skills-4': {
-    title: 'Free QBR, renewal and account AI skills',
-    description: 'Prepare account reviews with AI skills and worked examples. Download skills for technical escalation briefings, QBR prep, and whitespace plans.',
+    title: 'AI skills for contracts and renewals',
+    description: 'Review an NDA, compare proposal commitments and prepare a battlecard. Use a portfolio review to spot renewal risks over the next 90 days.',
   },
 }
 
-export type LibraryQuery = { page?: string | string[]; q?: string | string[]; type?: string | string[] }
+export type LibraryQuery = { page?: string | string[]; q?: string | string[]; type?: string | string[]; stage?: string | string[] }
 
 // Filtered searches keep the collection canonical. Its numbered pages have their own URLs.
 export function collectionPath(kind: Collection, params: LibraryQuery) {
   const { path, kinds } = collection[kind]
-  if (params.q || params.type) return path
+  if (params.q || params.type || params.stage) return path
   const count = resources.filter((r) => kinds.includes(r.kind)).length
   const { page } = resourcePage(Array.isArray(params.page) ? params.page[0] : params.page, count)
   return page > 1 ? path + '?page=' + page : path
 }
 
-function collectionInfo(kind: Collection, params: LibraryQuery) {
+export function collectionInfo(kind: Collection, params: LibraryQuery) {
   const pathname = collectionPath(kind, params)
   const page = new URL(pathname, OFFICIAL_SITE_URL).searchParams.get('page')
   const entry = page && pageMeta[kind + '-' + page]
@@ -460,7 +593,8 @@ function collectionInfo(kind: Collection, params: LibraryQuery) {
   return {
     pathname,
     page,
-    title: page ? ((entry && entry.title) || meta.title.split(' — ')[0]) + ' · Page ' + page + ' — Noumi' : meta.title,
+    heading: entry ? entry.title : collection[kind].title,
+    title: entry ? entry.title + ' · Page ' + page + ' | Noumi' : meta.title,
     description: entry ? entry.description : meta.description,
   }
 }
@@ -468,7 +602,7 @@ function collectionInfo(kind: Collection, params: LibraryQuery) {
 export const libraryMeta = (kind: Collection, params: LibraryQuery = {}) => {
   const { title, pathname, description } = collectionInfo(kind, params)
   const meta = withShare(createOfficialMetadata({ title, description, pathname }), LIBRARY_SHARE, libraryShareAlt)
-  return params.q || params.type ? { ...meta, robots: { index: false, follow: true } } : meta
+  return params.q || params.type || params.stage ? { ...meta, robots: { index: false, follow: true } } : meta
 }
 export const resourceMeta = (item: Resource) => {
   const base = withShare(
@@ -502,40 +636,233 @@ function crumbs(id: string, items: { name: string; path: string }[]) {
     itemListElement: items.map(({ name, path }, index) => ({ '@type': 'ListItem', position: index + 1, name, item: url(path) })),
   }
 }
-const schemaType: Record<Resource['kind'], string> = { template: 'DigitalDocument', guide: 'DigitalDocument', prompt: 'CreativeWork', skill: 'SoftwareSourceCode' }
-export function listingSchema(kind: Collection, params: LibraryQuery) {
+const schemaType: Record<Resource['kind'], string> = { example: 'DigitalDocument', template: 'DigitalDocument', guide: 'DigitalDocument', prompt: 'CreativeWork', skill: 'SoftwareSourceCode' }
+const stageOrder = new Map(scenarios.map((s, i) => [s.slug, i]))
+export const orderResources = (items: Resource[]) => {
+  // Stable sort preserves the original order within each stage.
+  return [...items].sort((a, b) => (stageOrder.get(a.stage) ?? -1) - (stageOrder.get(b.stage) ?? -1))
+}
+export const typeKey = (item: Resource) => item.kind === 'prompt' ? 'skill' : item.kind
+// Domain terminology used when buyers describe an outcome rather than a title.
+// Keep it out of visible copy, metadata, and exact title / filename matching.
+const topics: Record<string, string> = {
+  'buyer-win-loss-interview-and-debrief-guide': 'interview impartial vendor selection buyer chose competing provider decision debrief questions',
+  'rfp-bid-no-bid': 'bid decision qualification evaluate pursue worth pursuing opportunity suitability',
+  'interactive-customer-proof-of-concept-portal': 'portal web pilot customer proof criteria results acceptance',
+  'api-capacity-and-responsibility-schedule': 'api endpoint quota capacity worksheet rate limits requests throughput headroom provider caller hour hourly calls',
+  'api-integration-interview-worksheet': 'discovery api endpoint authorization interview integration systems questionnaire scope access throughput traffic detail owner connector rate limits saturation',
+  'architecture-options-and-open-questions-brief': 'live feed streaming delay latency freshness architecture comparison batch export nightly decision cost choices open documentation',
+  'bid-approval-deadline-planner': 'approval workflow submit signing date latest handoff review business days planner deadline draft handover planning day',
+  'bid-disqualifier-review-skill': 'disqualification ineligible eligibility missing document mandatory evidence bid rejection',
+  'bid-review-evidence-checklist': 'bid gate evidence review missing proof checklist documentation compliance decision government document packet tracker',
+  'bid-score-sensitivity-workbook': 'bid pursuit threshold cutoff sensitivity score close opportunity weight change points',
+  'business-benefits-evidence-register': 'roi hours benefit evidence validate baseline ticket time savings triage same cohort comparison monthly records',
+  'business-requirements-crosswalk-for-proposals': 'proposal requirement trace matrix paragraph business workflow response crosswalk section heading coverage link draft buyer',
+  'buyer-review-agenda-for-a-software-proposal': 'proposal presentation demo review agenda buyer concern timebox half hour minutes plan audience objection walkthrough meeting proof points specific',
+  'california-rfi-75001-response-evidence-file': 'california rfi 75001 response vendor qualification supporting files evidence case',
+  'change-quote-approval-form': 'change quote pricing approval sheet authority connector price sign off threshold delegation contract value after signature signing buyer signer spending authorization limit',
+  'ci-job-telemetry-scope-statement': 'ci telemetry scope job measurements pipeline coverage data collection privacy recorded fields',
+  'client-deliverables-and-dependencies-register': 'client deliverable dependency due date customer responsibility document deadline project register tracker buyer prerequisite freeze scheduling receive recipient access VPN',
+  'client-scope-baseline-sign-off-form': 'governing scope revision client baseline signature signoff confirmed current version project latest draft unsigned change',
+  'cloud-gov-annual-pricing-and-service-limits': 'cloud gov price annual limit plan service fee quota federal platform cost',
+  'commercial-offer-by-deliverable': 'fixed fee implementation pricing scope deliverable acceptance milestone payment inclusion purchase extras offer optional excluded list commercial rerun second run customer quote',
+  'commercial-offer-cover-sheet-and-agreement-statement': 'commercial offer cover sheet tender signature statement price expiration agreement form specific requirement',
+  'compound-rfp-requirement-breakdown-skill': 'compound requirement split criteria atomic clause separate multi part rfp questions migration counts disagreement records assignment assign owner multiple obligations',
+  'contract-reference-permission-register': 'past customer contract reference permission approval contact written reply consent register',
+  'custom-development-work-package-estimator': 'estimate custom development module build qa effort testing split programming hours breakdown cost work hourly rates',
+  'customer-onboarding-checklist-skill-for-software-proposals': 'kickoff checklist onboarding notes sales order handover skill transition customer project preparation prep launch package verification check proposal terms successful setup',
+  'discovery-follow-up-question-skill': 'discovery interview follow ups probe bottleneck second call question ask causes notes findings investigation scans duplicate dispatch observation delay impact report business test hypothesis skill hypotheses',
+  'discovery-interview-conflict-analysis-skill': 'discovery interview disagreement conflict finance sole release approval order owner stakeholder decision corroboration competing explanation workflow count repeat people claim',
+  'discovery-meeting-confirmation-record': 'discovery call minutes agreed decision buyer open item confirmation record blank next action outcome confirm word form approved notes resolve settle conflict recollection tracking',
+  'editable-technical-proposal-for-a-software-feature': 'feature request proposal change csv catalog import acceptance test upload duplicates behavior editable scope fill',
+  'software-pilot-approval-brief': 'funding approval pilot brief memo blank investment budget decision sponsor business case paper editable sign off presentation present software',
+  'executive-summary-evidence-planner': 'lead benefit outcome bid executive summary evidence planner priority proof opening claim evaluator score weak savings points metric comparable space page',
+  'federal-rfp-requirement-extraction-skill': 'federal requirement compliance clauses extraction rfp instruction solicitation task matrix evaluation weights published total location response link',
+  'final-bid-signature-and-version-checklist': 'final bid version release signature checklist authority signatory attachment current file sign signed pricing replacement tracker order addendum updated outdated',
+  'gitlab-audit-event-streaming-migration-proposal': 'audit event streaming fallback migration gitlab nats live traffic rollout message queue delay cohort phase group moving expansion check',
+  'gitlab-decision-to-index-code-on-demand': 'code storage indexing gitlab on demand first use repository semantic search cost tradeoff trigger',
+  'hourly-technical-services-statement-of-work': 'hourly billing technical services sow cap scope hours rates time materials approvals engineering testing allowance labor staffing separate development',
+  'how-to-allocate-technical-proposal-pages-by-score': 'allocation redistribute capped section allowances bid writing page limits budget guide plan score scored points technical outline spare split cap design',
+  'how-to-check-a-software-quote-against-delivery-costs': 'costs budget margin delivery price software implementation quote viability hours profitability fee break even project',
+  'how-to-close-final-proposal-review-comments': 'final edits comments release another check proposal review close corrections responses resolution redline evidence draft wording version',
+  'how-to-decide-whether-to-wait-for-bid-evidence': 'bid hold pending evidence wait proof due release deadline documentation escalation guide decision pdf internal submission compliance cutoff document final check certificate delivery receipt governing hand',
+  'how-to-document-software-team-remobilization-costs': 'bring back mobilize redeploy restart cost team remobilization project interruption delay idle days resumption staffing bill engineers crew return',
+  'how-to-escalate-an-overdue-bid-approval': 'overdue bid approval escalation reviewer reminder late signoff owner deadline backup transfer pricing request shift price case',
+  'how-to-establish-a-baseline-for-processing-time': 'baseline process duration elapsed working time observations median sample handling delays volume order week combining',
+  'how-to-explain-an-abnormally-low-software-bid': 'abnormally low price explanation bid evidence clarification justification offer costs procurement double subtract savings',
+  'how-to-explain-migration-risk-in-an-implementation-proposal': 'migration cutover switch timing conditional dates rollback readiness risk transition conditions plan go live document reconciliation safe rows copy counts',
+  'how-to-repair-a-six-volume-bid-package': 'repair six volume bid packaging missing files submission separate names exhibits sequence rfp package correction exercise',
+  'how-to-respond-to-a-late-client-deliverable': 'environment outage delay responsibility customer late client deliverable attribution blocked downtime down data due schedule movement support evidence project delays duplication count twice overlap',
+  'how-to-retire-and-replace-an-approved-rfp-answer': 'retire replace approved rfp response library outdated answer replacement evidence approval date wording reuse writers',
+  'how-to-rewrite-a-low-scoring-rfp-answer': 'rfp rewrite scoring rubric improve weak answer low rating evidence evaluation guide score faster support reply assurance promise vague replacement',
+  'how-to-rewrite-a-software-proposal-summary-for-an-executive': 'funding decision summary rewrite executive opening lead feature list business request proposal management budget director first revision',
+  'how-to-split-a-service-commitment-across-proposal-volumes': 'service commitment responsibility statement volume technical commercial separate split offer trace file proposal explain',
+  'how-to-state-and-test-migration-pricing-assumptions': 'migration volume limit threshold assumptions test pricing condition boundary overage cap scope',
+  'how-to-trace-a-change-through-an-order-workflow': 'order workflow change impact test dependencies roles systems fulfillment invoice billing process owners review before implementation timeout warehouse retries assumption retry confirmation receipt',
+  'how-to-turn-deployment-scope-into-a-statement-of-work': 'deployment acceptance sow delivery evidence go live statement work approval checklist training inclusion unspecified buyer file release upload',
+  'how-to-verify-a-saas-availability-promise': 'monthly availability promise sla hit uptime outages overlap minutes downtime verification percentage',
+  'how-to-verify-customer-outcome-claims': 'savings outcome validation customer claims faster tickets labor cost evidence productivity reductions naming permission story pilot result edit submission example verification performance',
+  'how-to-verify-peak-load-in-a-discovery-call': 'load test peak discovery traffic concurrent volume verification capacity interview average maximum response sizing defensible performance',
+  'how-to-write-a-technical-proposal-from-a-buyer-request': 'technical proposal approval workflow email request change writing outline testable buyer decision expense reimbursement reminder approvals propose verify success requirement feature requested response plan',
+  'how-to-write-testable-integration-exclusions': 'integration exclusion scope boundary api interface test import ownership unsupported conditions request addition data source corrected reload',
+  'implementation-assumptions-log': 'implementation assumption register migration plan validate dependency evidence owner conversion milestone planning validation tooling capacity import rows contingency backup',
+  'implementation-milestone-acceptance-tracker': 'implementation testing buyer signoff acceptance approval milestone tracker handover register sign off validation evidence resubmit',
+  'implementation-schedule-change-calculator': 'contract duration extension schedule signed adjustment length total days revised implementation',
+  'implementation-service-tier-calculator': 'implementation package tier cost overtime surcharge included hours compare cheaper basic option',
+  'joint-bid-workshare-and-agreement-check': 'joint bid lead majority work share allocation partner agreement consortium percentage signed',
+  'legacy-data-retention-and-disposal-register': 'legacy data retention disposal deletion deadline record approval migration evidence exceptions authorize ownership authorization dispose hold copies archived',
+  'managed-service-coverage-and-credit-schedule': 'managed service credits uptime shortfall coverage availability compensation owed percentage fee support hours remedy escalation terms attachment',
+  'medcheck-technical-bid-and-evidence-index': 'medcheck prototype team testing technical response documentation index evidence bid exhibits completed federal offer',
+  'milestone-payments-and-retention-calculator': 'retained share milestone payment withheld release retention invoice hold back certificate acceptance billing bill withholding accepted fees payments',
+  'optional-maintenance-quote-calculator': 'maintenance renewal coverage option annual support discount fee price recurring quote patches build included costs',
+  'past-performance-reference-screening-skill': 'recent similar comparable contract past performance relevance reference years screening referee project selection verification migration bid reconcile',
+  'prior-offer-claim-review-skill': 'reuse previous proposal offer claim old evidence update scope approval validity bid schedule permission period date window clearance past screening extract customer',
+  'product-evidence-skill-for-rfp-answers': 'rfp product claims source reference answer citation approved evidence skill page documentation docs admin export support',
+  'proposal-acceptance-criteria-skill': 'import criteria draft acceptance test agent skill boundary invalid rows scenarios expected behavior promise team engineering upload cases validation pass fail audit attempt',
+  'proposal-commitment-comparison-skill': 'deleted missing services promises revisions v1 v2 comparison proposal contracts changed commitments promise original change versions clause heading match move duty reporting response',
+  'proposal-commitment-consistency-review-skill': 'volume conflict proposal commitment cross reference consistency service coverage price term promise approval response window shorter',
+  'proposal-content-audit-register': 'proposal content audit stale claims expire retire review library evidence replacement files old reusable asset spreadsheet',
+  'prorated-seat-add-on-calculator': 'prorated seats addition midway term license remaining days incremental charges cost bill partial month licenses',
+  'requirement-acceptance-and-exception-register': 'exception acceptance verification waiver approval requirement decision unmet impact waived retest date',
+  'requirements-revision-log': 'log change original requirement revision renumber tracking version edits superseded source tracker edit excel revised match list repricing buyer scope',
+  'rfp-amendment-acknowledgment-tracker': 'rfp addendum amendment acknowledgment acknowledgement sheet version receipt tender submission register replacement deadline offer followup missing proof schedule due',
+  'rfp-draft-coverage-review-skill': 'draft rfp coverage omissions unanswered sections review compliance gaps incomplete clause answer complete part every clauses response owner backup restore return feedback',
+  'rfp-exceptions-and-impact-register': 'rfp exceptions migration window alternative different schedule deviation compliance impact register bid approval requested terms departure',
+  'rfp-product-capability-gap-matrix': 'out of box product feature gap setup configuration customization new code rfp requirement capability fit compatibility roadmap item promise build meet custom flag',
+  'rfp-response-and-exhibit-index': 'pdf export response exhibit index references page clause numbering attachment navigation',
+  'rfp-volume-and-file-checklist': 'rfp technical price submission file checklist separate volumes packaging attachments financial bid pdf naming correct',
+  'rfq-price-schedule-by-buyer-line': 'rfq buyer line price schedule unit quantity lot comparison charge currency setup base quote pricing',
+  'security-answer-approval-register': 'approved revision cleared security wording text reuse register version sheets answer evidence expiration reusable release response approval tracker library questionnaire',
+  'security-questionnaire-evidence-check-skill': 'security certificate service coverage vendor questionnaire audit assurance supplied scope name expiry cloud provider compliance document region screen',
+  'service-boundary-design-comparison-skill': 'api service compatibility change notifications alerts callers breaking order boundaries design options',
+  'shared-authentication-platform-performance-work-statement': 'authentication shared platform pws government performance work statement identity service handover clause separate submissions lead schedule provisions clarify transition submission',
+  'signed-commitment-handover-register': 'signed promise commitment handover agreement owner delivery contract register inherited obligation weekend coverage transfer takeover terms assignment',
+  'software-change-request-impact-skill': 'software change request extra integration testing effort impact estimate scope dependencies retest promise test date capacity',
+  'software-discount-approval-request-skill': 'software subscription price annual discount reduction margin concession revenue approval deal desk',
+  'software-implementation-scope-attachment': 'software scope work unit module attachment define included functionality description deliverable master agreement implementation',
+  'software-performance-requirements-worksheet': 'performance targets throughput load latency time requirement percentile conditions measurement search simulation test user fast response testable',
+  'software-reseller-rfp-response-training-case': 'reseller seats offer software license bid rfp product quantity response authorized discount',
+  'software-subscription-offer-and-renewal-schedule': 'renewal saas software seats subscription cost billing notice deadline term agreement total annual',
+  'software-upgrade-business-case-and-funding-request': 'upgrade design funding estimates technology modernization business case sponsor approval',
+  'solution-architecture-evidence-skill': 'architecture data flow systems ai assistant read trace solution implementation brd evidence design requirement skill agent package document grounding buyer records',
+  'technical-commitment-review-checklist': 'engineering promise feasibility throughput lab technical sign off commitment review evidence dependency',
+  'technical-proposal-decision-summary-skill': 'management decision request deployment technical plan summary executive recommendation approval skill crew staffing constraints present approver',
+  'technical-proposal-evidence-review-checklist': 'technical proposal evidence quality rollout claims proof readiness bid evaluation support dependency implementation plan buyer coverage',
+  'technical-proposal-page-budget': 'technical bid page budget count section allowance proposal limit excess caps oversized overrun flags draft shortening sections',
+  'technical-scope-and-price-reconciliation-workbook': 'reconciliation sheet commercial charges technical pricing mismatch outside omitted deliverable offer volume cost reconcile base option price compare list scope quote',
+  'technical-scope-drafting-skill-for-discovery-notes': 'discovery scoped appendix pilot proposal offline agent instruction boundary technical scope interview notes documentation record package manual controller work description turning',
+  'trial-readiness-checklist-for-technical-discovery': 'trial start readiness test environment access account dependencies onboarding date owner evidence prerequisite booking schedule kickoff',
+  'usds-project-delivery-and-handoff-record': 'usds transition government project delivery handoff decision engineering ownership outcomes visa status check attribution',
+  'word-rfp-answer-sheet': 'rfp tender answer length word document editable question number unused words long allowance response buyer form order shorten owner preserve ordering fill answers limit',
+  'workflow-scope-checklist': 'workflow scope business process trigger steps roles approvals outputs exceptions boundary module corrections assignment responsibility fixes id order posted',
+}
+
+const searchRows = new Map<string, {
+  slug: string; title: string; stage: string; type: string; section: string; haystack: string; extra: string; topics: string; formats: string
+}>()
+
+export function searchRow(item: Resource) {
+  const cached = searchRows.get(item.slug)
+  if (cached) return cached
+  const haystack = resourceIndex([
+    item.title, item.metaTitle, item.slug, item.description, item.topic, item.howTitle, 'example',
+    scenarioFor(item).label, subOf(item.sub)?.name, kindLabels[item.kind], credit(item),
+    fileExt(item), fileFormat(item.format).name, item.previewFormat, item.searchTerms, ...item.inputs,
+  ])
+
+
+  const extra = articleTerms([
+    item.edition?.purposeHeading, item.edition?.limitHeading, item.edition?.lead,
+    item.intro, item.limits, item.companion?.summary, ...item.steps,
+    ...item.faq.flatMap(entry => [entry.q, entry.a]),
+  ].join(' '), haystack)
+  const files = [item.file, item.companion?.file, item.skill?.zip, ...(item.skill?.outputs.map(output => output.href) ?? [])]
+  const formats = new Set(files.filter(Boolean).map(file => file!.split(/[?#]/)[0].split('.').pop()!.toLowerCase()))
+  const row = {
+    formats: ' ' + [...formats].join(' ') + ' ',
+    slug: item.slug, title: item.title, stage: item.stage, type: typeKey(item),
+    section: item.sub, haystack, extra, topics: topics[item.slug] || '',
+  }
+  searchRows.set(item.slug, row)
+  return row
+}
+
+const first = (value?: string | string[]) => Array.isArray(value) ? value[0] : value
+export function stageLinks(preset: string) {
+  return activeScenarios().filter(sc => scenarioResources(sc.slug).some(item => matchesResourceType(typeKey(item), preset)))
+}
+
+function displayedList(params: LibraryQuery, preset = '', stage?: Scenario) {
+  const raw = first(params.type)
+  const type = raw && ['template', 'skill', 'example', 'guide'].includes(raw) ? raw : preset
+  const terms = resourceTerms(first(params.q) ?? '')
+  const filtered = terms.length > 0 || type !== preset
+  if (stage && !filtered) {
+    const items = scenarioResources(stage.slug)
+    return stage.subs.flatMap(sub => items.filter(item => item.sub === sub.code))
+  }
+  const sorted = orderResources(resources)
+  const matches = rankResources(sorted.map(searchRow), terms, type)
+    .filter(item => !stage || item.stage === stage.slug)
+  const { start, end } = resourcePage(first(params.page), matches.length)
+  return matches.slice(start, end)
+}
+
+// Keep the server's identity, stage names, and crawl policy in one place.
+// The visible cards supply the ItemList, including after a local search.
+const defaultRobots = ['local', 'staging'].includes(process.env.NEXT_PUBLIC_APP_ENV || '')
+  ? 'noindex, nofollow' : 'index, follow'
+
+export function listingContext(kind: Collection, params: LibraryQuery) {
   const page = collection[kind]
+  const preset = kind === 'templates' ? 'template' : kind === 'ai-skills' ? 'skill' : ''
   const info = collectionInfo(kind, params)
-  const id = url(info.pathname)
-  const matches = resources.filter((r) => page.kinds.includes(r.kind))
-  const { start, end } = resourcePage(info.page, matches.length)
-  const listId = id + (info.page ? '#resources' : '#stages')
-  const links = info.page
-    ? matches.slice(start, end).map((r) => ({ name: r.title, url: url(pathFor(r.slug)) }))
-    : activeScenarios().map((sc) => ({ name: sc.label, url: url(scenarioPath(sc.slug)) }))
+  const base = collectionInfo(kind, {})
+  const trail = [{ name: 'Home', path: '/' }, { name: 'Free Library', path: root }]
+  if (kind !== 'all') trail.push({ name: page.nav, path: page.path })
   return {
-    '@context': 'https://schema.org',
-    '@graph': [
-      ...SITE_ENTITIES,
-      { '@type': 'CollectionPage', '@id': id + '#webpage', url: id, name: page.title, description: info.description, ...site(),
-        primaryImageOfPage: { '@type': 'ImageObject', url: url(assetFor(LIBRARY_SHARE)) },
-        breadcrumb: { '@id': id + '#breadcrumb' }, mainEntity: { '@id': listId } },
-      crumbs(id, kind === 'all' ? [{ name: 'Home', path: '/' }, { name: 'Free Library', path: root }] : [{ name: 'Home', path: '/' }, { name: 'Free Library', path: root }, { name: page.nav, path: page.path }]),
-      { '@type': 'ItemList', '@id': listId, numberOfItems: links.length,
-        itemListElement: links.map((link, i) => ({ '@type': 'ListItem', position: i + 1, ...link })) },
-    ],
+    base: { ...base, canonical: url(base.pathname) },
+    numbered: info.page ? { ...info, canonical: url(info.pathname) } : null,
+    robots: defaultRobots,
+    entities: SITE_ENTITIES,
+    site: site(),
+    image: url(assetFor(LIBRARY_SHARE)),
+    trail: crumbs('', trail).itemListElement,
+    stages: stageLinks(preset).map(group => ({ name: group.label, url: url(scenarioPath(group.slug)) })),
   }
 }
+
+export function listingSchema(kind: Collection, params: LibraryQuery) {
+  const context = listingContext(kind, params)
+  const preset = kind === 'templates' ? 'template' : kind === 'ai-skills' ? 'skill' : ''
+  const selected = first(params.type)
+  const home = !resourceTerms(first(params.q) ?? '').length &&
+    (!selected || selected === preset) && resourcePage(first(params.page), resources.length).page === 1
+  return listingGraph(context, context.numbered ?? context.base, home, displayedList(params, preset))
+}
+
+// A reference to a method is not a licence for Noumi's downloadable example.
+function sourceMetadata(item: Resource) {
+  const source = item.source
+  if (!source) return {}
+  const work = {
+    '@type': 'CreativeWork', name: source.label, ...(source.url ? { url: source.url } : {}),
+    creditText: source.by, usageInfo: source.license,
+  }
+  if (source.license.startsWith('Method ')) return { citation: work }
+  const licence = { '@type': 'CreativeWork', name: source.license }
+  if (!item.edition || item.kind === 'skill') return { isBasedOn: work, license: licence }
+  return {
+    isBasedOn: work,
+    ...(source.note?.includes('Noumi licenses this adaptation') ? { license: licence } : {}),
+  }
+}
+
 export function detailSchema(item: Resource) {
-  const path = pathFor(item.slug)
-  const id = url(path)
-  const hideModifiedDate =
-    item.slug === 'deal-desk-approval-request-template' ||
-    item.slug === 'it-request-for-quotation-pricing-schedule' ||
-    item.slug === 'rfp-bid-no-bid'
-  const modifiedDate = hideModifiedDate
-    ? {}
-    : { dateModified: presalesRevisions[path] ?? resourceLastModified }
+  const dealDesk = item.slug === 'deal-desk-approval-request-template'
+  const hideModifiedDate = dealDesk || item.slug === 'it-request-for-quotation-pricing-schedule' || item.slug === 'rfp-bid-no-bid'
+  const modifiedDate = hideModifiedDate ? {} : { dateModified: libraryModifiedAt(pathFor(item.slug)) }
+  const id = url(pathFor(item.slug))
   const scenario = scenarioFor(item)
   const download = item.skill?.zip || item.file
   const pageParts: { '@id': string }[] = []
@@ -553,22 +880,27 @@ export function detailSchema(item: Resource) {
         ...(pageParts.length ? { hasPart: pageParts.length === 1 ? pageParts[0] : pageParts } : {}),
         speakable: {
           '@type': 'SpeakableSpecification',
-          cssSelector: ['h1', '.fl-lead', '#fl-what + p', presalesRevisions[pathFor(item.slug)] ? '#fl-limits + p' : '#fl-worked-example + p'],
+          cssSelector: [
+            'h1', '.fl-lead', 'section[aria-labelledby="fl-what"] > p',
+            ...(dealDesk ? ['#worked-example > p'] : item.companion
+              ? ['section[aria-labelledby="fl-worked-example"] > p']
+              : ['section[aria-labelledby="fl-limits"] > p']),
+          ],
         },
         breadcrumb: { '@id': id + '#breadcrumb' }, mainEntity: { '@id': id + '#resource' }, ...modifiedDate,
       },
       crumbs(id, [{ name: 'Free Library', path: root }, { name: scenario.label, path: scenarioPath(scenario.slug) }, { name: item.title, path: pathFor(item.slug) }]),
       {
-        '@type': schemaType[item.kind], '@id': id + '#resource', name: item.title, description: item.description, url: id, inLanguage: 'en',
+        '@type': schemaType[item.kind], '@id': id + '#resource', name: item.title, description: item.edition?.lead ?? item.description, url: id, inLanguage: 'en',
         ...(item.shareTitle ? { alternateName: item.shareTitle } : {}),
         mainEntityOfPage: { '@id': id + '#webpage' }, isPartOf: { '@id': url(scenarioPath(scenario.slug)) + '#webpage' },
         isAccessibleForFree: true, about: item.topic, ...modifiedDate,
-        keywords: item.searchTerms,
-        learningResourceType: item.kind === 'skill' ? 'AI Skill' : item.kind === 'guide' ? 'Reference Guide' : 'Template',
-        audience: { '@type': 'Audience', audienceType: 'Solutions Engineers, Presales Architects, Cloud and Security Teams' },
+        keywords: item.edition ? [item.topic, kindLabels[item.kind], scenario.label] : item.searchTerms,
+        learningResourceType: item.kind === 'example' ? 'Case study' : item.kind === 'skill' ? 'AI Skill' : item.kind === 'guide' ? 'Reference Guide' : 'Template',
+        audience: { '@type': 'Audience', audienceType: item.edition?.audience ?? 'Solutions Engineers, Presales Architects, Cloud and Security Teams' },
         ...(item.cover ? { image: url(assetFor(item.cover)) } : {}),
         author: { '@type': 'Organization', name: credit(item) },
-        ...(item.source ? { license: { '@type': 'CreativeWork', name: item.source.license } } : {}),
+        ...sourceMetadata(item),
         ...(item.kind === 'skill' ? { programmingLanguage: 'Markdown' } : {}),
         ...(download ? { encoding: { '@type': 'MediaObject', name: download.split('/').pop(), contentUrl: url(assetFor(download)), encodingFormat: fileFormat(download.split('.').pop()!).mime } } : {}),
         ...(item.companion ? { hasPart: { '@id': id + '#worked-example' } } : {}),
@@ -578,7 +910,7 @@ export function detailSchema(item: Resource) {
         '@id': id + '#worked-example',
         name: item.companion.sectionTitle,
         description: item.companion.summary,
-        url: id + (item.slug === 'deal-desk-approval-request-template' ? '#worked-example' : '#fl-worked-example'),
+        url: id + (dealDesk ? '#worked-example' : '#fl-worked-example'),
         inLanguage: 'en',
         isAccessibleForFree: true,
         isBasedOn: { '@id': id + '#resource' },
@@ -608,7 +940,7 @@ export function detailSchema(item: Resource) {
     ],
   }
 }
-export const scenarioMeta = (scenario: Scenario) => {
+export const scenarioMeta = (scenario: Scenario, params: LibraryQuery = {}) => {
   const list = scenarioResources(scenario.slug)
   const lead = list.find((r) => r.stageHero === 2) || list.find((r) => r.share)
   const base = withShare(
@@ -616,23 +948,27 @@ export const scenarioMeta = (scenario: Scenario) => {
     lead?.share || LIBRARY_SHARE, lead?.coverAlt || libraryShareAlt,
   )
   // A stage with a single resource is a thin page: keep it reachable but out of the index.
-  return list.length > 1 ? base : { ...base, robots: { index: false, follow: true } }
+  return list.length > 1 && !params.type && !params.q && !params.page && !params.stage ? base : { ...base, robots: { index: false, follow: true } }
 }
-export function scenarioSchema(scenario: Scenario, items: Resource[]) {
-  const id = url(scenarioPath(scenario.slug))
-  const image = items.find((item) => item.stageHero === 2)?.share || items.find((item) => item.share)?.share || LIBRARY_SHARE
+export function scenarioContext(scenario: Scenario, items: Resource[]): ListingContext {
+  const pathname = scenarioPath(scenario.slug)
+  const image = items.find(item => item.stageHero === 2)?.share || items.find(item => item.share)?.share || LIBRARY_SHARE
   return {
-    '@context': 'https://schema.org',
-    '@graph': [
-      ...SITE_ENTITIES,
-      { '@type': 'CollectionPage', '@id': id + '#webpage', url: id, name: scenario.title, description: scenario.metaDescription, ...site(),
-        primaryImageOfPage: { '@type': 'ImageObject', url: url(assetFor(image)) },
-        breadcrumb: { '@id': id + '#breadcrumb' }, mainEntity: { '@id': id + '#resources' } },
-      crumbs(id, [{ name: 'Home', path: '/' }, { name: 'Free Library', path: root }, { name: scenario.label, path: scenarioPath(scenario.slug) }]),
-      { '@type': 'ItemList', '@id': id + '#resources', numberOfItems: items.length,
-        itemListElement: items.map((item, index) => ({ '@type': 'ListItem', position: index + 1, url: url(pathFor(item.slug)), name: item.title })) },
-    ],
+    base: { title: scenario.metaTitle, heading: scenario.title, description: scenario.metaDescription,
+      canonical: url(pathname), pathname, page: null },
+    numbered: null,
+    robots: items.length > 1 ? defaultRobots : 'noindex, follow',
+    entities: SITE_ENTITIES,
+    site: site(),
+    image: url(assetFor(image)),
+    trail: crumbs('', [{ name: 'Home', path: '/' }, { name: 'Free Library', path: root }, { name: scenario.label, path: pathname }]).itemListElement,
+    stages: [],
   }
+}
+
+export function scenarioSchema(scenario: Scenario, items: Resource[], params: LibraryQuery) {
+  const context = scenarioContext(scenario, items)
+  return listingGraph(context, context.base, false, displayedList(params, '', scenario))
 }
 
 export function noticesSchema(items: Resource[]) {

@@ -1,0 +1,44 @@
+{
+  "title": "Customer Onboarding Checklist Skill for Software Proposals",
+  "entry": "skills/customer-success/customer-onboarding/SKILL.md",
+  "source": "https://github.com/LeadMagic/gtm-skills/blob/2b7ec0f9e7044f46e4c77b536f486303fd863e28/skills/customer-success/customer-onboarding/SKILL.md",
+  "revision": "2b7ec0f9e7044f46e4c77b536f486303fd863e28",
+  "author": "LeadMagic · Copyright (c) 2026 LeadMagic LLC",
+  "license": "MIT",
+  "inputs": [
+    "exercises/A/task.md",
+    "exercises/B/task.md"
+  ],
+  "dependencies": "Use only the order, proposal and notes. Do not open any customer system. The optional Python 3 checker tests length and vocabulary only.",
+  "checks": "CHECKS.md",
+  "runbook": "START.md",
+  "outputs": [
+    "results/A1/kickoff.md",
+    "results/A2/kickoff.md",
+    "results/B1/kickoff.md",
+    "results/B2/kickoff.md"
+  ],
+  "sha256": {
+    "skills/customer-success/customer-onboarding/SKILL.md": "087339988aca169961601472f8132ab07605334e5c238f49b10d7041abdd8bb0",
+    "skills/customer-success/customer-onboarding/references/activation-playbook.md": "7980b6fccbd9c865b25c63368027f57514cea0f9c447245dd19ed74766767a6e",
+    "skills/customer-success/customer-onboarding/references/crisis-management-playbook.md": "0f31ed7f367fbd597468a20071d605e486e036d4092a66af38571c00a674fc29",
+    "skills/customer-success/customer-onboarding/references/framework-notes.md": "8d0d52b4dba89ee1bc500a042a051cf90ecc46205619ea3ef4ffaaf2e876670d",
+    "skills/customer-success/customer-onboarding/references/gtm-data-exchange-playbook.md": "356a22adfa0c4b2f63e7bcfa9e936109f667ced434006290a1d5e3af0d92e9e8",
+    "skills/customer-success/customer-onboarding/references/gtm-lifecycle-stages.md": "87076a98bfe8543ebe0794b1dd7e9f9f0729f17ded0c644fb90d82d20db4c8a8",
+    "skills/customer-success/customer-onboarding/references/lifecycle-metrics-by-stage.md": "194ed9b746058e50804a8bc5df0b601bf97c1871c0469c9c5bcf54c1d3bd102e",
+    "skills/customer-success/customer-onboarding/references/lincoln-murphy-customer-success.md": "be46b9fb426fd245cd4eacf2d7fdc6531b7e77332e1782650c997e0b27e0fc86",
+    "skills/customer-success/customer-onboarding/references/security-questionnaire-deal-guide.md": "990f8641bad3920f6ac005a04d6a252beff6e80d333fe5c303a5c0db242b3e73",
+    "skills/customer-success/customer-onboarding/scripts/check-output.py": "a909da525050f6432e1cb30a2b3a314ab0b773c0f4883066cef95620a673e944",
+    "skills/customer-success/customer-onboarding/templates/output-template.md": "7b9fcb4cfdf5a62d1024ab8f491eaed04352a4bfbc646f6fb8e98f002e70db78",
+    "LICENSE": "63723b1e903f4af74f6fc1a166abfd29ebd02383b6014ed314573dc2eb733dcf",
+    "exercises/A/task.md": "5c512fe0f36416fd2360e1da0ed7df0bf8cd30c8a6cf8b89e1c4deb1cdf8da19",
+    "exercises/B/task.md": "2d004c2198c178152b2c68105ecfc605104abb80549f100f5394dd97d6845b66",
+    "CREDITS.md": "de503615304972a0592c256ca9705bd29da9f3e2cb15eb9e75504f264e3c77e2",
+    "START.md": "8c594d4169d3395bacd09da0f82d11494fcd37842f475a4b0eca96887eae95e0",
+    "CHECKS.md": "75c12f6724cf6946cd7580544d918300b184fe45dba66d1a75ebecb39f9d0191",
+    "results/A1/kickoff.md": "4610358141d713b385bd941bf4301cc8e02930f274a5d884b36bb32079546e02",
+    "results/A2/kickoff.md": "1d00976c303c03c7090583db02bfafcf203c6cb74ff8767d692bef032ed27545",
+    "results/B1/kickoff.md": "8995a1fd87c68bc9b5c8c6587f0cb66c12b0262e6ef50e06fbae911346225474",
+    "results/B2/kickoff.md": "ab51ee456f6a1ae4b45644a6456cb808b1de781e3141c59e6a9b6cb5d9d3deff"
+  }
+}

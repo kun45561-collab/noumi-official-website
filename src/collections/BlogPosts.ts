@@ -1,6 +1,7 @@
 import { settings, headings, invalid } from '@/lib/site/reading-settings'
 import { USECASE_EXAMPLES, libraryCover } from '@/lib/site/usecase-library-examples'
 import catalog from '@/lib/site/free-library-catalog.json'
+import proposals from '@/lib/site/proposal-edition.json'
 import { pathFor, assetFor } from '@/lib/site/free-library-paths'
 import type { CollectionBeforeValidateHook, CollectionConfig, TextFieldValidation } from 'payload'
 
@@ -216,7 +217,7 @@ export const BlogPosts: CollectionConfig = {
                 alt: x.alt,
                 image: libraryCover(x.slug),
               })),
-              resources: catalog.map((x) => ({
+              resources: [...catalog, ...proposals].map((x) => ({
                 title: x.title,
                 url: pathFor(x.slug),
                 description: x.description,

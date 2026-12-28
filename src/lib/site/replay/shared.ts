@@ -2,7 +2,7 @@ import { z } from 'zod'
 
 export const REPLAY_APP = 'noumi-official'
 export const REPLAY_IDLE_MS = 30 * 60_000
-export const REPLAY_IDENTITY_KEY = 'noumi:official:replay:identity'
+export { REPLAY_IDENTITY_KEY } from './identity'
 export const REPLAY_VISIT_KEY = 'noumi:official:replay:visit'
 
 /** 只录制已知公开页面；预览由服务端 draftMode 额外阻断。 */

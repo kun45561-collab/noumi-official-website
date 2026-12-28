@@ -1,0 +1,42 @@
+{
+  "title": "Service Boundary Design Comparison Skill",
+  "entry": "skills/architecture-design/SKILL.md",
+  "source": "https://github.com/replit/agent-skills/blob/669f943ba52f303be5f3ceda5470ca9da12b444b/skills/architecture-design/SKILL.md",
+  "revision": "669f943ba52f303be5f3ceda5470ca9da12b444b",
+  "author": "replit · Copyright (c) 2026 Replit, Inc.",
+  "license": "MIT",
+  "inputs": [
+    "exercises/A/task.md",
+    "exercises/B/task.md"
+  ],
+  "dependencies": "Inspect repo/ as plain text. No interpreter, database server or API is required. Mermaid is optional for rendering the diagram. Do not implement any change.",
+  "checks": "CHECKS.md",
+  "runbook": "START.md",
+  "outputs": [
+    "results/A1/design.md",
+    "results/A2/design.md",
+    "results/B1/design.md",
+    "results/B2/design.md"
+  ],
+  "sha256": {
+    "skills/architecture-design/SKILL.md": "8f5776737347370b08d5e20272a728924637ef9e88fb7a4b2c2d5e63897fca78",
+    "LICENSE": "01a4f80f16a65af9922578fef47dff00a47a8590f2dda5f05d6eabd7952c1ac2",
+    "exercises/A/task.md": "57322bd2d9a09afe7b1de0247f776bb910cb2d45c9a7e2cbd166750a45d60636",
+    "exercises/B/task.md": "c99ade9940262abffce32ed58c70b0d9c2f4de9fc8ce36737e7d9236624f06b5",
+    "exercises/A/repo/deploy.txt": "d7deff6c1dc5dce580ce2bcf122cf14f4c94f7a18b39322cbbd401cecbb9a1ed",
+    "exercises/A/repo/schema.sql": "7aaef68bddce0c55112d373fd31f15da6f68f8a786ebd62fa47884c6263cda36",
+    "exercises/A/repo/orders.py": "4b0db123726bbbc8484bffb75063d80244f9d6b3a12e73392298813aa64a0b77",
+    "exercises/A/repo/AGENTS.md": "07116543d0791d6485707119f957d147ad244a969855287231bd2a734a01607a",
+    "exercises/B/repo/deploy.txt": "d7deff6c1dc5dce580ce2bcf122cf14f4c94f7a18b39322cbbd401cecbb9a1ed",
+    "exercises/B/repo/schema.sql": "7aaef68bddce0c55112d373fd31f15da6f68f8a786ebd62fa47884c6263cda36",
+    "exercises/B/repo/orders.py": "4b0db123726bbbc8484bffb75063d80244f9d6b3a12e73392298813aa64a0b77",
+    "exercises/B/repo/AGENTS.md": "07116543d0791d6485707119f957d147ad244a969855287231bd2a734a01607a",
+    "CREDITS.md": "e91a37bc209a5d3a6fa62297b559f97e9236e3a7fbd75993f4a35025d3453f8a",
+    "START.md": "10ef22f490472a8efbb074f640ab1b99c6b5570f71e4e533ffe795b60bec32d3",
+    "CHECKS.md": "a1706388fc687eab600af36ae4359bbb5eaebc7e2ce3a941d6977b13170723cb",
+    "results/A1/design.md": "900b2f229d61e80234787113c8cddc06f51d521528170f5b7f2c54780b2eb40b",
+    "results/A2/design.md": "8cc4ff66823224767a028b8821c7d02d3fb8a687b094911860fe9bd7ed4dfb96",
+    "results/B1/design.md": "6343e37a353545cf51d97bac7a318d32da993f680b90350dc9eb992900df901d",
+    "results/B2/design.md": "84f1eb46df1f072e3e603b194fd6e2e142995669154a560c2ed80f3b9179eb81"
+  }
+}

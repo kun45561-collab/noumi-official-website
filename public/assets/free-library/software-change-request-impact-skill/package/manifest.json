@@ -1,0 +1,34 @@
+{
+  "title": "Software Change Request Impact Skill",
+  "entry": "skills/scope-creep-defense/SKILL.md",
+  "source": "https://github.com/SkillMedev/skills/blob/97a13607d669157a4a16d5ba79b77f208319f7b9/skills/scope-creep-defense/SKILL.md",
+  "revision": "97a13607d669157a4a16d5ba79b77f208319f7b9",
+  "author": "SkillMedev · Copyright (c) 2026 Alexander Ouellet",
+  "license": "MIT",
+  "inputs": [
+    "exercises/A/task.md",
+    "exercises/B/task.md"
+  ],
+  "dependencies": "Draft a response for the lead to review. No message or signature service. A project log and local arithmetic suffice.",
+  "checks": "CHECKS.md",
+  "runbook": "START.md",
+  "outputs": [
+    "results/A1/change.md",
+    "results/A2/change.md",
+    "results/B1/change.md",
+    "results/B2/change.md"
+  ],
+  "sha256": {
+    "skills/scope-creep-defense/SKILL.md": "928f9c82c90ceec081bcc01acf9c55b508ba29a02972c8ee2e909d4ab4b12f06",
+    "LICENSE": "e55c0849226f9059d1b291000940bda5f88121f12a90c0d8c899fcccdb292292",
+    "exercises/A/task.md": "60094e37bb264618da2e091a7ab817c5d38b0f035c8b1b132bf8dbd7f92bcfb9",
+    "exercises/B/task.md": "12b09b69162fd8f3d1abf67b4724dff7c3910f053b746cd56bbe5a768b22d860",
+    "CREDITS.md": "2ed92979313c34b49b03529444d27e10c6f925b359be1378620c2b555aec2478",
+    "START.md": "892fd09954cbc93d10f27cead82b51cbcf02d69cb4484c6c0e92dda229b2001f",
+    "CHECKS.md": "1e90b1b907f19642ecb60472e093f7aeaac12159ef179328fadf47d9b6d41373",
+    "results/A1/change.md": "e6c97a1158d26ef4c6a7d06d4168cbba2bb3340e54f8d82454afc98fb396c970",
+    "results/A2/change.md": "585eaa957dd6ad9e07cc53db71773ea61e3a2cca50d19886c9580a783b85974c",
+    "results/B1/change.md": "6a1f987f69b92f01b1a5bf6473e1d01ee11c32a677060a3dc010d0293942dac5",
+    "results/B2/change.md": "8e1c8f99eb272088c853af34455e5057a2a6620b2ed006c6211b4ed063b8b6fe"
+  }
+}

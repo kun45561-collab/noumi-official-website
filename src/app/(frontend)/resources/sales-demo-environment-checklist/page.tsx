@@ -3,7 +3,7 @@ import Image from 'next/image'
 import { detailSchema, resourceMeta, type Resource } from '@/lib/site/free-library'
 import { StructuredData } from '@/components/site/StructuredData'
 import { OFFICIAL_SITE_URL } from '@/lib/site/official-site'
-import { ResourceAction, ResourceViewed } from '@/components/site/free-library/FreeLibraryControls'
+import { DownloadFeedback, ResourceAction, ResourceViewed } from '@/components/site/free-library/FreeLibraryControls'
 import { IconDownload } from '@/components/site/free-library/icons'
 import '@/components/site/library-chrome.css'
 import '@/components/site/free-library/free-library.css'
@@ -92,9 +92,7 @@ const resource: Resource = {
   topic: 'sales demo environment readiness',
 }
 const schema = detailSchema(resource)
-// The shared catalog date predates this standalone template.
 for (const entity of schema['@graph']) {
-  if ('dateModified' in entity) entity.dateModified = '2026-12-18'
   if ('audience' in entity && entity.audience) {
     entity.audience.audienceType = 'Sales engineers'
   }
@@ -140,6 +138,7 @@ function Download({ placement }: { placement: 'detail' | 'file' }) {
 
 export default function SalesDemoEnvironmentChecklist() {
   return (
+    <DownloadFeedback>
     <main
       className={`fl-page fl-detail ${styles.page}`}
       data-free-library="detail"
@@ -378,5 +377,6 @@ export default function SalesDemoEnvironmentChecklist() {
         </article>
       </div>
     </main>
+    </DownloadFeedback>
   )
 }

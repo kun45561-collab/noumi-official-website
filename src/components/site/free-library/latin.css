@@ -1,0 +1,22 @@
+/* Match the Latin metrics of the shared Noto faces while the browser fetches
+   them. Use only locally installed fallback fonts, never a second web font. */
+@font-face {
+  font-family: 'Library serif fallback';
+  src: local('Georgia');
+  size-adjust: 110.5%;
+  ascent-override: 104.1%;
+  descent-override: 26.3%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Library sans fallback';
+  src: local('Arial'), local('Helvetica');
+  size-adjust: 104%;
+  ascent-override: 111.6%;
+  descent-override: 27.9%;
+  line-gap-override: 0%;
+}
+.fl-page {
+  --ff-display: 'Noto Serif SC', 'Library serif fallback', Georgia, serif;
+  --ff-body: 'Noto Sans SC', 'Library sans fallback', system-ui, sans-serif;
+}

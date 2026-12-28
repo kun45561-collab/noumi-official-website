@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 const openNext = vi.hoisted(() => ({ fetch: vi.fn() }))
 vi.mock('../../.open-next/worker.js', () => ({ default: openNext }))
 import worker from '../../worker'
+import { renamedResources } from '../../src/lib/site/free-library-slugs'
 
 type Ctx = Parameters<typeof worker.fetch>[2]
 type Env = Parameters<typeof worker.fetch>[1]
@@ -99,6 +100,23 @@ afterEach(() => {
 })
 
 describe('HTML snapshot edge cache', () => {
+  it('never replays a warm cache entry for a retired resource URL', async () => {
+    const r2Get = r2WithSnapshot()
+    const env = createEnv(r2Get)
+    for (const [old, current] of Object.entries(renamedResources)) {
+      const url = 'https://noumi.ai/resources/' + old
+      const key =
+        url + '?__official_snapshot_revision=' + SNAPSHOT_REVISION
+      memoryCache.entries.set(key, new Response(SNAPSHOT_HTML))
+      const response = await worker.fetch(new Request(url), env, createContext().ctx)
+      expect(response.status).toBe(301)
+      expect(response.headers.get('location')).toBe('https://noumi.ai/resources/' + current)
+    }
+    expect(memoryCache.match).not.toHaveBeenCalled()
+    expect(r2Get).not.toHaveBeenCalled()
+    expect(openNext.fetch).not.toHaveBeenCalled()
+  })
+
   it('returns Gone before reading a stale Product Manager snapshot', async () => {
     const get = vi.fn(r2WithSnapshot())
     const response = await worker.fetch(

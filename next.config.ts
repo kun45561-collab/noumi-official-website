@@ -1,8 +1,28 @@
+import { readFileSync, readdirSync } from 'node:fs'
 import type { NextConfig } from 'next'
 import { withPayload } from '@payloadcms/next/withPayload'
+import { renamedResources } from './src/lib/site/free-library-slugs'
+import { prepareResourceSlugs } from './tooling/free-library-slugs'
 import prototypeRoutes from './src/lib/site/prototype/routes.json'
 
+// Keep the multi-megabyte resource records out of the routing bundle.
+const resourceSlugs = new Set<string>()
+const resourceEntries = ['free-library-catalog', 'proposal-edition'].flatMap((name) => {
+  const rows: Array<{ title: string; slug: string; stage: string }> = JSON.parse(
+    readFileSync('src/lib/site/' + name + '.json', 'utf8'),
+  )
+  const checked = prepareResourceSlugs(rows, resourceSlugs)
+  for (const [index, row] of checked.entries()) {
+    if (row.slug !== rows[index].slug) throw new Error('Missing Free Library slug: ' + row.title)
+  }
+  return rows.flatMap(({ slug, stage }) => [slug, stage])
+})
+const resourceRoutes = readdirSync('src/app/(frontend)/resources', { withFileTypes: true })
+  .filter((entry) => entry.isDirectory() && !entry.name.startsWith('['))
+  .map((entry) => entry.name)
+
 const nextConfig: NextConfig = {
+  env: { NOUMI_RESOURCE_ROUTES: JSON.stringify([...new Set([...resourceEntries, ...resourceRoutes])]) },
   experimental: { cpus: 3 },
   // 本地快速构建(build:quick)跳过类型检查以提速;不设 QUICK_BUILD 的生产/CI 构建保持完整检查。
   ...(process.env.QUICK_BUILD === 'true' ? { typescript: { ignoreBuildErrors: true } } : {}),
@@ -12,12 +32,39 @@ const nextConfig: NextConfig = {
   // 让 OAI-SearchBot、GPTBot、PerplexityBot、Googlebot 及 R2 快照预热拿到空 <head>。
   htmlLimitedBots: /.*/,
   async headers() {
-    return ['local', 'staging'].includes(process.env.NEXT_PUBLIC_APP_ENV || '')
+    const rules = ['local', 'staging'].includes(process.env.NEXT_PUBLIC_APP_ENV || '')
       ? [{ source: '/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] }]
       : []
+    // Short-lived previews only. Keep editable files and share URLs revalidated.
+    rules.push({
+      source: '/assets/free-library/:slug/:file(.*\\.webp)',
+      headers: [{ key: 'Cache-Control', value: 'public, max-age=300, must-revalidate' }],
+    })
+    rules.push({
+      source: '/assets/free-library/:slug/package/:file*',
+      headers: [
+        { key: 'Content-Disposition', value: 'attachment' },
+        { key: 'X-Content-Type-Options', value: 'nosniff' },
+        { key: 'Content-Security-Policy', value: "default-src 'none'; sandbox" },
+        { key: 'X-Robots-Tag', value: 'noindex' },
+      ],
+    })
+    return rules
   },
   async redirects() {
     return [
+      // Redirect before rendering so old downloads, bookmarks and campaign parameters survive.
+      ...Object.entries(renamedResources).flatMap(([old, slug]) => {
+        const destination = '/resources/' + slug
+        const from = '/assets/free-library/' + old + '/'
+        const to = '/assets/free-library/' + slug + '/'
+        return [
+          { source: '/resources/' + old, destination, statusCode: 301 },
+          { source: '/resources/' + old + '/', destination, statusCode: 301 },
+          { source: from + old + '.:ext', destination: to + slug + '.:ext', statusCode: 301 },
+          { source: from + ':file*', destination: to + ':file*', statusCode: 301 },
+        ]
+      }),
       { source: '/design-preview/compare-v3', destination: '/compare', statusCode: 301 },
       { source: '/design-preview/compare-v3/index.html', destination: '/compare', statusCode: 301 },
       {
@@ -53,7 +100,7 @@ const nextConfig: NextConfig = {
     // Payload 的 D1 适配器会间接触发 drizzle-kit/api；Next 16 打包后会导致 OpenNext 二次构建解析失败
     '@payloadcms/db-d1-sqlite',
   ],
-  webpack: (webpackConfig: any) => {
+  webpack: (webpackConfig) => {
     webpackConfig.module.rules.push({
       test: /(?:[/\\]assets[/\\]fonts[/\\]fonts|blog-shared|use-cases[/\\]gallery)\.css$/,
       enforce: 'pre',
@@ -69,4 +116,24 @@ const nextConfig: NextConfig = {
   },
 }
 
-export default withPayload(nextConfig, { devBundleServerPackages: false })
+const config = withPayload(nextConfig, { devBundleServerPackages: false })
+const siteHeaders = config.headers
+
+// Payload asks Chromium to repeat the first navigation to learn the color scheme.
+// Public library HTML is identical in either theme. Keep the CMS hint and every
+// other header, but avoid that extra round trip for library visitors.
+if (siteHeaders) {
+  config.headers = async () => (await siteHeaders()).flatMap((rule) => {
+    if (rule.source !== '/:path*') return [rule]
+    const critical = rule.headers.filter(({ key, value }) =>
+      key.toLowerCase() === 'critical-ch' && value.toLowerCase() === 'sec-ch-prefers-color-scheme',
+    )
+    if (!critical.length) return [rule]
+    return [
+      { ...rule, headers: rule.headers.filter(header => !critical.includes(header)) },
+      { ...rule, source: '/((?!resources(?:/|$)).*)', headers: critical },
+    ]
+  })
+}
+
+export default config

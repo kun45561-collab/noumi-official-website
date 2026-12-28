@@ -1,0 +1,34 @@
+{
+  "title": "Past Performance Reference Screening Skill",
+  "entry": "skills/legal/past-performance-questionnaire/SKILL.md",
+  "source": "https://github.com/CaseMark/skills/blob/e59de9fef1d36bb567b616ab38daf82833631599/skills/legal/past-performance-questionnaire/SKILL.md",
+  "revision": "e59de9fef1d36bb567b616ab38daf82833631599",
+  "author": "CaseMark · Copyright 2025 CaseMark, Inc.",
+  "license": "Apache-2.0",
+  "inputs": [
+    "exercises/A/task.md",
+    "exercises/B/task.md"
+  ],
+  "dependencies": "Use the questionnaire fields to select a candidate. Referee scoring, signatures and contact are outside this exercise.",
+  "checks": "CHECKS.md",
+  "runbook": "START.md",
+  "outputs": [
+    "results/A1/shortlist.md",
+    "results/A2/shortlist.md",
+    "results/B1/shortlist.md",
+    "results/B2/shortlist.md"
+  ],
+  "sha256": {
+    "skills/legal/past-performance-questionnaire/SKILL.md": "b9012fc5cfe2111686f620e2d2b1529e1335fd1ee4f03bdb25fe3d9688d82245",
+    "LICENSE": "6326d6e5607844e8dc83356d8696cf59c16dee652b74d5d5dd7e4442a7565208",
+    "exercises/A/task.md": "6d06b35a65ce46fb16d61bf1063cd924f7b1c0d9cd5870ce495a7dbe1dfcd571",
+    "exercises/B/task.md": "acbec52ae782f067966337ebea6e64ba74084edcbe46166f826d4b6d857b8d02",
+    "CREDITS.md": "120e0a1eebb9402e10c484b8a3efded548285d14e85227b01de5f1bc7c3b521d",
+    "START.md": "73a8ccb6b0b3e3ba7cd13d4dc6f5ee5b1f34df725c98b6194987c13745afcdd8",
+    "CHECKS.md": "af676e6ebada74a04612febb316691842f2e35b6d9eb6ec8056b8ff79601c24b",
+    "results/A1/shortlist.md": "309ae9cada599c38c285d02550c5368d025796d3172efb2015784ef41679bbf9",
+    "results/A2/shortlist.md": "0c219bf8c3bc39b66ea28d8aa4405fed4e206ec965501231b5dcc705f912af35",
+    "results/B1/shortlist.md": "0a2a87a0b7837333c35e50c2955b980109fed17480d6d0f0ec7efeb57d0237d9",
+    "results/B2/shortlist.md": "b227b95ac92b157b35ce5bcde874bd0ad5db10b253d865c657606c4473c01e1a"
+  }
+}

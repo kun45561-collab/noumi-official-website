@@ -11,11 +11,12 @@ type Props = {
   resource: string
   placement: LibraryPlacement
   href: string
+  saveAs?: string
   onTrack: (step: DownloadStep, outcome?: 'invalid_email') => void
   onClose: () => void
 }
 
-export function DownloadDialog({ resource, placement, href, onTrack, onClose }: Props) {
+export function DownloadDialog({ resource, placement, href, saveAs, onTrack, onClose }: Props) {
   const dialog = useRef<HTMLDialogElement>(null)
   const email = useRef<HTMLInputElement>(null)
   const download = useRef<HTMLAnchorElement>(null)
@@ -23,7 +24,7 @@ export function DownloadDialog({ resource, placement, href, onTrack, onClose }: 
   const started = useRef(false)
   const [state, setState] = useState<'idle' | 'saving' | 'saved' | 'failed'>('idle')
   const id = useId()
-  const filename = href.split(/[?#]/)[0].split('/').pop()
+  const filename = saveAs ?? href.split(/[?#]/)[0].split('/').pop()
 
   useEffect(() => {
     const node = dialog.current!
@@ -114,7 +115,9 @@ export function DownloadDialog({ resource, placement, href, onTrack, onClose }: 
           </span>
           <b title={filename}>{filename}</b>
         </div>
-        <h2 id={id}>{state === 'saved' ? 'Thanks! Your download has started.' : 'Want more like this?'}</h2>
+        <h2 id={id}>
+          {state === 'saved' ? 'Thanks! Your download has started.' : 'Want more like this?'}
+        </h2>
         <p id={id + '-copy'} aria-live="polite">
           {state === 'saved' ? 'Your download has started.' : libraryConsent}
         </p>
@@ -148,12 +151,12 @@ export function DownloadDialog({ resource, placement, href, onTrack, onClose }: 
                   ? 'Retry subscription'
                   : 'Subscribe & download'}
             </button>
-            <a ref={download} href={href} download hidden aria-hidden="true" />
+            <a ref={download} href={href} download={saveAs ?? true} hidden aria-hidden="true" />
             {state === 'idle' ? (
               <a
                 className="fl-btn fl-btn-secondary"
                 href={href}
-                download
+                download={saveAs ?? true}
                 onClick={() => {
                   started.current = true
                   dialog.current?.close()

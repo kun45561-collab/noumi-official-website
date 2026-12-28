@@ -1,9 +1,10 @@
 import { getCloudflareContext } from '@opennextjs/cloudflare'
 import { z } from 'zod'
 import catalog from '@/lib/site/free-library-catalog.json'
+import proposals from '@/lib/site/proposal-edition.json'
 import { libraryConsent, libraryPlacements } from '@/lib/site/library-subscription'
 
-const resources = new Set(catalog.map((item) => item.slug))
+const resources = new Set([...catalog, ...proposals].map((item) => item.slug))
 const subscription = z.strictObject({
   email: z.string().trim().max(254).toLowerCase().pipe(z.email()),
   resource: z

@@ -1,0 +1,34 @@
+{
+  "title": "Compound RFP Requirement Breakdown Skill",
+  "entry": "cowork-rfp-response/SKILL.md",
+  "source": "https://github.com/OneWave-AI/claude-skills/blob/57e9c62bc97c0e941c79811f2a460bcb109bfa72/cowork-rfp-response/SKILL.md",
+  "revision": "57e9c62bc97c0e941c79811f2a460bcb109bfa72",
+  "author": "OneWave-AI · Copyright (c) 2025 OneWave AI",
+  "license": "MIT",
+  "inputs": [
+    "exercises/A/task.md",
+    "exercises/B/task.md"
+  ],
+  "dependencies": "Use the Shred command. The supplied handbook extracts are the only company records. A plain text reader and Markdown writer suffice. Omit web search.",
+  "checks": "CHECKS.md",
+  "runbook": "START.md",
+  "outputs": [
+    "results/A1/compliance-matrix.md",
+    "results/A2/compliance-matrix.md",
+    "results/B1/compliance-matrix.md",
+    "results/B2/compliance-matrix.md"
+  ],
+  "sha256": {
+    "cowork-rfp-response/SKILL.md": "3a4809286a398a46b0516d1acfe16f1c41712cb55fa3c865e70d4762f29e108f",
+    "LICENSE": "197dce10493396d12cd5e7e6d424d01a794bebe20135bdc0bbc10c0feab1d460",
+    "exercises/A/task.md": "23d9d52b4d3e463fea5031b80b1a4e3f25d96cb850e4b472bb5f60872c69e344",
+    "exercises/B/task.md": "246bc65370535a193c64b889c7dc016194cad6c658dff7f93b2c535fc75c6dcc",
+    "CREDITS.md": "1c7e65927f2b695e725c50624e9674d12c4c9590398c0032f3d928749650eedb",
+    "START.md": "4f14d730effdf864f312ae26c1f919e914cb38638ac9b01c2aab3a732f49418b",
+    "CHECKS.md": "53d8e19a49b69f8d7f8789dfc11fcd2e04656c2f313f2259ac2249807ce50c8e",
+    "results/A1/compliance-matrix.md": "9f50c34e5d1fab353aa9d97dad0015f5072758364890cd173cbbca2a605dde2c",
+    "results/A2/compliance-matrix.md": "885fa532254cbb832bb700f55798fc5ac2af3ee422a6febc835c118520145053",
+    "results/B1/compliance-matrix.md": "c89922e0081ae1fc3f04e2dd713326633b8bbf9004ab30e4f0100fe5455a36d5",
+    "results/B2/compliance-matrix.md": "fcafcd6f23f8cba6e3a85a6c6008c8a19cc703c6616b2175e9f269a00fd766cc"
+  }
+}

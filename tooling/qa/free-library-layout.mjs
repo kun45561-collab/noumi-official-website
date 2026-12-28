@@ -113,7 +113,10 @@ async function screen(browser, width, height) {
       assert.ok((await share.boundingBox()).height >= 44)
       await share.click()
       await p.waitForFunction(() => window.qaCopy)
-      assert.equal(await p.evaluate(() => window.qaCopy), new URL(matrix, base).href)
+      assert.equal(
+        await p.evaluate(() => window.qaCopy),
+        new URL(matrix + '?src=share_link', base).href,
+      )
       await align(p, label + ' share', columns)
       await p
         .locator(cards + ' h3 a')
@@ -124,7 +127,12 @@ async function screen(browser, width, height) {
         })
       await align(p, label + ' long', columns)
     } else {
-      assert.equal(await card.locator('.fl-quick').isVisible(), false)
+      const actions = card.locator('.fl-quick [data-resource-action]')
+      assert.equal(await actions.count(), 2)
+      for (const button of await actions.all()) {
+        const box = await button.boundingBox()
+        assert.ok(box && box.width >= 44 && box.height >= 44)
+      }
     }
     await p.locator('.fl-seg').getByRole('link', { name: 'Templates', exact: true }).click()
     await p.locator('.fl-seg a[aria-current="page"]').filter({ hasText: 'Templates' }).waitFor()
@@ -150,12 +158,13 @@ async function screen(browser, width, height) {
     assert.ok(area.height >= 44 && area.y + area.height < height)
     if (width === 390) assert.ok(proof.y + 110 < height, 'matrix preview must be visible')
     await action.click()
-    const prompt = p.getByRole('dialog', { name: 'Want more like this?' })
-    await prompt.waitFor()
+    const dialog = p.getByRole('dialog').filter({ hasText: 'Subscribe & download' })
     const [download] = await Promise.all([
       p.waitForEvent('download'),
-      prompt.getByRole('link', { name: 'Just download' }).click(),
+      dialog.getByRole('link', { name: 'Just download', exact: true }).click(),
     ])
+    await dialog.waitFor({ state: 'hidden' })
+    await p.locator('.fl-share-nudge').waitFor()
     const bytes = await readFile(await download.path())
     assert.match(download.suggestedFilename(), /\.xlsx$/i)
     assert.equal(bytes.readUInt32LE(0), 0x04034b50)

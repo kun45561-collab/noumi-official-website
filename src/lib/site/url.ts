@@ -1,3 +1,4 @@
+import { getRenamedResourceRedirect } from './free-library-redirects'
 import { featureReplacement } from './feature-routes'
 import { libraryPath, PRESALES_PLAYBOOK_PATH, USECASE_LIBRARY_PATH } from './usecase-library-routes'
 /** 站点首选访问地址 */
@@ -121,11 +122,18 @@ export function getCanonicalRedirectPath(request: {
   if (replacement) return replacement
 
   const preferred = normalizePreferredPathname(pathname)
+  const resourceRedirect = getRenamedResourceRedirect(preferred)
+  if (resourceRedirect) return resourceRedirect
+
   const lowercase = preferred.toLowerCase()
   if (['/use-cases', '/usecase', '/usecases', USECASE_LIBRARY_PATH + '/all'].includes(lowercase)) {
     return USECASE_LIBRARY_PATH
   }
-  if (['/use-cases/presales-playbook', '/use-cases/solutions-engineer', '/solution'].includes(lowercase)) {
+  if (
+    ['/use-cases/presales-playbook', '/use-cases/solutions-engineer', '/solution'].includes(
+      lowercase,
+    )
+  ) {
     return PRESALES_PLAYBOOK_PATH
   }
   const match = /^\/(?:usecase|usecases|use-cases-library)\/([a-z0-9-]+)$/.exec(lowercase)
@@ -133,7 +141,8 @@ export function getCanonicalRedirectPath(request: {
     const destination = libraryPath(match[1])
     if (destination !== pathname) return destination
   }
-  if (preferred !== lowercase && [USECASE_LIBRARY_PATH, PRESALES_PLAYBOOK_PATH].includes(lowercase)) return lowercase
+  if (preferred !== lowercase && [USECASE_LIBRARY_PATH, PRESALES_PLAYBOOK_PATH].includes(lowercase))
+    return lowercase
 
   if (
     pathname === '/' ||

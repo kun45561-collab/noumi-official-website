@@ -1,0 +1,50 @@
+{
+  "title": "Solution Architecture Evidence Skill",
+  "entry": "skills/solution-architect/SKILL.md",
+  "source": "https://github.com/IBM/ibm-watsonx-orchestrate-adk/blob/fb9e5724a45ad849bca5d53b8d93f0111e68af29/skills/solution-architect/SKILL.md",
+  "revision": "fb9e5724a45ad849bca5d53b8d93f0111e68af29",
+  "author": "IBM · Copyright (c) 2024, 2025 IBM Corporation",
+  "license": "MIT",
+  "inputs": [
+    "exercises/A/task.md",
+    "exercises/B/task.md"
+  ],
+  "dependencies": "The host needs local Markdown write access for three linked documents. Text diagrams need no renderer. IBM services and agents are outside this design exercise.",
+  "checks": "CHECKS.md",
+  "runbook": "START.md",
+  "outputs": [
+    "results/A1/vale-returns-implementation.md",
+    "results/A1/vale-returns-overview.md",
+    "results/A1/vale-returns-architecture.md",
+    "results/A2/vale-returns-implementation.md",
+    "results/A2/vale-returns-overview.md",
+    "results/A2/vale-returns-architecture.md",
+    "results/B1/vale-returns-implementation.md",
+    "results/B1/vale-returns-overview.md",
+    "results/B1/vale-returns-architecture.md",
+    "results/B2/vale-returns-implementation.md",
+    "results/B2/vale-returns-overview.md",
+    "results/B2/vale-returns-architecture.md"
+  ],
+  "sha256": {
+    "skills/solution-architect/SKILL.md": "8d1ca6a4aee4dd6fa0cb333d5e76f4895e7f669b47c2ad3ff34eea7f412fd251",
+    "LICENSE": "4a1831c7b8537423a48954667c6829ff5212212af0403ee6d9fd32f07b1aa65e",
+    "exercises/A/task.md": "6e0a6f0d6ec1b2a02a649acb41927ac887b3bbd42081648e95ff0cf811a4d119",
+    "exercises/B/task.md": "bd6314ec9a3d234234d96aea17efbf867f2b644403e537dac85755ff2efa0387",
+    "CREDITS.md": "6a877e16e09a54fc748d1c41b52d8bdf089ddf07f02d04e92488627657094b63",
+    "START.md": "40e4d34e9ea6b0e036df506c3a59ffa92195624b63e925376e30592cef9df63a",
+    "CHECKS.md": "8aa000b2521f3109c6fb341e22fe54b582816833ccd898cd4b39ef3bee9b20e6",
+    "results/A1/vale-returns-implementation.md": "ad7603fb9bf2e133149c296e485dff4012209eeca98dc75ed658bde92ec47687",
+    "results/A1/vale-returns-overview.md": "eaf40e2d4040332fa09be84904520d2b2f8f84c7c1fdba3f153fa41243f07cec",
+    "results/A1/vale-returns-architecture.md": "70bead070e37b43b2afb2cf28cfbdb10214983d6f9575ac0fff8ffc9a1f13086",
+    "results/A2/vale-returns-implementation.md": "8d26ef9bed069b9f0a19e3e4ebd104164cf9adb31d3d18086dfd1a2a8e608fea",
+    "results/A2/vale-returns-overview.md": "08fcaf133af5a5532fd75540bcc37753145252be4ee53e909a3986e0da1405c4",
+    "results/A2/vale-returns-architecture.md": "3d6127625031c80066dae25f149a7722164f6b24416b006181b6a1430f3d89f0",
+    "results/B1/vale-returns-implementation.md": "d88835eb73120343f6291f5f12422b977831176127a0a157bd0c0244de2c27da",
+    "results/B1/vale-returns-overview.md": "0c61507fff30ac0f921a0619edf64cb5d1356698eb9eda2b45c6373856978795",
+    "results/B1/vale-returns-architecture.md": "848d9ab1d3a959101da655436402ebaddcbef4c55dad91dddab954449ee9a36c",
+    "results/B2/vale-returns-implementation.md": "1d1dd8793a03136d28524fc12e70c52ae92d4ae0b7c7ee2c8f53855560490ab8",
+    "results/B2/vale-returns-overview.md": "1934d9aa3d9e76364b8fd2b7270465f5fa28f395882f00ca4fd52c69c9e6b9e2",
+    "results/B2/vale-returns-architecture.md": "dcce1e68defb9cd2320fb406701c905b5accd43044ace61f66378346a5124b5d"
+  }
+}

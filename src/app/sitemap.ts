@@ -8,7 +8,7 @@ import {
   getPublishedUseCaseLibrary,
   useCaseLibraryIndex as listCasePages,
 } from '@/lib/site/usecase-library-cms'
-import { resourceLastModified, resourcePaths } from '@/lib/site/free-library'
+import { libraryModifiedAt, resourcePaths } from '@/lib/site/free-library'
 import { PRESALES_PLAYBOOK_PATH } from '@/lib/site/usecase-library-routes'
 import type { MetadataRoute } from 'next'
 
@@ -40,12 +40,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ])
 
   // Dates track significant page/template revisions, never the request time.
-  const resourceUpdates: Partial<Record<string, string>> = {
-    ...presalesRevisions,
-    '/resources/templates': '2026-12-18',
-    '/resources/demo-storytelling': '2026-12-18',
-    '/resources/sales-demo-environment-checklist': '2026-12-18',
-  }
   const revised = '2026-12-15T00:00:00.000Z'
   /** 统一 lastmod 为带时分秒的 ISO 8601，CMS 只给日期时补零点 */
   const toTimestamp = (date: string) =>
@@ -103,7 +97,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ),
     ),
     ...[...resourcePaths, '/open-source-notices'].map((path) =>
-      entry(path, resourceUpdates[path] ?? resourceLastModified),
+      entry(path, libraryModifiedAt(path)),
     ),
     ...MEME_INDEX_PATHS.map((path) => entry(path, '2026-12-24')),
     ...listCasePages(library).map(({ path, updatedAt }) =>

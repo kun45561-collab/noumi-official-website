@@ -1,0 +1,39 @@
+{
+  "title": "Proposal Version Comparison Skill",
+  "entry": "skills/doc-compare/SKILL.md",
+  "source": "https://github.com/doculent/community/blob/478fa74aecd1c20d4cb6a86fff908b51f0e7ca19/skills/doc-compare/SKILL.md",
+  "revision": "478fa74aecd1c20d4cb6a86fff908b51f0e7ca19",
+  "author": "doculent · Copyright (c) 2026 Doculent",
+  "license": "MIT",
+  "inputs": [
+    "exercises/A/task.md",
+    "exercises/B/task.md"
+  ],
+  "dependencies": "Read the two Markdown files directly. The exercise needs no OCR or PDF tool. Write comparison-report.md in the new working folder.",
+  "checks": "CHECKS.md",
+  "runbook": "START.md",
+  "outputs": [
+    "results/A1/comparison-report.md",
+    "results/A2/comparison-report.md",
+    "results/B1/comparison-report.md",
+    "results/B2/comparison-report.md"
+  ],
+  "sha256": {
+    "skills/doc-compare/README.md": "78ee2b5074ea65977eec783108519f94766939b0be860dd6977dcb1751f8c50e",
+    "skills/doc-compare/SKILL.md": "ae9660aa3101f74c5648347ef10558285a3c2ed2a9c0c99d5431fd232e75c218",
+    "LICENSE": "e0405db259f0d2b81063e659db6b324560948f54dcd98698ea98a76ad7f4d93d",
+    "exercises/A/task.md": "247c4a90a36d766914670c3da89274d0030fef534a0b3677905278b5914e407b",
+    "exercises/A/before.md": "ee6cdeb66d8d0d07ec35437e1ba1e0f98af5eaae2bd21cebd320247134213246",
+    "exercises/A/after.md": "2495932c7fe9060956f44506d499c931eb5e31216f213e73e12eb510ff3fa47a",
+    "exercises/B/task.md": "3d200f2e8c3460f4f28be6fa11740854291cabca7b105f8a94a0f689db4d5a5e",
+    "exercises/B/before.md": "ee6cdeb66d8d0d07ec35437e1ba1e0f98af5eaae2bd21cebd320247134213246",
+    "exercises/B/after.md": "05e03bd4cba54fb5251f679f9267efbfd8f86622f07166df384d6eb169d1bd25",
+    "CREDITS.md": "e5189c6b7468d4b004330a590e9a8ccf27ce84cc6154c5b909e124d6d210863a",
+    "START.md": "3452294adac0efe7e2c985770f7a0722afac953334a9172683aef7feaa5426b7",
+    "CHECKS.md": "6001111a62a3d951496fee9af729898bd1cc042f6ff300627e132ccd20f79c65",
+    "results/A1/comparison-report.md": "b2e68727502c155ecaa3a9673590741263c8291e2804b4b5a17987b1a7e1f9b4",
+    "results/A2/comparison-report.md": "442e3a8735f506d9075b0905e5fc40f0c3a2d671ba28a4436b272dcf1c062862",
+    "results/B1/comparison-report.md": "09f04bb28559790ab5f1e75a06681e079e136959e66556e2adc66a3b1e6af2c6",
+    "results/B2/comparison-report.md": "899ae47156e6d16c741b7b32597939b86f94f4ec92ae3116380c08f5b8340e4b"
+  }
+}

@@ -1,3 +1,4 @@
+import { missingResourceHeader, moved } from '@/lib/site/free-library-redirects'
 import { retiredUseCaseResponse } from '@/lib/site/retired-use-case'
 import type { NextRequest } from 'next/server'
 import { NextResponse } from 'next/server'
@@ -6,6 +7,22 @@ import { htmlSuffixRedirectPath } from '@/lib/site/html-suffix'
 import { legacyPageRedirectPath } from '@/lib/site/legacy-redirects'
 import { lightSystemsRedirectTarget } from '@/lib/site/product-deep-links'
 import { getCanonicalRedirectUrl } from '@/lib/site/plugin-paths'
+
+const resourceRoutes = new Set<string>(JSON.parse(process.env.NOUMI_RESOURCE_ROUTES || '[]'))
+
+// A thrown notFound() can leave only a hydration error shell for a reader
+// without JavaScript. Keep the normal server-rendered layout and send 404.
+function missingResource(path: string) {
+  if (!path.startsWith('/resources/') || !resourceRoutes.size) return false
+  const name = path.slice('/resources/'.length)
+  if (!name || name.includes('/')) return false
+  try {
+    const slug = decodeURIComponent(name)
+    return !resourceRoutes.has(slug) && !Object.prototype.hasOwnProperty.call(moved, slug)
+  } catch {
+    return true
+  }
+}
 
 /** 内部探测头：存在性检查时跳过 `.html` 重定向，避免自请求递归。 */
 const HTML_SUFFIX_PROBE_HEADER = 'x-noumi-html-suffix-probe'
@@ -87,6 +104,13 @@ export async function middleware(request: NextRequest) {
     }
     const headers = new Headers(request.headers)
     headers.set('x-noumi-pathname', request.nextUrl.pathname)
+    if (['GET', 'HEAD'].includes(request.method) && missingResource(request.nextUrl.pathname)) {
+      const response = NextResponse.next({ request: { headers }, status: 404 })
+      response.headers.set(missingResourceHeader, '1')
+      response.headers.set('Cache-Control', 'private, no-store')
+      response.headers.set('X-Robots-Tag', 'noindex')
+      return response
+    }
     return NextResponse.next({ request: { headers } })
   }
 

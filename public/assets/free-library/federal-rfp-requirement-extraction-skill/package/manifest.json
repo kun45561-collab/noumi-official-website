@@ -1,0 +1,34 @@
+{
+  "title": "Federal RFP Requirement Extraction Skill",
+  "entry": "skills/legal/rfp-response/SKILL.md",
+  "source": "https://github.com/CaseMark/skills/blob/e59de9fef1d36bb567b616ab38daf82833631599/skills/legal/rfp-response/SKILL.md",
+  "revision": "e59de9fef1d36bb567b616ab38daf82833631599",
+  "author": "CaseMark · Copyright 2025 CaseMark, Inc.",
+  "license": "Apache-2.0",
+  "inputs": [
+    "exercises/A/task.md",
+    "exercises/B/task.md"
+  ],
+  "dependencies": "Use the extraction and cross-reference steps only. All solicitation excerpts are fictional. No submission, compliance certification or procurement lookup.",
+  "checks": "CHECKS.md",
+  "runbook": "START.md",
+  "outputs": [
+    "results/A1/source-index.md",
+    "results/A2/source-index.md",
+    "results/B1/source-index.md",
+    "results/B2/source-index.md"
+  ],
+  "sha256": {
+    "skills/legal/rfp-response/SKILL.md": "509d6e65c2ed401e9edc0401bd5d2dcb0b3805f1cc6a0c9afec541959d3b8e27",
+    "LICENSE": "6326d6e5607844e8dc83356d8696cf59c16dee652b74d5d5dd7e4442a7565208",
+    "exercises/A/task.md": "a39efec861da8f5f4609edf3e146e636437c766ab6bfd2160dbc7361cf6b5732",
+    "exercises/B/task.md": "ac92bb92bdf07f4f1fbbd2231d3fdae2b797a1d457d6d6d0262d00cc09f321f8",
+    "CREDITS.md": "11ad2f347ef5060a0e89123255de1128aef5bf36354b79465446105e76248ef7",
+    "START.md": "5de0d149826202febe1970bcf3be9f395f6828eb00afb1639246eb3c3961fcf3",
+    "CHECKS.md": "613b6c0a9351be165e7ef8e88425536fa52c356d3be9539a268564638d3b56cf",
+    "results/A1/source-index.md": "f4249f3bb838b9015b584af8e3fa8cdd99898c5c92d1568ecd13fb29211d6438",
+    "results/A2/source-index.md": "b27d6141b8e48587de48e7dc1cd07464dc6dcea40e70fe77fd4ef80d10a32ca6",
+    "results/B1/source-index.md": "2bea2ad48772a0dd4a747377ecd1af0bdb12a451964d0928e02cd055751cc8ec",
+    "results/B2/source-index.md": "536340bc2151e983ece9855361d30ff89132351bd91a89260e8fbf61ee04f584"
+  }
+}

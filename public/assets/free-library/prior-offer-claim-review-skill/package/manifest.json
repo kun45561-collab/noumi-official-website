@@ -1,0 +1,35 @@
+{
+  "title": "Prior Offer Claim Review Skill",
+  "entry": "protocol/offer-claims-registry/SKILL.md",
+  "source": "https://github.com/aaron-he-zhu/aaron-marketing-skills/blob/d4fc4c1afaaf14cf01cf8f5d9621e4db76e0f6cf/protocol/offer-claims-registry/SKILL.md",
+  "revision": "d4fc4c1afaaf14cf01cf8f5d9621e4db76e0f6cf",
+  "author": "aaron-he-zhu · Copyright 2024 Aaron He Zhu",
+  "license": "Apache-2.0",
+  "inputs": [
+    "exercises/A/task.md",
+    "exercises/B/task.md"
+  ],
+  "dependencies": "Standalone proposal preparation only. The full registry needs the upstream registry protocols, event script, schema, system catalog, projection and authorized host capability. These are absent. Do not run a command, infer current registry state, write an event or approve a claim.",
+  "checks": "CHECKS.md",
+  "runbook": "START.md",
+  "outputs": [
+    "results/A1/proposal.md",
+    "results/A2/proposal.md",
+    "results/B1/proposal.md",
+    "results/B2/proposal.md"
+  ],
+  "sha256": {
+    "protocol/offer-claims-registry/SKILL.md": "2b1251a23b68e418f3e4faec6b37ba3af5d89ca90b6f0f6ab9e0c875467c2dd8",
+    "protocol/offer-claims-registry/references/claims-ledger-schema.md": "e3255615d15a3b6138075b30bc55afd5fa0e945fec397a50a4cf6246a18665a2",
+    "LICENSE": "664cd12e1c315650bf14cb1385359d13d4724ac03940ac10918390ef78e4f5e7",
+    "exercises/A/task.md": "807e722e08ad0102a82367eaa42a21712127722d6e1c596abd2f83814a0ee752",
+    "exercises/B/task.md": "6490a1744cbff844b33a8b6aca6ff25d7125ae991bfd9b82707e039197854654",
+    "CREDITS.md": "69ed48331fc107ae125c38046c9b48d540686535c00001ca6e4d25436b3d632b",
+    "START.md": "3659ee3fd7df02e77addc9aece98c85ec99ff8e1e9992535253c41fe17b61594",
+    "CHECKS.md": "6b7b5810f6c7cf5badf75f3c917b76158a739077a3ec5b721e4878e3c529f601",
+    "results/A1/proposal.md": "21e20af42d365f067a63f3068cd29762b549b3ba054ae80c45be0ac8503721fc",
+    "results/A2/proposal.md": "88454fee76794dd8b21e677fb043b18e5cd388ce3e074a2d6845161f653f8fcd",
+    "results/B1/proposal.md": "fa6721669da163ccabb56fa7bdceeb3bbb809c29fdb438b04ae9e6135218a562",
+    "results/B2/proposal.md": "7a2091c24a5494564ddc6e313d9409efb91bfeca589a84c6e2d32e4ba32b0975"
+  }
+}

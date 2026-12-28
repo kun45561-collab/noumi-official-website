@@ -1,34 +1,34 @@
-import { notFound, permanentRedirect } from 'next/navigation'
+import { permanentRedirect } from 'next/navigation'
 import { FreeResourcePage, FreeScenarioPage } from '@/components/site/free-library/FreeLibraryPage'
-import { resourceMeta, resources, scenarioMeta, activeScenarios } from '@/lib/site/free-library'
+import {
+  resourceMeta,
+  resources,
+  scenarioMeta,
+  activeScenarios,
+  type LibraryQuery,
+} from '@/lib/site/free-library'
 
-// Earlier pilot addresses now point at the library's final, licence-cleared versions.
-const moved: Record<string, string> = {
-  'rfp-requirements-extraction': 'rfp-compliance-matrix-excel-skill',
-  'rfp-clarification-questions': 'rfi-response-workbook-and-clarification-log',
-  'technical-discovery-brief': 'discovery-call-preparation-brief',
-  'solution-architecture-diagram': 'system-architecture-diagrams-with-stack-icons',
-  'customer-managed-deployment-fit': 'azure-landing-zone-architecture-review-checklist',
-  'rfp-requirements-traceability-matrix': 'rfp-compliance-matrix-template',
-  'security-questionnaire-caiq': 'security-questionnaire-template',
-  'llm-ai-security-governance-checklist': 'nist-ai-600-1-generative-ai-profile',
-}
-type Props = { params: Promise<{ slug: string }> }
-export async function generateMetadata({ params }: Props) {
+import { moved } from '@/lib/site/free-library-redirects'
+import ResourceNotFound, { metadata as missingMetadata } from './not-found'
+
+type Props = { params: Promise<{ slug: string }>; searchParams: Promise<LibraryQuery> }
+export async function generateMetadata({ params, searchParams }: Props) {
   const { slug } = await params
-  if (moved[slug]) return {}
+  if (Object.prototype.hasOwnProperty.call(moved, slug)) return {}
   const scenario = activeScenarios().find((entry) => entry.slug === slug)
-  if (scenario) return scenarioMeta(scenario)
+  if (scenario) return scenarioMeta(scenario, await searchParams)
   const item = resources.find((r) => r.slug === slug)
-  if (!item) notFound()
+  // Let the page render the resource-specific 404 on the server.
+  if (!item) return missingMetadata
   return resourceMeta(item)
 }
-export default async function Page({ params }: Props) {
+export default async function Page({ params, searchParams }: Props) {
   const { slug } = await params
-  if (moved[slug]) permanentRedirect('/resources/' + moved[slug])
+  if (Object.prototype.hasOwnProperty.call(moved, slug))
+    permanentRedirect('/resources/' + moved[slug])
   const scenario = activeScenarios().find((entry) => entry.slug === slug)
-  if (scenario) return <FreeScenarioPage scenario={scenario} />
+  if (scenario) return <FreeScenarioPage scenario={scenario} params={await searchParams} />
   const item = resources.find((r) => r.slug === slug)
-  if (!item) notFound()
+  if (!item) return <ResourceNotFound />
   return <FreeResourcePage item={item} />
 }

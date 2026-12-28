@@ -1,0 +1,1 @@
+POST /orders uses orders.create_order on one Python service with SQLite. A worker can run on the same host. No broker. Messaging accepts POST /notice with JSON field order_id.

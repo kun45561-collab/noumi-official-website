@@ -1,0 +1,34 @@
+{
+  "title": "Technical Proposal and Commercial Offer Consistency Check",
+  "entry": "skills/legal/contract-playbook-review/SKILL.md",
+  "source": "https://github.com/CaseMark/skills/blob/e59de9fef1d36bb567b616ab38daf82833631599/skills/legal/contract-playbook-review/SKILL.md",
+  "revision": "e59de9fef1d36bb567b616ab38daf82833631599",
+  "author": "CaseMark · Copyright 2025 CaseMark, Inc.",
+  "license": "Apache-2.0",
+  "inputs": [
+    "exercises/A/task.md",
+    "exercises/B/task.md"
+  ],
+  "dependencies": "This is a text review of two supplied volumes. Record revisions separately. The exercise needs no document editor or external legal lookup.",
+  "checks": "CHECKS.md",
+  "runbook": "START.md",
+  "outputs": [
+    "results/A1/review.md",
+    "results/A2/review.md",
+    "results/B1/review.md",
+    "results/B2/review.md"
+  ],
+  "sha256": {
+    "skills/legal/contract-playbook-review/SKILL.md": "f5ff759a4d2cb7a5b0fc0c0b4ea99a8fca9eab447c23024e326c0d4e8511cab2",
+    "LICENSE": "6326d6e5607844e8dc83356d8696cf59c16dee652b74d5d5dd7e4442a7565208",
+    "exercises/A/task.md": "5101b719e00e349152dbd2545a5f5263353f225daddd672c51ad0f3946f36c9f",
+    "exercises/B/task.md": "7b4f3f80cf1c7f3dfcf563e70a0d96a165e240aad99a34f34bd1ed94393b98b9",
+    "CREDITS.md": "d074accad64b5710a05760e2a413d1963f3ecbf0f0cf76460e173b5a3a979ed4",
+    "START.md": "54a2f50d642e69588d049ca1182c24ff105726c12c724e1aa0c0115d749b4de2",
+    "CHECKS.md": "baba1be88560ef83010440cc8b692f6f23d34e9faea755409131a1f5b7209276",
+    "results/A1/review.md": "e85fb2a7de7dcb80a071036dfcf5c9ddedf7b4dabbbaab82bc8b4713ee9059de",
+    "results/A2/review.md": "253195ee200a0dc1f9288638db24f9e36a1049f452ebc31080420160a1bb120b",
+    "results/B1/review.md": "db4593bdac8846b403ab334d096e7b4135454f5475ddb46985cd3e07df0987fc",
+    "results/B2/review.md": "14d333992d0ae2f702c41fe74b1488775df1c28dbc569c8731c7346e5c10f6d4"
+  }
+}

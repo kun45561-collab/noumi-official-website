@@ -6,6 +6,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useMemo,
   useRef,
   useState,
   type ReactNode,
@@ -42,7 +43,7 @@ import {
 } from '@/lib/site/plugins-analytics'
 import { readSharedVisitorId } from '@/lib/site/shared-visitor'
 import { readDeviceFingerprint } from '@/lib/site/device-fingerprint'
-import { trackOfficialReplay } from '@/lib/site/replay/recorder'
+import { trackOfficialReplay } from '@/lib/site/replay/dispatch'
 import { getTryFreeClickPayload } from '@/lib/site/try-free-tracking'
 import { OFFICIAL_PRODUCT_AUTH_URL } from '@/lib/site/official-site'
 
@@ -184,6 +185,24 @@ function ensureOfficialGoogleTag() {
     })
 
   return googleWindow.gtag
+}
+
+/** 保留资源路径，渠道和来源通过独立字段归因。 */
+function stripLibrarySearch(value: unknown): unknown {
+  if (typeof value !== 'string' || !value.includes('/resources') || !/[?#]/.test(value)) {
+    return value
+  }
+  try {
+    const url = new URL(value, window.location.origin)
+    if (url.origin !== window.location.origin || !/^\/resources(?:\/|$)/.test(url.pathname)) {
+      return value
+    }
+    // Meme links share the /resources prefix but keep campaign parameters.
+    if (getMemeAnalyticsContext(url.pathname)) return stripMemeSearch(value, url.origin)
+    return value.startsWith('/') ? url.pathname : url.origin + url.pathname
+  } catch {
+    return value
+  }
 }
 
 /**
@@ -411,6 +430,18 @@ export function OfficialAnalyticsProvider(props: {
           persistence: 'localStorage',
           persistence_name: POSTHOG_PERSISTENCE_NAME,
           person_profiles: 'always',
+          // SDK 还会在初次访问时单独记录人员属性。两处都移除查询字符串。
+          before_send: (event) => {
+            for (const fields of [event.properties, event.$set, event.$set_once]) {
+              if (!fields) continue
+              for (const key of Object.keys(fields)) {
+                if (key.endsWith('_url') || key.endsWith('_referrer')) {
+                  fields[key] = stripLibrarySearch(fields[key])
+                }
+              }
+            }
+            return event
+          },
           sanitize_properties: (properties) => {
             const pluginSourcePath =
               typeof properties.source_path === 'string'
@@ -473,7 +504,7 @@ export function OfficialAnalyticsProvider(props: {
             for (const key of Object.keys(enriched)) {
               if (key.endsWith('_url')) {
                 const url = stripMemeSearch(enriched[key], window.location.origin)
-                enriched[key] = stripPluginSearch(url, window.location.origin)
+                enriched[key] = stripLibrarySearch(stripPluginSearch(url, window.location.origin))
               }
             }
             return enriched
@@ -499,6 +530,9 @@ export function OfficialAnalyticsProvider(props: {
     }
   }, [analyticsConfig, statisticsEnabled])
 
+  // Pending and explicitly enabled configs both accept queued events. Keep
+  // subscribers stable when the SDK finishes loading without a policy change.
+  const captureDisabled = !statisticsEnabled || analyticsConfig?.enabled === false
   const capture = useCallback(
     (eventName: OfficialClientEventName, properties: OfficialAnalyticsProperties = {}) => {
       if (
@@ -508,11 +542,7 @@ export function OfficialAnalyticsProvider(props: {
         return
       }
       trackOfficialReplay(eventName, properties)
-      if (
-        !statisticsEnabled ||
-        analyticsConfig?.enabled === false ||
-        !isOfficialClientEventName(eventName)
-      ) {
+      if (captureDisabled || !isOfficialClientEventName(eventName)) {
         return
       }
 
@@ -530,7 +560,7 @@ export function OfficialAnalyticsProvider(props: {
 
       client.capture(eventName, sanitizedProperties)
     },
-    [analyticsConfig?.enabled, statisticsEnabled],
+    [captureDisabled],
   )
 
   useEffect(() => {
@@ -785,6 +815,15 @@ export function OfficialAnalyticsProvider(props: {
       if (analyticsElement && isOfficialClientEventName(analyticsEventName)) {
         capture(analyticsEventName, {
           action: analyticsElement.dataset.analyticsAction || undefined,
+          ...(analyticsEventName === 'free_resource_try_clicked' &&
+          analyticsElement.dataset.analyticsResourceId
+            ? {
+                resource_id: analyticsElement.dataset.analyticsResourceId,
+                asset_subtype: analyticsElement.dataset.analyticsResourceFormat,
+                content_cluster: analyticsElement.dataset.analyticsResourceStage,
+                page_type: 'free_resource',
+              }
+            : {}),
           cta_id: analyticsElement.dataset.analyticsCtaId || undefined,
           placement: analyticsElement.dataset.analyticsPlacement || undefined,
           source_path: analyticsElement.dataset.analyticsSourcePath || window.location.pathname,
@@ -849,9 +888,7 @@ export function OfficialAnalyticsProvider(props: {
     }
   }, [capture, statisticsEnabled])
 
-  const contextValue = {
-    capture,
-  }
+  const contextValue = useMemo(() => ({ capture }), [capture])
 
   return (
     <OfficialAnalyticsContext.Provider value={contextValue}>

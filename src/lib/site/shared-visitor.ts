@@ -1,5 +1,5 @@
 import { createBrowserUuid } from './browser-uuid'
-import { REPLAY_IDENTITY_KEY } from './replay/shared'
+import { REPLAY_IDENTITY_KEY } from './replay/identity'
 
 /** 官网与产品仅共享观测 ID；它不授予账号或回放读取权限。 */
 const VISITOR_COOKIE = 'noumi_visitor_id'

@@ -1,0 +1,35 @@
+{
+  "title": "Bid Disqualifier Review Skill",
+  "entry": "bid-no-bid-checklist/SKILL.md",
+  "source": "https://github.com/itcustomsolution/govcon-smallbiz-toolkit/blob/34e9fff959fe6bc61335a9fa5abc2d2860653863/bid-no-bid-checklist/SKILL.md",
+  "revision": "34e9fff959fe6bc61335a9fa5abc2d2860653863",
+  "author": "itcustomsolution · Copyright (c) 2026 IT Custom Solution LLC",
+  "license": "MIT",
+  "inputs": [
+    "exercises/A/task.md",
+    "exercises/B/task.md"
+  ],
+  "dependencies": "Apply the qualification checks only to the supplied conditions. Other gates require the actual solicitation. Retain the nested LICENSE with any copy.",
+  "checks": "CHECKS.md",
+  "runbook": "START.md",
+  "outputs": [
+    "results/A1/eligibility.md",
+    "results/A2/eligibility.md",
+    "results/B1/eligibility.md",
+    "results/B2/eligibility.md"
+  ],
+  "sha256": {
+    "bid-no-bid-checklist/LICENSE": "f3052e42fad18055310806e89759311aa7256517db847e4b843748ec1bdea8fc",
+    "bid-no-bid-checklist/SKILL.md": "01a1fe571f52fb88e013fe9f0850f805f1f5337cdc1b163d93f8bbc266b625b7",
+    "LICENSE": "f3052e42fad18055310806e89759311aa7256517db847e4b843748ec1bdea8fc",
+    "exercises/A/task.md": "8ca8a5996f26734ce39d9f5acb128f7322007e44f4ec0a7e1df15c15d3fbc785",
+    "exercises/B/task.md": "d62dbeae530fae7d94b07f4c2f3c7325194f293adfda4a86eb8caedf8124e48e",
+    "CREDITS.md": "1679e85f2acd01c3c723f29b95ae3cae53dea99d2ef752175d126be38bef3b80",
+    "START.md": "c7cefb0a85bb07af90950227a1315fa035068e4cd43880caea996e0b99120a65",
+    "CHECKS.md": "eab52d36be8a2d3aef987d1aa57281cd445f45030a9b5e52bb4b00ffe5ffd85c",
+    "results/A1/eligibility.md": "a7f80f472a3a03c10e86c1e23e7f901fb9e4c398c3b241a4b870f7a6f9a9564e",
+    "results/A2/eligibility.md": "97f5deb585e2ac8abe911a4fcf8e5fd8f2e73a34126421418d11e1c91bbf7d44",
+    "results/B1/eligibility.md": "91500ae26318f3b75252962a31f12aed0e8e998d789b474b742491501931cfbb",
+    "results/B2/eligibility.md": "0a5aec1a5756b36cd5ebc0b3022e795d5e075de09e17d21655afaa5e478d1687"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "title": "Security Questionnaire Evidence Check Skill",
+  "entry": "skills/legal/vendor-security-assessment/SKILL.md",
+  "source": "https://github.com/CaseMark/skills/blob/e59de9fef1d36bb567b616ab38daf82833631599/skills/legal/vendor-security-assessment/SKILL.md",
+  "revision": "e59de9fef1d36bb567b616ab38daf82833631599",
+  "author": "CaseMark · Copyright 2025 CaseMark, Inc.",
+  "license": "Apache-2.0",
+  "inputs": [
+    "exercises/A/task.md",
+    "exercises/B/task.md"
+  ],
+  "dependencies": "Review the provided evidence metadata only. A service assessment, certificate validation and policy review require actual documents.",
+  "checks": "CHECKS.md",
+  "runbook": "START.md",
+  "outputs": [
+    "results/A1/citation-review.md",
+    "results/A2/citation-review.md",
+    "results/B1/citation-review.md",
+    "results/B2/citation-review.md"
+  ],
+  "sha256": {
+    "skills/legal/vendor-security-assessment/SKILL.md": "b230b5fb0b5b150216435922ab7baed7df5bdbcc58f292b3748ee2640fb4b4d3",
+    "LICENSE": "6326d6e5607844e8dc83356d8696cf59c16dee652b74d5d5dd7e4442a7565208",
+    "exercises/A/task.md": "e959f3641629386410718fdcfcd4a8a0d22e62caa391ae59137913d846df2485",
+    "exercises/B/task.md": "915fe1d8d987662e91fd02eca322802bbad970dcf8e18d028b6f4eeab248cd4e",
+    "CREDITS.md": "a4115cb165d21ff637e8fa16474f2101ae7d6a9d11299f8f785d17d82ecdf796",
+    "START.md": "45be71c499374333d64748c88a7e6ef66e6dbaa3e7f77db9c473afe7da6b7606",
+    "CHECKS.md": "42d58d70e20f58a30aded5ed1e695af9b3cdfe9bd702132ff70c4909713784d3",
+    "results/A1/citation-review.md": "1051f5d944fc5210a3efb295f9c8d4d9bd0bc7b1e3784712379c3cb3b37e3c16",
+    "results/A2/citation-review.md": "9ba4a24097ccb05e61a9039b31a254a7930fcb72fa6959d952370bd63cef5025",
+    "results/B1/citation-review.md": "f20c07a7db3798a5072352a3a9114d8af50fd97e4ae25550faa9a3567d36c954",
+    "results/B2/citation-review.md": "4b8213fa549917bdf3e4d22d51233c1d9e672bda1538c1447eb8ff8280005b41"
+  }
+}

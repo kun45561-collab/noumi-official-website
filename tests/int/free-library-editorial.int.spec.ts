@@ -1,8 +1,18 @@
 import { describe, expect, it } from 'vitest'
 
 import {
-  collection, collectionPath, detailSchema, libraryMeta, listingSchema, pathFor,
-  resourceMeta, resources, scenarioResources, scenarios, type Collection,
+  collection,
+  collectionPath,
+  detailSchema,
+  libraryMeta,
+  listingSchema,
+  orderResources,
+  pathFor,
+  resourceMeta,
+  resources,
+  scenarioResources,
+  scenarios,
+  type Collection,
 } from '@/lib/site/free-library'
 import { resourcePage } from '@/lib/site/free-library-pagination'
 
@@ -36,13 +46,18 @@ describe('Free Library public catalogue', () => {
 
   it('matches each wall and each numbered page to its own collection', () => {
     for (const stage of scenarios) {
-      expect(scenarioResources(stage.slug).filter((r) => r.stageHero).map((r) => r.stageHero).sort()).toEqual([1, 2, 3])
+      expect(
+        scenarioResources(stage.slug)
+          .filter((r) => r.stageHero)
+          .map((r) => r.stageHero)
+          .sort(),
+      ).toEqual([1, 2, 3])
     }
     const descriptions = new Set<string>()
     for (const kind of Object.keys(collection) as Collection[]) {
       const def = collection[kind]
-      const items = resources.filter((r) => def.kinds.includes(r.kind))
-      const wall = items.filter((r) => kind === 'all' ? r.hero : r.typeHero)
+      const items = orderResources(resources.filter((r) => def.kinds.includes(r.kind)))
+      const wall = items.filter((r) => (kind === 'all' ? r.hero : r.typeHero))
       expect(wall).toHaveLength(8)
       expect(new Set(wall.map((r) => r.stage)).size).toBeGreaterThanOrEqual(6)
       const { pages } = resourcePage(null, items.length)
@@ -57,11 +72,15 @@ describe('Free Library public catalogue', () => {
         if (index === 1) continue
         const { start, end } = resourcePage(page, items.length)
         const schema = listingSchema(kind, { page })
-        const list = schema['@graph'].find((n) => 'itemListElement' in n && n['@type'] === 'ItemList')
+        const list = schema['@graph'].find(
+          (n) => 'itemListElement' in n && n['@type'] === 'ItemList',
+        )
         expect(list).toMatchObject({
           numberOfItems: end - start,
           itemListElement: items.slice(start, end).map((r, i) => ({
-            position: i + 1, name: r.title, url: expect.stringContaining(pathFor(r.slug)),
+            position: i + 1,
+            name: r.title,
+            url: expect.stringContaining(pathFor(r.slug)),
           })),
         })
       }
@@ -82,7 +101,9 @@ describe('Free Library public catalogue', () => {
 
     const meta = resourceMeta(apim!)
     expect(meta.title).toBe('Azure API Management Checklist Template (Excel) — Noumi')
-    expect(meta.openGraph?.title).toBe('Azure API Management Checklist Template + Filled-In Example')
+    expect(meta.openGraph?.title).toBe(
+      'Azure API Management Checklist Template + Filled-In Example',
+    )
     expect(meta.twitter?.title).toBe('Azure API Management Checklist Template + Filled-In Example')
     expect(String(meta.alternates?.canonical)).toMatch(
       /\/resources\/azure-api-management-gateway-review-checklist$/,
@@ -90,10 +111,39 @@ describe('Free Library public catalogue', () => {
     expect(String(meta.alternates?.canonical)).not.toContain('?')
   })
 
-  it('covers all 36 third-party templates/guides with worked examples and all 76 third-party skills with SEO/GEO + share tracking', () => {
-    const tpTemplates = resources.filter((r) => r.source && r.kind !== 'skill')
-    const tpSkills = resources.filter((r) => r.source && r.kind === 'skill')
-    const noumiTemplates = resources.filter((r) => !r.source)
+  it('keeps the proposal edition searchable, shareable and paired with real examples', () => {
+    const edition = resources.filter((r) => r.edition)
+    expect(edition).toHaveLength(106)
+    for (const r of edition) {
+      expect(r.shareParam).toBe('share_link')
+      expect(r.shareTitle).toBeTruthy()
+      expect(r.faq.length).toBeGreaterThan(0)
+      expect(r.pageLabels).toHaveLength(r.pages.length)
+      const graph = detailSchema(r)['@graph']
+      expect(graph).toContainEqual(expect.objectContaining({ '@type': 'HowTo' }))
+      if (r.skill) {
+        expect(r.skill.zip).toBeTruthy()
+        expect(r.skill.outputs.length).toBeGreaterThan(0)
+      } else {
+        expect(r.companion?.file).toBeTruthy()
+        expect(graph).toContainEqual(
+          expect.objectContaining({
+            '@type': 'DigitalDocument',
+            author: { '@type': 'Organization', name: 'Noumi' },
+            encoding: expect.objectContaining({
+              contentUrl: expect.stringContaining(r.companion!.file),
+            }),
+          }),
+        )
+      }
+    }
+  })
+
+  it('covers the original 36 third-party templates/guides with worked examples and all 76 third-party skills with SEO/GEO + share tracking', () => {
+    const original = resources.filter((r) => !r.edition)
+    const tpTemplates = original.filter((r) => r.source && r.kind !== 'skill')
+    const tpSkills = original.filter((r) => r.source && r.kind === 'skill')
+    const noumiTemplates = original.filter((r) => !r.source)
 
     expect(tpTemplates).toHaveLength(36)
     expect(tpSkills).toHaveLength(76)
@@ -108,7 +158,10 @@ describe('Free Library public catalogue', () => {
       const graph = detailSchema(r)['@graph']
       expect(graph).toContainEqual(expect.objectContaining({ '@type': 'HowTo' }))
       expect(graph).toContainEqual(
-        expect.objectContaining({ '@type': 'DigitalDocument', author: { '@type': 'Organization', name: 'Noumi' } }),
+        expect.objectContaining({
+          '@type': 'DigitalDocument',
+          author: { '@type': 'Organization', name: 'Noumi' },
+        }),
       )
     }
 
@@ -116,7 +169,9 @@ describe('Free Library public catalogue', () => {
       expect(r.shareParam).toBe('share_link')
       expect(r.shareTitle, `missing shareTitle on ${r.slug}`).toBeTruthy()
       expect(r.faq.length).toBeGreaterThanOrEqual(3)
-      expect(detailSchema(r)['@graph']).toContainEqual(expect.objectContaining({ '@type': 'HowTo' }))
+      expect(detailSchema(r)['@graph']).toContainEqual(
+        expect.objectContaining({ '@type': 'HowTo' }),
+      )
     }
 
     for (const r of noumiTemplates) {

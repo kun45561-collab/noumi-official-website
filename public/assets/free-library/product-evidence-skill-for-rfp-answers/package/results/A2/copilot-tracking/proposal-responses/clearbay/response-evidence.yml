@@ -1,0 +1,19 @@
+schema: RESPONSE_EVIDENCE_V1
+operation: draft
+response_status: internal_review_draft
+external_use_status: external_use_prohibited
+release_decision: outside_skill_scope
+approved_sources:
+- {id: SRC-001, origin: file, path: product-v4.md, source_version: v4, kind: other, named_by: user, read_date: 2026-12-25, sections_used: ['4.1', '4.2']}
+source_questions:
+- {id: SQ-001, source_ref: Q7, classification: product, text: 'Can administrators export the activity log as CSV?', response_state: addressed, claim_ids: [CLM-001]}
+- {id: SQ-002, source_ref: Q9, classification: product, text: 'Can administrators export the activity log as JSON?', response_state: addressed, claim_ids: [CLM-002]}
+claims:
+- {id: CLM-001, owner_domain: product, statement: Administrators can export the activity log in CSV format., source_question_ids: [SQ-001], evidence_refs: ['SRC-001#4.1'], evidence_review: supported, qualification: null}
+- {id: CLM-002, owner_domain: product, statement: Administrators can export the activity log in JSON format., source_question_ids: [SQ-002], evidence_refs: ['SRC-001#4.2'], evidence_review: supported, qualification: null}
+responses:
+- {id: RSP-001, source_question_id: SQ-001, text: Administrators can export the activity log in CSV format., claim_ids: [CLM-001], qualifications: [], unresolved_item_ids: []}
+- {id: RSP-002, source_question_id: SQ-002, text: Administrators can export the activity log in JSON format., claim_ids: [CLM-002], qualifications: [], unresolved_item_ids: []}
+unresolved_items: []
+coverage: {question_count: 2, addressed_count: 2, qualified_count: 0, unresolved_count: 0, addressed_percent: 100.0}
+structural_readiness: {status: ready_for_internal_review, blocking_ids: [], advisory_only: true}

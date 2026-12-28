@@ -1,0 +1,44 @@
+{
+  "title": "Software Discount Approval Request Skill",
+  "entry": "skills/sales-revops/deal-desk/SKILL.md",
+  "source": "https://github.com/LeadMagic/gtm-skills/blob/2b7ec0f9e7044f46e4c77b536f486303fd863e28/skills/sales-revops/deal-desk/SKILL.md",
+  "revision": "2b7ec0f9e7044f46e4c77b536f486303fd863e28",
+  "author": "LeadMagic · Copyright (c) 2026 LeadMagic LLC",
+  "license": "MIT",
+  "inputs": [
+    "exercises/A/task.md",
+    "exercises/B/task.md"
+  ],
+  "dependencies": "The seller policy controls authority. No CRM or enrichment tools. The optional Python 3 checker tests words only. The unrelated experts.md directory listing has been omitted for privacy. Do not use it.",
+  "checks": "CHECKS.md",
+  "runbook": "START.md",
+  "outputs": [
+    "results/A1/discount.md",
+    "results/A2/discount.md",
+    "results/B1/discount.md",
+    "results/B2/discount.md"
+  ],
+  "sha256": {
+    "skills/sales-revops/deal-desk/SKILL.md": "7ed60b51a02bd57c9fa6714472fef53128b097b85df427758b4e24da0dca4294",
+    "skills/sales-revops/deal-desk/references/benchmark-reconciliation.md": "802b2798da993d22ffd07256c4b314711eb0bdff66448bdaf91f2829ef5a9eb2",
+    "skills/sales-revops/deal-desk/references/framework-notes.md": "741d288a9ae562ba755fc564afb4fe125dd418dde3a3e5d58e43770b496b7b97",
+    "skills/sales-revops/deal-desk/references/gtm-data-exchange-playbook.md": "356a22adfa0c4b2f63e7bcfa9e936109f667ced434006290a1d5e3af0d92e9e8",
+    "skills/sales-revops/deal-desk/references/legal-gtm-playbook.md": "d327229eed48aca415c0de0546637e8b6c94d2f1e07a42b71a445b32b6bb2163",
+    "skills/sales-revops/deal-desk/references/security-questionnaire-deal-guide.md": "990f8641bad3920f6ac005a04d6a252beff6e80d333fe5c303a5c0db242b3e73",
+    "skills/sales-revops/deal-desk/scripts/check-output.py": "3172a3ac76e34a9c4ff1a754c4affff025c3f3be881b98afab49b4a3ef7eaac3",
+    "skills/sales-revops/deal-desk/templates/business-case.md": "dd59ca2db94d2dc028ac8c1599575830246f558825904bdd8e99390f2172194b",
+    "skills/sales-revops/deal-desk/templates/customer-data-exchange-checklist.md": "ad3c71b4989d791ad4749b0962e71b6d71713097e5ef26413d2c38e41257419b",
+    "skills/sales-revops/deal-desk/templates/discount-authority.md": "0db89a9897e622f88a9d007c0df9104315c6ba20c4f6547d1c9e0029f03a0424",
+    "skills/sales-revops/deal-desk/templates/output-template.md": "85d485236050da1b8d06dd99561862788d601c5f10826d9bb76b45f47d48af35",
+    "LICENSE": "63723b1e903f4af74f6fc1a166abfd29ebd02383b6014ed314573dc2eb733dcf",
+    "exercises/A/task.md": "733653b357a0a4b26e66b34f82757b729db59a7a4b2995ac3d593ec6c40ae6ac",
+    "exercises/B/task.md": "d683dfeb4e51985a0c19fd148f87ba28f0e07e2d06f84d1a6a84378c1341e2a0",
+    "CREDITS.md": "b9c603f91a88f5259482da0fa7bea2ed13ab311faf42a27d300926dc5b85a790",
+    "START.md": "29ed36b1752685022bef4ea0277530bcdd5d39f9c7d17ae3257dc2a9f1272019",
+    "CHECKS.md": "03cfd409db1be8523f95c8fe8212cad45d610727baa053a9f4ceff709829f2a2",
+    "results/A1/discount.md": "9f4477a172e4501b2a467f7c621060cac0994e7ec6884d9a327d8cee3d2664b0",
+    "results/A2/discount.md": "43f8be9758e670c8f1f7c2e6c29b0a1c53edf7838cf93b3c4554d295c325ba14",
+    "results/B1/discount.md": "4901d7c5d18dc162616e2b01321125891642ea2b06928373c851e8a364c93095",
+    "results/B2/discount.md": "12f924eec0bc03edd75d724530db095d12465bcd70e62d2e157a8f17c6894465"
+  }
+}

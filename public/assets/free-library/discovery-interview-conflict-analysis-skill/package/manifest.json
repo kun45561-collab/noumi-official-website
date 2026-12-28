@@ -1,0 +1,34 @@
+{
+  "title": "Discovery Interview Conflict Analysis Skill",
+  "entry": "skills/interview-synthesis/SKILL.md",
+  "source": "https://github.com/SkillMedev/skills/blob/97a13607d669157a4a16d5ba79b77f208319f7b9/skills/interview-synthesis/SKILL.md",
+  "revision": "97a13607d669157a4a16d5ba79b77f208319f7b9",
+  "author": "SkillMedev · Copyright (c) 2026 Alexander Ouellet",
+  "license": "MIT",
+  "inputs": [
+    "exercises/A/task.md",
+    "exercises/B/task.md"
+  ],
+  "dependencies": "Use local notes. Preserve exact quotes and distinct speaker IDs. Do not contact participants.",
+  "checks": "CHECKS.md",
+  "runbook": "START.md",
+  "outputs": [
+    "results/A1/findings.md",
+    "results/A2/findings.md",
+    "results/B1/findings.md",
+    "results/B2/findings.md"
+  ],
+  "sha256": {
+    "skills/interview-synthesis/SKILL.md": "dc182a00d0803202527619233ff168ba873d2e22a5445333f36ec14c0c592766",
+    "LICENSE": "e55c0849226f9059d1b291000940bda5f88121f12a90c0d8c899fcccdb292292",
+    "exercises/A/task.md": "b8d3ea1fd168ec33360a5963f8eb851ac74a4156ea57d7f144fe8d5f961ed250",
+    "exercises/B/task.md": "05c07237380a16048c9294cdafb880bca07c45c92050690ca79004a8fd96d662",
+    "CREDITS.md": "2293a4bfbed707f579c3c080169dcb79b24a8316a8ea77f22678cff692ca9732",
+    "START.md": "0427eadfe432573c52c307a05497da2d1857dbc3a2b03006a224037a244ae97f",
+    "CHECKS.md": "01f26a5cb66a8b67967187556f6f6bfbf0c013265f0e1641d0e7477d5793b9b4",
+    "results/A1/findings.md": "7709a97175315133f94390508b4d37ae980df87b57fddae7476b77be7cc3aa61",
+    "results/A2/findings.md": "bab679b76888af1a290faa0defc34633f554e06b35331973dd807ff50bd3dcc2",
+    "results/B1/findings.md": "c1bc4a771046b2b708dfac2f2c1b194af7f90c8b12bf79447a72804efcd0c6d9",
+    "results/B2/findings.md": "9acbe49b367bf8fddc0ef0f2db6982b4ec559eb83e3e2bd781aedbc1dd2bc5e0"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "title": "Technical Proposal Decision Summary Skill",
+  "entry": "skills/executive-summary/SKILL.md",
+  "source": "https://github.com/SkillMedev/skills/blob/97a13607d669157a4a16d5ba79b77f208319f7b9/skills/executive-summary/SKILL.md",
+  "revision": "97a13607d669157a4a16d5ba79b77f208319f7b9",
+  "author": "SkillMedev · Copyright (c) 2026 Alexander Ouellet",
+  "license": "MIT",
+  "inputs": [
+    "exercises/A/task.md",
+    "exercises/B/task.md"
+  ],
+  "dependencies": "Use only the supplied proposal. Keep the executive page and the claims to verify separate.",
+  "checks": "CHECKS.md",
+  "runbook": "START.md",
+  "outputs": [
+    "results/A1/brief.md",
+    "results/A2/brief.md",
+    "results/B1/brief.md",
+    "results/B2/brief.md"
+  ],
+  "sha256": {
+    "skills/executive-summary/SKILL.md": "f398c6c1eae86249f1879e93aecf4b06a705a4b0d880acec13a561b1490648c5",
+    "LICENSE": "e55c0849226f9059d1b291000940bda5f88121f12a90c0d8c899fcccdb292292",
+    "exercises/A/task.md": "7334dde6ab1528c7f06b5dadc55f789beb7cc47aa5267d3225504bec2a8bd819",
+    "exercises/B/task.md": "e47fa94b27f5a67afe55f0640b10ba1705140187e6f04bfae04a9d844b8f35d5",
+    "CREDITS.md": "1959dde70782fff5f765ffcbf7dd2fdab58b121a165c33b1ea8aa6e49b45fc55",
+    "START.md": "b0d4b382afdd7c0320d9fb32ad395801bf98b41c1eb7e5ec923f9ec47ed120ca",
+    "CHECKS.md": "872bd660fc2c6bd5daef67e1123e1a35a5df2c7a8fe6ccac70b4ca1faeaf12be",
+    "results/A1/brief.md": "df741dbbc0d0da10e57a8022753ec9b00171bfbdd698796752412d74a443ad54",
+    "results/A2/brief.md": "a62002aff88619632d911cb0b303fd80dd23e97ba170ec16157c131a12c1f5ae",
+    "results/B1/brief.md": "2c4c45a2a3fdd775697b3d80bb15578e42cfc9296ad86ce56634b2b7bd39d9a7",
+    "results/B2/brief.md": "23efa1df75baf6352cf3e53dd8d216276fe98633ff582018268362159b5f32f0"
+  }
+}

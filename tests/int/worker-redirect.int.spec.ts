@@ -3,25 +3,25 @@ import { expect, it, vi } from 'vitest'
 const openNext = vi.hoisted(() => ({ fetch: vi.fn() }))
 vi.mock('../../.open-next/worker.js', () => ({ default: openNext }))
 import worker from '../../worker'
+import { renamedResources } from '../../src/lib/site/free-library-slugs'
 
 it.each([
   ['/use-cases', '/use-cases-library'],
   ['/use-cases/solutions-engineer/', '/use-cases-playbook/presales-consultant'],
-])('redirects %s before reading stale HTML snapshots or invoking OpenNext', async (path, target) => {
-  const readSnapshot = vi.fn(() => {
-    throw new Error('Snapshot must not be read')
-  })
-  const env = { R2: { get: readSnapshot } } as unknown as Parameters<typeof worker.fetch>[1]
-  const ctx = {} as Parameters<typeof worker.fetch>[2]
-  const response = await worker.fetch(
-    new Request(`https://noumi.ai${path}?from=old`),
-    env,
-    ctx,
-  )
-  expect(response.status).toBe(301)
-  expect(response.headers.get('location')).toBe(`https://noumi.ai${target}?from=old`)
-  expect(readSnapshot).not.toHaveBeenCalled()
-})
+])(
+  'redirects %s before reading stale HTML snapshots or invoking OpenNext',
+  async (path, target) => {
+    const readSnapshot = vi.fn(() => {
+      throw new Error('Snapshot must not be read')
+    })
+    const env = { R2: { get: readSnapshot } } as unknown as Parameters<typeof worker.fetch>[1]
+    const ctx = {} as Parameters<typeof worker.fetch>[2]
+    const response = await worker.fetch(new Request(`https://noumi.ai${path}?from=old`), env, ctx)
+    expect(response.status).toBe(301)
+    expect(response.headers.get('location')).toBe(`https://noumi.ai${target}?from=old`)
+    expect(readSnapshot).not.toHaveBeenCalled()
+  },
+)
 
 it('redirects legacy Light Systems deep links to the app before reading snapshots', async () => {
   const readSnapshot = vi.fn(() => {
@@ -40,6 +40,41 @@ it('redirects legacy Light Systems deep links to the app before reading snapshot
   )
   expect(readSnapshot).not.toHaveBeenCalled()
 })
+
+it.each(Object.entries(renamedResources))(
+  'redirects retired Free Library links for %s in one hop before the cache',
+  async (old, current) => {
+    const root = 'https://noumi.ai'
+    const from = '/assets/free-library/' + old + '/'
+    const to = '/assets/free-library/' + current + '/'
+    const paths = [
+      ['/resources/' + old, '/resources/' + current],
+      ['/resources/' + old + '/', '/resources/' + current],
+      [from + old + '.pdf', to + current + '.pdf'],
+      [from + 'example.docx', to + 'example.docx'],
+      [from + 'share.jpg', to + 'share.jpg'],
+    ]
+    const read = vi.fn()
+    const env = {
+      R2: { get: read },
+      D1: { prepare: read },
+    } as unknown as Parameters<typeof worker.fetch>[1]
+    const ctx = {} as Parameters<typeof worker.fetch>[2]
+    openNext.fetch.mockClear()
+    for (const method of ['GET', 'HEAD']) {
+      for (const [source, target] of paths) {
+        for (const query of ['', '?utm_source=share&tag=one%2Btwo&tag=three']) {
+          const request = new Request(root + source + query, { method })
+          const response = await worker.fetch(request, env, ctx)
+          expect(response.status).toBe(301)
+          expect(response.headers.get('location')).toBe(root + target + query)
+        }
+      }
+    }
+    expect(read).not.toHaveBeenCalled()
+    expect(openNext.fetch).not.toHaveBeenCalled()
+  },
+)
 
 it('marks staging redirects noindex without changing the production response', async () => {
   const request = new Request('https://staging.noumi.ai/blog/')

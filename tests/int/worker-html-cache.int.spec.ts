@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 const openNext = vi.hoisted(() => ({ fetch: vi.fn() }))
 vi.mock('../../.open-next/worker.js', () => ({ default: openNext }))
 import worker from '../../worker'
+import { renamedResources } from '../../src/lib/site/free-library-slugs'
 
 type Ctx = Parameters<typeof worker.fetch>[2]
 type Env = Parameters<typeof worker.fetch>[1]
@@ -66,7 +67,9 @@ const SNAPSHOT_REVISION = 'rev-1'
 const STALE_SCRIPT_SNAPSHOT_HTML = `<!doctype html><html><head><title>About | Noumi</title>${Array.from(
   { length: 5 },
   (_, index) => `<link rel="stylesheet" href="/_next/static/css/style-${index}.css">`,
-).join('')}<script src="/_next/static/chunks/old-main-app.js"></script></head><body>Cached snapshot</body></html>`
+).join(
+  '',
+)}<script src="/_next/static/chunks/old-main-app.js"></script></head><body>Cached snapshot</body></html>`
 
 /** 让 R2 返回当前版本的内容版本与页面快照，dirty marker 不存在。 */
 function r2WithSnapshot(html = SNAPSHOT_HTML) {
@@ -99,6 +102,52 @@ afterEach(() => {
 })
 
 describe('HTML snapshot edge cache', () => {
+  it.each([
+    ['GET', '/resources/unknown'],
+    ['HEAD', '/resources/unknown'],
+    ['GET', '/resources/unknown.html'],
+  ])(
+    'restores missing resource status for %s %s before caching or redirecting',
+    async (method, path) => {
+      openNext.fetch.mockImplementation(
+        async (req: Request) =>
+          new Response(req.method === 'HEAD' ? null : 'Resource not found', {
+            headers: {
+              'content-type': 'text/html',
+              'x-noumi-missing-resource': '1',
+              'x-robots-tag': 'noindex',
+              'cache-control': 'private, no-store',
+            },
+          }),
+      )
+      const env = createEnv(async () => null)
+      const request = new Request('https://noumi.ai' + path, { method })
+      const result = await worker.fetch(request, env, createContext().ctx)
+      expect(result.status).toBe(404)
+      expect(result.headers.get('x-robots-tag')).toBe('noindex')
+      expect(result.headers.get('cache-control')).toContain('no-store')
+      expect(result.headers.has('x-noumi-missing-resource')).toBe(false)
+      expect(await result.text()).toBe(method === 'HEAD' ? '' : 'Resource not found')
+      expect(memoryCache.put).not.toHaveBeenCalled()
+    },
+  )
+
+  it('never replays a warm cache entry for a retired resource URL', async () => {
+    const r2Get = r2WithSnapshot()
+    const env = createEnv(r2Get)
+    for (const [old, current] of Object.entries(renamedResources)) {
+      const url = 'https://noumi.ai/resources/' + old
+      const key = url + '?__official_snapshot_revision=' + SNAPSHOT_REVISION
+      memoryCache.entries.set(key, new Response(SNAPSHOT_HTML))
+      const response = await worker.fetch(new Request(url), env, createContext().ctx)
+      expect(response.status).toBe(301)
+      expect(response.headers.get('location')).toBe('https://noumi.ai/resources/' + current)
+    }
+    expect(memoryCache.match).not.toHaveBeenCalled()
+    expect(r2Get).not.toHaveBeenCalled()
+    expect(openNext.fetch).not.toHaveBeenCalled()
+  })
+
   it('returns Gone before reading a stale Product Manager snapshot', async () => {
     const get = vi.fn(r2WithSnapshot())
     const response = await worker.fetch(
@@ -110,7 +159,6 @@ describe('HTML snapshot edge cache', () => {
     expect(get).not.toHaveBeenCalled()
     expect(openNext.fetch).not.toHaveBeenCalled()
   })
-
 
   it('stores a snapshot hit in the edge cache', async () => {
     const { ctx, tasks } = createContext()

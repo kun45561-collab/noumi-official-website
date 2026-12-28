@@ -1,0 +1,39 @@
+{
+  "title": "Proposal Acceptance Criteria Skill",
+  "entry": "skills/deliver-acceptance-criteria/SKILL.md",
+  "source": "https://github.com/product-on-purpose/pm-skills/blob/121b978af6648055febef6d3f6d39588b1e41424/skills/deliver-acceptance-criteria/SKILL.md",
+  "revision": "121b978af6648055febef6d3f6d39588b1e41424",
+  "author": "product-on-purpose · Copyright 2026 Jonathan Prisant",
+  "license": "Apache-2.0",
+  "inputs": [
+    "exercises/A/task.md",
+    "exercises/B/task.md"
+  ],
+  "dependencies": "Read the bundled references/TEMPLATE.md. No test runner is required to specify behavior. The criteria do not certify an implementation.",
+  "checks": "CHECKS.md",
+  "runbook": "START.md",
+  "outputs": [
+    "results/A1/criteria.md",
+    "results/A2/criteria.md",
+    "results/B1/criteria.md",
+    "results/B2/criteria.md"
+  ],
+  "sha256": {
+    "skills/deliver-acceptance-criteria/HISTORY.md": "dc5f43593901b099039e752ff9fc3943c4d872e6863edb65ec75ba5bcc038eb0",
+    "skills/deliver-acceptance-criteria/SKILL.md": "60785011f3aea766058f11b8afc345e24ebf99d340913069147483382d6be4f4",
+    "skills/deliver-acceptance-criteria/evals/output-scenarios/bulk-invite.md": "0bba6294fc9454b9b4c43dac1a865e41560b6e45c30a580f34f51bdeb3f6ee5c",
+    "skills/deliver-acceptance-criteria/evals/trigger-fixtures.json": "8ba664fd685d0bf022a94b04a504025eb61365eb1977f887383fe3665356e62f",
+    "skills/deliver-acceptance-criteria/references/EXAMPLE.md": "90532a6db44da6a9459a21c0b9b12d46f27218f61a606c2ca22f6f18cb6b258e",
+    "skills/deliver-acceptance-criteria/references/TEMPLATE.md": "feba9eee3e40e70240e1129f0ff9dd45de8f8305fb41df0e4b1e013610db8c27",
+    "LICENSE": "e5fe46f4634972731b752114e9992023e95e89e37c11713fdbee92dbc5141e85",
+    "exercises/A/task.md": "b0fd768ba5e4f6ced05901004cf94dc45992040c76df8b7b7d9c5210be2e5111",
+    "exercises/B/task.md": "d5476482d382ecfee2f42ee69f668174912c7d3dd2b6d29876b10da2d2f31d60",
+    "CREDITS.md": "b87a167b038eae6a6d20318d39fb6388caa90a57a4d5fd942ac527a564b06e48",
+    "START.md": "e7e7ef15e15267ea48a2c7616f04778f32d960cfcf404b842bc15ce55f3e1f22",
+    "CHECKS.md": "8c891f560739ff9c3e28c83b67aa5bb98297ce1272d52e69ff7d16d00bd4f705",
+    "results/A1/criteria.md": "2e893d54d882aaa8666701b6ff088f30ddff8ac6919253faea45cc7cfdef317e",
+    "results/A2/criteria.md": "1d6ba9ad97667e335caef6ff4c528924fe27d721b903d61b4eafac563040c778",
+    "results/B1/criteria.md": "a3938c9dd1838d610c1cb08669e948b038db679e3a99e29da0b139e9f2f1ddd9",
+    "results/B2/criteria.md": "43da1f4a85d1197e99373bf29de0c32a921ddca64148275877798abb143985d1"
+  }
+}

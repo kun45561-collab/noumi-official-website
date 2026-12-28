@@ -246,6 +246,20 @@ describe('MCP permission mechanism', () => {
     expect(body.result?.content?.[0]?.text).toContain('insufficient_cms_role')
   })
 
+  it('passes the MCP publication origin through the trusted Local API context', async () => {
+    mockKey(['publish'])
+    mocks.payload.update.mockResolvedValue({ id: 1, _status: 'published' })
+    await POST(toolCallRequest('cms_publish', { collection: 'blog-posts', id: 1, publish: true }))
+    expect(mocks.payload.update).toHaveBeenCalledWith(
+      expect.objectContaining({
+        context: { pageChangeSource: 'mcp' },
+        data: { _status: 'published' },
+        draft: false,
+        overrideAccess: false,
+      }),
+    )
+  })
+
   it('never lets update change status and defaults versioned content to drafts', async () => {
     mockKey(['write'])
     mocks.payload.update.mockResolvedValue({ id: 1 })

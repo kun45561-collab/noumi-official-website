@@ -336,6 +336,7 @@ export function registerCmsTools(server: McpServer, auth: McpAuthContext): void 
       }
 
       const doc = await auth.payload.create({
+        context: { pageChangeSource: 'mcp' },
         collection: target.slug as CollectionSlug,
         data: cleanWriteData(data),
         depth: 0,
@@ -367,6 +368,7 @@ export function registerCmsTools(server: McpServer, auth: McpAuthContext): void 
       assertMcpScopes(auth, ['write'])
       const target = resolveWritableCollection(auth, collection)
       const doc = await auth.payload.update({
+        context: { pageChangeSource: 'mcp' },
         collection: target.slug as CollectionSlug,
         data: cleanWriteData(data),
         depth: 0,
@@ -413,6 +415,7 @@ export function registerCmsTools(server: McpServer, auth: McpAuthContext): void 
         }
 
         const doc = await auth.payload.update({
+          context: { pageChangeSource: 'mcp' },
           collection: target.slug as CollectionSlug,
           data: { _status: status },
           draft: !publish,
@@ -427,6 +430,7 @@ export function registerCmsTools(server: McpServer, auth: McpAuthContext): void 
 
       const target = getMcpGlobal(auth.payload, global!)
       const doc = await auth.payload.updateGlobal({
+        context: { pageChangeSource: 'mcp' },
         slug: target.slug as GlobalSlug,
         data: { _status: status },
         draft: !publish,
@@ -456,11 +460,12 @@ export function registerCmsTools(server: McpServer, auth: McpAuthContext): void 
       assertMcpScopes(auth, ['delete'])
       const target = resolveWritableCollection(auth, collection)
       const doc = await auth.payload.delete({
+        context: { pageChangeSource: 'mcp' },
         collection: target.slug as CollectionSlug,
         id,
         overrideAccess: false,
         user: auth.user,
-      } as Parameters<typeof auth.payload.delete>[0])
+      })
 
       return sanitizeMcpValue(doc)
     }),
@@ -514,6 +519,7 @@ export function registerCmsTools(server: McpServer, auth: McpAuthContext): void 
       assertMcpScopes(auth, ['write'])
       const target = getMcpGlobal(auth.payload, global)
       const doc = await auth.payload.updateGlobal({
+        context: { pageChangeSource: 'mcp' },
         slug: target.slug as GlobalSlug,
         data: cleanWriteData(data),
         draft: hasDrafts(target) ? (draft ?? true) : undefined,
@@ -609,6 +615,7 @@ export function registerCmsTools(server: McpServer, auth: McpAuthContext): void 
       if (collection) {
         const target = resolveWritableCollection(auth, collection)
         const doc = await auth.payload.restoreVersion({
+          context: { pageChangeSource: 'mcp' },
           collection: target.slug as CollectionSlug,
           id,
           overrideAccess: false,
@@ -620,6 +627,7 @@ export function registerCmsTools(server: McpServer, auth: McpAuthContext): void 
 
       const target = getMcpGlobal(auth.payload, global!)
       const doc = await auth.payload.restoreGlobalVersion({
+        context: { pageChangeSource: 'mcp' },
         slug: target.slug as GlobalSlug,
         id,
         overrideAccess: false,
@@ -667,6 +675,7 @@ export function registerCmsTools(server: McpServer, auth: McpAuthContext): void 
       const media = getMcpCollection(auth.payload, 'media')
 
       const doc = await auth.payload.create({
+        context: { pageChangeSource: 'mcp' },
         collection: media.slug as CollectionSlug,
         data: { alt },
         depth: 0,

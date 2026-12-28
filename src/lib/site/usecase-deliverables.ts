@@ -100,6 +100,8 @@ const deliverables: Record<string, CaseDeliverables> = {
   },
 }
 
+export const deliverablePaths = Object.keys(deliverables).map((slug) => deliveryPath + '/' + slug)
+
 export function getCaseDeliverables(slug: string) {
   return Object.hasOwn(deliverables, slug) ? deliverables[slug] : undefined
 }

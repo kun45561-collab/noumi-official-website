@@ -1,3 +1,5 @@
+import { lastRun, tracksProduction, site } from './src/lib/site/page-changes/ledger'
+import { scanPages } from './src/lib/site/page-changes/scan'
 // @ts-ignore OpenNext 在构建后生成该入口，本地可能存在也可能不存在。
 import openNextWorker from './.open-next/worker.js'
 import buildManifest from './.next/build-manifest.json'
@@ -717,7 +719,12 @@ async function refreshOfficialSnapshotsFromCron(
   }
 
   const url = new URL('/api/site/snapshots/refresh', getSnapshotRefreshOrigin(env))
-  url.searchParams.set('mode', 'stale')
+  const last = tracksProduction(env) ? await lastRun(env.D1) : null
+  const overdue =
+    tracksProduction(env) &&
+    (last?.deployment !== env.CF_VERSION_METADATA?.id ||
+      Date.now() - Date.parse(last.started_at) > 86400000)
+  url.searchParams.set('mode', overdue ? 'force' : 'stale')
   url.searchParams.set('reason', `cron:${controller.cron}`)
 
   const response = await fetchOpenNext(
@@ -740,6 +747,8 @@ async function refreshOfficialSnapshotsFromCron(
     return
   }
 
+  // Even when the JSON refresh is skipped, resume unfinished page checks.
+  if (tracksProduction(env)) await verifyPages(env, ctx, 24)
   await populateOfficialHtmlSnapshotsFromRefreshResponse(response.clone(), env, ctx)
 }
 
@@ -759,12 +768,43 @@ function lookupManagedRedirectRule(
       .first<{ target: string; type: string }>()
 }
 
+// Exercise exactly the anonymous GET path, including redirects and live HTML caches.
+async function verifyPages(env: SnapshotWorkerEnv, ctx: ExecutionContext, limit = 8) {
+  if (await hasOfficialSnapshotDirtyMarker(env)) return null
+  return scanPages(
+    env.D1,
+    (url) =>
+      handler.fetch(
+        new Request(url, {
+          headers: { 'user-agent': OFFICIAL_HTML_SNAPSHOT_USER_AGENT, accept: 'text/html' },
+        }),
+        env,
+        ctx,
+      ),
+    limit,
+  )
+}
+
 const handler = {
   /**
    * 重定向先于快照，避免旧 HTML 绕过路由迁移；其余请求交给快照或 OpenNext。
    */
   async fetch(request: Request, env: SnapshotWorkerEnv, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url)
+    if (url.pathname === '/api/site/page-changes/scan') {
+      if (!tracksProduction(env) || url.origin !== site || request.method !== 'POST') {
+        return new Response(null, { status: 404 })
+      }
+      const token = env.OFFICIAL_SNAPSHOT_REFRESH_TOKEN?.trim()
+      if (!token || request.headers.get('authorization') !== 'Bearer ' + token) {
+        return new Response(null, { status: 401 })
+      }
+      const progress = await verifyPages(env, ctx)
+      return Response.json(progress, {
+        status: progress ? 200 : 409,
+        headers: { 'cache-control': 'no-store' },
+      })
+    }
     const lightSystemsTarget = lightSystemsRedirectTarget(url.hostname, url.pathname, url.search)
     if (lightSystemsTarget) return Response.redirect(lightSystemsTarget.toString(), 307)
     const gone = retiredUseCaseResponse(request.method, url.pathname)
@@ -929,6 +969,7 @@ const handler = {
     )
 
     if (isOfficialSnapshotRefreshApiRequest(request) && response.ok) {
+      if (tracksProduction(env)) ctx.waitUntil(verifyPages(env, ctx))
       ctx.waitUntil(populateOfficialHtmlSnapshotsFromRefreshResponse(response.clone(), env, ctx))
     }
 

@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 const r2 = vi.hoisted(() => {
   const objects = new Map<string, string>()
@@ -22,16 +22,51 @@ const r2 = vi.hoisted(() => {
 })
 
 vi.mock('@opennextjs/cloudflare', () => ({
-  getCloudflareContext: async () => ({ env: { R2: r2.bucket } }),
+  getCloudflareContext: async () => ({
+    env: { R2: r2.bucket },
+    ctx: { waitUntil: vi.fn() },
+  }),
 }))
 
 import {
   markOfficialSnapshotDirty,
+  readGenerationDetails,
   readOfficialSnapshotGeneration,
 } from '@/lib/site/official-snapshot-store'
 
+import { withOfficialSnapshotCollectionHooks } from '@/lib/site/official-snapshot-hooks'
+
 describe('official snapshot generation', () => {
-  beforeEach(() => r2.objects.clear())
+  beforeEach(() => {
+    r2.objects.clear()
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response()),
+    )
+  })
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
+  it('keeps the source and public URL with the generation and ignores draft-only changes', async () => {
+    const config = withOfficialSnapshotCollectionHooks({ slug: 'blog-posts', fields: [] })
+    const hook = config.hooks.afterChange[0]
+    const publish = (status: string, context = {}) =>
+      hook({
+        doc: { slug: 'article', _status: status },
+        operation: 'update',
+        context,
+      } as Parameters<typeof hook>[0])
+    await publish('draft')
+    expect(await readGenerationDetails()).toBeNull()
+    await publish('published', { pageChangeSource: 'mcp' })
+    expect((await readGenerationDetails())?.publication).toEqual({
+      source: 'mcp',
+      paths: ['/blog/article', '/blog'],
+    })
+    await publish('published')
+    expect((await readGenerationDetails())?.publication.source).toBe('cms')
+  })
 
   it('has no generation before any public write', async () => {
     expect(await readOfficialSnapshotGeneration()).toBeNull()

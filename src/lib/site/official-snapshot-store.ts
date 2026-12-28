@@ -1,3 +1,4 @@
+import type { Publication } from './page-changes/ledger'
 import { getCloudflareContext, type CloudflareContext } from '@opennextjs/cloudflare'
 
 /** 快照存储 schema 版本。 */
@@ -62,6 +63,7 @@ export type OfficialSnapshotDirtyMarker = {
  * 否则不在业务快照集合里的数据（SEO 配置、导航、站点设置、媒体等）改动后旧页面会继续命中。
  */
 export type OfficialSnapshotGeneration = {
+  publication?: Publication
   /** 内容代次 */
   generation: string
   /** 写入时间 */
@@ -379,19 +381,23 @@ export async function writeOfficialSnapshotManifest(
  * 读取公开内容代次。
  * @returns 内容代次；不存在时返回 null
  */
-export async function readOfficialSnapshotGeneration(): Promise<null | string> {
+export async function readGenerationDetails(): Promise<OfficialSnapshotGeneration | null> {
   const runtime = await getOfficialSnapshotRuntime()
 
   if (!runtime) {
     return null
   }
 
-  const value = await readJsonObject<{ generation?: unknown }>(
+  const value = await readJsonObject<OfficialSnapshotGeneration>(
     runtime.bucket,
     toMetaObjectKey(runtime, 'generation'),
   )
 
-  return typeof value?.generation === 'string' && value.generation ? value.generation : null
+  return typeof value?.generation === 'string' && value.generation ? value : null
+}
+
+export async function readOfficialSnapshotGeneration(): Promise<null | string> {
+  return (await readGenerationDetails())?.generation ?? null
 }
 
 /**
@@ -480,6 +486,7 @@ export async function writeOfficialSnapshotSettings(input: {
  * @param input 标记信息
  */
 export async function markOfficialSnapshotDirty(input: {
+  publication?: Publication
   reason: string
   source?: string
 }): Promise<void> {
@@ -494,6 +501,7 @@ export async function markOfficialSnapshotDirty(input: {
     runtime.bucket,
     toMetaObjectKey(runtime, 'generation'),
     {
+      publication: input.publication,
       generation: `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`,
       updatedAt: new Date().toISOString(),
     },

@@ -187,6 +187,21 @@ async function verify(): Promise<void> {
       }
     }
     clack.log.success('已核对 R2 快照、Payload 内容与公开页面')
+    // Drain bounded batches synchronously so a release cannot silently leave a partial baseline.
+    for (let attempt = 0; ; attempt++) {
+      if (attempt >= 500) throw new Error('官网页面变更核对未完成，请检查 page_change_state')
+      const scan = await fetch('https://noumi.ai/api/site/page-changes/scan', {
+        headers: { Authorization: `Bearer ${refreshToken}` },
+        method: 'POST',
+        redirect: 'error',
+      })
+      if (!scan.ok) throw new Error(`页面变更核对失败: HTTP ${scan.status}`)
+      const { pending, failed } = (await scan.json()) as { pending: number; failed: number }
+      if (pending === 0) break
+      if (pending === failed)
+        throw new Error(`有 ${failed} 个页面核对失败，请检查 page_change_state`)
+    }
+    clack.log.success('已核对官网页面变更日志')
   } else if (!options.dryRun) {
     clack.log.warn('未设置 OFFICIAL_SNAPSHOT_REFRESH_TOKEN，跳过主动刷新')
   }

@@ -6,6 +6,7 @@ import type {
   GlobalConfig,
 } from 'payload'
 
+import { publicationFor } from './page-changes/publication'
 import {
   markOfficialSnapshotDirty,
   requestOfficialSnapshotRefresh,
@@ -42,10 +43,16 @@ function shouldMarkOfficialSnapshotDirty(doc: unknown, previousDoc?: unknown): b
  * @param source 触发来源
  * @param reason 标记原因
  */
-function scheduleOfficialSnapshotDirtyMarker(source: string, reason: string): void {
+function scheduleOfficialSnapshotDirtyMarker(
+  source: string,
+  reason: string,
+  doc: Record<string, unknown>,
+  mcp: boolean,
+): void {
   void runOfficialSnapshotTaskInBackground(
     (async () => {
       await markOfficialSnapshotDirty({
+        publication: publicationFor(source, doc, mcp),
         reason,
         source,
       })
@@ -63,7 +70,12 @@ function createOfficialSnapshotCollectionChangeHook(source: string): CollectionA
   return ({ doc, operation, previousDoc, context }) => {
     if (context.skipOfficialSnapshot) return doc
     if (shouldMarkOfficialSnapshotDirty(doc, previousDoc)) {
-      scheduleOfficialSnapshotDirtyMarker(source, `collection-${operation}`)
+      scheduleOfficialSnapshotDirtyMarker(
+        source,
+        `collection-${operation}`,
+        doc,
+        context.pageChangeSource === 'mcp',
+      )
     }
 
     return doc
@@ -76,8 +88,14 @@ function createOfficialSnapshotCollectionChangeHook(source: string): CollectionA
  * @returns Payload afterDelete hook
  */
 function createOfficialSnapshotCollectionDeleteHook(source: string): CollectionAfterDeleteHook {
-  return ({ doc }) => {
-    scheduleOfficialSnapshotDirtyMarker(source, 'collection-delete')
+  return ({ doc, context }) => {
+    if (context.skipOfficialSnapshot) return doc
+    scheduleOfficialSnapshotDirtyMarker(
+      source,
+      'collection-delete',
+      doc,
+      context.pageChangeSource === 'mcp',
+    )
 
     return doc
   }
@@ -93,7 +111,12 @@ function createOfficialSnapshotGlobalChangeHook(source: string): GlobalAfterChan
     // Bootstrap scripts refresh explicitly after all writes and before disposing bindings.
     if (context.skipOfficialSnapshot) return doc
     if (shouldMarkOfficialSnapshotDirty(doc, previousDoc)) {
-      scheduleOfficialSnapshotDirtyMarker(source, 'global-change')
+      scheduleOfficialSnapshotDirtyMarker(
+        source,
+        'global-change',
+        doc,
+        context.pageChangeSource === 'mcp',
+      )
     }
 
     return doc

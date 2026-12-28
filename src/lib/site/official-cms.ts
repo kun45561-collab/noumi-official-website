@@ -1,3 +1,6 @@
+import { getCloudflareContext } from '@opennextjs/cloudflare'
+import { queuePages, tracksProduction } from './page-changes/ledger'
+import { publicRoutes } from './page-changes/inventory'
 import { featureReplacement } from './feature-routes'
 import { RETIRED_USE_CASE } from './retired-use-case'
 import {
@@ -20,6 +23,7 @@ import {
   getOfficialSnapshotRefreshState,
   readOfficialSnapshot,
   readOfficialSnapshotGeneration,
+  readGenerationDetails,
   readOfficialSnapshotManifest,
   releaseOfficialSnapshotRefreshLock,
   runOfficialSnapshotTaskInBackground,
@@ -3129,10 +3133,13 @@ export async function refreshOfficialSiteSnapshots(
 ): Promise<OfficialSnapshotRefreshResult> {
   const startedAt = Date.now()
   const generatedAt = new Date(startedAt).toISOString()
-  const [previousManifest, contentGeneration] = await Promise.all([
+  const [previousManifest, details, { env }] = await Promise.all([
     readOfficialSnapshotManifest(),
-    readOfficialSnapshotGeneration(),
+    readGenerationDetails(),
+    getCloudflareContext({ async: true }),
   ])
+  const contentGeneration = details?.generation ?? null
+  const deployment = tracksProduction(env) ? env.CF_VERSION_METADATA?.id : undefined
   const snapshotEntries: Array<{ data: unknown; key: string }> = []
   const routes = [
     ...Object.values(prototypeRoutes),
@@ -3253,6 +3260,7 @@ export async function refreshOfficialSiteSnapshots(
   // 任何公开写入都会刷新内容代次，必须参与 revision，否则旧 HTML 快照会被继续复用。
   const revision = await createOfficialSnapshotRevision([
     ...snapshotEntries,
+    ...(deployment ? [{ key: 'worker-deployment', data: deployment }] : []),
     ...(contentGeneration
       ? [{ data: { generation: contentGeneration }, key: 'official-content-generation' }]
       : []),
@@ -3287,7 +3295,19 @@ export async function refreshOfficialSiteSnapshots(
   await writeOfficialSnapshotManifest(manifest)
   // revision 与 manifest 必须在清除 dirty 前落盘：HTML 快照读取会用旧 revision 判定失效。
   await writeOfficialSnapshotRevision(revision)
-  await clearOfficialSnapshotDirty()
+  // Never clear the dirty marker of a newer publication that raced this refresh.
+  if (contentGeneration === (await readOfficialSnapshotGeneration())) {
+    if (deployment) {
+      await queuePages(env.D1, {
+        routes: publicRoutes(manifest.routes),
+        deployment,
+        generation: contentGeneration,
+        publication: details?.publication,
+      })
+    }
+    if (contentGeneration === (await readOfficialSnapshotGeneration()))
+      await clearOfficialSnapshotDirty()
+  }
 
   return {
     counts: manifest.counts,

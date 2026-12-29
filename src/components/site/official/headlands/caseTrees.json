@@ -1,0 +1,304 @@
+{
+  "requirements": {
+    "result": "brd",
+    "sources": [
+      [
+        "handover",
+        "Handover"
+      ],
+      [
+        "david",
+        "David"
+      ]
+    ],
+    "inputs": [
+      "handover",
+      "david",
+      "brief",
+      "asIs",
+      "alex",
+      "rachel",
+      "jennifer",
+      "james",
+      "kevin",
+      "laura"
+    ],
+    "previews": [
+      "brd",
+      "openQuestions",
+      "stories",
+      "functions",
+      "handover",
+      "brief",
+      "david",
+      "alex",
+      "rachel",
+      "jennifer",
+      "james",
+      "kevin",
+      "laura",
+      "asIs",
+      "process",
+      "conflictGuide",
+      "discoveryRecord",
+      "storyGuide",
+      "changes",
+      "workflow"
+    ]
+  },
+  "diagrams": {
+    "result": "swimlane",
+    "sources": [
+      [
+        "minutes",
+        "DS-03"
+      ],
+      [
+        "decisionTable",
+        "Rules"
+      ]
+    ],
+    "inputs": [
+      "minutes",
+      "decisionTable",
+      "decisionTests"
+    ],
+    "linked": [
+      "openQuestions"
+    ],
+    "previews": [
+      "swimlane",
+      "decisionTable",
+      "decisionTests",
+      "minutes",
+      "openQuestions",
+      "brd",
+      "stories",
+      "david",
+      "alex",
+      "handover",
+      "process",
+      "asIs",
+      "notation",
+      "workflow",
+      "decisionGuide",
+      "changes",
+      "storyGuide"
+    ]
+  },
+  "prototypes": {
+    "result": "prototype",
+    "sources": [
+      [
+        "spec",
+        "Spec"
+      ],
+      [
+        "status",
+        "Updates"
+      ]
+    ],
+    "inputs": [
+      "spec",
+      "status",
+      "reference"
+    ],
+    "previews": [
+      "prototype",
+      "spec",
+      "reference",
+      "status",
+      "reviewCases",
+      "chenxi",
+      "hengchang",
+      "statusGuide",
+      "workflow",
+      "sharingGuide",
+      "milestones"
+    ]
+  },
+  "matrix": {
+    "result": "matrix",
+    "sources": [
+      [
+        "checklist",
+        "Checklist"
+      ],
+      [
+        "fitCaps",
+        "CAP-044"
+      ]
+    ],
+    "inputs": [
+      "checklist",
+      "fitCaps",
+      "rfp",
+      "security",
+      "agreement",
+      "pricing"
+    ],
+    "outsidePreview": {
+      "direct": 1
+    },
+    "previews": [
+      "matrix",
+      "buyerQuestions",
+      "checklist",
+      "rfp",
+      "fitCaps",
+      "security",
+      "agreement",
+      "pricing",
+      "gaps",
+      "response"
+    ]
+  },
+  "proposals": {
+    "result": "proposal",
+    "sources": [
+      [
+        "qa",
+        "Q13"
+      ],
+      [
+        "security",
+        "Security"
+      ]
+    ],
+    "start": {
+      "rfp": 1,
+      "checklist": 1,
+      "security": 1,
+      "answers": 2
+    },
+    "inputs": [
+      "qa",
+      "security",
+      "rfp",
+      "checklist",
+      "matrix",
+      "accessCaps",
+      "quote"
+    ],
+    "linked": [
+      "agreement",
+      "pricing"
+    ],
+    "outsidePreview": {
+      "direct": 2,
+      "upstream": 8
+    },
+    "previews": [
+      "solution",
+      "proposal",
+      "workload",
+      "pilot",
+      "answers",
+      "tracker",
+      "rfp",
+      "checklist",
+      "qa",
+      "matrix",
+      "buyerQuestions",
+      "quote",
+      "security",
+      "accessCaps",
+      "agreement",
+      "pricing",
+      "response",
+      "review"
+    ],
+    "additional": {
+      "folder": "Solution proposal",
+      "file": "solution"
+    }
+  },
+  "slides": {
+    "result": "slides",
+    "sources": [
+      [
+        "workload",
+        "Work logs"
+      ],
+      [
+        "quote",
+        "Quote"
+      ]
+    ],
+    "start": {
+      "model": 1
+    },
+    "inputs": [
+      "workload",
+      "agenda",
+      "model",
+      "rollout",
+      "actionPlan",
+      "deckTemplate",
+      "authoringCaps"
+    ],
+    "linked": [
+      "quote",
+      "pilotRfp",
+      "pilotQa",
+      "security"
+    ],
+    "outsidePreview": {
+      "upstream": 16
+    },
+    "previews": [
+      "slides",
+      "agenda",
+      "workload",
+      "model",
+      "quote",
+      "rollout",
+      "pilotRfp",
+      "pilotQa",
+      "actionPlan",
+      "pilot",
+      "deckTemplate",
+      "agendaTemplate",
+      "authoringCaps",
+      "security",
+      "milestones"
+    ]
+  },
+  "roi": {
+    "result": "roi",
+    "sources": [
+      [
+        "model",
+        "ROI model"
+      ],
+      [
+        "quote",
+        "Quote"
+      ]
+    ],
+    "inputs": [
+      "model",
+      "quote",
+      "workload",
+      "effort"
+    ],
+    "linked": [
+      "roiTemplate",
+      "analysisCaps"
+    ],
+    "previews": [
+      "roi",
+      "model",
+      "workload",
+      "effort",
+      "quote",
+      "pilot",
+      "pilotQa",
+      "roiTemplate",
+      "benefits",
+      "baseline",
+      "pricing",
+      "analysisCaps"
+    ]
+  }
+}

@@ -63,3 +63,6 @@ backups/
 
 # Wrangler local secrets
 .dev.vars*
+
+# Homepage runtime compiled from the workspace source during builds
+/public/assets/home/headlands/interactive.*.js

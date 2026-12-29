@@ -118,27 +118,27 @@
 }
 .redesign-home .redesign-feature-stack {
   display: flow-root;
-  width: min(calc(100% - 64px), 1440px);
-}
-.redesign-home .redesign-feature-stack > .redesign-feature {
-  box-sizing: border-box;
-  position: sticky;
-  top: calc(var(--official-header-height, 118px) + 10px);
-  display: grid;
-  grid-template-columns: minmax(0, 0.28fr) minmax(0, 0.72fr);
-  align-items: center;
-  gap: 32px;
   width: 100%;
-  height: auto;
-  min-height: clamp(500px, calc(100svh - 170px), 620px);
-  margin: 28px 0;
-  padding: 32px;
-  background: #fff;
-  border: 1px solid rgb(32 33 31 / 9%);
-  border-radius: 28px;
-  box-shadow:
-    0 2px 4px rgb(32 33 31 / 2.5%),
-    0 16px 48px -12px rgb(32 33 31 / 9%);
+}
+/* Let the security scene fill the space below the live header. Constrain
+   only the two columns so the copy and artwork stay together on wide screens. */
+.redesign-home .redesign-feature-stack > .security-feature {
+  --security-header: var(--official-header-height, 68px);
+  box-sizing: border-box;
+  position: static;
+  display: grid;
+  align-items: center;
+  align-content: center;
+  grid-template-columns: minmax(0, 0.42fr) minmax(0, 0.58fr);
+  gap: 36px;
+  min-height: calc(100vh - var(--security-header));
+  min-height: calc(100dvh - var(--security-header) + 1px);
+  scroll-margin-top: var(--security-header);
+  margin: 0;
+  padding: 40px max(5vw, (100% - 1360px) / 2);
+  overflow: clip;
+  border-radius: 0;
+  background: radial-gradient(ellipse at 77% 57%, #313445 0%, #1b232d 35%, #10191d 72%);
 }
 .redesign-home .redesign-feature:nth-child(1) {
   z-index: 1;
@@ -311,14 +311,6 @@
   padding: 8px 14px;
   cursor: pointer;
   color: #343632;
-}
-.redesign-home .redesign-feature-stack > .security-feature {
-  grid-template-columns: minmax(0, 0.42fr) minmax(0, 0.58fr);
-  padding: 40px;
-  gap: 36px;
-  background: #10191d;
-  border-color: #1e2b31;
-  box-shadow: 0 16px 48px -12px #10191d24;
 }
 .redesign-home .security-feature h2 {
   color: #f7f8f6;
@@ -650,7 +642,6 @@
   color: #6268ee;
 }
 #expertise,
-#security,
 #final-cta {
   scroll-margin-top: calc(var(--official-header-height, 118px) + 16px);
 }
@@ -691,14 +682,10 @@
   .redesign-home .redesign-hero__title-main {
     font-size: 54px;
   }
-  .redesign-home .redesign-feature-stack > .redesign-feature {
-    position: relative;
-    top: auto !important;
-    grid-template-columns: 1fr;
-    align-content: start;
-    min-height: 0;
+  .redesign-home .redesign-feature-stack > .security-feature {
+    grid-template-columns: minmax(0, 1fr);
     gap: 20px;
-    padding: 24px;
+    padding: 32px max(6vw, (100% - 620px) / 2);
   }
   .redesign-home .redesign-feature h2 {
     font-size: 36px;
@@ -780,15 +767,6 @@
     font-size: 15px;
     margin-top: 28px;
   }
-  .redesign-home .redesign-feature-stack {
-    width: calc(100% - 24px);
-  }
-  .redesign-home .redesign-feature-stack > .redesign-feature {
-    padding: 20px;
-    gap: 16px;
-    margin: 20px 0;
-    border-radius: 24px;
-  }
   .redesign-home .redesign-feature h2 {
     font-size: 32px;
   }
@@ -864,10 +842,6 @@
 .redesign-home p.home-key-message {
   color: #20211f;
 }
-.redesign-home .redesign-feature-stack > .security-feature {
-  background: radial-gradient(ellipse at 77% 57%, #313445 0%, #1b232d 35%, #10191d 72%);
-  border-color: #1e2b31;
-}
 .redesign-home .security-feature h2 {
   margin: 0;
   color: #f7f8f6;
@@ -910,7 +884,7 @@
   line-height: 1.4;
 }
 .redesign-home .redesign-features {
-  padding-top: 12px;
+  padding-block: 12px 0;
 }
 @media (max-width: 900px) {
   .redesign-home .redesign-hero__content {
@@ -1116,14 +1090,10 @@
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   gap: 12px;
-  --home-detail-divider-color: rgb(187 188 233 / 16%);
-}
-
-.home-detail-divider {
   width: min(100%, 320px);
   margin-top: 24px;
   padding-top: 16px;
-  border-top: 1px solid var(--home-detail-divider-color, #d6d6d3);
+  border-top: 1px solid rgb(187 188 233 / 16%);
 }
 
 .security-assurance__shield {
@@ -1152,68 +1122,55 @@
   line-height: 1.4;
 }
 
-.redesign-home .home-detail-link {
+.redesign-home .security-feature .security-learn-more {
   display: inline-flex;
   align-items: center;
   gap: 4px;
   width: fit-content;
   margin-top: 5px;
-  color: inherit;
+  color: #b5bdca;
   font: 500 13px/1.5 var(--ff-body);
   text-decoration: none;
 }
 
-.redesign-home .security-feature .home-detail-link {
-  color: #b5bdca;
-}
-
-.redesign-home .expertise-showcase .home-detail-link {
-  color: #5f6570;
-}
-
-.redesign-home .expertise-showcase .home-detail-link:hover,
-.redesign-home .expertise-showcase .home-detail-link:focus-visible {
-  color: #4b49b8;
-}
-
-.home-detail-link span {
+.security-learn-more span {
   text-underline-offset: 3px;
 }
 
-.home-detail-link svg {
+.security-learn-more svg {
   width: 14px;
   height: 14px;
   transition: transform 180ms ease;
 }
 
-.redesign-home .security-feature .home-detail-link:hover,
-.redesign-home .security-feature .home-detail-link:focus-visible {
+.redesign-home .security-feature .security-learn-more:hover,
+.redesign-home .security-feature .security-learn-more:focus-visible {
   color: #d5cfff;
 }
 
-.home-detail-link:hover span,
-.home-detail-link:focus-visible span {
+.security-learn-more:hover span,
+.security-learn-more:focus-visible span {
   text-decoration: underline;
 }
 
-.home-detail-link:hover svg {
+.security-learn-more:hover svg {
   transform: translateX(2px);
 }
 
-.home-detail-link:focus-visible {
+.security-learn-more:focus-visible {
   outline: 2px solid #9ba1ff;
   outline-offset: 4px;
   border-radius: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home-detail-link svg {
+  .security-learn-more svg {
     transition: none;
   }
 }
 
-/* Keep the positioning line distinct from the hero heading. */
-.redesign-home .redesign-hero .redesign-hero__copy {
+/* Keep the positioning line visually identical when it forms part of the page heading. */
+.redesign-home .redesign-hero h1 .redesign-hero__copy {
   display: block;
   font-family: var(--ff-body);
   font-weight: 400;
@@ -1248,11 +1205,99 @@
   .redesign-home .security-feature h2 { font-size: min(32px, 8.7vw); }
 }
 
-.home-plan-note {
-  margin: 0 auto;
-  padding: 16px 24px 28px;
-  font: 400 16px/1.65 var(--ff-body);
-  text-align: center;
-  color: #55534e;
+/* The film and the mobile chapters use the same readable measure. */
+@media (max-width: 745px) {
+  .redesign-home .redesign-intro-video {
+    padding: 36px 0 clamp(60px, 9svh, 78px);
+  }
+  .redesign-home .redesign-intro-video > .redesign-shell {
+    width: min(calc(100% - 32px), 526px);
+  }
+  .redesign-home .redesign-intro-video__title {
+    margin: 0 auto 20px;
+    text-align: center;
+    text-wrap: balance;
+    font-size: clamp(20px, 5.65vw, 25px);
+    line-height: 1.28;
+  }
+  .redesign-home .redesign-intro-video__title .delivery-headline-line {
+    white-space: normal;
+  }
+  .redesign-home .redesign-intro-video__title br {
+    display: none;
+  }
+  .redesign-home .redesign-features {
+    padding: 0;
+  }
+  .redesign-home .redesign-feature-stack > .security-feature {
+    padding: 28px max(6vw, (100% - 500px) / 2);
+    gap: 10px;
+  }
+  .redesign-home #security .redesign-feature__copy {
+    padding: 0;
+  }
+  .redesign-home .security-feature p {
+    padding-top: 14px;
+    font-size: clamp(14px, 3.85vw, 16px);
+    line-height: 1.52;
+    text-wrap: pretty;
+  }
+  .redesign-home .security-assurance {
+    padding-top: 12px;
+    margin-top: 16px;
+  }
+  .redesign-home .security-feature .security-learn-more {
+    min-height: 38px;
+  }
+  .redesign-home .redesign-use-cases {
+    scroll-margin-top: var(--official-header-height, 60px);
+    padding-bottom: 0;
+  }
 }
-.home-plan-note a { color: #49408c; text-underline-offset: 4px; text-decoration: underline; }
+
+/* Keep the whole encrypted page in view on short displays. */
+@media (max-width: 600px) and (max-height: 710px) {
+  .redesign-home .redesign-feature-stack > .security-feature {
+    padding-block: 14px;
+    gap: 0;
+  }
+  .redesign-home #security-encryption {
+    width: min(90%, clamp(180px, 100dvh - 385px, 360px));
+  }
+}
+@media (max-width: 600px) and (max-height: 625px) {
+  .redesign-home .security-feature p {
+    padding-top: 10px;
+    line-height: 1.4;
+  }
+  .redesign-home .security-assurance {
+    margin-top: 10px;
+    padding-top: 8px;
+  }
+}
+@media (min-width: 640px) and (max-width: 900px) and (max-height: 780px) {
+  .redesign-home .redesign-feature-stack > .security-feature {
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+    padding: 14px 4vw;
+    gap: 16px;
+  }
+  .redesign-home #security .redesign-feature__copy {
+    padding: 0;
+  }
+  .redesign-home .security-feature h2 {
+    font-size: min(3.9vw, 32px);
+  }
+  .redesign-home .security-feature p {
+    padding-top: 12px;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .redesign-home .security-assurance {
+    margin-top: 12px;
+    padding-top: 10px;
+  }
+  .redesign-home #security-encryption {
+    margin: 0 auto;
+    width: min(85%, 82dvh);
+  }
+}

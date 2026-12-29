@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proposal review · Noumi memory demo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;background:#09090b;color:#3a3f42;font:14px/1.46 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{width:min(100%,600px);padding:30px 28px;position:relative}
+article{position:relative;background:#fdfdfd;border:1px solid #dededf;border-radius:15px;padding:15px;display:flex;flex-direction:column;min-height:628px;overflow:hidden}
+svg{width:1.18em;height:1.18em;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;flex:none}
+button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;display:inline-flex;align-items:center;justify-content:center;padding:0}
+button:focus-visible{outline:3px solid #8f78f2;outline-offset:2px}
+.bubble{margin-left:auto;width:84%;border-radius:14px;background:#3b4044;color:white;padding:8px 10px 9px;line-height:1.55;font-weight:500;transform-origin:bottom right}
+.file{display:inline-flex;align-items:center;gap:5px;background:#fafbfc;color:#3568bf;border-radius:8px;font-size:11.5px;line-height:1.4;border:1px solid #dfe3ec;vertical-align:1px;padding:3px 6px;margin-right:4px;white-space:nowrap}
+.time,.tools,.bottom,.status,.doc,.label,.row,.buttons,.options,.result{display:flex;align-items:center}
+.time{font-size:11px;justify-content:flex-end;color:#676765;gap:12px;margin:9px 6px 11px}
+.status{position:relative;font-size:12.5px;height:20px;gap:6px;margin:0 3px 6px}
+.status>div{position:absolute;display:flex;gap:6px;align-items:center}
+.status svg:first-child{color:#376ed0}
+.spinner{display:inline-block;width:13px;height:13px;border:1.8px solid #d6e3fa;border-top-color:#396eca;border-radius:50%}
+.doc{gap:6px;margin:10px 0 8px;border:1px solid #e2e2e2;border-radius:8px;width:fit-content;padding:5px 8px;font-weight:500;font-size:12px}
+.doc svg{color:#4d90ff;font-size:15px}
+.tools{font-size:13px;color:#686865;gap:13px;padding:1px 5px}.tools span{font-size:11px}.tools i{height:12px;width:1px;background:#d6d6d6}
+.credits{font-size:11px;color:#696966;margin-top:8px}
+.suggestion{margin:19px 0 16px;padding:16px 0 0;border-top:1px solid #e7e7e6}
+.label{font-weight:600;color:#303437}
+.suggestion p{text-wrap:balance;margin:6px 0;line-height:1.5}
+.suggestion strong{font-weight:550}
+.row{margin-bottom:10px}
+.buttons{gap:5px;flex-wrap:wrap}.buttons button{min-height:32px;font-weight:500;font-size:13px;border-radius:7px;padding:5px 11px;color:#55595c}
+.buttons .yes{background:#eeebfa;color:#513b95}
+.buttons button:hover{background:#efefef}.buttons .yes:hover{background:#e3ddf7}.options{gap:12px;margin-bottom:12px;font-size:13px;flex-wrap:wrap}.options input{accent-color:#7048d1}.result{gap:7px;margin:12px 0;color:#513690}
+.composer{position:relative;display:flex;flex-direction:column;justify-content:space-between;margin-top:auto;border:1px solid #dcdcdc;border-radius:20px;padding:12px 9px 7px 12px;height:128px;font-size:14px;color:#686764;line-height:1.6}
+.bottom{gap:17px;font-size:14px;margin-left:1px}.bottom span{font-size:11px;font-weight:500}.bottom svg:nth-last-child(2){margin-left:auto}.send{display:grid;place-items:center;background:#5087e6;border-radius:50%;width:30px;height:30px;color:white;margin-left:-6px}
+.placeholder{position:absolute;top:11px;left:12px;right:10px;opacity:0}.draft{color:#36393d}
+[hidden]{display:none!important}
+@media(max-width:530px){main{padding:30px 9px 12px}article{padding:12px}.bubble{width:94%}.composer{font-size:13px;height:134px}.buttons{gap:6px}.buttons button{padding:6px 11px}.file{font-size:11px}.bottom{gap:13px}.tools{gap:11px}.doc{font-size:11px}body{font-size:13px}}
+@media(max-width:360px){.composer{height:148px}.bottom{gap:10px}.buttons button{padding-inline:8px}}
+
+.credits{display:none!important}
+body{background:#0c0c0e;color:#22252a;letter-spacing:-.15px}
+main{padding:24px;width:600px}
+article{background:white;border:none;border-radius:22px;min-height:692px;padding:21px;--ink:#17181b;--quiet:#62656c;--line:#e6e6ea;--accent:#166bde}
+.bubble{background:#35373b;padding:11px 13px;border-radius:17px;width:87%;font-weight:450}
+.file{font-weight:500;border:none}
+.time,.tools,.status{color:#767980}
+.time{margin-bottom:14px}
+.doc{padding:8px 11px;border-radius:10px;font-size:13px;margin:12px 0}
+.tools{gap:15px;font-size:12px}
+.composer{height:96px;color:#85878b;border-radius:18px;font-size:13px;box-shadow:0 2px 6px #16161706;border-color:#dedee1}
+section{margin:auto 0;color:var(--ink);line-height:1.45}
+.composer{margin-top:0}
+h3,h4,p{margin:0}
+h3{font-size:13px;font-weight:580;letter-spacing:-.12px;display:flex;align-items:center;gap:7px;color:var(--accent)}
+h4{font-size:20px;line-height:1.22;letter-spacing:-.58px;font-weight:610;margin:7px 0}
+p{color:var(--quiet);font-size:14px;line-height:1.52;text-wrap:pretty}
+b{white-space:nowrap;font-weight:580;color:var(--ink)}
+nav,.pair,.person,.flex,.cc{display:flex;align-items:center}
+nav{gap:6px;margin-top:17px}
+nav button{font-size:13px;letter-spacing:-.12px;font-weight:530;height:34px;padding:0 14px;border-radius:9px;gap:4px;color:var(--quiet)}
+#both{background:var(--accent);color:white}
+.av{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(145deg,#eddbff,#cdc6f8);font-weight:580;color:#524187;font-size:12px;letter-spacing:0;flex:none}
+.mc{background:linear-gradient(145deg,#d4ebff,#c1d6fa);color:#275290}
+.pair{gap:12px;margin-top:15px}.person{gap:10px;flex:1;line-height:1.4}.person small{display:block;font-size:12.5px;color:var(--quiet)}
+.flex{justify-content:space-between}
+.box{border:1px solid var(--line);border-radius:18px;padding:19px}
+.raised{box-shadow:0 6px 22px #1924480c,0 2px 4px #10111a05}
+.round button{border-radius:30px}
+.round button:nth-child(2){background:#f3f3f6;color:#343437}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+
+section{--accent:#245dbe;padding:16px 18px}h3{font-size:15px;color:#222}h3 svg{color:var(--accent)}section small,.cc{color:#777981}.cc{gap:7px;margin:9px 0}.cc b{margin-left:9px;font-weight:450}.cc span:not(.av){font-weight:500;display:flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border-radius:20px;color:#264878;background:#eff5ff;font-size:13px}.av{width:22px;height:22px;font-size:10px}hr{margin:11px 0}nav{margin-top:13px}
+
+main{width:min(600px,100%)}
+section.box{margin:18px 0}
+nav{gap:9px;justify-content:flex-end}
+nav button.secondary,#change{border:1px solid #d6d8dc;color:#34363b;background:white;box-shadow:0 1px 2px #00000007;padding:0 14px}
+nav button:hover,#change:hover{filter:brightness(.96)}
+nav button:disabled{opacity:.45;cursor:default}
+.cc{display:grid;grid-template-columns:24px auto}
+.cc b{margin:0}
+#chips{display:flex;gap:7px;flex-wrap:wrap;align-items:center;min-height:30px}
+#chips .chip{margin:0;padding-right:4px;gap:5px}
+.chip button{width:23px;height:23px;border-radius:50%;color:#486187}
+.chip button:hover{background:#dae6fa}
+.chip svg{width:14px;height:14px;stroke-width:2}
+section p{color:#50545c}
+#result{display:flex;align-items:center;gap:10px;margin-top:13px;font-size:13px}
+#change{margin-left:auto;min-height:32px;border-radius:9px}
+@media(max-width:540px){main{padding:30px 8px 10px}article{padding:13px}.bubble{width:96%}section.box{padding:14px}.cc{grid-template-columns:19px auto}#chips{gap:4px}#chips .chip{font-size:12px;gap:3px}nav button,nav button.secondary{padding:0 10px}nav{gap:6px}.composer{height:112px}.doc{font-size:12px}}
+@media(max-width:365px){nav button,nav button.secondary{padding:0 7px;font-size:12px}.doc{font-size:11px}}
+
+html,body{display:block;overflow:clip}
+main{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:600px;padding:15px}
+article{min-height:0}
+.compact .tools,.compact .time{display:none}
+.compact .status{margin-top:10px}
+.compact section.box{margin:10px 0;padding:12px 16px}
+.compact .composer{height:auto;min-height:72px}
+.compact article{padding:14px}
+
+html,body{background:transparent}
+article{background:transparent;box-shadow:none;outline:0}
+.bubble{background:#eeeafc;color:#292539}
+.box{background:white;border:1px solid #e2def4;box-shadow:0 12px 25px #38296f14,0 2px 3px #38296f08;--accent:#6252bd}
+.composer{box-shadow:none;border:none;background:#f5f4fa;height:auto;min-height:96px;gap:6px}
+.doc{border:0;background:#f6f5fa}
+#result span{overflow-wrap:anywhere}
+/* Small previews use the width of the mail, never a scaled desktop canvas. */
+@media (max-width: 430px), (max-height: 460px) {
+  main { width: min(100%, 600px); padding: 0 5px; }
+  article { padding: 0; overflow: visible; }
+  .tools, .time, .credits, .doc, .status, .reply-detail { display: none; }
+  .composer {
+    position: absolute;
+    inset: auto 0 12px;
+    min-height: 110px;
+    padding: 12px;
+    pointer-events: none;
+    opacity: var(--typing, 1);
+  }
+  .bubble, .reply, section p { font-size: 14px; line-height: 1.43; }
+  .bubble { width: 95%; padding: 9px 12px; border-radius: 13px; }
+  .reply { margin: 9px 2px; }
+  section.box { margin: 0; padding: 12px 14px; border-radius: 14px; box-shadow: 0 3px 10px #38296f0a; }
+  .cc { grid-template-columns: 19px minmax(0, 1fr); margin: 6px 0; font-size: 14px; }
+  #chips { gap: 5px; min-height: 32px; }
+  #chips .chip { padding: 0 2px 0 8px; font-size: 13px; gap: 2px; min-height: 32px; white-space: nowrap; }
+  .chip button { width: 30px; height: 32px; }
+  .cc .av { display: none; }
+  hr { margin: 8px 0; }
+  #choices, #result { margin-top: 11px; }
+  nav button, nav button.secondary, #change { padding: 0 13px; font-size: 14px; height: 37px; }
+  #result { line-height: 1.32; }
+}
+@media (max-width: 300px) {
+  main { padding-inline: 1px; }
+  .bubble { width: 100%; }
+  section.box { padding-inline: 9px; }
+  #chips { gap: 4px; }
+  #chips .chip { font-size: 12px; padding-left: 6px; gap: 0; }
+  .chip button { width: 26px; }
+  #change { padding-inline: 10px; }
+}
+.pending{visibility:hidden}
+.typed{border-right:1.5px solid #6252bd;margin-right:-1.5px}
+.recall{color:#6252bd;font-weight:650;white-space:nowrap}
+@supports (background-clip:text) or (-webkit-background-clip:text){
+ @media (forced-colors:none){
+  .recall{
+   background-image:linear-gradient(90deg,#3864ea,#8c4ee5 28%,#d42abc 49%,#eb006e 71%,#e23e13);
+   -webkit-background-clip:text;background-clip:text;color:transparent
+  }
+ }
+}
+</style><meta name="robots" content="noindex"></head>
+<body>
+<main>
+<article aria-label="Noumi project memory demonstration">
+<div class="bubble"></div>
+<div class="time">15:56 <i data-icon="copy"></i></div>
+<div class="status"><div class="working"><i class="spinner"></i>Preparing meeting minutes…</div><div class="done"><i data-icon="check"></i>Completed <i data-icon="arrow"></i></div></div>
+<div class="reply">
+The minutes are ready.<span class="reply-detail"> I’ve drafted an email to the attendees.</span>
+<div class="doc"><i data-icon="doc"></i>Proposal_Review_Minutes.docx</div>
+<div class="tools"><i data-icon="copy"></i><i data-icon="up"></i><i data-icon="down"></i><i></i><i data-icon="plus"></i><i data-icon="spark"></i><i data-icon="chart"></i><span>15:58</span></div>
+<div class="credits">This turn used 6.31 credits</div>
+</div>
+<section class="box"><div class="flex"><h3><svg viewBox="0 0 24 24"><path d="M4 4H20Q22 4 22 6V18Q22 20 20 20H4Q2 20 2 18V6Q2 4 4 4ZM2 6L12 13L22 6"/></svg>Suggestion</h3><small>Email draft</small></div><hr><div class="cc">To <b>Meeting attendees</b></div><div class="cc">Cc <div id="chips"><span class="chip"><span class="av">LT</span>Leila Tan<button aria-label="Remove Leila Tan"><svg viewBox="0 0 24 24"><path d="M6 6L18 18M6 18L18 6"/></svg></button></span><span class="chip"><span class="av mc">MC</span>Marcus Chen<button aria-label="Remove Marcus Chen"><svg viewBox="0 0 24 24"><path d="M6 6L18 18M6 18L18 6"/></svg></button></span><small hidden>None</small></div></div><hr><p><strong class="recall">From my memory</strong>, <b>Leila Tan</b> approves pricing and <b>Marcus Chen</b> reviews the technical scope. Neither attended. Should I copy them?</p>
+<nav id="choices"><button id="skip" class="secondary">No need</button><button id="both">Add both</button></nav>
+<div hidden id="result" role="status"><span></span><button id="change">Change</button></div></section><div class="composer" aria-hidden="true">
+<div class="draft"></div>
+<div class="placeholder">Message Noumi…</div>
+<div class="bottom"><i data-icon="clip"></i><i data-icon="at"></i><span>Claude Opus 5.5</span><i data-icon="mic"></i><div class="send"><i data-icon="send"></i></div></div>
+</div>
+</article></main>
+<script>
+const $=s=>document.querySelector(s)
+const paths={copy:'M15 7V4Q15 2 13 2H4Q2 2 2 4V14Q2 16 4 16H6 M9 9Q9 8 10 8H21Q22 8 22 9V21Q22 22 21 22H10Q9 22 9 21Z',doc:'M5 2H15L20 7V22H5Z M14 2V8H20M8 12H17M8 16H15',video:'M3 5H15V19H3ZM15 10L22 6V18L15 14Z',check:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M8 12l3 3 6-7',arrow:'M9 5L16 12L9 19',chevron:'M6 10L12 16L18 10',up:'M7 10L12 2Q16 2 14 9H21Q23 9 22 12L19 21H7ZM7 10H2V21H7',down:'M7 14L12 22Q16 22 14 15H21Q23 15 22 12L19 3H7ZM7 14H2V3H7',plus:'M4 2H14L20 8V22H4ZM14 2V8H20M9 14H15M12 11V17',spark:'M10 4Q10 12 2 13Q10 14 10 22Q11 14 18 13Q11 12 10 4ZM19 2V8M16 5H22',chart:'M3 3V21H22M8 16V11M13 16V6M18 16V9',clip:'M20 11L11 20A6 6 0 0 1 3 11L12 2A4 4 0 0 1 18 8L9 17A2 2 0 0 1 6 14L15 5',at:'M16 12A4 4 0 1 1 8 12A4 4 0 1 1 16 12M16 8V14Q16 19 21 15A10 10 0 1 0 16 21',mic:'M9 5a3 3 0 0 1 6 0V12a3 3 0 0 1-6 0ZM5 11a7 7 0 0 0 14 0M12 18V22',send:'M3 10L21 3L14 21L11 14L3 11ZM11 14L16 9'}
+const svg=id=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[id]+'"/></svg>'
+document.querySelectorAll('[data-icon]').forEach(n=>n.outerHTML=svg(n.dataset.icon))
+$('.draft').innerHTML=$('.bubble').innerHTML='<span class="file">'+svg('video')+'Proposal review.mp4</span> Turn this proposal review into meeting minutes and email them to everyone who attended.'
+
+
+const chips=Array.from(document.querySelectorAll('.chip'))
+// Keep the untyped suffix in flow so wrapping never moves the toolbar.
+const draft=$('.draft')
+const message=draft.lastChild.textContent
+const typed=document.createElement('span')
+const pending=document.createElement('span')
+typed.className='typed'
+pending.className='pending'
+draft.lastChild.replaceWith(typed,pending)
+let typingFrame
+function typeMessage(){
+ cancelAnimationFrame(typingFrame)
+ const start=performance.now()+100
+ function tick(now){
+  const progress=reduce.matches?1:Math.min(1,Math.max(0,(now-start)/2000))
+  const count=Math.floor(progress*message.length)
+  typed.textContent=message.slice(0,count)
+  pending.textContent=message.slice(count)
+  if(progress<1) typingFrame=requestAnimationFrame(tick)
+ }
+ tick(performance.now())
+}
+const reduce=matchMedia('(prefers-reduced-motion:reduce)')
+function refresh(){
+ const selected=chips.filter(x=>!x.hidden)
+ $('#chips small').hidden=selected.length>0
+ $('#both').disabled=!selected.length
+ $('#both').textContent=selected.length===2?'Add both':selected.length?'Add '+(selected[0]===chips[0]?'Leila':'Marcus'):'Add'
+}
+function review(){
+ $('#result').hidden=true
+ $('#choices').hidden=false
+ chips.forEach(x=>{x.hidden=false;x.querySelector('button').hidden=false})
+ refresh()
+}
+chips.forEach(chip=>{
+ chip.querySelector('button').onclick=()=>{chip.hidden=true;refresh()}
+})
+// An edit belongs to the visitor. A queued replay or an explicit slideshow
+// resume must never restore the default recipients over a working draft.
+let edited = false
+function takeControl() {
+ edited = true
+ parent.postMessage('memory:interact', '*')
+}
+document.addEventListener('pointerdown', event => {
+ if (event.target.closest('button')) takeControl()
+}, true)
+document.addEventListener('focusin', event => {
+ if (event.target.closest('button')) takeControl()
+})
+document.addEventListener('click', takeControl, true)
+window.addEventListener('message',event=>{
+ if(event.source===parent && event.data==='memory:replay' && !edited && !reduce.matches) play()
+})
+function finish(skip){
+ if(skip) chips.forEach(x=>x.hidden=true)
+ $('#chips small').hidden=chips.some(x=>!x.hidden)
+ $('#choices').hidden=true
+ chips.forEach(x=>x.querySelector('button').hidden=true)
+ $('#result span').textContent=skip?'Kept the original recipients.':'Updated the email draft.'
+ $('#result').hidden=false
+ $('#change').focus({preventScroll:true})
+}
+$('#both').onclick=()=>finish(false)
+$('#skip').onclick=()=>finish(true)
+$('#change').onclick=()=>{review();$('#skip').focus({preventScroll:true})}
+function play(){
+document.getAnimations().forEach(a=>a.cancel())
+function motion(s,frames,delay,duration){$(s).animate(frames,{delay,duration,fill:'both',easing:'cubic-bezier(.2,.74,.21,1)'})}
+function reveal(s,t,d=220,y=6){motion(s,[{opacity:0,transform:'translateY('+y+'px)',visibility:'hidden'},{opacity:1,transform:'none',visibility:'visible'}],t,d)}
+typeMessage()
+const sendAt=2300
+motion('.draft',{opacity:[1,0]},sendAt,90)
+motion('.send',{opacity:[1,.36]},sendAt,110)
+reveal('.placeholder',sendAt+110,150,0)
+reveal('.bubble',sendAt+10,240,14);reveal('.time',sendAt+160)
+motion('.composer',{'--typing':['1','0']},sendAt+75,30)
+motion('.working',[{opacity:0},{opacity:1,offset:.15},{opacity:1,offset:.87},{opacity:0}],sendAt+260,830)
+$('.spinner').animate({transform:['rotate(0)','rotate(720deg)']},{delay:sendAt+260,duration:830})
+reveal('.done',sendAt+1090,140,0);reveal('.reply',sendAt+1170);reveal('.doc',sendAt+1300,220)
+reveal('section',sendAt+1930,230,3);reveal('#choices',sendAt+2150,180,0)
+if(reduce.matches) document.getAnimations().forEach(a=>a.finish())
+
+}
+const stage = $('main')
+function fit() {
+  const reflow = innerWidth <= 430 || innerHeight <= 460
+  stage.classList.toggle('compact', !reflow && innerHeight < innerWidth * 1.1)
+  if (reflow) {
+    stage.style.transform = ''
+    parent.postMessage({type: 'memory:height', height: stage.offsetHeight + 14}, '*')
+    return
+  }
+  const scale = Math.min(innerWidth / stage.offsetWidth, innerHeight / stage.offsetHeight)
+  stage.style.transform = 'translate(-50%, -50%) scale(' + scale + ')'
+}
+new ResizeObserver(fit).observe(stage)
+window.addEventListener('resize', fit)
+fit()
+review()
+play()
+reduce.addEventListener('change', () => {
+ if (!reduce.matches) return
+ document.getAnimations().forEach(a => a.finish())
+})
+</script></body></html>

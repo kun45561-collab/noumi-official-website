@@ -39,6 +39,10 @@ const eslintConfig = [
       'test-results/',
       'blob-report/',
       'playwright/',
+      // Third-party PDF.js distributions and the generated homepage bundle. Lint the sources.
+      'public/assets/pdf/pdf.min.mjs',
+      'public/assets/pdf/pdf.worker.min.mjs',
+      'public/assets/home/headlands/interactive.*.js',
       'src/payload-types.ts',
       'src/payload-generated-schema.ts',
     ],

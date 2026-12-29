@@ -7,6 +7,7 @@ import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vite
 
 const mocks = vi.hoisted(() => ({
   db: { prepare: vi.fn() },
+  r2: { get: vi.fn(), put: vi.fn() },
   payload: {
     auth: vi.fn(),
     config: { collections: [] as unknown[], globals: [] as unknown[] },
@@ -20,7 +21,7 @@ vi.mock('@/lib/site/payload-client', () => ({
   getSitePayloadClient: async () => mocks.payload,
 }))
 vi.mock('@opennextjs/cloudflare', () => ({
-  getCloudflareContext: async () => ({ env: { D1: mocks.db } }),
+  getCloudflareContext: async () => ({ env: { D1: mocks.db, APP_ENV: 'local', R2: mocks.r2 } }),
 }))
 vi.mock('@/lib/site/official-cms', () => ({
   refreshOfficialSiteSnapshots: vi.fn(),
@@ -199,6 +200,62 @@ describe('MCP HTTP endpoint', () => {
     )
     expect(options.status).toBe(204)
     expect(options.headers.get('access-control-allow-origin')).toBe('https://noumi.ai')
+  })
+})
+
+describe('Homepage model settings through MCP', () => {
+  async function result(response: Response) {
+    const body = (await response.json()) as {
+      result: { structuredContent?: unknown; isError?: boolean }
+    }
+    return body.result
+  }
+  const models = {
+    claude: ['Opus', 'Sonnet'],
+    gemini: ['Gemini A', 'Gemini B'],
+    gpt: ['GPT A', 'GPT B'],
+    deepseek: ['DeepSeek Flash'],
+  }
+  const args = { models, version: 'v1' }
+  it('reads and conditionally updates the same environment as the site settings form', async () => {
+    mockKey(['ops'])
+    mocks.r2.get.mockResolvedValue({ etag: 'v1', json: async () => models })
+    const get = await POST(toolCallRequest('site_home_models_get', {}))
+    expect((await result(get)).structuredContent).toEqual(args)
+
+    const updated = { ...models, deepseek: ['Updated Flash'] }
+    mocks.r2.put.mockResolvedValue({ etag: 'v2' })
+    const put = await POST(toolCallRequest('site_home_models_update', { ...args, models: updated }))
+    expect((await result(put)).structuredContent).toEqual({ version: 'v2', models: updated })
+    expect(mocks.r2.put).toHaveBeenCalledWith(
+      'site-settings/home-models/local.json',
+      JSON.stringify(updated),
+      expect.objectContaining({ onlyIf: { etagMatches: 'v1' } }),
+    )
+    mocks.r2.put.mockResolvedValue(null)
+    const stale = await POST(toolCallRequest('site_home_models_update', args))
+    expect((await result(stale)).isError).toBe(true)
+  })
+
+  it('allows only administrators with the ops scope to publish model changes', async () => {
+    for (const [scope, role] of [
+      ['ops', 'viewer'],
+      ['write', 'admin'],
+      ['read', 'admin'],
+    ]) {
+      mockKey([scope], [role])
+      const response = await POST(toolCallRequest('site_home_models_update', args))
+      expect((await result(response)).isError).toBe(true)
+    }
+    mockKey(['ops'])
+    const invalid = await POST(
+      toolCallRequest('site_home_models_update', {
+        ...args,
+        models: { ...models, deepseek: ['Opus'] },
+      }),
+    )
+    expect((await result(invalid)).isError).toBe(true)
+    expect(mocks.r2.put).not.toHaveBeenCalled()
   })
 })
 

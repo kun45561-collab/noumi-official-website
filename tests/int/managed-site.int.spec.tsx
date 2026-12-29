@@ -68,6 +68,36 @@ describe('published metadata and menus', () => {
       where: { and: [{ path: { equals: '/about' } }, { _status: { equals: 'published' } }] },
     })
   })
+  it.each([
+    'Noumi | Trustworthy AI for Presales & Solution Consultants',
+    'Noumi.ai | Trustworthy AI for Presales & Solution Consultants',
+    'Noumi.ai | Specialized AI for Expert Work & Project Delivery',
+  ])('updates the original homepage metadata %s without replacing custom fields', async (old) => {
+    const title = 'Noumi.ai | Specialized AI for Professional Work'
+    const description =
+      'Noumi brings expert execution and guidance to your work. Analyze requirements, verify information, and deliver professional proposals, quotes and more.'
+    const oldSummary =
+      'Turn complex RFPs, meeting notes and product documents into compliance matrices, technical proposals and presentations with Noumi for presales teams.'
+    const options = { pathname: '/', title, description }
+    find.mockResolvedValue({
+      docs: [{ title: old, description: oldSummary, ogTitle: old, ogDescription: oldSummary }],
+    })
+    expect(await createManagedMetadata(options)).toMatchObject({
+      title,
+      description,
+      openGraph: { title, description },
+      twitter: { title, description },
+    })
+    find.mockResolvedValue({
+      docs: [{ title: 'Homepage', description: 'New summary', ogTitle: 'Share', ogDescription: oldSummary }],
+    })
+    expect(await createManagedMetadata(options)).toMatchObject({
+      title: 'Homepage',
+      description: 'New summary',
+      openGraph: { title: 'Share', description: 'New summary' },
+      twitter: { title: 'Share', description: 'New summary' },
+    })
+  })
   it('overrides SEO, OG, robots and canonical without changing page content', async () => {
     find.mockResolvedValue({
       docs: [

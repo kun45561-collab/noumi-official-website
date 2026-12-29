@@ -1,0 +1,373 @@
+{
+  "project": [
+    {
+      "name": "Procurement",
+      "children": [
+        "rfp",
+        "checklist",
+        "qa",
+        "Service agreement.docx"
+      ]
+    },
+    {
+      "name": "Opportunity",
+      "children": [
+        "workload",
+        "quote",
+        "Org chart notes.md"
+      ]
+    },
+    {
+      "name": "Deliverables",
+      "children": [
+        {
+          "name": "Contract review",
+          "children": [
+            "Contract notes.xlsx"
+          ]
+        },
+        {
+          "name": "RFP response",
+          "children": [
+            "proposal",
+            "answers",
+            "Response draft.docx",
+            "Response v1.2.docx",
+            "Checklist v1.2.xlsx"
+          ]
+        },
+        {
+          "name": "RFP analysis",
+          "children": [
+            "matrix",
+            "buyerQuestions",
+            "Requirements matrix.xlsx",
+            "Bid decision.docx"
+          ]
+        },
+        {
+          "name": "Proposal",
+          "children": [
+            "Client evaluation.pdf",
+            "Revised deck.pptx"
+          ]
+        },
+        {
+          "name": "Solution proposal",
+          "children": [
+            "tracker"
+          ]
+        },
+        {
+          "name": "Presentations",
+          "children": [
+            "slides",
+            "Evaluation brief.pdf"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Meetings",
+      "children": [
+        "agenda",
+        "Agenda draft.docx",
+        "Kickoff notes.md",
+        "Meeting notes.md",
+        "Follow-up email.docx",
+        "Meeting minutes.docx"
+      ]
+    },
+    {
+      "name": "Response analysis",
+      "children": [
+        "actionPlan",
+        "pilot",
+        "effort",
+        "Updated plan.xlsx",
+        "Product comparison.xlsx",
+        "Stakeholder brief.docx",
+        "Matrix v1.2.xlsx"
+      ]
+    },
+    {
+      "name": "Business case",
+      "children": [
+        "roi",
+        "model"
+      ]
+    }
+  ],
+  "library": [
+    {
+      "name": "Noumi Library",
+      "children": [
+        {
+          "name": "Product",
+          "children": [
+            "fitCaps",
+            "Release notes.md",
+            "Product roadmap.pdf",
+            "Feature matrix.xlsx",
+            "Connector catalog.md",
+            "Model routing.pdf"
+          ]
+        },
+        {
+          "name": "Legal",
+          "children": [
+            "agreement",
+            "Contract guidelines.md",
+            "DPA template.docx",
+            "Subprocessors.xlsx"
+          ]
+        },
+        {
+          "name": "Security",
+          "children": [
+            "security",
+            "Security tests.pdf",
+            "Incident response.pdf",
+            "Access control.md"
+          ]
+        },
+        {
+          "name": "Commercial",
+          "children": [
+            "pricing",
+            "Discount approvals.xlsx",
+            "Partner prices.xlsx"
+          ]
+        },
+        {
+          "name": "Case studies",
+          "children": [
+            "Legal proposals.pdf",
+            "Consulting pilot.pdf",
+            "Case study.docx"
+          ]
+        },
+        {
+          "name": "Archive 2025",
+          "children": [
+            "Prior pricing.xlsx",
+            "Security overview.pdf",
+            "Past capabilities.md"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Templates",
+      "children": [
+        {
+          "name": "Proposals",
+          "children": [
+            "deckTemplate",
+            "response",
+            "review",
+            "gaps"
+          ]
+        },
+        {
+          "name": "Internal",
+          "children": [
+            "agendaTemplate",
+            "discoveryRecord",
+            "decisionGuide",
+            "milestones",
+            "roiTemplate",
+            "benefits",
+            "baseline"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Market and history",
+      "children": [
+        {
+          "name": "CRM exports",
+          "children": [
+            "Opportunity history.csv",
+            "Pipeline snapshot.csv",
+            "Lost deals 2025.csv"
+          ]
+        },
+        {
+          "name": "Competitors",
+          "children": [
+            "Product overview.pdf",
+            "Pricing notes.md",
+            "Battlecard 2025.md"
+          ]
+        },
+        {
+          "name": "Analyst reports",
+          "children": [
+            "AI workspace market.pdf",
+            "Buyer survey.pdf"
+          ]
+        }
+      ]
+    }
+  ],
+  "variations": [
+    {
+      "shelf": "project",
+      "stages": [
+        "requirements",
+        "diagrams"
+      ],
+      "replace": "Deliverables",
+      "folder": {
+        "name": "Deliverables",
+        "children": [
+          {
+            "name": "Requirements",
+            "children": [
+              "brd",
+              "openQuestions",
+              "stories",
+              "functions"
+            ]
+          },
+          {
+            "name": "Project background",
+            "children": [
+              "handover",
+              "brief"
+            ]
+          },
+          {
+            "name": "Process maps",
+            "children": [
+              "process",
+              "asIs"
+            ]
+          },
+          {
+            "name": "Interviews",
+            "children": [
+              "david",
+              "alex",
+              "rachel",
+              "jennifer",
+              "james",
+              "kevin",
+              "laura"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "shelf": "project",
+      "stages": [
+        "diagrams"
+      ],
+      "replace": "Response analysis",
+      "folder": {
+        "name": "Response analysis",
+        "children": [
+          {
+            "name": "Lead governance",
+            "children": [
+              "swimlane",
+              "decisionTable",
+              "decisionTests",
+              "minutes"
+            ]
+          },
+          "Product comparison.xlsx",
+          "Stakeholder brief.docx",
+          "Matrix v1.2.xlsx"
+        ]
+      }
+    },
+    {
+      "shelf": "project",
+      "stages": [
+        "prototypes"
+      ],
+      "replace": "Deliverables",
+      "folder": {
+        "name": "Deliverables",
+        "children": [
+          {
+            "name": "Prototype",
+            "children": [
+              "prototype",
+              "spec",
+              "reference",
+              "status",
+              "reviewCases"
+            ]
+          },
+          {
+            "name": "Live views",
+            "children": [
+              "chenxi",
+              "hengchang"
+            ]
+          },
+          {
+            "name": "Design assets",
+            "children": [
+              "Design guide.md",
+              "Colors and type.css",
+              "Layout.html",
+              "Navigation.html"
+            ]
+          },
+          {
+            "name": "Presentations",
+            "children": [
+              "slides",
+              "Evaluation brief.pdf",
+              "Client evaluation.pdf",
+              "Revised deck.pptx"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "shelf": "library",
+      "stages": [
+        "requirements",
+        "diagrams",
+        "prototypes"
+      ],
+      "replace": "Market and history",
+      "folder": {
+        "name": "Research and analysis",
+        "children": [
+          {
+            "name": "Requirements",
+            "children": [
+              "storyGuide",
+              "conflictGuide",
+              "changes"
+            ]
+          },
+          {
+            "name": "Process design",
+            "children": [
+              "workflow",
+              "notation",
+              "Process checklist.pdf"
+            ]
+          },
+          {
+            "name": "Client review",
+            "children": [
+              "statusGuide",
+              "sharingGuide"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

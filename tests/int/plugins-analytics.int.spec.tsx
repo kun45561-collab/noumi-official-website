@@ -333,7 +333,9 @@ it('preserves configured destinations and the current behavior on other pages', 
   const legacy = 'https://www.noumi.ai/auth'
   expect(productEntry(examplePage, custom)).toBe(custom)
   expect(productEntry('/features', legacy)).toBe(legacy)
-  expect(productEntry('/', legacy)).toBe(legacy)
+  expect(productEntry('/', custom)).toBe(custom)
+  expect(productEntry('/', legacy)).toBe('https://app.noumi.ai/auth')
+  expect(productEntry('/', '/auth')).toBe('https://app.noumi.ai/auth')
 })
 
 it('keeps the real first touch for shared header and CMS footer signup links', async () => {

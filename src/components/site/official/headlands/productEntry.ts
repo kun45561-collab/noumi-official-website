@@ -22,6 +22,10 @@ export function pluginProductEntry(pathname: string | null | undefined, href: st
   return url.toString()
 }
 
+// The legacy marketing /auth route redirects to the homepage. Keep custom destinations intact.
 export function productEntry(pathname: string | undefined, href = OFFICIAL_PRODUCT_AUTH_URL) {
+  if (pathname === '/' && isDefaultProductEntry(href)) {
+    return APP_AUTH_URL
+  }
   return pluginProductEntry(pathname, href) ?? href
 }

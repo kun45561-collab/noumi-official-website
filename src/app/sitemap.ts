@@ -54,8 +54,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     return candidate > base ? candidate : base
   }
   return [
+    entry('/', '2026-12-29'),
     ...[
-      '/',
       '/about',
       '/compare',
       '/contact',

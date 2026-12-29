@@ -30,6 +30,11 @@
 /assets/*
   Cache-Control: public,max-age=300,stale-while-revalidate=604800
 
+# Match the model list's no-store policy in Next when the asset binding serves it.
+/assets/home/headlands/models.json
+  ! Cache-Control
+  Cache-Control: no-store
+
 # Homepage assets carry a content hash in the filename, so replacing content
 # always produces a new URL.
 /assets/homepage/*

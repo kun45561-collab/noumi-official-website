@@ -92,6 +92,23 @@ const getSeo = cache(async (path: string): Promise<SeoConfig | undefined> => {
     where: { and: [{ path: { equals: path } }, { _status: { equals: 'published' } }] },
   })
   const seo = docs[0]
+  // Only retire exact defaults. Deliberate page and social overrides still win.
+  if (path === '/' && seo) {
+    const previousTitles = [
+      'Noumi.ai | Trustworthy AI for Presales & Solution Consultants',
+      'Noumi | Trustworthy AI for Presales & Solution Consultants',
+      'Noumi.ai | Specialized AI for Expert Work & Project Delivery',
+    ]
+    const previousDescription =
+      'Turn complex RFPs, meeting notes and product documents into compliance matrices, technical proposals and presentations with Noumi for presales teams.'
+    return {
+      ...seo,
+      title: previousTitles.includes(seo.title?.trim() || '') ? '' : seo.title,
+      description: seo.description?.trim() === previousDescription ? '' : seo.description,
+      ogTitle: previousTitles.includes(seo.ogTitle?.trim() || '') ? '' : seo.ogTitle,
+      ogDescription: seo.ogDescription?.trim() === previousDescription ? '' : seo.ogDescription,
+    }
+  }
   // Let the new feature metadata replace only the original CMS seed text.
   if (path !== '/features' || !seo) return seo
   const originalTitle = 'Noumi Features: Memory, Execution & Specialist Expertise'
@@ -147,12 +164,7 @@ export async function createManagedMetadata(
     title: seo?.title?.trim() || options.title,
     description: seo?.description?.trim() || options.description,
   }
-  const previous =
-    options.pathname === '/'
-      ? 'Noumi.ai | Trustworthy AI for Presales & Solution Consultants'
-      : options.pathname === '/security'
-        ? 'Security & Compliance — Noumi'
-        : undefined
+  const previous = options.pathname === '/security' ? 'Security & Compliance — Noumi' : undefined
   const oldSummary =
     options.pathname === '/security'
       ? 'How Noumi protects user data: infrastructure, isolation, encryption, and compliance.'

@@ -1,0 +1,510 @@
+[
+  {
+    "id": 0,
+    "key": "requirements",
+    "label": "Requirements",
+    "title": "Requirements Analysis",
+    "project": "LangHub CRM",
+    "topic": "Business requirements",
+    "sentAt": "2026-12-25T07:34",
+    "answeredAt": "2026-12-25T07:38",
+    "ask": "Turn the CRM interviews into a requirements document.",
+    "prompt": "Draft two options for David.",
+    "conclusion": "CRM requirements drafted",
+    "reply": "Page 7 shows six gaps in the sales process. Should reps get David’s 7-day reminder as well as the 14-day alert?",
+    "steps": [
+      "Reviewed seven interviews and the project handover",
+      "Mapped the sales process and six gaps on page 7",
+      "Flagged the disputed alert rule on page 11"
+    ],
+    "draft": "Draft two options for David.",
+    "choices": [
+      [
+        "Where do the sources differ?",
+        "Compare David’s interview with the handover on alert timing."
+      ],
+      [
+        "Which stories would change?",
+        "Which user stories would change if we added a reminder on day 7?"
+      ]
+    ],
+    "answers": [
+      {
+        "reply": "The handover calls for an alert after **14 days** without activity. David wants a warning after 7 days. The team still needs to decide whether to send both.",
+        "page": 1,
+        "keywords": [
+          "sources differ",
+          "alert timing",
+          "compare david"
+        ],
+        "file": "brd"
+      },
+      {
+        "reply": "Update **US-010** for the day 7 account reminder. Check US-018 with David before applying the same rule to stalled opportunities.",
+        "file": "stories",
+        "keywords": [
+          "which stories change",
+          "user stories",
+          "day 7",
+          "us-010",
+          "us-018",
+          "affected stories"
+        ],
+        "page": 0
+      },
+      {
+        "reply": "David, would you prefer one alert to the rep and manager on day 14, or a **private reminder on day 7** followed by escalation on day 14 if the account is still quiet?",
+        "page": 1,
+        "keywords": [
+          "two options",
+          "options for david",
+          "draft a reminder",
+          "early reminder",
+          "before escalation",
+          "draft two options for david"
+        ]
+      }
+    ],
+    "reference": {
+      "text": "Page 7",
+      "file": "brd",
+      "page": 0
+    }
+  },
+  {
+    "id": 1,
+    "key": "proposals",
+    "label": "Proposals",
+    "title": "Proposals & Documents",
+    "project": "AsterVale",
+    "topic": "Proposal review",
+    "sentAt": "2026-12-25T07:50",
+    "answeredAt": "2026-12-25T07:53",
+    "ask": "Draft AsterVale’s proposal with access controls and pricing.",
+    "prompt": "Summarize access and pricing.",
+    "conclusion": "Proposal v1.1 is ready",
+    "reply": "Page 16 explains file permissions. The first-year quote on page 19 is $79,200 before tax.",
+    "steps": [
+      "Checked the RFP and AsterVale’s answers",
+      "Described how access to project files works",
+      "Itemized the first-year fees on page 19"
+    ],
+    "draft": "Summarize access and pricing.",
+    "choices": [
+      [
+        "What’s included in the quote?",
+        "Break down the first-year quote by seats, implementation and support."
+      ],
+      [
+        "What needs separate approval?",
+        "Which access or hosting changes need a separate review?"
+      ]
+    ],
+    "answers": [
+      {
+        "reply": "The **$79,200** covers 60 seats ($64,800), implementation ($9,600) and P1 support ($4,800). Tax is extra.",
+        "page": 1,
+        "keywords": [
+          "page 19",
+          "implementation and support",
+          "support fees",
+          "implementation cost",
+          "kickoff payment",
+          "break down the first-year quote"
+        ]
+      },
+      {
+        "reply": "Q13 calls for **separate review of remote support access** and any change to where data is processed. London staff can sign in, but that doesn’t authorize hosting outside Singapore.",
+        "file": "qa",
+        "keywords": [
+          "who needs access",
+          "remote support",
+          "support exceptions",
+          "still need approval",
+          "q13",
+          "london access",
+          "separate approval",
+          "separate review"
+        ],
+        "page": 0
+      },
+      {
+        "reply": "Page 16 keeps storage, backups and model processing in Singapore. Remote support needs review. Page 19 quotes **$79,200 before tax** for year one, including setup.",
+        "page": 0,
+        "keywords": [
+          "two-page brief",
+          "security and finance",
+          "pages 16 and 19",
+          "summarize both pages",
+          "finance brief",
+          "summarize access and pricing"
+        ]
+      }
+    ],
+    "previewChoices": true,
+    "reference": {
+      "text": "page 19",
+      "file": "proposal",
+      "page": 1
+    }
+  },
+  {
+    "id": 2,
+    "key": "diagrams",
+    "label": "Diagrams",
+    "title": "Diagrams",
+    "project": "LangHub CRM",
+    "topic": "Lead to contract",
+    "sentAt": "2026-12-25T08:18",
+    "answeredAt": "2026-12-25T08:20",
+    "ask": "Map the lead handoff and escalation process.",
+    "prompt": "What if a rep requests a pause?",
+    "conclusion": "The handoff diagram is ready",
+    "reply": "Reps get a reminder on day 7. Managers get an alert on day 14. The sales director reviews ownership on day 21.",
+    "steps": [
+      "Read the proposed rules in the meeting notes",
+      "Mapped who gets each alert and when",
+      "Checked the handoff against the escalation rules"
+    ],
+    "draft": "What if a rep requests a pause?",
+    "choices": [
+      [
+        "Can a rep defer twice?",
+        "Can a rep defer the same account twice without approval?"
+      ],
+      [
+        "Who can change the timing?",
+        "Who can change the timing of reminders and escalations?"
+      ]
+    ],
+    "answers": [
+      {
+        "reply": "The rep can defer once with a reason. A second consecutive deferral on the same account needs **manager acknowledgement**.",
+        "file": "minutes",
+        "keywords": [
+          "defer twice",
+          "second deferral",
+          "same account twice",
+          "without approval",
+          "manager acknowledgement"
+        ],
+        "page": 0
+      },
+      {
+        "reply": "The **Sales Director** can change all three thresholds. Decision D-5 makes them configurable, so IT doesn’t have to change the code.",
+        "file": "minutes",
+        "keywords": [
+          "sets the timing",
+          "change the timing",
+          "who can change",
+          "21-day thresholds",
+          "configure thresholds",
+          "decision d-5"
+        ],
+        "page": 0
+      },
+      {
+        "reply": "The rep dismisses the first reminder and records the customer’s request. That delays escalation by **14 days**. A second pause in a row needs the manager’s acknowledgement.",
+        "page": 0,
+        "keywords": [
+          "customer-requested pause",
+          "customer asks",
+          "record a pause",
+          "dismiss a reminder",
+          "defer escalation",
+          "what if a rep requests a pause"
+        ],
+        "file": "decisionTests"
+      }
+    ],
+    "reference": {
+      "text": "day 14",
+      "file": "decisionTable",
+      "page": 0
+    }
+  },
+  {
+    "id": 3,
+    "key": "slides",
+    "label": "Presentations",
+    "title": "Presentations",
+    "project": "AsterVale",
+    "topic": "Pilot review",
+    "sentAt": "2026-12-25T09:03",
+    "answeredAt": "2026-12-25T09:07",
+    "ask": "Add a slide on prep time to the AsterVale deck.",
+    "prompt": "Add a speaker note for slide 3.",
+    "conclusion": "Slide 3 now shows prep time",
+    "reply": "Proposals take 336 of 816 hours a month (41%). Briefings and presentations take 240 hours each.",
+    "steps": [
+      "Checked the monthly averages in the work logs",
+      "Calculated 24 proposals at 14 hours each",
+      "Added all three activities to slide 3"
+    ],
+    "draft": "Add a speaker note for slide 3.",
+    "choices": [
+      [
+        "How did you get 336 hours?",
+        "Show the calculation behind the 336 hours of proposal prep on slide 3."
+      ],
+      [
+        "How much time could we save?",
+        "How much prep time could the team save in the first year?"
+      ]
+    ],
+    "answers": [
+      {
+        "reply": "The team prepared an average of 24 proposals a month at 14 hours each. That adds up to **336 hours**, or 41% of the 816 hours spent on preparation.",
+        "page": 0,
+        "keywords": [
+          "336 hours",
+          "proposal prep",
+          "calculation behind"
+        ],
+        "file": "workload"
+      },
+      {
+        "reply": "The model projects **1,699 hours** saved in year one. It assumes 70% adoption, a 35% drop in prep time for those using the workspace and a gradual rollout.",
+        "page": 0,
+        "keywords": [
+          "how much prep time",
+          "how much time could",
+          "time savings",
+          "first year"
+        ],
+        "file": "model"
+      },
+      {
+        "reply": "Preparing client materials takes **816 hours a month**. Proposals account for 41% of that time, making them a good place to start the pilot.",
+        "page": 2,
+        "keywords": [
+          "speaker note",
+          "slide 3"
+        ],
+        "file": "slides"
+      }
+    ],
+    "reference": {
+      "text": "336 of 816 hours",
+      "file": "workload",
+      "page": 0
+    }
+  },
+  {
+    "id": 4,
+    "key": "matrix",
+    "label": "Spreadsheets",
+    "title": "Quotes & Spreadsheets",
+    "project": "AsterVale",
+    "topic": "RFP response",
+    "sentAt": "2026-12-25T09:42",
+    "answeredAt": "2026-12-25T09:45",
+    "ask": "Build the RFP matrix. Do we meet AV-056?",
+    "prompt": "Explain the import option.",
+    "conclusion": "The RFP matrix is complete",
+    "reply": "AV-056 isn’t met. Noumi can import Notion files, but later edits won’t sync.",
+    "steps": [
+      "Checked all 56 requirements against the evidence",
+      "Compared AV-056 with the Notion connector’s capabilities",
+      "Recorded the gap and a one-way import option"
+    ],
+    "draft": "Explain the import option.",
+    "choices": [
+      [
+        "Which requirements do we meet?",
+        "Give two examples of mandatory requirements we meet and show the evidence for each."
+      ],
+      [
+        "What should we ask the buyer?",
+        "What should we clarify with the buyer about import and update access?"
+      ]
+    ],
+    "answers": [
+      {
+        "reply": "Two examples marked **Meets** are AV-049, backed by Schedule B’s support hours and response targets, and AV-051, backed by separate pricing for seats, implementation and support.",
+        "page": 2,
+        "keywords": [
+          "must-haves",
+          "mandatory requirements",
+          "mark as met",
+          "evidence backs",
+          "av-049",
+          "av-051",
+          "two examples",
+          "which requirements do we meet"
+        ],
+        "file": "matrix"
+      },
+      {
+        "reply": "Ask **which repositories beyond Microsoft 365** need import or update access and whether reviewers can work from shared files. Disclose the lack of two-way Notion sync separately.",
+        "page": 0,
+        "keywords": [
+          "what should we ask",
+          "clarify with the buyer",
+          "before we commit",
+          "buyer questions",
+          "clarify the gap"
+        ],
+        "file": "buyerQuestions"
+      },
+      {
+        "reply": "Export the approved files from Notion and import them through a supported connector. It’s a **one-way transfer**. Later edits won’t sync, so any conflicts need manual review.",
+        "file": "fitCaps",
+        "keywords": [
+          "draft a response",
+          "av-056",
+          "import option",
+          "promising sync",
+          "notion sync",
+          "cap-044",
+          "explain the import option"
+        ],
+        "page": 0
+      }
+    ],
+    "reference": {
+      "text": "AV-056",
+      "file": "matrix",
+      "page": 0
+    }
+  },
+  {
+    "id": 5,
+    "key": "roi",
+    "label": "Research",
+    "title": "Research & Business Cases",
+    "project": "AsterVale",
+    "topic": "Pilot ROI",
+    "sentAt": "2026-12-25T10:15",
+    "answeredAt": "2026-12-25T10:17",
+    "ask": "Separate time savings from cash savings in the ROI brief.",
+    "prompt": "Summarize costs for Finance.",
+    "conclusion": "The ROI brief has been updated",
+    "reply": "The model projects 1,699 hours saved in year one, worth $144,442. It assumes $0 in cash savings.",
+    "steps": [
+      "Checked the customer’s baseline hours",
+      "Valued time saved at $85 an hour",
+      "Reported cash savings separately from the value of staff time"
+    ],
+    "draft": "Summarize costs for Finance.",
+    "choices": [
+      [
+        "What saves the most time?",
+        "Which activity saves the most time once everyone is using the workspace?"
+      ],
+      [
+        "Why are cash savings zero?",
+        "Why does the model show $144,442 in value but no cash savings?"
+      ]
+    ],
+    "answers": [
+      {
+        "reply": "At steady adoption, proposal prep could save **988 hours a year**. Briefings and presentations could each save 706 hours. Year one is lower because adoption takes time.",
+        "file": "model",
+        "keywords": [
+          "time saved",
+          "which workstream",
+          "most time",
+          "largest saving",
+          "proposal hours",
+          "baseline hours"
+        ],
+        "page": 1
+      },
+      {
+        "reply": "The model values the time people can spend on other work at **$85 an hour**. It assumes no cuts to payroll or other costs, so cash savings stay at $0.",
+        "page": 0,
+        "keywords": [
+          "cash savings zero",
+          "cash savings",
+          "144,442"
+        ],
+        "file": "model"
+      },
+      {
+        "reply": "First-year costs include $79,200 in fees before tax and $31,620 in staff time. The projected **1,699 hours saved** free up time for other work without reducing payroll.",
+        "page": 0,
+        "keywords": [
+          "rewrite the finance summary",
+          "what we pay",
+          "time we get back",
+          "year one",
+          "hours freed",
+          "finance summary",
+          "summarize costs for finance"
+        ]
+      }
+    ],
+    "reference": {
+      "text": "1,699 hours",
+      "file": "model",
+      "page": 0
+    }
+  },
+  {
+    "id": 6,
+    "key": "prototypes",
+    "label": "Prototypes",
+    "title": "App & Prototype",
+    "project": "ProjectHub",
+    "topic": "Project dashboard",
+    "sentAt": "2026-12-25T10:37",
+    "answeredAt": "2026-12-25T10:42",
+    "ask": "Build a dashboard showing which projects need updates.",
+    "prompt": "Draft a reminder for Dayou.",
+    "conclusion": "The project dashboard is ready",
+    "reply": "The Aug 20 report shows three overdue updates. Dayou’s was 16 days old, Chenxi’s 15 and Boyuan’s 8.",
+    "steps": [
+      "Checked all eight projects in the August 20 report",
+      "Compared the dates with the seven-day reporting window",
+      "Flagged the three projects that need a reminder"
+    ],
+    "draft": "Draft a reminder for Dayou.",
+    "choices": [
+      [
+        "Who needs a reminder first?",
+        "Which project should I follow up on first, and how late is the update?"
+      ],
+      [
+        "When is an update overdue?",
+        "What makes an update overdue on this dashboard?"
+      ]
+    ],
+    "answers": [
+      {
+        "reply": "Start with **Dayou Materials**. Its last report came in on August 4. As of August 20, it’s 9 days past the seven-day limit. Chenxi is 8 days late and Boyuan is 1 day late.",
+        "page": 0,
+        "keywords": [
+          "reminder first",
+          "follow up on first",
+          "how late"
+        ],
+        "file": "status"
+      },
+      {
+        "reply": "An update is overdue after **seven days**. On August 20, Boyuan’s report was eight days old, so its update was one day late.",
+        "page": 0,
+        "keywords": [
+          "when is an update overdue",
+          "what makes an update overdue",
+          "seven days"
+        ],
+        "file": "status"
+      },
+      {
+        "reply": "Hi Dayou team, the last update on file is from August 4. Could you send a brief update on the next milestone and any blockers?",
+        "page": 0,
+        "keywords": [
+          "reminder for dayou",
+          "draft a reminder"
+        ],
+        "file": "status"
+      }
+    ],
+    "reference": {
+      "text": "three overdue updates",
+      "file": "status",
+      "page": 0
+    }
+  }
+]

@@ -1,7 +1,10 @@
 import { PLUGINS_PATH } from './plugin-navigation'
 
 // A streamed fallback can have a title and a 200 status before the plugin content arrives.
-function hasCompletePluginContent(html: string, head: string): boolean {
+export function hasCompletePluginContent(
+  html: string,
+  head = /<head\b[^>]*>([\s\S]*?)<\/head>/i.exec(html)?.[1] ?? '',
+): boolean {
   if (
     !html.includes('</html>') ||
     html.includes('Loading page content') ||

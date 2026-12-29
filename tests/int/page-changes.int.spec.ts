@@ -101,6 +101,35 @@ describe('production page change ledger', () => {
     expect(sqlite.prepare('SELECT count(*) n FROM page_change_state').get()?.n).toBe(4)
   })
 
+  it('confirms consecutive CMS and MCP versions without waiting for the full crawl', async () => {
+    await queuePages(db, base)
+    await scanPages(db, read)
+    for (const value of ['first', 'second', 'third']) {
+      const run = await queuePages(db, {
+        ...base,
+        generation: value,
+        publication: publicationFor('pricing-page', {}, value === 'second'),
+      })
+      expect(run.hasPriority).toBe(true)
+      const probe = vi.fn(async () => page(value))
+      expect((await scanPages(db, probe, 8, true)).pending).toBe(2)
+      expect(probe).toHaveBeenCalledExactlyOnceWith(site + '/pricing')
+    }
+    expect(logs().map((row) => row.source)).toEqual(['cms', 'mcp', 'cms'])
+  })
+
+  it('retries an incomplete streaming plugin response without counting the loading screen', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+    await queuePages(db, base)
+    await scanPages(db, read)
+    await queuePages(db, { ...base, routes: [...base.routes, '/plugins'] })
+    const pending = await scanPages(db, async (url) =>
+      url.endsWith('/plugins') ? page('Loading page content') : read(),
+    )
+    expect(pending.pending).toBe(1)
+    expect(logs()).toHaveLength(0)
+  })
+
   it('skips redirects and 404s, retries transient failures and distinguishes deploy from reconciliation', async () => {
     vi.spyOn(console, 'error').mockImplementation(() => {})
     await queuePages(db, base)

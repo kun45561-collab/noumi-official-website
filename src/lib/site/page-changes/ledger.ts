@@ -87,5 +87,23 @@ export async function queuePages(
       )
       .bind(releaseId, JSON.stringify([...priority].filter((u) => urls.has(u)))),
   ])
-  return releaseId
+  return { releaseId, hasPriority: priority.size > 0 }
+}
+
+// Confirm the directly affected pages while the refresh lock still protects this version.
+// The Worker performs fresh anonymous routing and keeps failed checks queued for Cron.
+export async function confirmPublication(token: string | undefined) {
+  if (!token) return
+  try {
+    const response = await fetch(site + '/api/site/page-changes/scan?priority=1', {
+      headers: { Authorization: 'Bearer ' + token },
+      method: 'POST',
+      redirect: 'error',
+      signal: AbortSignal.timeout(8000),
+    })
+    await response.body?.cancel()
+    if (!response.ok) console.warn('[page-changes] deferred page verification', response.status)
+  } catch {
+    console.warn('[page-changes] priority check deferred to background verification')
+  }
 }

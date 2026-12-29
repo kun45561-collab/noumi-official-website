@@ -769,7 +769,12 @@ function lookupManagedRedirectRule(
 }
 
 // Exercise exactly the anonymous GET path, including redirects and live HTML caches.
-async function verifyPages(env: SnapshotWorkerEnv, ctx: ExecutionContext, limit = 8) {
+async function verifyPages(
+  env: SnapshotWorkerEnv,
+  ctx: ExecutionContext,
+  limit = 8,
+  priorityOnly = false,
+) {
   if (await hasOfficialSnapshotDirtyMarker(env)) return null
   return scanPages(
     env.D1,
@@ -782,6 +787,7 @@ async function verifyPages(env: SnapshotWorkerEnv, ctx: ExecutionContext, limit 
         ctx,
       ),
     limit,
+    priorityOnly,
   )
 }
 
@@ -799,7 +805,7 @@ const handler = {
       if (!token || request.headers.get('authorization') !== 'Bearer ' + token) {
         return new Response(null, { status: 401 })
       }
-      const progress = await verifyPages(env, ctx)
+      const progress = await verifyPages(env, ctx, 8, url.searchParams.get('priority') === '1')
       return Response.json(progress, {
         status: progress ? 200 : 409,
         headers: { 'cache-control': 'no-store' },

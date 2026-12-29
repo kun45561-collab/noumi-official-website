@@ -1,5 +1,6 @@
+import { hasCompletePluginContent } from '../html-snapshot-policy'
 import { fingerprint } from './fingerprint'
-import { pageModule } from './ledger'
+import { pageModule, site } from './ledger'
 
 type Job = { url: string; run_id: number; attempts: number }
 
@@ -40,16 +41,18 @@ export async function scanPages(
   db: D1Database,
   read: (url: string) => Promise<Response>,
   limit = 8,
+  priorityOnly = false,
 ) {
   const { results } = await db
     .prepare(
       `SELECT url,run_id,attempts FROM page_change_state
-    WHERE pending=1 AND attempts<3 ORDER BY priority DESC,attempts,run_id ASC LIMIT ?`,
+    WHERE pending=1 AND attempts<3 AND priority>=? ORDER BY priority DESC,attempts,run_id ASC LIMIT ?`,
     )
-    .bind(limit)
+    .bind(priorityOnly ? 1 : 0, limit)
     .all<Job>()
   async function scan(job: Job) {
     try {
+      if (new URL(job.url).origin !== site) throw new Error('Unexpected page origin')
       const response = await read(job.url)
       if ([301, 302, 303, 307, 308, 404, 410].includes(response.status)) {
         await response.body?.cancel()
@@ -66,7 +69,11 @@ export async function scanPages(
         await response.body?.cancel()
         throw new Error('Unexpected page response: ' + response.status)
       }
-      await record(db, job, await response.text())
+      const html = await response.text()
+      if (new URL(job.url).pathname.startsWith('/plugins') && !hasCompletePluginContent(html)) {
+        throw new Error('Incomplete plugin page')
+      }
+      await record(db, job, html)
     } catch (error) {
       console.error('[page-changes] verification failed', job.url, error)
       await db

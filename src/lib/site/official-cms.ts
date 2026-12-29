@@ -1,5 +1,5 @@
 import { getCloudflareContext } from '@opennextjs/cloudflare'
-import { queuePages, tracksProduction } from './page-changes/ledger'
+import { confirmPublication, queuePages, tracksProduction } from './page-changes/ledger'
 import { publicRoutes } from './page-changes/inventory'
 import { featureReplacement } from './feature-routes'
 import { RETIRED_USE_CASE } from './retired-use-case'
@@ -3295,18 +3295,22 @@ export async function refreshOfficialSiteSnapshots(
   await writeOfficialSnapshotManifest(manifest)
   // revision 与 manifest 必须在清除 dirty 前落盘：HTML 快照读取会用旧 revision 判定失效。
   await writeOfficialSnapshotRevision(revision)
-  // Never clear the dirty marker of a newer publication that raced this refresh.
+  // Recheck the generation before clearing the dirty marker.
   if (contentGeneration === (await readOfficialSnapshotGeneration())) {
+    let checkNow = false
     if (deployment) {
-      await queuePages(env.D1, {
+      const run = await queuePages(env.D1, {
         routes: publicRoutes(manifest.routes),
         deployment,
         generation: contentGeneration,
         publication: details?.publication,
       })
+      checkNow = run.hasPriority
     }
-    if (contentGeneration === (await readOfficialSnapshotGeneration()))
+    if (contentGeneration === (await readOfficialSnapshotGeneration())) {
       await clearOfficialSnapshotDirty()
+      if (checkNow) await confirmPublication(env.OFFICIAL_SNAPSHOT_REFRESH_TOKEN)
+    }
   }
 
   return {

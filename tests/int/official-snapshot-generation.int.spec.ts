@@ -14,8 +14,10 @@ const r2 = vi.hoisted(() => {
 
         return value == null ? null : { json: async () => JSON.parse(value) }
       },
-      async put(key: string, value: string): Promise<void> {
+      async put(key: string, value: string, options?: { onlyIf?: { etagDoesNotMatch?: string } }) {
+        if (options?.onlyIf?.etagDoesNotMatch === '*' && objects.has(key)) return null
         objects.set(key, value)
+        return { etag: 'test' }
       },
     },
   }
@@ -29,6 +31,8 @@ vi.mock('@opennextjs/cloudflare', () => ({
 }))
 
 import {
+  acquireOfficialSnapshotRefreshLock,
+  releaseOfficialSnapshotRefreshLock,
   markOfficialSnapshotDirty,
   readGenerationDetails,
   readOfficialSnapshotGeneration,
@@ -66,6 +70,13 @@ describe('official snapshot generation', () => {
     })
     await publish('published')
     expect((await readGenerationDetails())?.publication.source).toBe('cms')
+  })
+
+  it('allows just one refresh to own a new lock at a time', async () => {
+    const locks = await Promise.all(['cms', 'mcp'].map(acquireOfficialSnapshotRefreshLock))
+    expect(locks.sort()).toEqual([false, true])
+    await releaseOfficialSnapshotRefreshLock()
+    expect(await acquireOfficialSnapshotRefreshLock('retry')).toBe(true)
   })
 
   it('has no generation before any public write', async () => {

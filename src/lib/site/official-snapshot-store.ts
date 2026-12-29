@@ -576,19 +576,27 @@ export async function requestOfficialSnapshotRefresh(reason: string): Promise<vo
   const url = new URL('/api/site/snapshots/refresh', getOfficialSnapshotRefreshOrigin(env))
   url.searchParams.set('reason', reason)
 
-  const response = await fetch(url, {
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
-    method: 'POST',
-  })
-
-  if (!response.ok && response.status !== 409) {
-    console.error('[official-snapshot] failed to request snapshot refresh', {
-      reason,
-      status: response.status,
-      text: await response.text(),
+  // A second publish can race the active refresh. Retry only while a dirty marker remains.
+  for (const delay of [0, 500, 1500, 3000]) {
+    if (delay) {
+      await new Promise((resolve) => setTimeout(resolve, delay))
+      if (!(await readOfficialSnapshotDirty())) return
+      url.searchParams.set('mode', 'stale')
+    }
+    const response = await fetch(url, {
+      headers: { Authorization: `Bearer ${token}` },
+      method: 'POST',
+      redirect: 'error',
     })
+    await response.body?.cancel()
+    if (response.ok) return
+    if (response.status !== 409) {
+      console.error('[official-snapshot] failed to request snapshot refresh', {
+        reason,
+        status: response.status,
+      })
+      return
+    }
   }
 }
 
@@ -716,19 +724,27 @@ export async function acquireOfficialSnapshotRefreshLock(reason: string): Promis
 
   const lockKey = toMetaObjectKey(runtime, 'refresh-lock')
   const now = Date.now()
-  const currentLock = await readJsonObject<{ expiresAt: number }>(runtime.bucket, lockKey)
+  const existing = await runtime.bucket.get(lockKey)
+  const currentLock = await existing?.json<{ expiresAt: number }>()
 
   if (currentLock?.expiresAt && currentLock.expiresAt > now) {
     return false
   }
 
-  await writeJsonObject(runtime.bucket, lockKey, {
-    expiresAt: now + DEFAULT_OFFICIAL_SNAPSHOT_LOCK_SECONDS * 1000,
-    lockedAt: new Date(now).toISOString(),
-    reason,
-  })
-
-  return true
+  // Only one refresher can take an absent lock or replace this exact expired version.
+  const acquired = await runtime.bucket.put(
+    lockKey,
+    JSON.stringify({
+      expiresAt: now + DEFAULT_OFFICIAL_SNAPSHOT_LOCK_SECONDS * 1000,
+      lockedAt: new Date(now).toISOString(),
+      reason,
+    }),
+    {
+      onlyIf: existing ? { etagMatches: existing.etag } : { etagDoesNotMatch: '*' },
+      httpMetadata: { contentType: 'application/json; charset=utf-8' },
+    },
+  )
+  return acquired !== null
 }
 
 /**

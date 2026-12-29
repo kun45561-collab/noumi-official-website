@@ -1,13 +1,11 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
-import dynamic from 'next/dynamic'
 import Image from 'next/image'
 import { DocumentElements, elementCycle } from './DocumentElements'
 import { DocumentProcessing } from './DocumentProcessing'
+import DocumentWorkbench from './DocumentWorkbench'
 import { DriveHistory, DriveLinked, DriveOrganize } from './CloudDriveScenes'
-
-const DocumentWorkbench = dynamic(() => import('./DocumentWorkbench'), { ssr: false })
 
 function CitationExample() {
   const viewer = useRef<HTMLDialogElement>(null)
@@ -218,7 +216,9 @@ function ProjectCard({ card }: { card: (typeof cards)[number] }) {
                       type="button"
                       aria-expanded={expanded}
                       aria-controls={panel}
-                      aria-describedby={expanded && (drive || memory) ? panel + '-action' : undefined}
+                      aria-describedby={
+                        expanded && (drive || memory) ? panel + '-action' : undefined
+                      }
                       onClick={() => {
                         if (expanded && (drive || memory)) {
                           setPaused((value) => !value)
@@ -250,7 +250,10 @@ function ProjectCard({ card }: { card: (typeof cards)[number] }) {
         <div
           className="project-card-media"
           aria-hidden={
-            !memory && Illustration !== DocumentWorkbench && Illustration !== CitationExample
+            !memory &&
+            !drive &&
+            Illustration !== DocumentWorkbench &&
+            Illustration !== CitationExample
           }
         >
           {memory ? <MemoryDemo onInteract={pauseMemory} /> : Illustration && <Illustration />}

@@ -4,6 +4,12 @@ export const html = (x) =>
     (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
   )
 export const attrs = (label) => ' aria-label="' + html(label) + '" data-hint="' + html(label) + '"'
+// The embedded page is 592px wide on desktop. On a phone the reader can
+// expand the miniature workspace to the full screen width.
+export const previewSizes = '(max-width: 1000px) 100vw, 640px'
+export const previewAttributes = (p) =>
+  p.previewSet ? 'sizes="' + previewSizes + '" srcset="' + html(p.previewSet) + '" ' : ''
+
 // A selected page keeps its number in the source document, even when pages are skipped.
 export function pageNumber(page) {
   if (page.number) return page.number

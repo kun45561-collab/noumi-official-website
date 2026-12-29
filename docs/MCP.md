@@ -75,8 +75,8 @@ Key 绑定用户继续受现有 Payload access 控制：
 | `cms_versions_list` / `cms_versions_restore`     | 版本历史与恢复                                              |
 | `cms_media_upload`                               | base64 图片上传，最大 4 MiB                                 |
 | `cms_preview_url`                                | 生成带预览密钥的草稿地址                                    |
-| `site_home_models_get` | 读取首页演示型号和版本，需要 `read` 或 `ops` |
-| `site_home_models_update` | 更新首页演示型号，需要 `ops` 和管理员角色 |
+| `site_home_models_get`                           | 读取首页演示型号和版本，需要 `read` 或 `ops`                |
+| `site_home_models_update`                        | 更新首页演示型号，需要 `ops` 和管理员角色                   |
 | `page_changes_list`                              | 按北京时间日期、来源、模块和类型筛选页面变更明细            |
 | `page_changes_stats`                             | 按模块、日期或来源统计上新、更新次数和去重页数              |
 | `page_changes_history`                           | 按官网 URL 或路径查询该页变更历史和建档状态                 |

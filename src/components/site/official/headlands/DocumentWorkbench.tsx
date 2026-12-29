@@ -1,12 +1,14 @@
+import dynamic from 'next/dynamic'
 import { useEffect, useRef, useState } from 'react'
-import chatgpt from '@/app/(frontend)/compare/chatgpt.json'
 
 // Use the same trusted product example, styles and controller as the comparison page.
 // The frame keeps its desktop breakpoints independent of the width of the homepage.
-const start = chatgpt.html.indexOf('<div class="pg-workbench ')
-const end = chatgpt.html.indexOf('</div></section><section class="pf-section pf-outputs"', start)
-const example = chatgpt.html.slice(start, end)
-const frame = `<!doctype html>
+const Reader = dynamic(async () => {
+  const { default: chatgpt } = await import('@/app/(frontend)/compare/chatgpt.json')
+  const start = chatgpt.html.indexOf('<div class="pg-workbench ')
+  const end = chatgpt.html.indexOf('</div></section><section class="pf-section pf-outputs"', start)
+  const example = chatgpt.html.slice(start, end)
+  const frame = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <link rel="stylesheet" href="/compare-pages/v3.css">
 <link rel="stylesheet" href="/compare-pages/v3-proof.css">
@@ -36,14 +38,29 @@ const frame = `<!doctype html>
   import { bindProof } from '/compare-pages/v3-proof.js'
   bindProof(document)
 </script></body></html>`
+  return function DocumentFrame({ title }: { title: string }) {
+    return <iframe title={title} srcDoc={frame} />
+  }
+})
 
 export default function DocumentWorkbench() {
   const preview = useRef<HTMLDivElement>(null)
   const full = useRef<HTMLDialogElement>(null)
   const [open, setOpen] = useState(false)
+  const [nearby, setNearby] = useState(false)
   useEffect(() => {
     const area = preview.current
     if (!area) return
+    // Keep the launcher available even before the reader and its assets load.
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return
+        setNearby(true)
+        observer.disconnect()
+      },
+      { rootMargin: '1200px 0px' },
+    )
+    observer.observe(area)
     const resize = new ResizeObserver(([entry]) => {
       const { width, height } = entry.contentRect
       if (!width || !height) return
@@ -53,14 +70,18 @@ export default function DocumentWorkbench() {
       area.style.setProperty('--proof-scale', String(Math.min(width / 842, height / frameHeight)))
     })
     resize.observe(area)
-    return () => resize.disconnect()
+    return () => {
+      observer.disconnect()
+      resize.disconnect()
+    }
   }, [])
   return (
     <div className="knowledge-proof" ref={preview}>
-      <iframe title="Compare the original document with parsed Markdown" srcDoc={frame} />
+      {nearby && <Reader title="Compare the original document with parsed Markdown" />}
       <button
         type="button"
         aria-label="Open interactive document examples"
+        onFocus={() => setNearby(true)}
         onClick={() => {
           setOpen(true)
           full.current?.showModal()
@@ -70,7 +91,7 @@ export default function DocumentWorkbench() {
         <form method="dialog">
           <button type="submit">Close</button>
         </form>
-        {open && <iframe title="Original documents and parsed Markdown" srcDoc={frame} />}
+        {open && <Reader title="Original documents and parsed Markdown" />}
       </dialog>
     </div>
   )

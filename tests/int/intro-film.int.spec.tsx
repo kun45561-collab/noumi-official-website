@@ -96,6 +96,7 @@ describe('Homepage introduction video', () => {
 
   it('leaves other placements with the original icon-only control', () => {
     render(<LazyFilm ariaLabel="Use cases" />)
+    expect(screen.getByRole('img', { name: /^Noumi requirements matrix/ })).toBeTruthy()
     const play = screen.getByRole('button', { name: 'Play video' })
     expect(play.classList.contains('lazy-film__play')).toBe(true)
     expect(play.textContent).toBe('')

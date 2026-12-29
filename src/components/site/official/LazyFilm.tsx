@@ -134,7 +134,7 @@ export function LazyFilm({
       {!playing && posterVisible ? (
         <ResponsivePicture
           src={INTRO_VIDEO_POSTER_PATH}
-          alt=""
+          alt="Noumi requirements matrix showing which requirements are met, need configuration or have gaps"
           sizes={sizes}
           className="lazy-film__poster"
           loading="eager"

@@ -35,6 +35,7 @@ type Preview = {
     label: string
     image?: string
     thumbnail?: string
+    previewSet?: string
     data?: unknown[][]
     columns?: string[]
     related?: (string | number)[][]
@@ -261,7 +262,11 @@ describe('Home example workspaces', () => {
                 expect(title).not.toMatch(/\.(?:md|pdf|docx|xlsx)\b/)
               }
             }
-            const media = doc.pages.flatMap((p) => [p.image, p.thumbnail])
+            const media = doc.pages.flatMap((p) => {
+              const candidates = p.previewSet?.split(',').map((item) => item.trim().split(' ')[0]) ?? []
+              if (candidates.length) expect(candidates).toContain(p.image)
+              return [p.image, p.thumbnail, ...candidates]
+            })
             for (const path of [entry.url, ...media].filter(Boolean)) {
               expect(path).toMatch(/^\/assets\//)
               expect(existsSync(join(process.cwd(), 'public', path)), path).toBe(true)

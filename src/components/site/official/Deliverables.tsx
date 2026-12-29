@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useLayoutEffect, useRef, useSyncExternalStore } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { productEntry } from './headlands/productEntry'
 import styles from './Deliverables.module.css'
 
@@ -32,8 +32,15 @@ function FileIcon({ type }: { type: string }) {
       </svg>
     )
   }
-  // eslint-disable-next-line @next/next/no-img-element
-  return <img alt="" draggable={false} src={'/assets/se-use-cases/assets/icons/' + type + '.svg'} />
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      alt=""
+      draggable={false}
+      loading="lazy"
+      src={'/assets/se-use-cases/assets/icons/' + type + '.svg'}
+    />
+  )
 }
 
 const columns = [
@@ -63,6 +70,7 @@ export function Deliverables() {
     () => false,
   )
   const rail = useRef<HTMLDivElement>(null)
+  const [nearby, setNearby] = useState(false)
   const drag = useRef<number | null>(null)
   const moved = useRef(false)
   const origin = useRef(0)
@@ -70,6 +78,20 @@ export function Deliverables() {
   const viewer = useRef<HTMLDivElement>(null)
   const cleanup = useRef<(() => void) | null>(null)
   useEffect(() => () => cleanup.current?.(), [])
+
+  // Native lazy-loading alone fetches the whole loop from the top of a phone.
+  // Give it a head start before the rail enters view, independently of playback.
+  useEffect(() => {
+    if (nearby) return
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) setNearby(true)
+      },
+      { rootMargin: '560px 0px' },
+    )
+    observer.observe(rail.current!)
+    return () => observer.disconnect()
+  }, [nearby])
 
   async function preview(file: string) {
     const path = '/assets/home/project-examples/gallery/gallery.js?reader=6'
@@ -134,11 +156,14 @@ export function Deliverables() {
 
   return (
     <section id="deliverables" className={styles.section} aria-labelledby="deliverables-heading">
-      <h2 id="deliverables-heading">
-        Get it all done
-        <br />
-        in one place.
-      </h2>
+      {/* Existing library links point to /#use-cases. */}
+      <div id="use-cases" className={styles.legacyAnchor}>
+        <h2 id="deliverables-heading">
+          Get it all done
+          <br />
+          in one place.
+        </h2>
+      </div>
       <div className={styles.actions}>
         <Link className="noumi-modern-cta" href="/use-cases-library">
           Use Case Library
@@ -150,10 +175,12 @@ export function Deliverables() {
       <div
         ref={rail}
         className={styles.rail}
+        data-deferred={!nearby || undefined}
         role="region"
         aria-label="Project deliverables"
         tabIndex={0}
         onFocus={(e) => {
+          setNearby(true)
           const item = e.target
           if (!item.matches('button:focus-visible')) return
           const viewport = e.currentTarget.getBoundingClientRect()
@@ -184,6 +211,7 @@ export function Deliverables() {
           touching.current = false
         }}
         onPointerDown={(e) => {
+          setNearby(true)
           moved.current = false
           if (e.pointerType !== 'mouse' || e.button !== 0) return
           origin.current = e.clientX
@@ -229,6 +257,7 @@ export function Deliverables() {
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       loading="lazy"
+                      decoding="async"
                       draggable={false}
                       alt={alt}
                       src={'/assets/home/' + assets[file][0]}

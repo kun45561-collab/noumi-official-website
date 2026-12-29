@@ -1,14 +1,23 @@
 @font-face {
   font-family: Headlands Inter;
-  src: url('/assets/home/headlands/Inter.woff2') format('woff2');
+  src: url('/assets/fonts/font-8.woff2') format('woff2');
   font-weight: 100 900;
   font-display: swap;
 }
 @font-face {
   font-family: Headlands Newsreader;
-  src: url('/assets/home/headlands/Newsreader.woff2') format('woff2');
+  src: url('/assets/fonts/newsreader-latin.woff2') format('woff2');
   font-weight: 200 800;
   font-display: swap;
+}
+/* The smaller English face keeps both variable axes and all layout features.
+   Other characters use the original Newsreader font above. */
+@font-face {
+  font-family: Headlands Newsreader;
+  src: url('/assets/home/headlands/newsreader-en.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+  unicode-range: U+0020-007E, U+00A0, U+2010-2027, U+2030-203A;
 }
 .headlands-hero {
   --width: min(91.6vw, 1350px);
@@ -587,6 +596,10 @@
   width: 100%;
   height: auto;
   user-select: none;
+}
+.headlands-hero .document-stack img[data-page-src] {
+  aspect-ratio: 17 / 22;
+  color: transparent;
 }
 .headlands-hero button.paper {
   cursor: zoom-in;

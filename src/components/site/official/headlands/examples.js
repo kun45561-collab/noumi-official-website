@@ -17,6 +17,8 @@ import {
   icon,
   documentName,
   pageCaption,
+  previewAttributes,
+  previewSizes,
   pageNumber,
   highlight,
 } from './workspaceUI'
@@ -62,7 +64,7 @@ export function mountExamples(root) {
   const previewFilter = $('showPreviews')
   let previewsOnly = false
   previewFilter.disabled = false
-  previewFilter.onclick = () => {
+  function togglePreviews() {
     previewsOnly = !previewsOnly
     buildFiles()
     files.querySelector('.files-scroll').scrollTop = 0
@@ -123,6 +125,10 @@ export function mountExamples(root) {
     image.onerror = () => {
       job.failed = true
       settled()
+    }
+    if (p.previewSet) {
+      image.sizes = previewSizes
+      image.srcset = p.previewSet
     }
     image.src = source
   }
@@ -310,22 +316,31 @@ export function mountExamples(root) {
   function stepBy(delta) {
     activate((scene + delta + stories.length) % stories.length)
   }
-  for (const button of picker.querySelectorAll('[data-step]')) {
-    button.disabled = false
-    button.addEventListener('click', () => stepBy(Number(button.dataset.step)), { signal })
-  }
+  for (const button of picker.querySelectorAll('[data-step]')) button.disabled = false
 
-  tabs.addEventListener(
+  // These native controls can be ready before React hydrates the page. Listen
+  // above React's document capture without cancelling unrelated events.
+  window.addEventListener(
     'click',
     (e) => {
-      const it = e.target.closest('button')
-      if (it) activate(+it.dataset.id)
+      if (e.defaultPrevented || !(e.target instanceof Element) || !root.contains(e.target)) return
+      const button = e.target.closest('button:enabled')
+      if (!button) return
+      if (tabs.contains(button)) activate(Number(button.dataset.id))
+      else if (picker.contains(button) && button.hasAttribute('data-step')) stepBy(Number(button.dataset.step))
+      else if (areas.contains(button)) openProject(button)
+      else if (choices.contains(button)) showPane(button.dataset.pane)
+      else if (button === previewFilter) togglePreviews()
+      else if (button.id === 'expand') openReader(button)
+      else if (button.id === 'quit') reader.close()
+      else if (button.id === 'closeProject') detail.close()
     },
-    { signal },
+    { capture: true, signal },
   )
-  tabs.addEventListener(
+  window.addEventListener(
     'keydown',
     (e) => {
+      if (e.defaultPrevented || !(e.target instanceof Element) || !tabs.contains(e.target)) return
       if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return
       const go = {
         ArrowRight: (scene + 1) % stories.length,
@@ -338,7 +353,7 @@ export function mountExamples(root) {
         activate(go[e.key], true)
       }
     },
-    { signal },
+    { capture: true, signal },
   )
   window.addEventListener(
     'hashchange',
@@ -645,14 +660,7 @@ export function mountExamples(root) {
     alignWorkspace()
     $('closeProject').focus({ preventScroll: true })
   }
-  for (const button of areas.children) {
-    button.disabled = false
-    button.onclick = () => openProject(button)
-  }
-  for (const button of choices.children) {
-    button.onclick = () => showPane(button.dataset.pane)
-  }
-  $('closeProject').onclick = () => detail.close()
+  for (const button of areas.children) button.disabled = false
   function alignWorkspace() {
     const bounds = ex.getBoundingClientRect()
     if (bounds.top < 70 || bounds.bottom > innerHeight)
@@ -822,7 +830,7 @@ export function mountExamples(root) {
         .join('')
       return (
         '<button type="button" class="paper access-page" data-zoom="true" aria-label="Enlarge illustrated page 16" data-hint="Enlarge deployment diagram">' +
-        '<span class="network-figure"><img src="' +
+        '<span class="network-figure"><img ' + previewAttributes(p) + 'src="' +
         html(p.image) +
         '" alt="Secure on-premises deployment network topology"></span>' +
         '<b>' +
@@ -906,8 +914,7 @@ export function mountExamples(root) {
     const image =
       '<img decoding="async" ' +
       (doc.continuous ? 'width="17" height="22" ' : '') +
-      (doc.continuous && p !== pageInfo() ? 'loading="lazy" ' : '') +
-      'src="' +
+      (doc.continuous && p !== pageInfo() ? 'data-page-src="' : (isLarge ? '' : previewAttributes(p)) + 'src="') +
       html(src) +
       '" alt="' +
       html(p.caption) +
@@ -1062,6 +1069,29 @@ export function mountExamples(root) {
       file.pages.map((p) => pageView(p, isLarge) + pageCaption(p)).join('') + '</div></div>'
     const area = view.firstElementChild
     const pages = Array.from(area.querySelectorAll('.document-stack > .paper'))
+    // Native lazy loading uses the outer viewport's large lookahead. Limit
+    // prefetch to pages near the visible slice of this nested document.
+    function reveal(paper) {
+      const image = paper.querySelector('img[data-page-src]')
+      if (!image) return
+      image.src = image.dataset.pageSrc
+      image.removeAttribute('data-page-src')
+    }
+    const deferred = pages.filter((paper) => paper.querySelector('img[data-page-src]'))
+    if (deferred.length && 'IntersectionObserver' in window) {
+      const near = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue
+          reveal(entry.target)
+          near.unobserve(entry.target)
+        }
+      }, { root: area, rootMargin: '80px 0px' })
+      for (const paper of deferred) near.observe(paper)
+      pendingViews.set(view, () => {
+        near.disconnect()
+        pendingViews.delete(view)
+      })
+    } else deferred.forEach(reveal)
     const counter = !isLarge && $('inlineTools').querySelector('.page-value')
     function showNumber(index) {
       if (counter) counter.textContent = 'Page ' + pageNumber(file.pages[index]) + ' of ' + file.pageCount
@@ -1076,6 +1106,7 @@ export function mountExamples(root) {
     function locate(index, restore = false) {
       const paper = pages[index]
       if (!paper) return
+      reveal(paper)
       showNumber(index)
       if (!area.clientHeight || !area.isConnected) return
       const entry = file.pages[index]
@@ -1103,6 +1134,7 @@ export function mountExamples(root) {
       const paper = pages[index]
       positions.set(positionKey, { index, offset: (area.scrollTop - paper.offsetTop) / paper.offsetHeight })
       if (index !== page) {
+        reveal(paper)
         page = index
         showNumber(index)
         delete file.readerPage
@@ -1549,14 +1581,12 @@ export function mountExamples(root) {
   $('smaller').onclick = () => applyZoom(scale - 0.25)
   $('bigger').onclick = () => applyZoom(scale + 0.25)
   $('actual').onclick = () => applyZoom(1)
-  $('expand').onclick = () => openReader($('expand'))
   $('inlineTools').addEventListener('click', (event) => {
     const counter = event.target.closest('.page-position')
     if (!counter) return
     delete doc.readerPage
     openReader(counter)
   }, { signal })
-  $('quit').onclick = () => reader.close()
   reader.addEventListener(
     'close',
     () => {

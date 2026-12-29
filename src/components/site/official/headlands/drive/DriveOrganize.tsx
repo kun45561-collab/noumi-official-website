@@ -312,7 +312,12 @@ export function DriveOrganize() {
   const root = useScene('organize', DURATION, build)
   return (
     <Stage scene="organize">
-      <div className="win" ref={root}>
+      <div
+        className="win"
+        ref={root}
+        role="img"
+        aria-label={`Noumi sorts ${files.length} files into project folders. The next contract redline arrives by email and goes into Contract Review alongside the first version.`}
+      >
         <div className="win-bar">
           <div className="crumbs">
             <strong>AsterVale</strong>
@@ -341,7 +346,7 @@ export function DriveOrganize() {
               title={name}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={asset(thumb)} alt="" draggable={false} />
+              <img src={asset(thumb)} alt="" draggable={false} loading="lazy" decoding="async" />
               <div className="org-label">
                 <FileIcon kind={kind} size={14} />
                 <span>{shortName ?? name.slice(0, name.lastIndexOf('.'))}</span>

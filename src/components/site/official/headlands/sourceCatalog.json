@@ -859,6 +859,7 @@
     "pages": [
       {
         "image": "/assets/home/headlands/crm-page-7.webp",
+        "previewSet": "/assets/home/headlands/crm-page-7-850.webp 850w, /assets/home/headlands/crm-page-7.webp 1836w",
         "label": "Page 7",
         "caption": "Lead-to-contract workflow, six process gaps and the open alert decision.",
         "layout": "page",
@@ -4308,6 +4309,7 @@
     "pages": [
       {
         "image": "/assets/home/headlands/proposal16.webp",
+        "previewSet": "/assets/home/headlands/proposal16-850.webp 850w, /assets/home/headlands/proposal16.webp 1480w",
         "label": "Page 16",
         "caption": "Section 3. Data flow, processing locations and the boundaries on who can access client data.",
         "layout": "page",

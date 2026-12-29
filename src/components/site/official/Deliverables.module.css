@@ -13,6 +13,9 @@
     padding-block: clamp(36px, 50svh - 17.5vw - 72px, 5 * var(--u));
   }
 }
+.legacyAnchor {
+  scroll-margin-top: calc(var(--official-header-height, 68px) + 24px);
+}
 .section::before,
 .section::after {
   content: '';
@@ -163,6 +166,13 @@
   object-fit: cover;
   object-position: top left;
   border-radius: inherit;
+}
+/* Buttons reserve the full preview size. Keep the original images in the HTML
+   and let the browser render them normally without JS or on a direct jump. */
+@media screen and (scripting: enabled) {
+  .section:not(:target):not(:has(:target)) .rail[data-deferred]:not(:focus-within) button img {
+    display: none;
+  }
 }
 @media (hover: hover) {
   .rail figure > button:hover {

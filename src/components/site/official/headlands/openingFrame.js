@@ -10,7 +10,7 @@ import {
 } from './workbenchUI'
 import { deliverableIcon } from './deliverableIcons'
 import { renderFiles, sourceChips, visibleFiles, workspaceFiles } from './fileTree'
-import { html, documentName, pageNumber, pageCaption } from './workspaceUI'
+import { html, documentName, pageNumber, pageCaption, previewAttributes } from './workspaceUI'
 import catalog from './sourceCatalog.json'
 
 // The static first paint shares its files and counts with the interactive tree.
@@ -44,7 +44,7 @@ export function openingFrame(markup, stories) {
   const folders = renderFiles(project.items, workspace.result.id, {}, false, false)
   const page =
     '<div class="viewport"><div class="surface document-stack"><a class="paper" href="' +
-    html(doc.url) + '#page=' + number + '" aria-label="Open original page ' + number + '"><img src="' +
+    html(doc.url) + '#page=' + number + '" aria-label="Open original page ' + number + '"><img width="17" height="22" decoding="async" ' + previewAttributes(entry) + 'src="' +
     html(entry.image) + '" alt="' + html(entry.caption) + '"></a>' + pageCaption(entry) + '</div></div>'
   return markup
     .replace('{{workHead}}', () => workspaceHead(first))

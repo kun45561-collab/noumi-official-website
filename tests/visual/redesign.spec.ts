@@ -128,6 +128,7 @@ test('the three project cards use a single progress line per card and show the d
     drive.locator('.cds-stage').evaluate((stage) => {
       for (const animation of stage.getAnimations({ subtree: true })) animation.finish()
     })
+  await expect(drive.getByRole('img', { name: /^Noumi sorts 24 files/ })).toBeVisible()
   await expect(drive.locator('.org-item')).toHaveCount(24)
   await expect(drive.locator('.org-filed')).toHaveCSS('opacity', '0')
   await finishScene()
@@ -138,6 +139,7 @@ test('the three project cards use a single progress line per card and show the d
   ).toHaveText(['MSA_Redline_v1.docx', 'MSA_Redline_v2.docx'])
   await progress.evaluate((el) => el.getAnimations()[0].finish())
   await expect(points.nth(1)).toHaveAttribute('aria-expanded', 'true')
+  await expect(drive.getByRole('img', { name: /^RFP Response, page 15/ })).toBeVisible()
   await expect(drive.locator('.trace-row-head b')).toHaveText([
     'v1.4',
     'v1.3',
@@ -150,12 +152,25 @@ test('the three project cards use a single progress line per card and show the d
   await expect(drive.locator('.trace-mail')).toBeInViewport()
   await expect(drive.locator('.trace-from b')).toHaveText('Leila Tan')
   await expect(drive.locator('.trace-mail mark')).toContainText('initial alert within 24 hours')
+  // The previous accordion still moves the next button after the scene finishes.
+  // A Playwright click retry would align it to the viewport bottom mid-transition.
+  await drive.locator('.project-point-detail').evaluateAll(async (panels) => {
+    await Promise.all(panels.flatMap((panel) => panel.getAnimations().map((a) => a.finished)))
+  })
   await points.last().click()
+  await expect(drive.getByRole('img', { name: /^Maya asks for 80 seats/ })).toBeVisible()
   await expect(drive.locator('.lk-hdr strong')).toHaveText([/\.xlsx$/, /\.docx$/, /\.pptx$/])
   await expect(drive.locator('.lk-check').first()).toHaveCSS('opacity', '0')
+  const files = drive.locator('.lk-doc')
+  await expect(files).toHaveCount(3)
+  for (const file of await files.all()) {
+    await expect(file.locator('.lk-new').first()).toHaveCSS('opacity', '0')
+  }
   await finishScene()
-  for (const file of await drive.locator('.lk-doc').all()) {
+  for (const file of await files.all()) {
     await expect(file).toBeInViewport({ ratio: 0.99 })
+    await expect(file).toHaveCSS('opacity', '1')
+    await expect(file.locator('.lk-new').first()).toHaveCSS('opacity', '1')
     await expect(file.locator('.lk-check')).toHaveCSS('opacity', '1')
   }
 })
@@ -224,7 +239,7 @@ test('editing recipients pauses Memory and keeps the draft through replay and na
 test('the template wall precedes privacy and the four G2 reviews follow it', async ({ page }) => {
   await page.goto('/')
   const order = await page
-    .locator('main :is(#templates, #security, #reviews, #use-cases)')
+    .locator('main :is(#templates, #security, #reviews, section#use-cases)')
     .evaluateAll((items) => items.map((item) => item.id))
   expect(order).toEqual(['templates', 'security', 'reviews'])
   await expect(

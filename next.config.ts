@@ -137,8 +137,8 @@ const config = withPayload(nextConfig, { devBundleServerPackages: false })
 const siteHeaders = config.headers
 
 // Payload asks Chromium to repeat the first navigation to learn the color scheme.
-// Public library HTML is identical in either theme. Keep the CMS hint and every
-// other header, but avoid that extra round trip for library visitors.
+// The public homepage and library render the same HTML in either theme. Leave
+// Accept-CH and the admin hint intact without repeating these navigations.
 if (siteHeaders) {
   config.headers = async () =>
     (await siteHeaders()).flatMap((rule) => {
@@ -151,7 +151,7 @@ if (siteHeaders) {
       if (!critical.length) return [rule]
       return [
         { ...rule, headers: rule.headers.filter((header) => !critical.includes(header)) },
-        { ...rule, source: '/((?!resources(?:/|$)).*)', headers: critical },
+        { ...rule, source: '/((?!resources(?:/|$)).+)', headers: critical },
       ]
     })
 }

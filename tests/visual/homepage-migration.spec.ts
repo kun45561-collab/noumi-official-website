@@ -7,6 +7,52 @@ test.beforeEach(async ({ page }) => {
   })
 })
 
+test('the workspace accepts the first input while the rest of the page hydrates', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  let release!: () => void
+  const waiting = new Promise<void>((resolve) => {
+    release = resolve
+  })
+  // Hold the frontend page module so the independent workspace must work
+  // even while React is waiting to attach its own event handlers.
+  await page.route(
+    /\/_next\/static\/chunks\/app\/(?:\(|%28)frontend(?:\)|%29)\/page[^/]*\.js/,
+    async (route) => {
+      await waiting
+      await route.continue()
+    },
+  )
+  const workspace = page.locator('#workspace')
+  try {
+    await page.goto('/', { waitUntil: 'commit' })
+    await expect(page.locator('#tab-requirements')).toBeEnabled()
+    await page.locator('#tab-requirements').press('ArrowRight')
+    await expect(workspace).toHaveAttribute('data-story', 'proposals')
+    await page.locator('#tab-requirements').click()
+    await expect(workspace).toHaveAttribute('data-story', 'requirements')
+    const previews = page.locator('#showPreviews')
+    await previews.click()
+    await expect(previews).toHaveAttribute('aria-pressed', 'true')
+    await page.locator('#expand').click()
+    await expect(page.locator('#reader')).toBeVisible()
+    await page.locator('#quit').click()
+    await expect(page.locator('#reader')).toBeHidden()
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.locator('.stage-step[data-step="1"]').click()
+    await expect(workspace).toHaveAttribute('data-story', 'proposals')
+    await page.locator('#inspectAreas [data-pane="agent"]').click()
+    await expect(page.locator('#projectView[open]')).toHaveAttribute('data-pane', 'agent')
+  } finally {
+    release()
+  }
+  await page.waitForLoadState('load')
+  await expect(workspace).toHaveAttribute('data-story', 'proposals')
+  await page.locator('#closeProject').click()
+  await expect(page.locator('#projectView')).toBeHidden()
+})
+
 test('the deliverables rail opens the selected file, with page and keyboard navigation', async ({
   page,
 }) => {
@@ -87,9 +133,12 @@ for (const width of [390, 768, 1440]) {
           'aria-current',
           'location',
         )
-        await expect(
-          primary.locator('a[href="/use-cases-playbook/presales-consultant"]'),
-        ).toHaveAttribute('aria-current', 'page')
+        // The menu follows the final location, including redirects from legacy URLs.
+        // The canonical redirect itself is covered by worker-redirect.int.spec.ts.
+        await expect(primary.locator('a[aria-current="page"]')).toHaveAttribute(
+          'href',
+          new URL(page.url()).pathname,
+        )
       }
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth),
@@ -201,6 +250,9 @@ test('selected document pages keep source numbering and open the complete file',
     await page.locator('#tab-' + key).click()
     await expect(paper).toHaveCount(picks.length)
     await expect(counter).toHaveText('Page ' + picks[0] + ' of ' + total)
+    if (key === 'requirements') {
+      await expect(paper.last().locator('img')).not.toHaveAttribute('src')
+    }
     if (key === 'proposals') {
       await page.locator('#preview .network-figure').click()
       const edition = page.locator('#big .page-edition')
@@ -225,6 +277,16 @@ test('selected document pages keep source numbering and open the complete file',
         el.closest('.viewport')!.scrollTop = (el as HTMLElement).offsetTop
       })
       await expect(counter).toHaveText('Page ' + n + ' of ' + total)
+      if (key === 'requirements') {
+        await expect
+          .poll(() =>
+            paper
+              .nth(index)
+              .locator('img')
+              .evaluate((img: HTMLImageElement) => img.naturalWidth),
+          )
+          .toBeGreaterThan(0)
+      }
       await expect(area.locator('.preview-caption').nth(index)).toContainText('Page ' + n + ' · ')
     }
     await counter.click()

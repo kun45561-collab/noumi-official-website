@@ -3,12 +3,13 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import defaults from '../../public/assets/home/headlands/models.json'
 
 const mocks = vi.hoisted(() => ({
+  env: { APP_ENV: 'local' } as Record<string, unknown>,
   payload: { auth: vi.fn(), findByID: vi.fn() },
   r2: { get: vi.fn(), put: vi.fn() },
 }))
 vi.mock('@/lib/site/payload-client', () => ({ getSitePayloadClient: async () => mocks.payload }))
 vi.mock('@opennextjs/cloudflare', () => ({
-  getCloudflareContext: async () => ({ env: { APP_ENV: 'local', R2: mocks.r2 } }),
+  getCloudflareContext: async () => ({ env: { ...mocks.env, R2: mocks.r2 } }),
 }))
 
 import { GET, PUT } from '@/app/api/site/home-models/route'
@@ -27,11 +28,40 @@ function request(data: unknown, origin = 'https://noumi.test') {
 
 beforeEach(() => {
   vi.resetAllMocks()
+  mocks.env = { APP_ENV: 'local' }
   mocks.payload.auth.mockResolvedValue({ user: { id: 3, collection: 'users', roles: ['admin'] } })
   mocks.payload.findByID.mockResolvedValue({ id: 3, roles: ['admin'] })
 })
 
 describe('Homepage model API', () => {
+  it('uses the production key for the versioned production Worker without APP_ENV', async () => {
+    mocks.env = {
+      CF_VERSION_METADATA: { id: 'release' },
+      OFFICIAL_SNAPSHOT_REFRESH_ORIGIN: 'https://noumi.ai',
+    }
+    mocks.r2.get.mockResolvedValueOnce(null)
+    expect((await GET()).status).toBe(200)
+    expect(mocks.r2.get).toHaveBeenCalledWith('site-settings/home-models/production.json')
+    mocks.r2.put.mockResolvedValueOnce({ etag: 'saved' })
+    expect((await PUT(request({ models, version }))).status).toBe(200)
+    expect(mocks.r2.put).toHaveBeenCalledWith(
+      'site-settings/home-models/production.json',
+      JSON.stringify(models),
+      expect.anything(),
+    )
+  })
+
+  it('keeps staging separate even when version metadata is present', async () => {
+    mocks.env = {
+      APP_ENV: 'staging',
+      CF_VERSION_METADATA: { id: 'preview' },
+      OFFICIAL_SNAPSHOT_REFRESH_ORIGIN: 'https://noumi.ai',
+    }
+    mocks.r2.get.mockResolvedValueOnce(null)
+    expect((await GET()).status).toBe(200)
+    expect(mocks.r2.get).toHaveBeenCalledWith('site-settings/home-models/staging.json')
+  })
+
   it('reads without a session and returns the saved list immediately after a write', async () => {
     mocks.r2.get.mockResolvedValueOnce(null)
     const baseline = await GET()

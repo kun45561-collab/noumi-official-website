@@ -1,12 +1,14 @@
 import 'server-only'
 import { getCloudflareContext } from '@opennextjs/cloudflare'
 
+import { tracksProduction } from './page-changes/ledger'
 import defaults from '../../../public/assets/home/headlands/models.json'
 import { normalizeHomeModels, type HomeModelSettings } from './home-model-options'
 
 async function storage() {
   const { env } = await getCloudflareContext({ async: true })
-  const environment = env.APP_ENV || process.env.APP_ENV
+  // The production Worker has no APP_ENV binding. Only use its storage key on the verified site.
+  const environment = env.APP_ENV || (tracksProduction(env) ? 'production' : process.env.APP_ENV)
   if (!environment || !/^[a-zA-Z0-9_-]+$/.test(environment)) throw new Error('Missing environment')
   return { bucket: env.R2, key: 'site-settings/home-models/' + environment + '.json' }
 }

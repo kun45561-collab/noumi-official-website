@@ -1,0 +1,2927 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ProjectHub</title><style>:root{--prim-blue-50:#ebf6ff;--prim-blue-100:#c1dcff;--prim-blue-200:#99c2ff;--prim-blue-300:#74a8ff;--prim-blue-400:#558dfc;--prim-blue-500:#3b74e5;--prim-blue-600:#295ec8;--prim-blue-700:#1f4ba4;--prim-blue-800:#193a7c;--prim-blue-900:#162a51;--prim-blue-950:#141b27;--prim-gray-50:#f9fafb;--prim-gray-100:#fafafa;--prim-gray-150:#f5f5f5;--prim-gray-200:#e5e5e5;--prim-gray-300:#babcbf;--prim-gray-400:#a7a9ad;--prim-gray-500:#8a8a8a;--prim-gray-600:#525252;--prim-gray-700:#606164;--prim-gray-800:#47484b;--prim-gray-900:#171717;--prim-gray-950:#1a1b1b;--prim-success-50:#e8fbeb;--prim-success-100:#d9f9e6;--prim-success-500:#22c55e;--prim-success-700:#2a7858;--prim-warning-50:#fff3e4;--prim-warning-100:#ffe3b9;--prim-warning-500:#f5a623;--prim-warning-700:#a26500;--prim-danger-50:#ffeeec;--prim-danger-100:#ffcac6;--prim-danger-500:#e5484d;--prim-danger-700:#a0212a;--prim-info-50:#f0f8ff;--prim-info-100:#e3f2fd;--prim-info-700:#2167a4;--prim-font-sans:-apple-system, "PingFang SC", "HarmonyOS Sans SC", "Noto Sans CJK SC", "Segoe UI", Roboto, sans-serif;--prim-size-display:28px;--prim-size-title:18px;--prim-size-body:15px;--prim-size-body-sm:14px;--prim-size-caption:13px;--prim-space-4:4px;--prim-space-8:8px;--prim-space-12:12px;--prim-space-16:16px;--prim-space-24:24px;--prim-space-32:32px;--prim-space-48:48px;--prim-space-64:64px;--prim-radius-sm:6px;--prim-radius-md:8px;--prim-radius-lg:12px;--prim-radius-pill:999px;--prim-motion-instant:80ms;--prim-motion-fast:.15s;--prim-motion-base:.25s;--easing-standard:cubic-bezier(.2, 0, 0, 1);--color-canvas:var(--prim-gray-50);--color-surface-1:#fff;--color-surface-2:var(--prim-gray-100);--color-surface-selected:var(--prim-gray-150);--color-ink:var(--prim-gray-900);--color-ink-muted:var(--prim-gray-600);--color-ink-subtle:var(--prim-gray-500);--color-hairline:var(--prim-gray-200);--color-primary:var(--prim-blue-500);--color-primary-text:var(--prim-blue-600);--color-primary-hover:var(--prim-blue-600);--color-on-primary:#fff;--color-focus-ring:#3b74e533;--color-success-bg:var(--prim-success-100);--color-success-text:var(--prim-success-700);--color-warning-bg:var(--prim-warning-100);--color-warning-text:var(--prim-warning-700);--color-danger-bg:var(--prim-danger-100);--color-danger-text:var(--prim-danger-700);--color-danger:var(--prim-danger-500);--color-info-bg:var(--prim-info-100);--color-info-text:var(--prim-info-700);--font-sans:var(--prim-font-sans);--space-sm:var(--prim-space-8);--space-md:var(--prim-space-16);--space-lg:var(--prim-space-24);--radius-sm:var(--prim-radius-sm);--radius-md:var(--prim-radius-md);--radius-lg:var(--prim-radius-lg);--radius-pill:var(--prim-radius-pill);--shadow-level-1:0 1px 2px #0000000a;--shadow-level-2:0 4px 12px #00000014;--shadow-modal:0 12px 32px #00000029;--button-bg:var(--color-primary);--button-bg-hover:var(--color-primary-hover);--button-ink:var(--color-on-primary);--button-radius:var(--radius-md);--button-height-md:40px;--button-height-sm:32px;--button-padding-x:var(--space-md);--card-surface:var(--color-surface-1);--card-border:var(--color-hairline);--card-radius:var(--radius-lg);--card-padding:var(--space-lg);--input-border:var(--color-hairline);--input-border-focus:var(--color-primary);--input-radius:var(--radius-md);--input-height:40px;--badge-radius:var(--radius-pill);--sidebar-width:240px;--header-height:64px}.text-display{font-size:var(--prim-size-display);font-weight:700;line-height:1.25}.text-title{font-size:var(--prim-size-title);font-weight:600;line-height:1.3}.text-body{font-size:var(--prim-size-body);font-weight:500;line-height:1.5}.text-body-sm{font-size:var(--prim-size-body-sm);font-weight:400;line-height:1.5}.text-caption{font-size:var(--prim-size-caption);font-weight:400;line-height:1.4}.text-eyebrow{font-size:var(--prim-size-caption);letter-spacing:.02em;color:var(--color-ink-subtle);font-weight:500;line-height:1.4}body{font-family:var(--font-sans);background:var(--color-canvas);color:var(--color-ink)}.text-link{color:var(--color-primary-text)}.btn{justify-content:center;align-items:center;gap:var(--space-sm);height:var(--button-height-md);padding:0 var(--button-padding-x);border-radius:var(--button-radius);font-size:var(--prim-size-body-sm);cursor:pointer;transition:background var(--prim-motion-instant) var(--easing-standard), border-color var(--prim-motion-instant) var(--easing-standard);border:1px solid #0000;font-weight:500;display:inline-flex}.btn-sm{height:var(--button-height-sm);padding:0 var(--space-md)}.btn:focus-visible{outline:3px solid var(--color-focus-ring);outline-offset:1px}.input{height:var(--input-height);border:1px solid var(--input-border);border-radius:var(--input-radius);padding:0 var(--space-md);background:var(--color-surface-1);font-size:var(--prim-size-body-sm);color:var(--color-ink)}.input:focus{border-color:var(--input-border-focus);outline:3px solid var(--color-focus-ring)}.badge{border-radius:var(--badge-radius);font-size:var(--prim-size-caption);white-space:nowrap;align-items:center;gap:4px;padding:4px 10px;font-weight:500;display:inline-flex}.table{border-collapse:collapse;width:100%}.table th{background:var(--color-surface-2);color:var(--color-ink-muted);font-weight:600;font-size:var(--prim-size-body-sm);text-align:left;height:44px;padding:12px 16px}.table td{border-bottom:1px solid var(--color-hairline);height:52px;font-size:var(--prim-size-body-sm);padding:12px 16px}.table tbody tr:hover{background:var(--color-surface-2)}.table .num{text-align:right;font-variant-numeric:tabular-nums}.status-dot{border-radius:50%;width:8px;height:8px;display:inline-block}.status-dot-success{background:var(--prim-success-500)}.status-dot-warning{background:var(--prim-warning-500)}.status-dot-danger{background:var(--prim-danger-500)}*{box-sizing:border-box}html,body{margin:0;padding:0}body{font-family:var(--font-sans);background:var(--color-canvas);color:var(--color-ink);font-size:var(--prim-size-body-sm);-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button{cursor:pointer;color:inherit;background:0 0;border:none;font-family:inherit}input,select,textarea{font-family:inherit}ul{margin:0;padding:0;list-style:none}.icon{vertical-align:-3px;flex-shrink:0;width:16px;height:16px}.app-shell{align-items:flex-start;gap:16px;min-height:100vh;padding:16px;display:flex}.sidebar{width:var(--sidebar-width);border-right:1px solid var(--color-hairline);background:0 0;flex-direction:column;flex-shrink:0;gap:12px;height:calc(100vh - 32px);padding:0 4px;display:flex;position:sticky;top:16px;overflow-y:auto}.sidebar.collapsed{width:72px}.sidebar.collapsed .nav-label,.sidebar.collapsed .nav-section-label,.sidebar.collapsed .sidebar-user-info{display:none}.sidebar.collapsed .nav-item{justify-content:center}.brand{height:var(--header-height);background:var(--card-surface);border:1px solid var(--card-border);border-radius:var(--card-radius);box-shadow:var(--shadow-level-1);flex-shrink:0;align-items:center;gap:10px;padding:0 16px;display:flex}.brand-mark{flex-shrink:0;width:28px;height:28px}.brand-name{color:var(--color-ink);white-space:nowrap;flex:1;font-size:16px;font-weight:700}.sidebar.collapsed .brand-name{display:none}.brand-collapse-btn{flex-shrink:0;margin-left:auto}.sidebar.collapsed .brand{justify-content:center;padding:0}.sidebar.collapsed .brand-mark{display:none}.sidebar.collapsed .brand-collapse-btn{margin-left:0}.nav-section{margin-bottom:18px}.nav-section-label{font-size:var(--prim-size-caption);color:var(--color-ink-subtle);letter-spacing:.02em;padding:0 12px 6px;font-weight:500}.nav-item{border-radius:var(--radius-md);color:var(--color-ink);font-size:var(--prim-size-body-sm);cursor:pointer;transition:background var(--prim-motion-instant) var(--easing-standard);align-items:center;gap:10px;margin-bottom:2px;padding:10px 12px;font-weight:500;display:flex}.nav-item:hover{background:var(--color-surface-1)}.nav-item.active{background:var(--color-surface-selected)}.nav-item .icon{width:20px;height:20px;color:var(--color-ink-muted);flex-shrink:0}.nav-item.active .icon{color:var(--color-primary)}.nav-label{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.sidebar-footer{background:var(--card-surface);border:1px solid var(--card-border);border-radius:var(--card-radius);box-shadow:var(--shadow-level-1);flex-shrink:0;align-items:center;gap:10px;margin-top:auto;padding:12px;display:flex}.avatar{background:var(--color-primary);color:#fff;border-radius:50%;flex-shrink:0;justify-content:center;align-items:center;width:32px;height:32px;font-size:13px;font-weight:600;display:flex}.sidebar-user-info{flex-direction:column;gap:4px;min-width:0;display:flex}.sidebar-user-name{white-space:nowrap;text-overflow:ellipsis;font-size:13px;font-weight:600;overflow:hidden}.sidebar-user-logout{color:var(--color-danger);cursor:pointer;font-size:12px}.main-col{flex-direction:column;flex:1;gap:16px;min-width:0;display:flex}.topbar{z-index:20;min-width:0;height:var(--header-height);background:var(--color-surface-1);border:1px solid var(--card-border);border-radius:var(--card-radius);box-shadow:var(--shadow-level-1);flex-shrink:0;align-items:center;gap:16px;padding:0 24px;display:flex;position:sticky;top:16px}.global-search{flex:1;max-width:420px;position:relative}.global-search input{border-radius:var(--radius-md);border:1px solid var(--color-hairline);background:var(--color-canvas);width:100%;height:36px;padding:0 12px 0 36px;font-size:13px}.global-search input:focus{outline:3px solid var(--color-focus-ring);border-color:var(--color-primary)}.global-search .icon{width:16px;height:16px;color:var(--color-ink-subtle);pointer-events:none;position:absolute;top:50%;left:10px;transform:translateY(-50%)}.search-results{background:var(--color-surface-1);border:1px solid var(--color-hairline);border-radius:var(--radius-md);box-shadow:var(--shadow-level-2);z-index:30;max-height:320px;display:none;position:absolute;top:42px;left:0;right:0;overflow-y:auto}.search-results.open{display:block}.search-result-item{cursor:pointer;border-bottom:1px solid var(--color-hairline);padding:10px 14px;font-size:13px}.search-result-item:last-child{border-bottom:none}.search-result-item:hover{background:var(--color-surface-2)}.search-result-item .rtype{color:var(--color-ink-subtle);margin-left:6px;font-size:12px}.topbar-spacer{flex:1}.topbar-actions{align-items:center;gap:8px;display:flex;position:relative}.icon-btn{border-radius:var(--radius-md);width:36px;height:36px;color:var(--color-ink-muted);justify-content:center;align-items:center;display:flex;position:relative}.icon-btn:hover{background:var(--color-surface-2)}.icon-btn .icon{width:20px;height:20px}.badge-dot{background:var(--color-danger);border:2px solid var(--color-surface-1);border-radius:50%;width:8px;height:8px;position:absolute;top:6px;right:6px}.dropdown-panel{background:var(--color-surface-1);border:1px solid var(--color-hairline);border-radius:var(--radius-lg);width:320px;box-shadow:var(--shadow-level-2);z-index:40;display:none;position:absolute;top:44px;right:0;overflow:hidden}.dropdown-panel.open{display:block}.dropdown-header{border-bottom:1px solid var(--color-hairline);justify-content:space-between;align-items:center;padding:12px 16px;font-size:14px;font-weight:600;display:flex}.dropdown-header .link-btn{color:var(--color-primary-text);cursor:pointer;font-size:12px;font-weight:500}.dropdown-list{max-height:340px;overflow-y:auto}.dropdown-item{border-bottom:1px solid var(--color-hairline);cursor:pointer;padding:12px 16px}.dropdown-item:last-child{border-bottom:none}.dropdown-item:hover{background:var(--color-surface-2)}.dropdown-item-title{margin-bottom:3px;font-size:13px;font-weight:500}.dropdown-item-meta{color:var(--color-ink-subtle);font-size:12px}.dropdown-empty{text-align:center;color:var(--color-ink-subtle);padding:32px 16px;font-size:13px}.qc-menu-item{cursor:pointer;align-items:center;gap:10px;padding:12px 16px;font-size:13px;font-weight:500;display:flex}.qc-menu-item:hover{background:var(--color-surface-2)}.qc-menu-item .icon{width:18px;height:18px;color:var(--color-ink-muted)}.content{flex:1;padding:24px}.page-header{justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:20px;display:flex}.page-title{font-size:var(--prim-size-display);margin:0 0 4px;font-weight:700;line-height:1.25}.page-subtitle{color:var(--color-ink-muted);margin:0;font-size:13px}.page-header-actions{flex-shrink:0;gap:8px;display:flex}.section-title{margin:0 0 14px;font-size:18px;font-weight:600}.view-toggle{background:var(--color-surface-2);border-radius:var(--radius-md);gap:2px;padding:3px;display:inline-flex}.view-toggle button{color:var(--color-ink-muted);border-radius:6px;padding:6px 14px;font-size:13px;font-weight:500}.view-toggle button.active{background:var(--color-surface-1);color:var(--color-ink);box-shadow:var(--shadow-level-1)}.tabs-track{background:var(--color-surface-2);border-radius:var(--radius-md);flex-wrap:wrap;gap:2px;padding:4px;display:inline-flex}.tabs-track button{color:var(--color-ink-muted);white-space:nowrap;border-radius:6px;padding:7px 14px;font-size:13px;font-weight:500}.tabs-track button.active{background:var(--color-surface-1);color:var(--color-ink);box-shadow:var(--shadow-level-1)}.tabs-underline{border-bottom:1px solid var(--color-hairline);gap:4px;margin-bottom:20px;display:flex;overflow-x:auto}.tabs-underline button{color:var(--color-ink-muted);white-space:nowrap;border-bottom:2px solid #0000;margin-right:20px;padding:10px 4px;font-size:14px;font-weight:500}.tabs-underline button.active{color:var(--color-primary-text);border-bottom-color:var(--color-primary);font-weight:600}.grid-cards{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;display:grid}.card{background:var(--card-surface);border:1px solid var(--card-border);border-radius:var(--card-radius);padding:var(--card-padding);box-shadow:var(--shadow-level-1)}.card+.card{margin-top:16px}.project-card{cursor:pointer;transition:box-shadow var(--prim-motion-fast) var(--easing-standard), border-color var(--prim-motion-fast) var(--easing-standard)}.project-card:hover{box-shadow:var(--shadow-level-2);border-color:var(--color-primary)}.project-card-top{justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:10px;display:flex}.project-card-name{font-size:15px;font-weight:600;line-height:1.4}.project-card-client{color:var(--color-ink-subtle);margin-top:2px;font-size:12px}.project-card-row{color:var(--color-ink-muted);justify-content:space-between;margin-top:8px;font-size:12px;display:flex}.progress-bar-track{background:var(--color-surface-2);border-radius:999px;height:6px;margin-top:10px;overflow:hidden}.progress-bar-fill{background:var(--color-primary);border-radius:999px;height:100%}.progress-bar-fill.success{background:#22c55e}.progress-bar-fill.warning{background:#f5a623}.progress-bar-fill.danger{background:#e5484d}.health-dot{border-radius:50%;flex-shrink:0;width:9px;height:9px;display:inline-block}.health-dot.green{background:#22c55e}.health-dot.yellow{background:#f5a623}.health-dot.red{background:#e5484d}.health-label{align-items:center;gap:6px;font-size:12px;font-weight:500;display:inline-flex}.badge{border-radius:var(--radius-pill);white-space:nowrap;align-items:center;gap:4px;padding:4px 10px;font-size:12px;font-weight:500;display:inline-flex}.badge-success{background:var(--color-success-bg);color:var(--color-success-text)}.badge-warning{background:var(--color-warning-bg);color:var(--color-warning-text)}.badge-danger{background:var(--color-danger-bg);color:var(--color-danger-text)}.badge-info{background:var(--color-info-bg);color:var(--color-info-text)}.badge-neutral{background:var(--color-surface-2);color:var(--color-ink-muted)}.btn{border-radius:var(--button-radius);cursor:pointer;white-space:nowrap;border:1px solid #0000;justify-content:center;align-items:center;gap:6px;height:36px;padding:0 14px;font-size:13px;font-weight:500;transition:background .12s,border-color .12s;display:inline-flex}.btn .icon{width:16px;height:16px}.btn-primary{background:var(--color-primary);color:#fff}.btn-primary:hover{background:var(--color-primary-hover)}.btn-secondary{background:var(--color-surface-1);border-color:var(--color-hairline);color:var(--color-ink)}.btn-secondary:hover{background:var(--color-surface-2)}.btn-ghost{color:var(--color-ink-muted);background:0 0}.btn-ghost:hover{background:var(--color-surface-2)}.btn-danger-ghost{color:#a0212a;background:0 0}.btn-danger-ghost:hover{background:var(--color-danger-bg)}.btn-sm{height:30px;padding:0 10px;font-size:12px}.btn:disabled{opacity:.5;cursor:not-allowed}.table-wrap{border:1px solid var(--color-hairline);border-radius:var(--radius-lg);background:var(--color-surface-1);overflow-x:auto}table.data-table{border-collapse:collapse;width:100%;min-width:720px}table.data-table th{background:var(--color-surface-2);color:var(--color-ink-muted);text-align:left;white-space:nowrap;padding:11px 16px;font-size:12.5px;font-weight:600;position:sticky;top:0}table.data-table td{border-bottom:1px solid var(--color-hairline);vertical-align:middle;padding:11px 16px;font-size:13px}table.data-table tbody tr{cursor:default;transition:background .1s}table.data-table tbody tr.clickable{cursor:pointer}table.data-table tbody tr:hover{background:var(--color-surface-2)}table.data-table tbody tr:last-child td{border-bottom:none}.num{text-align:right;font-variant-numeric:tabular-nums}.cell-editable{cursor:text;border-radius:4px;margin:-2px -6px;padding:2px 6px}.cell-editable:hover{background:var(--color-surface-2);outline:1px dashed var(--color-hairline)}.cell-editable.editing{background:var(--color-surface-1);outline:2px solid var(--color-primary)}.toolbar-row{flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;display:flex}.toolbar-left{flex-wrap:wrap;align-items:center;gap:10px;display:flex}.filter-select,.filter-input{border:1px solid var(--color-hairline);border-radius:var(--radius-md);background:var(--color-surface-1);height:36px;color:var(--color-ink);padding:0 10px;font-size:13px}.filter-input{min-width:220px;padding-left:32px;position:relative}.search-box{position:relative}.search-box .icon{width:15px;height:15px;color:var(--color-ink-subtle);position:absolute;top:50%;left:10px;transform:translateY(-50%)}.overlay{z-index:100;background:#17171752;display:none;position:fixed;inset:0}.overlay.open{display:block}.modal{background:var(--color-surface-1);border-radius:var(--radius-lg);box-shadow:var(--shadow-modal);z-index:101;width:480px;max-width:92vw;max-height:88vh;display:none;position:fixed;top:50%;left:50%;overflow-y:auto;transform:translate(-50%,-50%)}.modal.open{display:block}.modal-header{border-bottom:1px solid var(--color-hairline);justify-content:space-between;align-items:center;padding:18px 20px;display:flex}.modal-title{font-size:16px;font-weight:600}.modal-body{padding:20px}.modal-footer{border-top:1px solid var(--color-hairline);justify-content:flex-end;gap:8px;padding:16px 20px;display:flex}.side-panel{background:var(--color-surface-1);border-left:1px solid var(--color-hairline);width:420px;max-width:92vw;box-shadow:var(--shadow-modal);z-index:101;transition:transform .22s var(--easing-standard);position:fixed;top:0;bottom:0;right:0;overflow-y:auto;transform:translate(100%)}.side-panel.open{transform:translate(0)}.side-panel-header{border-bottom:1px solid var(--color-hairline);background:var(--color-surface-1);justify-content:space-between;align-items:center;padding:18px 20px;display:flex;position:sticky;top:0}.side-panel-body{padding:20px}.form-group{margin-bottom:16px}.form-label{color:var(--color-ink-muted);margin-bottom:6px;font-size:12.5px;font-weight:500;display:block}.form-input,.form-select,.form-textarea{border:1px solid var(--color-hairline);border-radius:var(--radius-md);background:var(--color-surface-1);width:100%;height:38px;color:var(--color-ink);padding:0 12px;font-size:13px}.form-textarea{resize:vertical;height:auto;min-height:72px;padding:10px 12px}.form-input:focus,.form-select:focus,.form-textarea:focus{outline:3px solid var(--color-focus-ring);border-color:var(--color-primary)}.form-row{gap:12px;display:flex}.form-row .form-group{flex:1}.form-hint{color:var(--color-ink-subtle);margin-top:4px;font-size:12px}.radio-group{gap:8px;display:flex}.radio-chip{text-align:center;border:1px solid var(--color-hairline);border-radius:var(--radius-md);cursor:pointer;flex:1;padding:9px;font-size:13px}.radio-chip.active{border-color:var(--color-primary);background:var(--color-info-bg);color:var(--color-primary-text);font-weight:600}.empty-state{text-align:center;color:var(--color-ink-subtle);padding:48px 24px;font-size:13px}.milestone-card{border:1px solid var(--color-hairline);border-radius:var(--radius-lg);margin-bottom:16px;overflow:hidden}.milestone-header{background:var(--color-surface-2);flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:16px;padding:16px 20px;display:flex}.milestone-title-row{align-items:center;gap:10px;display:flex}.milestone-name{font-size:15px;font-weight:600}.milestone-dates{color:var(--color-ink-subtle);margin-top:3px;font-size:12px}.milestone-progress-wrap{align-items:center;gap:10px;min-width:180px;display:flex}.milestone-progress-wrap .progress-bar-track{flex:1;margin-top:0}.milestone-deliverables{border-top:1px solid var(--color-hairline);color:var(--color-ink-muted);background:var(--color-surface-1);flex-wrap:wrap;align-items:center;gap:8px;padding:10px 20px;font-size:12.5px;display:flex}.deliverable-chip{border:1px solid var(--color-hairline);border-radius:var(--radius-pill);align-items:center;gap:4px;padding:3px 10px;font-size:12px;display:inline-flex}.task-row{border-top:1px solid var(--color-hairline);cursor:pointer;grid-template-columns:1fr 100px 90px 90px 70px 90px 70px;align-items:center;gap:12px;padding:10px 20px;font-size:13px;display:grid}.task-row:hover{background:var(--color-surface-2)}.task-row-header{color:var(--color-ink-subtle);background:var(--color-surface-1);font-size:11.5px;font-weight:600}.task-row-header:hover{background:var(--color-surface-1)}.task-name-cell{align-items:center;gap:6px;display:flex}.subtask-toggle{width:14px;color:var(--color-ink-subtle);flex-shrink:0}.subtask-row{background:var(--color-surface-1);padding-left:44px}.status-chip{align-items:center;gap:5px;font-size:12px;font-weight:500;display:inline-flex}.status-chip .dot{border-radius:50%;width:7px;height:7px}.status-not-started .dot{background:var(--color-ink-subtle)}.status-in-progress .dot{background:var(--color-primary)}.status-blocked .dot{background:#e5484d}.status-completed .dot{background:#22c55e}.gantt-controls{justify-content:space-between;align-items:center;margin-bottom:14px;display:flex}.gantt-wrap{border:1px solid var(--color-hairline);border-radius:var(--radius-lg);background:var(--color-surface-1);overflow-x:auto}.gantt-grid{min-width:900px;display:grid}.gantt-row{border-bottom:1px solid var(--color-hairline);grid-template-columns:220px 1fr;display:grid}.gantt-row:last-child{border-bottom:none}.gantt-label{border-right:1px solid var(--color-hairline);background:var(--color-surface-2);align-items:center;padding:10px 14px;font-size:12.5px;font-weight:500;display:flex}.gantt-label.sub{color:var(--color-ink-muted);background:var(--color-surface-1);padding-left:28px;font-weight:400}.gantt-track{min-height:40px;padding:8px 0;position:relative}.gantt-bar{background:var(--color-primary);color:#fff;white-space:nowrap;border-radius:6px;align-items:center;height:20px;padding:0 8px;font-size:11px;display:flex;position:absolute;top:8px;overflow:hidden}.gantt-bar.baseline{background:var(--color-hairline);border-radius:3px;height:6px;top:30px}.gantt-bar.completed{background:#22c55e}.gantt-bar.overdue{background:#e5484d}.timeline-summary{border:1px solid var(--color-hairline);border-radius:var(--radius-lg);background:var(--color-surface-1);margin-bottom:20px;padding:16px 20px}.timeline-summary-header{cursor:pointer;justify-content:space-between;align-items:center;display:flex}.calendar-grid{grid-template-columns:repeat(7,1fr);gap:8px;margin-top:12px;display:grid}.calendar-cell{border:1px solid var(--color-hairline);border-radius:var(--radius-md);min-height:92px;padding:8px;font-size:11.5px}.calendar-cell .day-num{color:var(--color-ink-muted);margin-bottom:4px;font-weight:600}.calendar-event{border-radius:4px;margin-bottom:3px;padding:2px 5px;font-size:10.5px;font-weight:500}.matrix-wrap{border:1px solid var(--color-hairline);border-radius:var(--radius-lg);background:var(--color-surface-1);overflow-x:auto}table.matrix-table{border-collapse:collapse;width:100%;min-width:800px}table.matrix-table th{background:var(--color-surface-2);color:var(--color-ink-muted);text-align:center;white-space:nowrap;padding:10px;font-size:12px;font-weight:600}table.matrix-table th:first-child{text-align:left;background:var(--color-surface-2);padding-left:16px;position:sticky;left:0}table.matrix-table td{border-bottom:1px solid var(--color-hairline);text-align:center;padding:8px;font-size:12px}table.matrix-table td:first-child{text-align:left;background:var(--color-surface-1);padding-left:16px;font-weight:500;position:sticky;left:0}.matrix-cell{border-radius:var(--radius-sm);padding:6px 8px}.matrix-cell .hrs{font-size:13px;font-weight:700}.matrix-cell .projs{opacity:.85;font-size:10.5px}.matrix-cell.normal{background:var(--color-success-bg);color:var(--color-success-text)}.matrix-cell.under{background:var(--color-warning-bg);color:var(--color-warning-text)}.matrix-cell.over{background:var(--color-danger-bg);color:var(--color-danger-text)}.conflict-banner{background:var(--color-danger-bg);color:var(--color-danger-text);border-radius:var(--radius-md);align-items:center;gap:10px;margin-bottom:16px;padding:12px 16px;font-size:13px;display:flex}.stat-grid{grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:20px;display:grid}.stat-card{border:1px solid var(--color-hairline);border-radius:var(--radius-lg);background:var(--color-surface-1);padding:16px 18px}.stat-value{margin:4px 0;font-size:24px;font-weight:700}.stat-label{color:var(--color-ink-muted);font-size:12.5px}.stat-value.warn{color:#a26500}.stat-value.danger{color:#a0212a}.donut-wrap{align-items:center;gap:24px;display:flex}.donut{border-radius:50%;flex-shrink:0;justify-content:center;align-items:center;width:140px;height:140px;display:flex}.donut-center{background:var(--color-surface-1);border-radius:50%;flex-direction:column;justify-content:center;align-items:center;width:100px;height:100px;display:flex}.donut-center .pct{font-size:22px;font-weight:700}.donut-center .lbl{color:var(--color-ink-subtle);font-size:11px}.share-shell{max-width:880px;margin:0 auto;padding:40px 24px}.share-header{text-align:center;margin-bottom:32px}.share-footer{text-align:center;color:var(--color-ink-subtle);border-top:1px solid var(--color-hairline);margin-top:40px;padding-top:20px;font-size:12px}.flex-between{justify-content:space-between;align-items:center;display:flex}.mt-8{margin-top:8px}.mt-16{margin-top:16px}.mt-24{margin-top:24px}.mb-8{margin-bottom:8px}.mb-16{margin-bottom:16px}.text-muted{color:var(--color-ink-muted)}.text-subtle{color:var(--color-ink-subtle)}.text-danger{color:#e5484d}.hidden{display:none!important}.icon.flip{transform:rotate(180deg)}.summary-band{background:var(--color-info-bg);border-radius:var(--radius-md);color:var(--color-primary-text);margin-bottom:16px;padding:12px 16px;font-size:13px}@media (width<=900px){.sidebar{z-index:50;height:100vh;position:fixed;left:0;transform:translate(0)}.sidebar.mobile-hidden{transform:translate(-100%)}.grid-cards{grid-template-columns:1fr}.global-search{max-width:200px}}
+/*$vite$:1*/</style><style>.project-link{color:inherit;text-decoration:none}.project-link:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:3px;color:#2554b2}</style><style>
+/* ProjectHub is also used at reading size inside the phone preview. */
+@media (max-width: 900px) {
+  .app-shell { display: block; padding: 0; }
+  #sidebar {
+    position: static; width: 100%; height: auto; transform: none;
+    flex-direction: row; gap: 4px; overflow-x: auto; scrollbar-width: none;
+    background: var(--color-surface-1); border: 0; padding: 6px 12px;
+  }
+  #sidebar .brand, #sidebar .nav-section-label, #sidebar .sidebar-footer { display: none; }
+  #sidebar .nav-section { display: contents; }
+  #sidebar .nav-item {
+    flex: none; padding: 10px; gap: 6px; margin: 0;
+    font-size: 12px; white-space: nowrap;
+  }
+  #sidebar .nav-item.active { order: -1; }
+  .main-col { width: 100%; gap: 0; }
+  .content { padding: 14px; }
+  .topbar { padding-inline: 12px; gap: 6px; position: static; border: none; border-radius: 0; height: 52px; }
+  .topbar-spacer { display: none; }
+  .global-search { max-width: none; min-width: 0; }
+  .global-search input { text-overflow: ellipsis; }
+  .global-search input:focus, #tl-search:focus { font-size: 16px; }
+  .dropdown-panel { max-width: 76vw; }
+  .search-results { width: min(320px, 90vw); }
+  .page-header { flex-wrap: wrap; margin: 0 0 12px; gap: 10px; }
+  .page-title { font-size: 20px; letter-spacing: -.03em; }
+  .page-header-actions, .toolbar-left { flex-wrap: wrap; max-width: 100%; }
+  .tabs-track {
+    display: flex; overflow-x: auto; flex-wrap: nowrap;
+    scrollbar-width: none; white-space: nowrap; max-width: 100%;
+  }
+  .tabs-track button { font-size: 12px; padding: 9px; flex: none; }
+  .tabs-underline { margin-bottom: 12px; scrollbar-width: none; }
+  .tabs-underline button { white-space: nowrap; }
+  .toolbar-row:has(#tl-filter) .toolbar-left { width: 100%; }
+  #tl-filter { width: 100%; }
+  #tl-filter button { padding: 8px 6px; flex: auto; }
+  #pdash-content .search-box, #tl-search { width: 100%; }
+  #pdash-content .table-wrap:has(#tl-tbody) { background: none; border: none; overflow: visible; }
+  .data-table:has(#tl-tbody), #tl-tbody { display: block; min-width: 0; }
+  .data-table:has(#tl-tbody) thead { display: none; }
+  #tl-tbody tr {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 9px 12px;
+    margin-bottom: 12px; background: #fff; padding: 14px; border-radius: 12px;
+    box-shadow: 0 1px 3px #12223e08, 0 4px 18px -8px #14274220;
+  }
+  #tl-tbody tr td {
+    max-width: none !important; font-size: 12px; min-width: 0;
+    line-height: 1.5; border: none; padding: 0; white-space: normal; text-align: left;
+  }
+  #tl-tbody td:nth-child(1) { grid-area: 1 / 1; }
+  #tl-tbody td:nth-child(2) { grid-area: 1 / 1 / 2 / -1; padding-left: 17px; }
+  #tl-tbody .project-link { font-size: 14px; font-weight: 600; }
+  #tl-tbody td:nth-child(4) { grid-area: 2 / 1 / 3 / -1; }
+  #tl-tbody td:nth-child(7) { grid-area: 3 / 1 / 4 / -1; }
+  #tl-tbody td:nth-child(5) { grid-area: 4 / 1 / 5 / -1; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  #tl-tbody td:nth-child(5) .badge { margin: 0 !important; }
+  #tl-tbody td::before { font-size: 11px; color: var(--color-ink-subtle); }
+  #tl-tbody td:nth-child(3)::before { content: 'Due '; }
+  #tl-tbody td:nth-child(5)::before { content: 'Next'; }
+  #tl-tbody td:nth-child(6)::before { content: 'Owner '; }
+  #tl-tbody td:nth-child(8)::before { content: 'Hours used '; }
+  #tl-tbody td:nth-child(9)::before { content: 'Changes '; }
+  #tl-tbody td[colspan] { grid-column: 1 / -1; }
+  .card { padding: 14px; }
+  .stat-grid { grid-template-columns: 1fr 1fr; }
+  #pd-health-summary { padding: 12px; }
+  .milestone-header, .milestone-deliverables { gap: 8px; padding: 12px; flex-wrap: wrap; }
+  .milestone-title-row { flex-wrap: wrap; }
+  .milestone-progress-wrap { width: 100%; }
+  .task-row-header { display: none; }
+  .milestone-card .task-row:not(.task-row-header) {
+    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+    font-size: 12px; padding: 12px; gap: 6px; overflow-wrap: anywhere;
+  }
+  .task-row > :first-child { grid-column: 1 / -1; font-weight: 560; font-size: 13px; }
+  .task-row > .num { text-align: left; }
+  .task-row > div:empty { display: none; }
+  .task-row[data-task-id] > :nth-child(3)::before { content: 'Start '; }
+  .task-row[data-task-id] > :nth-child(4)::before,
+  .share-shell .task-row > :nth-child(3)::before { content: 'Due '; }
+  .share-shell { padding: 16px 12px; }
+  .share-header { margin-bottom: 14px; }
+  .donut-wrap { gap: 14px; }
+  .donut { width: 100px; height: 100px; }
+  .donut-center { width: 82px; height: 82px; }
+  .donut-center .pct { font-size: 20px; }
+  .donut-center .lbl { font-size: 10px; text-align: center; }
+}
+</style>
+<style>
+[hidden]{display:none!important}
+.subtask-row,.share-shell .task-row,.task-row-header{cursor:default}
+.subtask-toggle[aria-expanded=false] svg,.timeline-summary-header[aria-expanded=false] svg{transform:rotate(-90deg)}
+#app-root .flip{transform:rotate(180deg)}
+#notif-panel{max-width:min(90vw,360px)}
+#notif-panel .dropdown-item:hover{background:var(--color-surface-2,#f5f6f7)}
+#ts-tbody td{overflow-wrap:anywhere}
+#ts-tbody .btn{margin-left:6px}
+#tsp-panel{max-width:100vw}
+#ps-back{margin-bottom:12px}
+@media(max-width:900px){
+  #sidebar.collapsed .nav-label{display:inline}
+  #mt-calendar{overflow-x:auto;grid-template-columns:repeat(7,minmax(84px,1fr))}
+  #tsp-panel{width:min(100vw,460px)}
+}
+</style>
+</head><body><div id="app-root" data-light-system-root="true"></div><script type="module">
+// ProjectHub sample UI from the library. No host services or account required.
+await (async () => {
+  window.__LIGHT_SYSTEM_REACT_SPA_READY__ = !1;
+  var e = {
+      id: `u1`,
+      name: `Ryan Chen`,
+      role: `Super Admin`,
+      email: `ryan.chen@projecthub.example`,
+    },
+    t = [
+      {
+        id: `u1`,
+        name: `Ryan Chen`,
+        email: `ryan.chen@projecthub.example`,
+        feishu: !0,
+        role: `Super Admin`,
+        status: `Enabled`,
+      },
+      {
+        id: `u2`,
+        name: `Sophie Lin`,
+        email: `sophie.lin@projecthub.example`,
+        feishu: !0,
+        role: `Team Member`,
+        status: `Enabled`,
+      },
+      {
+        id: `u3`,
+        name: `Kevin Wang`,
+        email: `kevin.wang@projecthub.example`,
+        feishu: !0,
+        role: `Team Member`,
+        status: `Enabled`,
+      },
+      {
+        id: `u4`,
+        name: `Tiffany Zhao`,
+        email: `tiffany.zhao@projecthub.example`,
+        feishu: !1,
+        role: `Team Member`,
+        status: `Pending Activation`,
+      },
+      {
+        id: `u5`,
+        name: `Marcus Sun`,
+        email: `marcus.sun@projecthub.example`,
+        feishu: !0,
+        role: `Team Member`,
+        status: `Enabled`,
+      },
+      {
+        id: `u6`,
+        name: `Megan Zhou`,
+        email: `megan.zhou@projecthub.example`,
+        feishu: !0,
+        role: `Team Member`,
+        status: `Disabled`,
+      },
+      {
+        id: `u7`,
+        name: `Brandon Huang`,
+        email: `brandon.huang@projecthub.example`,
+        feishu: !0,
+        role: `Team Member`,
+        status: `Enabled`,
+      },
+      {
+        id: `u8`,
+        name: `Jia Liu`,
+        email: `jia.liu@projecthub.example`,
+        feishu: !0,
+        role: `Team Member`,
+        status: `Enabled`,
+      },
+    ],
+    n = [
+      {
+        id: `p1`,
+        name: `Hengchang Group ERP Phase 2 Implementation`,
+        client: `Hengchang Group`,
+        owner: `Ryan Chen`,
+        contractAmount: 286e4,
+        contractedHours: 4200,
+        consumedHours: 2814,
+        phase: `In Progress`,
+        status: `active`,
+        health: `green`,
+        startDate: `2026-03-03`,
+        endDate: `2026-11-30`,
+        progress: 62,
+        healthSummary: `Procurement module integration testing completed this week; progress is on track with no major risks.`,
+        lastUpdate: `2026-08-18`,
+        nextMilestone: {
+          name: `Inventory Module UAT`,
+          status: `on-track`,
+          due: `2026-08-28`,
+        },
+        changeOrders: 1,
+      },
+      {
+        id: `p2`,
+        name: `Yunhui Tech CRM Migration Project`,
+        client: `Yunhui Tech`,
+        owner: `Sophie Lin`,
+        contractAmount: 118e4,
+        contractedHours: 1800,
+        consumedHours: 1530,
+        phase: `In Progress`,
+        status: `active`,
+        health: `yellow`,
+        startDate: `2026-04-15`,
+        endDate: `2026-09-20`,
+        progress: 78,
+        healthSummary: `Data cleansing delayed by 3 days; resources have been reallocated to accelerate. Expected to catch up by month-end.`,
+        lastUpdate: `2026-08-19`,
+        nextMilestone: {
+          name: `Data Migration Sign-off`,
+          status: `upcoming`,
+          due: `2026-08-25`,
+        },
+        changeOrders: 3,
+      },
+      {
+        id: `p3`,
+        name: `Chenxi Logistics TMS Platform Build`,
+        client: `Chenxi Logistics`,
+        owner: `Kevin Wang`,
+        contractAmount: 342e4,
+        contractedHours: 5600,
+        consumedHours: 4980,
+        phase: `In Progress`,
+        status: `active`,
+        health: `red`,
+        startDate: `2026-01-10`,
+        endDate: `2026-08-31`,
+        progress: 71,
+        healthSummary: `Core routing algorithm performance is below target and has been escalated to a high-priority risk; additional resources are needed.`,
+        lastUpdate: `2026-08-05`,
+        nextMilestone: {
+          name: `Routing Engine Launch`,
+          status: `overdue`,
+          due: `2026-08-10`,
+        },
+        changeOrders: 2,
+      },
+      {
+        id: `p4`,
+        name: `Jinxiu Retail Membership System Revamp`,
+        client: `Jinxiu Retail`,
+        owner: `Marcus Sun`,
+        contractAmount: 86e4,
+        contractedHours: 1200,
+        consumedHours: 410,
+        phase: `Requirements Phase`,
+        status: `active`,
+        health: `green`,
+        startDate: `2026-07-01`,
+        endDate: `2026-12-15`,
+        progress: 22,
+        healthSummary: `Requirements confirmation meeting completed; prototype review scheduled for next week.`,
+        lastUpdate: `2026-08-19`,
+        nextMilestone: {
+          name: `Prototype Review`,
+          status: `upcoming`,
+          due: `2026-08-27`,
+        },
+        changeOrders: 0,
+      },
+      {
+        id: `p5`,
+        name: `Boyuan Pharma Quality Management System`,
+        client: `Boyuan Pharma`,
+        owner: `Ryan Chen`,
+        contractAmount: 196e4,
+        contractedHours: 3100,
+        consumedHours: 1890,
+        phase: `In Progress`,
+        status: `active`,
+        health: `yellow`,
+        startDate: `2026-02-20`,
+        endDate: `2026-10-31`,
+        progress: 55,
+        healthSummary: `Compliance audit documentation is taking longer than expected; progress is being closely monitored.`,
+        lastUpdate: `2026-08-12`,
+        nextMilestone: {
+          name: `Compliance Documentation Submission`,
+          status: `on-track`,
+          due: `2026-09-05`,
+        },
+        changeOrders: 1,
+      },
+      {
+        id: `p6`,
+        name: `Hanhai Education Online Learning Platform`,
+        client: `Hanhai Education`,
+        owner: `Brandon Huang`,
+        contractAmount: 134e4,
+        contractedHours: 2100,
+        consumedHours: 2098,
+        phase: `Closeout Phase`,
+        status: `active`,
+        health: `green`,
+        startDate: `2025-11-01`,
+        endDate: `2026-08-30`,
+        progress: 96,
+        healthSummary: `All features complete and now in final acceptance; on track for delivery as scheduled.`,
+        lastUpdate: `2026-08-19`,
+        nextMilestone: {
+          name: `Final Acceptance`,
+          status: `on-track`,
+          due: `2026-08-29`,
+        },
+        changeOrders: 0,
+      },
+      {
+        id: `p7`,
+        name: `Xinglian Finance Risk Control Platform`,
+        client: `Xinglian Finance`,
+        owner: `Jia Liu`,
+        contractAmount: 468e4,
+        contractedHours: 6800,
+        consumedHours: 3120,
+        phase: `In Progress`,
+        status: `active`,
+        health: `green`,
+        startDate: `2026-05-04`,
+        endDate: `2027-02-28`,
+        progress: 38,
+        healthSummary: `Rule engine development is slightly ahead of schedule; team morale is good.`,
+        lastUpdate: `2026-08-17`,
+        nextMilestone: {
+          name: `Rule Engine Beta`,
+          status: `on-track`,
+          due: `2026-09-15`,
+        },
+        changeOrders: 0,
+      },
+      {
+        id: `p8`,
+        name: `Dayou Materials Supply Chain Collaboration Platform`,
+        client: `Dayou Materials`,
+        owner: `Sophie Lin`,
+        contractAmount: 97e4,
+        contractedHours: 1500,
+        consumedHours: 1470,
+        phase: `Closeout Phase`,
+        status: `active`,
+        health: `red`,
+        startDate: `2026-01-20`,
+        endDate: `2026-08-22`,
+        progress: 88,
+        healthSummary: `Client added two scope changes; there is a risk of delivery delay.`,
+        lastUpdate: `2026-08-04`,
+        nextMilestone: {
+          name: `Supplier Portal Launch`,
+          status: `overdue`,
+          due: `2026-08-15`,
+        },
+        changeOrders: 4,
+      },
+    ],
+    r = [
+      {
+        id: `m1`,
+        projectId: `p1`,
+        name: `Requirements Blueprint Sign-off`,
+        start: `2026-03-03`,
+        end: `2026-04-10`,
+        status: `completed`,
+        health: `green`,
+        progress: 100,
+        done: 12,
+        total: 12,
+        deliverables: [
+          { name: `Requirements Blueprint v1.0.docx`, type: `doc`, link: `#` },
+        ],
+        clientConfirmed: !0,
+      },
+      {
+        id: `m2`,
+        projectId: `p1`,
+        name: `Finance/Procurement Module Development`,
+        start: `2026-04-11`,
+        end: `2026-06-30`,
+        status: `completed`,
+        health: `green`,
+        progress: 100,
+        done: 28,
+        total: 28,
+        deliverables: [
+          {
+            name: `Procurement Module Acceptance Form.pdf`,
+            type: `doc`,
+            link: `#`,
+          },
+        ],
+        clientConfirmed: !0,
+      },
+      {
+        id: `m3`,
+        projectId: `p1`,
+        name: `Inventory Module Development & Integration Testing`,
+        start: `2026-07-01`,
+        end: `2026-08-28`,
+        status: `in-progress`,
+        health: `green`,
+        progress: 74,
+        done: 17,
+        total: 23,
+        deliverables: [
+          { name: `Inventory Module Design Spec.docx`, type: `doc`, link: `#` },
+        ],
+        clientConfirmed: !1,
+      },
+      {
+        id: `m4`,
+        projectId: `p1`,
+        name: `Inventory Module UAT`,
+        start: `2026-08-29`,
+        end: `2026-09-15`,
+        status: `upcoming`,
+        health: `green`,
+        progress: 0,
+        done: 0,
+        total: 9,
+        deliverables: [],
+        clientConfirmed: !1,
+      },
+      {
+        id: `m5`,
+        projectId: `p1`,
+        name: `Full Go-live & Parallel Run`,
+        start: `2026-09-16`,
+        end: `2026-11-30`,
+        status: `upcoming`,
+        health: `green`,
+        progress: 0,
+        done: 0,
+        total: 14,
+        deliverables: [],
+        clientConfirmed: !1,
+      },
+      {
+        id: `m6`,
+        projectId: `p3`,
+        name: `Routing Algorithm Prototype Validation`,
+        start: `2026-01-10`,
+        end: `2026-03-01`,
+        status: `completed`,
+        health: `green`,
+        progress: 100,
+        done: 9,
+        total: 9,
+        deliverables: [],
+        clientConfirmed: !0,
+      },
+      {
+        id: `m7`,
+        projectId: `p3`,
+        name: `Routing Engine Performance Optimization`,
+        start: `2026-06-01`,
+        end: `2026-08-10`,
+        status: `overdue`,
+        health: `red`,
+        progress: 68,
+        done: 15,
+        total: 22,
+        deliverables: [
+          { name: `Performance Test Report v3.xlsx`, type: `doc`, link: `#` },
+        ],
+        clientConfirmed: !1,
+      },
+      {
+        id: `m8`,
+        projectId: `p3`,
+        name: `Routing Engine Launch`,
+        start: `2026-08-11`,
+        end: `2026-08-31`,
+        status: `overdue`,
+        health: `red`,
+        progress: 10,
+        done: 1,
+        total: 10,
+        deliverables: [],
+        clientConfirmed: !1,
+      },
+    ],
+    i = [
+      {
+        id: `t1`,
+        milestoneId: `m3`,
+        name: `Inventory In/Out Interface Development`,
+        owner: `Kevin Wang`,
+        plannedStart: `2026-07-01`,
+        plannedEnd: `2026-07-20`,
+        plannedHours: 80,
+        status: `completed`,
+        priority: `High`,
+        subtasks: [
+          { id: `t1a`, name: `Interface Design Review`, status: `completed` },
+          { id: `t1b`, name: `Interface Development`, status: `completed` },
+        ],
+      },
+      {
+        id: `t2`,
+        milestoneId: `m3`,
+        name: `Inventory Count Feature Development`,
+        owner: `Marcus Sun`,
+        plannedStart: `2026-07-10`,
+        plannedEnd: `2026-08-05`,
+        plannedHours: 96,
+        status: `completed`,
+        priority: `High`,
+        subtasks: [],
+      },
+      {
+        id: `t3`,
+        milestoneId: `m3`,
+        name: `Integration Testing with Finance Module`,
+        owner: `Sophie Lin`,
+        plannedStart: `2026-08-01`,
+        plannedEnd: `2026-08-22`,
+        plannedHours: 64,
+        status: `in-progress`,
+        priority: `High`,
+        subtasks: [
+          {
+            id: `t3a`,
+            name: `Integration Environment Setup`,
+            status: `completed`,
+          },
+          {
+            id: `t3b`,
+            name: `Cost Accounting Integration Testing`,
+            status: `in-progress`,
+          },
+          {
+            id: `t3c`,
+            name: `Exception Scenario Regression`,
+            status: `not-started`,
+          },
+        ],
+      },
+      {
+        id: `t4`,
+        milestoneId: `m3`,
+        name: `Inventory Alert Rule Configuration`,
+        owner: `Ryan Chen`,
+        plannedStart: `2026-08-10`,
+        plannedEnd: `2026-08-26`,
+        plannedHours: 32,
+        status: `blocked`,
+        priority: `Medium`,
+        subtasks: [],
+      },
+      {
+        id: `t5`,
+        milestoneId: `m3`,
+        name: `Mobile Inventory Query Page`,
+        owner: `Kevin Wang`,
+        plannedStart: `2026-08-15`,
+        plannedEnd: `2026-08-28`,
+        plannedHours: 40,
+        status: `not-started`,
+        priority: `Low`,
+        subtasks: [],
+      },
+      {
+        id: `t6`,
+        milestoneId: `m7`,
+        name: `Routing Algorithm Profiling`,
+        owner: `Jia Liu`,
+        plannedStart: `2026-06-01`,
+        plannedEnd: `2026-06-20`,
+        plannedHours: 60,
+        status: `completed`,
+        priority: `High`,
+        subtasks: [],
+      },
+      {
+        id: `t7`,
+        milestoneId: `m7`,
+        name: `Core Path Cache Optimization`,
+        owner: `Kevin Wang`,
+        plannedStart: `2026-06-21`,
+        plannedEnd: `2026-07-25`,
+        plannedHours: 120,
+        status: `blocked`,
+        priority: `High`,
+        subtasks: [],
+      },
+      {
+        id: `t8`,
+        milestoneId: `m7`,
+        name: `Load Testing & Tuning`,
+        owner: `Marcus Sun`,
+        plannedStart: `2026-07-26`,
+        plannedEnd: `2026-08-10`,
+        plannedHours: 88,
+        status: `in-progress`,
+        priority: `High`,
+        subtasks: [],
+      },
+    ],
+    a = [
+      {
+        id: `i1`,
+        projectId: `p3`,
+        title: `Routing engine timeouts under high concurrency`,
+        description: `During evening peak hours, route calculation takes over 3s, exceeding SLA requirements.`,
+        severity: `High`,
+        type: `Technical`,
+        owner: `Kevin Wang`,
+        plannedDate: `2026-08-25`,
+        status: `In Progress`,
+      },
+      {
+        id: `i2`,
+        projectId: `p2`,
+        title: `Duplicate records in historical customer data`,
+        description: `The migration script did not handle deduplication correctly; about 3% of records are duplicated.`,
+        severity: `Medium`,
+        type: `Technical`,
+        owner: `Sophie Lin`,
+        plannedDate: `2026-08-22`,
+        status: `Open`,
+      },
+      {
+        id: `i3`,
+        projectId: `p8`,
+        title: `Supplier portal permission model does not match requirements`,
+        description: `The client added a role permission matrix that was not covered during the design phase.`,
+        severity: `High`,
+        type: `Schedule`,
+        owner: `Sophie Lin`,
+        plannedDate: `2026-08-20`,
+        status: `Open`,
+      },
+      {
+        id: `i4`,
+        projectId: `p1`,
+        title: `Occasional reconciliation discrepancies between inventory module and legacy system`,
+        description: `Reconciliation occasionally shows discrepancies within 0.5%, suspected to be caused by inconsistent rounding strategies.`,
+        severity: `Low`,
+        type: `Technical`,
+        owner: `Ryan Chen`,
+        plannedDate: `2026-09-01`,
+        status: `Open`,
+      },
+    ],
+    o = [
+      {
+        id: `r1`,
+        projectId: `p3`,
+        title: `Key developers may be reassigned to support other projects`,
+        description: `The company resource pool is tight, creating a risk of reassignment that could affect routing engine delivery.`,
+        severity: `High`,
+        type: `Resource`,
+        owner: `Kevin Wang`,
+        plannedDate: `2026-08-30`,
+        status: `Open`,
+      },
+      {
+        id: `r2`,
+        projectId: `p5`,
+        title: `Compliance audit standards may be updated during the project timeline`,
+        description: `Regulators are expected to release updated data compliance guidelines in Q3.`,
+        severity: `Medium`,
+        type: `Other`,
+        owner: `Ryan Chen`,
+        plannedDate: `2026-09-30`,
+        status: `Open`,
+      },
+      {
+        id: `r3`,
+        projectId: `p7`,
+        title: `Third-party credit data interface stability is questionable`,
+        description: `The partner's interface SLA does not meet the risk control system's requirements.`,
+        severity: `Medium`,
+        type: `Technical`,
+        owner: `Jia Liu`,
+        plannedDate: `2026-09-10`,
+        status: `In Progress`,
+      },
+    ],
+    s = [
+      {
+        id: `c1`,
+        projectId: `p2`,
+        type: `Scope`,
+        description: `Add customer import channel for WeChat ecosystem`,
+        impact: `Customer Import Module`,
+        reason: `Client strategic shift requires support for WeChat ecosystem traffic`,
+        hoursImpact: 24,
+        commercial: !0,
+        amount: 36e3,
+        submitter: `Sophie Lin`,
+        approver: `Ryan Chen`,
+        status: `Approved`,
+      },
+      {
+        id: `c2`,
+        projectId: `p2`,
+        type: `Schedule`,
+        description: `Data migration sign-off delayed by one week`,
+        impact: `Milestone Schedule`,
+        reason: `Source system export interface under temporary maintenance`,
+        hoursImpact: 0,
+        commercial: !1,
+        amount: 0,
+        submitter: `Sophie Lin`,
+        approver: `Ryan Chen`,
+        status: `Approved`,
+      },
+      {
+        id: `c3`,
+        projectId: `p8`,
+        type: `Scope`,
+        description: `Add approval workflow role to supplier portal`,
+        impact: `Permission Module, Portal Pages`,
+        reason: `Client's internal organizational restructuring`,
+        hoursImpact: 32,
+        commercial: !0,
+        amount: 48e3,
+        submitter: `Sophie Lin`,
+        approver: `Ryan Chen`,
+        status: `Under Review`,
+      },
+      {
+        id: `c4`,
+        projectId: `p8`,
+        type: `Cost`,
+        description: `Add a dedicated performance testing server`,
+        impact: `Infrastructure Cost`,
+        reason: `Insufficient resources in the load testing environment`,
+        hoursImpact: 0,
+        commercial: !0,
+        amount: 12e3,
+        submitter: `Kevin Wang`,
+        approver: `Ryan Chen`,
+        status: `Implemented`,
+      },
+      {
+        id: `c5`,
+        projectId: `p1`,
+        type: `Scope`,
+        description: `Add SMS notification channel for inventory alerts`,
+        impact: `Notification Module`,
+        reason: `Client warehouse team's usage habits`,
+        hoursImpact: 8,
+        commercial: !1,
+        amount: 0,
+        submitter: `Ryan Chen`,
+        approver: `Ryan Chen`,
+        status: `On Hold`,
+      },
+    ],
+    c = {
+      p1: [
+        { id: `u1`, role: `Project Manager` },
+        { id: `u3`, role: `Backend Developer` },
+        { id: `u5`, role: `Backend Developer` },
+        { id: `u2`, role: `Business Analyst` },
+      ],
+      p2: [
+        { id: `u2`, role: `Project Manager` },
+        { id: `u8`, role: `Frontend Developer` },
+      ],
+      p3: [
+        { id: `u3`, role: `Project Manager` },
+        { id: `u5`, role: `Backend Developer` },
+        { id: `u8`, role: `QA Engineer` },
+      ],
+      p4: [{ id: `u5`, role: `Project Manager` }],
+      p5: [
+        { id: `u1`, role: `Project Manager` },
+        { id: `u7`, role: `Compliance Consultant` },
+      ],
+      p6: [{ id: `u7`, role: `Project Manager` }],
+      p7: [
+        { id: `u8`, role: `Project Manager` },
+        { id: `u3`, role: `Backend Developer` },
+      ],
+      p8: [{ id: `u2`, role: `Project Manager` }],
+    },
+    l = [
+      {
+        id: `td1`,
+        task: `Inventory In/Out Interface Development`,
+        project: `Hengchang Group ERP Phase 2 Implementation`,
+        due: `2026-07-20`,
+        priority: `High`,
+        status: `completed`,
+      },
+      {
+        id: `td2`,
+        task: `Integration Testing with Finance Module`,
+        project: `Hengchang Group ERP Phase 2 Implementation`,
+        due: `2026-08-22`,
+        priority: `High`,
+        status: `in-progress`,
+      },
+      {
+        id: `td3`,
+        task: `Inventory Alert Rule Configuration`,
+        project: `Hengchang Group ERP Phase 2 Implementation`,
+        due: `2026-08-26`,
+        priority: `Medium`,
+        status: `blocked`,
+      },
+      {
+        id: `td4`,
+        task: `Customer Data Deduplication Script Fix`,
+        project: `Yunhui Tech CRM Migration Project`,
+        due: `2026-08-21`,
+        priority: `High`,
+        status: `in-progress`,
+      },
+      {
+        id: `td5`,
+        task: `Three-tier Compliance Document Review`,
+        project: `Boyuan Pharma Quality Management System`,
+        due: `2026-08-24`,
+        priority: `Medium`,
+        status: `not-started`,
+      },
+      {
+        id: `td6`,
+        task: `Final Acceptance Materials Preparation`,
+        project: `Hanhai Education Online Learning Platform`,
+        due: `2026-08-25`,
+        priority: `Low`,
+        status: `not-started`,
+      },
+    ],
+    ee = [
+      `Regular Development`,
+      `Urgent Firefighting`,
+      `Client Communication`,
+      `Deployment`,
+    ],
+    u = [`Internal Meeting`, `Training`, `Pre-sales Support`, `Administrative`],
+    te = [
+      {
+        id: `ts1`,
+        date: `2026-08-17`,
+        source: `project`,
+        project: `Hengchang Group ERP Phase 2 Implementation`,
+        item: `Integration Testing with Finance Module`,
+        hourType: `Regular Development`,
+        hours: 7.5,
+        remarks: ``,
+      },
+      {
+        id: `ts2`,
+        date: `2026-08-17`,
+        source: `non-project`,
+        project: ``,
+        item: `Weekly Team Meeting`,
+        hourType: `Internal Meeting`,
+        hours: 1,
+        remarks: ``,
+      },
+      {
+        id: `ts3`,
+        date: `2026-08-18`,
+        source: `project`,
+        project: `Hengchang Group ERP Phase 2 Implementation`,
+        item: `Inventory Alert Rule Configuration`,
+        hourType: `Regular Development`,
+        hours: 8,
+        remarks: ``,
+      },
+      {
+        id: `ts4`,
+        date: `2026-08-19`,
+        source: `project`,
+        project: `Yunhui Tech CRM Migration Project`,
+        item: `Customer Data Deduplication Script Fix`,
+        hourType: `Urgent Firefighting`,
+        hours: 6.5,
+        remarks: `Data volume is large; edge cases deferred for later handling`,
+      },
+      {
+        id: `ts5`,
+        date: `2026-08-19`,
+        source: `non-project`,
+        project: ``,
+        item: `New Hire Training`,
+        hourType: `Training`,
+        hours: 1.5,
+        remarks: ``,
+      },
+    ],
+    d = [
+      `08.04-08.10`,
+      `08.11-08.17`,
+      `08.18-08.24`,
+      `08.25-08.31`,
+      `09.01-09.07`,
+      `09.08-09.14`,
+    ];
+  function f(e) {
+    let t = Math.sin(e) * 1e4;
+    return Math.round((t - Math.floor(t)) * 20 + 36);
+  }
+  var p = t
+      .filter((e) => e.status === `Enabled`)
+      .map((e, t) => ({
+        member: e.name,
+        weeks: d.map((e, r) => {
+          let i = f(t * 7 + r * 3 + 1),
+            a = n
+              .filter((e, n) => (n + t) % 3 == 0)
+              .slice(0, 2)
+              .map((e) => e.name.split(` `)[0]);
+          return {
+            hours: i,
+            projects: a.length ? a : [n[t % n.length].name.split(` `)[0]],
+          };
+        }),
+      })),
+    m = [
+      {
+        id: `l1`,
+        project: `Hengchang Group ERP Phase 2 Implementation`,
+        scope: `Milestones + Progress`,
+        creator: `Ryan Chen`,
+        createdAt: `2026-06-01`,
+        lastAccessed: `2026-08-18`,
+        expiresAt: `2026-09-01`,
+        status: `active`,
+      },
+      {
+        id: `l2`,
+        project: `Yunhui Tech CRM Migration Project`,
+        scope: `All Data`,
+        creator: `Sophie Lin`,
+        createdAt: `2026-05-10`,
+        lastAccessed: `2026-08-19`,
+        expiresAt: `2026-08-25`,
+        status: `expiring`,
+      },
+      {
+        id: `l3`,
+        project: `Chenxi Logistics TMS Platform Build`,
+        scope: `Milestones Only`,
+        creator: `Kevin Wang`,
+        createdAt: `2026-02-01`,
+        lastAccessed: `2026-07-30`,
+        expiresAt: `2026-08-01`,
+        status: `expired`,
+      },
+      {
+        id: `l4`,
+        project: `Hanhai Education Online Learning Platform`,
+        scope: `Hours + Resources`,
+        creator: `Brandon Huang`,
+        createdAt: `2026-07-01`,
+        lastAccessed: `2026-08-15`,
+        expiresAt: `2026-10-01`,
+        status: `active`,
+      },
+    ];
+  function h(e) {
+    return `$` + e.toLocaleString(`en-US`);
+  }
+  function g(e) {
+    return n.find((t) => t.id === e);
+  }
+  function _(e) {
+    return r.filter((t) => t.projectId === e);
+  }
+  function v(e) {
+    return i.filter((t) => t.milestoneId === e);
+  }
+  var ne = {
+    home: `<path d="M3 9.5 12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V9.5Z" />`,
+    todo: `<rect x="4" y="4" width="16" height="16" rx="2" /><path d="M8 10l2 2 4-4" />`,
+    clock: `<circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 3" />`,
+    list: `<path d="M9 6h11M9 12h11M9 18h11" /><circle cx="4.5" cy="6" r="1" /><circle cx="4.5" cy="12" r="1" /><circle cx="4.5" cy="18" r="1" />`,
+    chart: `<path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />`,
+    users: `<circle cx="9" cy="8" r="3.2" /><path d="M2.5 20c0-3.6 3-6 6.5-6s6.5 2.4 6.5 6" /><path d="M16.5 8.5a3 3 0 1 1 0-5.8" /><path d="M17 14.3c2.6.5 4.5 2.7 4.5 5.7" />`,
+    settings: `<circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" />`,
+    share: `<circle cx="6" cy="12" r="2.4" /><circle cx="18" cy="6" r="2.4" /><circle cx="18" cy="18" r="2.4" /><path d="M8.2 10.8 15.8 7.2M8.2 13.2l7.6 3.6" />`,
+    search: `<circle cx="11" cy="11" r="7" /><path d="M21 21l-4.35-4.35" />`,
+    plus: `<path d="M12 5v14M5 12h14" />`,
+    bell: `<path d="M18 16v-5a6 6 0 1 0-12 0v5l-1.5 2h15L18 16Z" /><path d="M9.5 20a2.5 2.5 0 0 0 5 0" />`,
+    collapse: `<rect x="3" y="4" width="18" height="16" rx="2" /><path d="M9 4v16" />`,
+    chevronDown: `<path d="M6 9l6 6 6-6" />`,
+    chevronRight: `<path d="M9 6l6 6-6 6" />`,
+    x: `<path d="M6 6l12 12M18 6L6 18" />`,
+    filter: `<path d="M4 6h16M7 12h10M10 18h4" />`,
+    download: `<path d="M12 3v12M7 10l5 5 5-5" /><path d="M4 21h16" />`,
+    link: `<path d="M9.5 14.5l5-5" /><path d="M8 16.5 5.6 18.9a3 3 0 1 1-4.2-4.2L3.8 12.3" /><path d="M16 7.5l2.4-2.4a3 3 0 1 1 4.2 4.2L20.2 11.7" />`,
+    file: `<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z" /><path d="M14 3v5h5" />`,
+    briefcase: `<rect x="3" y="8" width="18" height="12" rx="2" /><path d="M8 8V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />`,
+    check: `<path d="M5 13l4 4 10-10" />`,
+    edit: `<path d="M4 20h4l10.5-10.5a2 2 0 0 0-3-3L5 17v3Z" />`,
+    trash: `<path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M6 7l1 13a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-13" />`,
+    copy: `<rect x="9" y="9" width="11" height="11" rx="1.5" /><path d="M5 15V5a2 2 0 0 1 2-2h10" />`,
+    logout: `<path d="M9 6V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1v-2" /><path d="M13 12H3m4-4-4 4 4 4" />`,
+    alert: `<path d="M12 3 2 20h20L12 3Z" /><path d="M12 10v4M12 17.5v.1" />`,
+  };
+  function y(e, t) {
+    return `<svg class="icon ${t || ``}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ne[e] || ``}</svg>`;
+  }
+  var b = [
+    {
+      label: `My Views`,
+      roles: [`Super Admin`, `Team Member`],
+      items: [
+        { id: `my-projects`, label: `My Projects`, icon: `home` },
+        { id: `my-todos`, label: `My To-dos`, icon: `todo` },
+        { id: `my-timesheet`, label: `My Timesheet`, icon: `clock` },
+      ],
+    },
+    {
+      label: `Team Views`,
+      roles: [`Super Admin`],
+      items: [
+        { id: `project-management`, label: `Project Management`, icon: `list` },
+        { id: `project-dashboard`, label: `Project Dashboard`, icon: `chart` },
+        {
+          id: `resource-allocation`,
+          label: `Resource Allocation`,
+          icon: `users`,
+        },
+      ],
+    },
+    {
+      label: `System`,
+      roles: [`Super Admin`],
+      items: [
+        { id: `user-management`, label: `User Management`, icon: `settings` },
+        { id: `progress-sharing`, label: `Progress Sharing`, icon: `share` },
+      ],
+    },
+  ];
+  function x(t) {
+    for (let n of b)
+      if (n.items.some((e) => e.id === t)) return n.roles.includes(e.role);
+    return !0;
+  }
+  function S(t) {
+    let n = b
+      .filter((t) => t.roles.includes(e.role))
+      .map(
+        (e) => `
+    <div class="nav-section">
+      <div class="nav-section-label">${e.label}</div>
+      ${e.items
+        .map(
+          (e) => `
+        <div class="nav-item ${t === e.id ? `active` : ``}" data-route="${e.id}">
+          ${y(e.icon)}
+          <span class="nav-label">${e.label}</span>
+        </div>
+      `,
+        )
+        .join(``)}
+    </div>
+  `,
+      )
+      .join(``);
+    return `
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 28 28" fill="none">
+          <path d="M6 22 14 4l8 18" stroke="#3b74e5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M9.5 15h9" stroke="#3b74e5" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">ProjectHub</span>
+        <button class="icon-btn brand-collapse-btn" id="collapse-btn" title="Collapse/Expand sidebar">${y(`collapse`)}</button>
+      </div>
+      ${n}
+      <div class="sidebar-footer">
+        <div class="avatar">${e.name.slice(0, 2)}</div>
+        <div class="sidebar-user-info">
+          <div class="sidebar-user-name">${e.name}</div>
+          <small class="text-subtle">${e.role}</small>
+        </div>
+      </div>
+    </aside>
+  `;
+  }
+  function C() {
+    return `
+    <header class="topbar">
+      <div class="global-search">
+        ${y(`search`)}
+        <input type="text" id="global-search-input" placeholder="Search projects, milestones, tasks, members..." autocomplete="off">
+        <div class="search-results" id="search-results"></div>
+      </div>
+      <div class="topbar-spacer"></div>
+      <div class="topbar-actions">
+        <div style="position:relative;">
+          <button class="icon-btn" id="notif-btn" title="Notification center">${y(`bell`)}<span class="badge-dot"></span></button>
+          <div class="dropdown-panel" id="notif-panel" style="width:360px;">
+            <div class="dropdown-header">Notifications <span class="link-btn" id="notif-mark-read">Mark all read</span></div>
+            <div class="dropdown-list" id="notif-list"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+  `;
+  }
+  var w = [
+    {
+      id: `n1`,
+      title: `Task due soon: Inventory Alert Rule Configuration is due Aug 26`,
+      meta: `Hengchang Group ERP Phase 2 Implementation · 2 hours ago`,
+      type: `due`,
+    },
+    {
+      id: `n2`,
+      title: `Risk escalated: Key developer reassignment risk raised from Medium to High`,
+      meta: `Chenxi Logistics TMS Platform Build · 5 hours ago`,
+      type: `risk`,
+    },
+    {
+      id: `n3`,
+      title: `Milestone overdue: Routing Engine Launch`,
+      meta: `Chenxi Logistics TMS Platform Build · Yesterday`,
+      type: `overdue`,
+    },
+    {
+      id: `n4`,
+      title: `Change pending approval: Add approval workflow role to supplier portal`,
+      meta: `Dayou Materials Supply Chain Collaboration Platform · 2 days ago`,
+      type: `change`,
+    },
+  ];
+  function re() {
+    return w.length
+      ? w
+          .map(
+            (e) => `
+    <a class="dropdown-item" style="display:block;text-decoration:none;color:inherit" href="#/project-detail/${n.find((row) => e.meta.startsWith(row.name)).id}">
+      <div class="dropdown-item-title">${e.title}</div>
+      <div class="dropdown-item-meta">${e.meta}</div>
+    </a>
+  `,
+          )
+          .join(``)
+      : `<div class="dropdown-empty">No notifications</div>`;
+  }
+  function ie() {
+    let e = [];
+    return (
+      n.forEach((t) =>
+        e.push({
+          label: t.name,
+          type: `Project`,
+          route: `project-detail/${t.id}`,
+        }),
+      ),
+      r.forEach((t) =>
+        e.push({
+          label: t.name,
+          type: `Milestone`,
+          route: `project-detail/${t.projectId}`,
+        }),
+      ),
+      i.forEach((t) =>
+        e.push({
+          label: t.name,
+          type: `Task`,
+          route: `project-detail/${r.find((e) => e.id === t.milestoneId)?.projectId || ``}`,
+        }),
+      ),
+      t.forEach((t) =>
+        e.push({ label: t.name, type: `Member`, route: `user-management` }),
+      ),
+      e
+    );
+  }
+  var ae = ie();
+  let collapsed = false;
+  function dismissMenus() {
+    const open = document.querySelectorAll(
+      ".dropdown-panel.open,.search-results.open",
+    );
+    for (const panel of open) panel.classList.remove("open");
+    return open.length > 0;
+  }
+  document.addEventListener("click", (event) => {
+    if (!event.target.closest(".global-search, #notif-btn, #notif-panel"))
+      dismissMenus();
+  });
+  document.addEventListener(
+    "keydown",
+    (event) => {
+      if (event.key !== "Escape") return;
+      const close = document.getElementById("tsp-close");
+      if (close) close.click();
+      else if (!dismissMenus()) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    },
+    true,
+  );
+  function oe(e) {
+    document.getElementById("sidebar-slot").outerHTML = S(e);
+    document.getElementById("topbar-slot").outerHTML = C();
+    const sidebar = document.getElementById("sidebar");
+    const fold = document.getElementById("collapse-btn");
+    function updateSidebar() {
+      sidebar.classList.toggle("collapsed", collapsed);
+      fold.setAttribute("aria-expanded", String(!collapsed));
+      fold.title = collapsed ? "Expand sidebar" : "Collapse sidebar";
+    }
+    updateSidebar();
+    fold.onclick = () => {
+      collapsed = !collapsed;
+      updateSidebar();
+    };
+    for (const item of sidebar.querySelectorAll(".nav-item")) {
+      item.setAttribute("aria-label", item.textContent.trim());
+      item.setAttribute("role", "link");
+      item.tabIndex = 0;
+      item.onclick = () => (location.hash = "#/" + item.dataset.route);
+      item.onkeydown = (e) => {
+        if (e.key === "Enter") item.click();
+      };
+    }
+    const panel = document.getElementById("notif-panel");
+    const list = document.getElementById("notif-list");
+    const mark = document.getElementById("notif-mark-read");
+    function refreshNotifications() {
+      list.innerHTML = re();
+      document.querySelector(".badge-dot").hidden = !w.length;
+      mark.hidden = !w.length;
+    }
+    mark.onclick = () => {
+      w = [];
+      refreshNotifications();
+    };
+    refreshNotifications();
+    document.getElementById("notif-btn").onclick = () => {
+      const open = panel.classList.contains("open");
+      dismissMenus();
+      if (!open) panel.classList.add("open");
+    };
+    let a = document.getElementById(`global-search-input`),
+      o = document.getElementById(`search-results`);
+    (a.addEventListener(`input`, () => {
+      let e = a.value.trim().toLowerCase();
+      if (!e) {
+        o.classList.remove(`open`);
+        return;
+      }
+      let t = ae.filter((t) => t.label.toLowerCase().includes(e)).slice(0, 8);
+      (t.length
+        ? (o.innerHTML = t
+            .map(
+              (e) =>
+                `<div class="search-result-item" data-route="${e.route}">${e.label}<span class="rtype">${e.type}</span></div>`,
+            )
+            .join(``))
+        : (o.innerHTML = `<div class="dropdown-empty">No matching results</div>`),
+        o.classList.add(`open`));
+    }),
+      a.addEventListener("focus", () => {
+        panel.classList.remove("open");
+        if (a.value) a.dispatchEvent(new Event("input"));
+      }),
+      a.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" && o.classList.contains("open"))
+          o.querySelector(".search-result-item")?.click();
+      }),
+      o.addEventListener(`click`, (e) => {
+        let t = e.target.closest(`.search-result-item`);
+        t &&
+          t.dataset.route &&
+          ((location.hash = `#/` + t.dataset.route),
+          (a.value = ``),
+          o.classList.remove(`open`));
+      }));
+  }
+  function D(e) {
+    let [t, n] = {
+      green: [`Healthy`, `green`],
+      yellow: [`Needs Attention`, `yellow`],
+      red: [`At Risk`, `red`],
+    }[e];
+    return `<span class="health-label"><span class="health-dot ${n}"></span>${t}</span>`;
+  }
+  function O(e) {
+    let [t, n] = {
+      completed: [`Completed`, `badge-success`],
+      "in-progress": [`In Progress`, `badge-info`],
+      upcoming: [`Upcoming`, `badge-neutral`],
+      overdue: [`Overdue`, `badge-danger`],
+    }[e] || [`-`, `badge-neutral`];
+    return `<span class="badge ${n}">${t}</span>`;
+  }
+  function k() {
+    return `
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">My Projects</h1>
+        <p class="page-subtitle">You are involved in ${n.length} projects</p>
+      </div>
+      <div class="page-header-actions">
+        <div class="view-toggle" id="mp-view-toggle">
+          <button data-view="overview" class="active">Project Overview</button>
+          <button data-view="milestones">Milestone View</button>
+        </div>
+      </div>
+    </div>
+    <div id="mp-content"></div>
+  `;
+  }
+  function A() {
+    return `<div class="grid-cards">${n
+      .map(
+        (e) => `
+    <div class="card project-card" data-route="project-detail/${e.id}">
+      <div class="project-card-top">
+        <div>
+          <div class="project-card-name">${e.name}</div>
+          <div class="project-card-client">${e.client}</div>
+        </div>
+        ${D(e.health)}
+      </div>
+      <div class="progress-bar-track"><div class="progress-bar-fill ${e.health === `red` ? `danger` : e.health === `yellow` ? `warning` : `success`}" style="width:${e.progress}%"></div></div>
+      <div class="project-card-row"><span>Overall Progress</span><span>${e.progress}%</span></div>
+      <div class="project-card-row"><span>Next Milestone</span><span>${e.nextMilestone.name} (${e.nextMilestone.due})</span></div>
+      <div class="project-card-row"><span>Contract Hours Used</span><span>${e.consumedHours} / ${e.contractedHours} h (${Math.round((e.consumedHours / e.contractedHours) * 100)}%)</span></div>
+    </div>
+  `,
+      )
+      .join(``)}</div>`;
+  }
+  function j() {
+    let e = [];
+    return (
+      n.forEach((t) => {
+        _(t.id).forEach((n) => e.push({ ...n, projectName: t.name }));
+      }),
+      e.sort((e, t) => e.start.localeCompare(t.start)),
+      `
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Milestone</th><th>Project</th><th>Planned Start</th><th>Planned End</th><th>Status</th><th>Progress</th></tr></thead>
+        <tbody>
+          ${e
+            .map(
+              (e) => `
+            <tr>
+              <td style="font-weight:500;">${e.name}</td>
+              <td class="text-muted">${e.projectName}</td>
+              <td class="text-muted">${e.start}</td>
+              <td class="text-muted">${e.end}</td>
+              <td>${O(e.status)}</td>
+              <td style="min-width:120px;">
+                <div class="progress-bar-track" style="margin-top:0;"><div class="progress-bar-fill ${e.status === `overdue` ? `danger` : e.status === `completed` ? `success` : ``}" style="width:${e.progress}%"></div></div>
+              </td>
+            </tr>
+          `,
+            )
+            .join(``)}
+        </tbody>
+      </table>
+    </div>
+  `
+    );
+  }
+  function M() {
+    let e = `overview`,
+      t = document.getElementById(`mp-content`),
+      n = () => {
+        ((t.innerHTML = e === `overview` ? A() : j()), N());
+      };
+    (n(),
+      document.querySelectorAll(`#mp-view-toggle button`).forEach((t) => {
+        t.addEventListener(`click`, () => {
+          (document
+            .querySelectorAll(`#mp-view-toggle button`)
+            .forEach((e) => e.classList.remove(`active`)),
+            t.classList.add(`active`),
+            (e = t.dataset.view),
+            n());
+        });
+      }));
+  }
+  function N() {
+    document.querySelectorAll(`[data-route^="project-detail"]`).forEach((e) => {
+      e.addEventListener(`click`, () => {
+        location.hash = `#/` + e.dataset.route;
+      });
+    });
+  }
+  function P(e) {
+    return `<span class="badge ${{ High: `badge-danger`, Medium: `badge-warning`, Low: `badge-neutral` }[e]}">${{ High: `High`, Medium: `Medium`, Low: `Low` }[e]}</span>`;
+  }
+  function F(e) {
+    let [t, n] = {
+      "not-started": [`Not Started`, `status-not-started`],
+      "in-progress": [`In Progress`, `status-in-progress`],
+      blocked: [`Blocked`, `status-blocked`],
+      completed: [`Completed`, `status-completed`],
+    }[e] || [`-`, `status-not-started`];
+    return `<span class="status-chip ${n}"><span class="dot"></span>${t}</span>`;
+  }
+  function I() {
+    return `
+    <div class="page-header">
+      <div><h1 class="page-title">My To-dos</h1><p class="page-subtitle">All outstanding tasks assigned to you</p></div>
+    </div>
+    <div class="toolbar-row">
+      <div class="toolbar-left">
+        <div class="tabs-track" id="todo-priority-filter">
+          <button data-p="all" class="active">All Priorities</button>
+          <button data-p="High">High</button>
+          <button data-p="Medium">Medium</button>
+          <button data-p="Low">Low</button>
+        </div>
+        <select class="filter-select" id="todo-project-filter">
+          <option value="all">All Projects</option>
+          ${[...new Set(l.map((e) => e.project))].map((e) => `<option value="${e}">${e}</option>`).join(``)}
+        </select>
+      </div>
+    </div>
+    <div class="table-wrap"><table class="data-table">
+      <thead><tr><th>Task Name</th><th>Project</th><th>Due Date</th><th>Priority</th><th>Status</th></tr></thead>
+      <tbody id="todo-tbody"></tbody>
+    </table></div>
+  `;
+  }
+  function L() {
+    let e = `all`,
+      t = `all`,
+      n = document.getElementById(`todo-tbody`),
+      r = () => {
+        let r = l
+          .filter((e) => e.status !== `completed`)
+          .filter((t) => e === `all` || t.priority === e)
+          .filter((e) => t === `all` || e.project === t);
+        n.innerHTML = r.length
+          ? r
+              .map(
+                (e) => `
+      <tr>
+        <td style="font-weight:500;">${e.task}</td>
+        <td class="text-muted">${e.project}</td>
+        <td class="text-muted">${e.due}</td>
+        <td>${P(e.priority)}</td>
+        <td>${F(e.status)}</td>
+      </tr>
+    `,
+              )
+              .join(``)
+          : `<tr><td colspan="5"><div class="empty-state">No matching to-dos</div></td></tr>`;
+      };
+    (r(),
+      document.querySelectorAll(`#todo-priority-filter button`).forEach((t) => {
+        t.addEventListener(`click`, () => {
+          (document
+            .querySelectorAll(`#todo-priority-filter button`)
+            .forEach((e) => e.classList.remove(`active`)),
+            t.classList.add(`active`),
+            (e = t.dataset.p),
+            r());
+        });
+      }),
+      document
+        .getElementById(`todo-project-filter`)
+        .addEventListener(`change`, (e) => {
+          ((t = e.target.value), r());
+        }));
+  }
+  var R = [...te];
+  function z() {
+    return `
+    <div class="page-header">
+      <div><h1 class="page-title">My Timesheet</h1><p class="page-subtitle">Review your week and try an entry in this preview.</p></div>
+    </div>
+    <div class="card mb-16">
+      <h2 class="section-title">Log Hours</h2>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Date</label><input class="form-input" type="date" id="ts-date" value="2026-08-20" min="2000-01-01" max="2099-12-31" required></div>
+        <div class="form-group"><label class="form-label">Hours</label><input class="form-input" type="number" step="0.5" min="0.5" max="24" required id="ts-hours" placeholder="e.g. 7.5"></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Hours Source</label>
+        <div class="radio-group" id="ts-source-group">
+          <button class="radio-chip active" data-source="project">Project Hours</button>
+          <button class="radio-chip" data-source="non-project">Non-Project Hours</button>
+        </div>
+      </div>
+      <div id="ts-source-fields"></div>
+      <div class="form-group">
+        <label class="form-label">Remarks</label>
+        <textarea class="form-textarea" id="ts-remarks" placeholder="Additional notes (optional)"></textarea>
+      </div>
+      <div id="ts-warning" class="form-hint text-danger hidden">This entry exceeds 10 hours; please confirm the value is correct.</div>
+      <div class="flex-between mt-16">
+        <span></span>
+        <button class="btn btn-primary" id="ts-submit">Add entry</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="flex-between mb-16">
+        <h2 class="section-title" style="margin:0;">Time Entries</h2>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <button class="btn btn-secondary btn-sm" id="ts-prev-week" aria-label="Previous week">${y(`chevronRight`, `flip`)}</button>
+          <span class="text-muted" id="ts-week-label" style="font-size:13px; min-width:110px; text-align:center;"></span>
+          <button class="btn btn-secondary btn-sm" id="ts-next-week" aria-label="Next week">${y("chevronRight")}</button>
+        </div>
+      </div>
+      <div class="table-wrap"><table class="data-table">
+        <thead><tr><th>Date</th><th>Project</th><th>Type</th><th>Hours</th><th>Remarks</th></tr></thead>
+        <tbody id="ts-tbody"></tbody>
+      </table></div>
+    </div>
+  `;
+  }
+  function B() {
+    let e = `project`,
+      t = document.getElementById(`ts-source-fields`),
+      r = () => {
+        e === `project`
+          ? (t.innerHTML = `
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Related Project</label>
+            <select class="form-select" id="ts-project">${n.map((e) => `<option>${e.name}</option>`).join(``)}</select>
+          </div>
+          <div class="form-group"><label class="form-label">Milestone/Task</label>
+            <select class="form-select" id="ts-task"></select>
+          </div>
+        </div>
+        <div class="form-group"><label class="form-label">Hour Type</label>
+          <select class="form-select" id="ts-type">${ee.map((e) => `<option>${e}</option>`).join(``)}</select>
+        </div>
+      `)
+          : (t.innerHTML = `
+        <div class="form-group"><label class="form-label">Non-Project Type</label>
+          <select class="form-select" id="ts-type">${u.map((e) => `<option>${e}</option>`).join(``)}</select>
+        </div>
+      `);
+        if (e === "project") {
+          const project = document.getElementById("ts-project");
+          const task = document.getElementById("ts-task");
+          project.onchange = () => {
+            const id = n[project.selectedIndex].id;
+            const tasks = _(id)
+              .flatMap((m) => v(m.id))
+              .filter((t) => t.status !== "completed");
+            task.replaceChildren(
+              new Option("General project work"),
+              ...tasks.map((t) => new Option(t.name)),
+            );
+          };
+          project.onchange();
+        }
+      };
+    r();
+    for (const chip of t.parentNode.querySelectorAll(
+      "#ts-source-group .radio-chip",
+    )) {
+      chip.onclick = () => {
+        document
+          .querySelector("#ts-source-group .active")
+          ?.classList.remove("active");
+        chip.classList.add("active");
+        e = chip.dataset.source;
+        r();
+      };
+    }
+    const hours = document.getElementById("ts-hours");
+    const date = document.getElementById("ts-date");
+    const warning = document.getElementById("ts-warning");
+    const remarks = document.getElementById("ts-remarks");
+    const day = 86400000;
+    const weekOf = (ms) => ms - ((new Date(ms).getUTCDay() + 6) % 7) * day;
+    const label = (ms) =>
+      new Date(ms).toLocaleDateString("en-US", {
+        timeZone: "UTC",
+        month: "short",
+        day: "numeric",
+      });
+    let monday = weekOf(date.valueAsNumber);
+    function refresh() {
+      const body = document.getElementById("ts-tbody");
+      document.getElementById("ts-week-label").textContent =
+        label(monday) + " – " + label(monday + 6 * day);
+      body.replaceChildren();
+      for (const entry of R) {
+        const when = Date.parse(entry.date);
+        if (when < monday || when >= monday + 7 * day) continue;
+        const row = body.insertRow();
+        for (const value of [
+          entry.date,
+          [entry.project, entry.item].filter(Boolean).join(" · "),
+          entry.hourType,
+          entry.hours + "h",
+          entry.remarks || "",
+        ]) {
+          row.insertCell().textContent = value;
+        }
+        if (entry.local) {
+          const undo = document.createElement("button");
+          undo.textContent = "Remove";
+          undo.className = "btn btn-danger-ghost btn-sm";
+          undo.onclick = () => {
+            if (entry.project)
+              n.find((p) => p.name === entry.project).consumedHours -=
+                entry.hours;
+            R.splice(R.indexOf(entry), 1);
+            refresh();
+          };
+          row.lastChild.append(" ", undo);
+        }
+      }
+      if (!body.rows.length)
+        body.innerHTML =
+          '<tr><td colspan="5" class="empty-state">No entries this week</td></tr>';
+    }
+    hours.oninput = () =>
+      warning.classList.toggle("hidden", !(hours.valueAsNumber > 10));
+    document.getElementById("ts-submit").onclick = () => {
+      if (!date.reportValidity() || !hours.reportValidity()) return;
+      const project =
+        e === "project"
+          ? n[document.getElementById("ts-project").selectedIndex]
+          : null;
+      const type = document.getElementById("ts-type").value;
+      const item = project ? document.getElementById("ts-task").value : type;
+      R.unshift({
+        local: true,
+        date: date.value,
+        project: project?.name || "",
+        item,
+        hourType: type,
+        hours: hours.valueAsNumber,
+        remarks: remarks.value,
+      });
+      if (project) project.consumedHours += hours.valueAsNumber;
+      monday = weekOf(date.valueAsNumber);
+      hours.value = "";
+      remarks.value = "";
+      warning.classList.add("hidden");
+      refresh();
+      document.getElementById("ts-tbody").scrollIntoView({ block: "nearest" });
+    };
+    document.getElementById("ts-prev-week").onclick = () => {
+      monday -= 7 * day;
+      refresh();
+    };
+    document.getElementById("ts-next-week").onclick = () => {
+      monday += 7 * day;
+      refresh();
+    };
+    refresh();
+  }
+  function V() {
+    return `
+    <div class="page-header">
+      <div><h1 class="page-title">Project Management</h1><p class="page-subtitle">All ${n.length} projects</p></div>
+    </div>
+    <div class="toolbar-row">
+      <div class="toolbar-left">
+        <div class="search-box">
+          ${y(`search`)}
+          <input class="filter-input" id="pm-search" placeholder="Search by project name or client...">
+        </div>
+        <select class="filter-select" id="pm-status-filter">
+          <option value="all">All Statuses</option>
+          <option value="green">Healthy</option>
+          <option value="yellow">Needs Attention</option>
+          <option value="red">At Risk</option>
+        </select>
+        <select class="filter-select" id="pm-phase-filter">
+          <option value="all">All Phases</option>
+          <option value="Requirements Phase">Requirements Phase</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Closeout Phase">Closeout Phase</option>
+        </select>
+      </div>
+    </div>
+    <div class="table-wrap"><table class="data-table">
+      <thead><tr>
+        <th>Project Name</th><th>Client</th><th>Owner</th><th class="num">Contract Amount</th><th class="num">Contracted Hours</th><th>Phase</th><th>Health</th><th>Start Date</th><th>End Date</th>
+      </tr></thead>
+      <tbody id="pm-tbody"></tbody>
+    </table></div>
+  `;
+  }
+  function H() {
+    let e = ``,
+      t = `all`,
+      r = `all`,
+      i = document.getElementById(`pm-tbody`),
+      a = () => {
+        let a = n.filter(
+          (n) =>
+            (t === `all` || n.health === t) &&
+            (r === `all` || n.phase === r) &&
+            (!e ||
+              n.name.toLowerCase().includes(e) ||
+              n.client.toLowerCase().includes(e)),
+        );
+        ((i.innerHTML = a.length
+          ? a
+              .map(
+                (e) => `
+      <tr class="clickable" data-route="project-detail/${e.id}">
+        <td style="font-weight:500;">${e.name}</td>
+        <td class="text-muted">${e.client}</td>
+        <td class="text-muted">${e.owner}</td>
+        <td class="num">${h(e.contractAmount)}</td>
+        <td class="num">${e.contractedHours}h</td>
+        <td><span class="badge badge-neutral">${e.phase}</span></td>
+        <td>${D(e.health)}</td>
+        <td class="text-muted">${e.startDate}</td>
+        <td class="text-muted">${e.endDate}</td>
+      </tr>
+    `,
+              )
+              .join(``)
+          : `<tr><td colspan="9"><div class="empty-state">No matching projects</div></td></tr>`),
+          i.querySelectorAll(`tr.clickable`).forEach((e) =>
+            e.addEventListener(`click`, () => {
+              location.hash = `#/` + e.dataset.route;
+            }),
+          ));
+      };
+    (a(),
+      document.getElementById(`pm-search`).addEventListener(`input`, (t) => {
+        ((e = t.target.value.toLowerCase()), a());
+      }),
+      document
+        .getElementById(`pm-status-filter`)
+        .addEventListener(`change`, (e) => {
+          ((t = e.target.value), a());
+        }),
+      document
+        .getElementById(`pm-phase-filter`)
+        .addEventListener(`change`, (e) => {
+          ((r = e.target.value), a());
+        }));
+  }
+  function U(e) {
+    let t = g(e);
+    return t
+      ? `
+    <div class="page-header">
+      <div>
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:6px;">
+          <button class="btn btn-ghost btn-sm" id="pd-back">${y(`chevronRight`, `flip`)} Back to ${Ue[returnRoute]}</button>
+        </div>
+        <h1 class="page-title">${t.name}</h1>
+      </div>
+    </div>
+
+    <div class="card mb-16">
+      <div class="stat-grid" style="margin-bottom:0;">
+        <div><div class="stat-label">Client</div><div style="font-weight:600; margin-top:4px;">${t.client}</div></div>
+        <div><div class="stat-label">Owner</div><div style="font-weight:600; margin-top:4px;">${t.owner}</div></div>
+        <div><div class="stat-label">Contract Amount</div><div style="font-weight:600; margin-top:4px;">${h(t.contractAmount)}</div></div>
+        <div><div class="stat-label">Delivery Deadline</div><div style="font-weight:600; margin-top:4px;">${t.endDate}</div></div>
+        <div><div class="stat-label">Health</div><div style="margin-top:4px;">${D(t.health)}</div></div>
+      </div>
+      <div class="summary-band mt-16" id="pd-health-summary">
+        <strong>This Week's Health Summary:</strong> ${t.healthSummary}
+        <span class="text-subtle" style="margin-left:8px;">(updated ${t.lastUpdate})</span>
+      </div>
+    </div>
+
+    <div class="tabs-underline" id="pd-tabs">
+      ${[
+        [`milestones`, `Milestones & Tasks`],
+        [`gantt`, `Gantt Chart`],
+        [`issues`, `Issues`],
+        [`risks`, `Risks`],
+        [`changes`, `Change Log`],
+        [`timesheet`, `Timesheet`],
+        [`members`, `Project Members`],
+      ]
+        .map(
+          (e, t) =>
+            `<button data-tab="${e[0]}" class="${t === 0 ? `active` : ``}">${e[1]}</button>`,
+        )
+        .join(``)}
+    </div>
+    <div id="pd-tab-content"></div>
+    <div id="task-side-panel-slot"></div>
+  `
+      : `<div class="empty-state">Project not found</div>`;
+  }
+  function W(e) {
+    let t = g(e);
+    document.getElementById("pd-back").onclick = goBack;
+    let n = document.getElementById(`pd-tab-content`),
+      r = {
+        milestones: () => G(t),
+        gantt: () => le(t),
+        issues: () => de(t),
+        risks: () => fe(t),
+        changes: () => me(t),
+        timesheet: () => he(t),
+        members: () => _e(t),
+      },
+      i = {
+        milestones: () => se(t),
+        timesheet: () => ge(t),
+      },
+      a = (e) => {
+        ((n.innerHTML = r[e]()), (i[e] || (() => {}))());
+      };
+    (a(`milestones`),
+      document.querySelectorAll(`#pd-tabs button`).forEach((e) => {
+        e.addEventListener(`click`, () => {
+          (document
+            .querySelectorAll(`#pd-tabs button`)
+            .forEach((e) => e.classList.remove(`active`)),
+            e.classList.add(`active`),
+            a(e.dataset.tab));
+        });
+      }));
+  }
+  function G(e) {
+    let t = _(e.id);
+    return t.length
+      ? `
+    <div class="flex-between mb-16">
+      <span class="text-muted" style="font-size:13px;">${t.length} milestones total</span>
+    </div>
+    ${t.map((e) => K(e)).join(``)}
+  `
+      : `<div class="empty-state">No milestones yet</div>`;
+  }
+  function K(e) {
+    let t = v(e.id);
+    return `
+    <div class="milestone-card">
+      <div class="milestone-header">
+        <div>
+          <div class="milestone-title-row">
+            <span class="health-dot ${e.health}"></span>
+            <span class="milestone-name">${e.name}</span>
+            ${O(e.status)}
+          </div>
+          <div class="milestone-dates">${e.start} → ${e.end} · ${e.done}/${e.total} tasks completed</div>
+        </div>
+        <div class="milestone-progress-wrap">
+          <div class="progress-bar-track"><div class="progress-bar-fill ${e.status === `overdue` ? `danger` : e.status === `completed` ? `success` : ``}" style="width:${e.progress}%"></div></div>
+          <span style="font-size:12.5px; font-weight:600; min-width:34px;">${e.progress}%</span>
+        </div>
+      </div>
+      ${
+        e.deliverables.length || e.clientConfirmed !== void 0
+          ? `
+        <div class="milestone-deliverables">
+          ${y(`file`, ``)} Deliverables:
+          ${e.deliverables.length ? e.deliverables.map((e) => `<span class="deliverable-chip">${e.name}</span>`).join(``) : `<span class="text-subtle">None</span>`}
+          <span style="flex:1;"></span>
+          ${e.clientConfirmed ? `<span class="badge badge-success">${y(`check`, ``)} Client Confirmed</span>` : `<span class="badge badge-neutral">Awaiting confirmation</span>`}
+        </div>
+      `
+          : ``
+      }
+      <div class="task-row task-row-header">
+        <div>Task Name</div><div>Owner</div><div>Planned Start</div><div>Planned End</div><div class="num">Planned Hours</div><div>Status</div><div>Priority</div>
+      </div>
+      ${t.map((e) => q(e)).join(``)}
+    </div>
+  `;
+  }
+  function q(e) {
+    let t = e.subtasks && e.subtasks.length > 0,
+      n = t
+        ? e.subtasks
+            .map(
+              (t) => `
+    <div class="task-row subtask-row" data-task-id="${e.id}">
+      <div class="task-name-cell">↳ ${t.name}</div><div></div><div></div><div></div><div></div><div>${F(t.status)}</div><div></div>
+    </div>
+  `,
+            )
+            .join(``)
+        : ``;
+    return `
+    <div class="task-row" data-task-id="${e.id}">
+      <div class="task-name-cell">${t ? `<button class="subtask-toggle icon-btn" aria-label="Toggle subtasks" aria-expanded="true">${y(`chevronDown`, ``)}</button>` : ``}${e.name}</div>
+      <div class="text-muted">${e.owner}</div>
+      <div class="text-muted">${e.plannedStart}</div>
+      <div class="text-muted">${e.plannedEnd}</div>
+      <div class="num">${e.plannedHours}h</div>
+      <div>${F(e.status)}</div>
+      <div>${P(e.priority)}</div>
+    </div>
+    ${n}
+  `;
+  }
+  function se() {
+    for (const row of document.querySelectorAll(
+      ".task-row[data-task-id]:not(.subtask-row)",
+    )) {
+      row.tabIndex = 0;
+      row.onclick = (event) => {
+        const toggle = event.target.closest(".subtask-toggle");
+        if (!toggle) return ce(row);
+        const hide = toggle.getAttribute("aria-expanded") === "true";
+        toggle.setAttribute("aria-expanded", String(!hide));
+        for (const sub of row.parentElement.querySelectorAll(".subtask-row")) {
+          if (sub.dataset.taskId === row.dataset.taskId) sub.hidden = hide;
+        }
+      };
+      row.onkeydown = (event) => {
+        if (event.target === row && event.key === "Enter") row.click();
+      };
+    }
+  }
+  function ce(row) {
+    const task = i.find((t) => t.id === row.dataset.taskId);
+    if (!task) return;
+    const slot = document.getElementById("task-side-panel-slot");
+    const fields = [
+      ["Owner", task.owner],
+      ["Priority", P(task.priority)],
+      ["Status", F(task.status)],
+      ["Planned start", task.plannedStart],
+      ["Planned end", task.plannedEnd],
+      ["Planned hours", task.plannedHours + "h"],
+    ];
+    slot.innerHTML = `
+    <div class="overlay open" id="tsp-overlay"></div>
+    <div class="side-panel open" id="tsp-panel" role="dialog" aria-labelledby="task-name">
+      <div class="side-panel-header"><span class="modal-title">Task Details</span>
+        <button class="icon-btn" id="tsp-close" aria-label="Close task details">${y("x")}</button>
+      </div>
+      <div class="side-panel-body"><h2 class="section-title" id="task-name">${task.name}</h2>
+        ${fields.map(([label, value]) => `<div class="flex-between mb-16"><span class="text-muted">${label}</span>${value}</div>`).join("")}
+        ${task.subtasks?.length ? `<h3 class="section-title">Subtasks</h3>${task.subtasks.map((item) => `<div class="flex-between mb-16">${item.name}${F(item.status)}</div>`).join("")}` : ""}
+      </div>
+    </div>`;
+    const close = () => {
+      slot.replaceChildren();
+      row.focus({ preventScroll: true });
+    };
+    const button = document.getElementById("tsp-close");
+    document.getElementById("tsp-overlay").onclick = button.onclick = close;
+    button.focus({ preventScroll: true });
+  }
+  function le(e) {
+    let t = _(e.id);
+    return `
+    <div class="gantt-wrap"><div class="gantt-grid">
+      ${t
+        .map((e) => {
+          let n = v(e.id),
+            r = t.indexOf(e) * 8,
+            i = 25 + (e.progress / 100) * 15;
+          return `
+          <div class="gantt-row">
+            <div class="gantt-label">${e.name}</div>
+            <div class="gantt-track">
+              <div class="gantt-bar ${e.status === `completed` ? `completed` : e.status === `overdue` ? `overdue` : ``}" style="left:${r}%; width:${i}%;">${e.start.slice(5)} – ${e.end.slice(5)}</div>
+              <div class="gantt-bar baseline" style="left:${r}%; width:${i - 3}%;"></div>
+            </div>
+          </div>
+          ${n
+            .map(
+              (e, t) => `
+            <div class="gantt-row">
+              <div class="gantt-label sub">${e.name}</div>
+              <div class="gantt-track">
+                <div class="gantt-bar ${e.status === `completed` ? `completed` : e.status === `blocked` ? `overdue` : ``}" style="left:${r + 2 + t * 3}%; width:${18 + t * 2}%;">${e.plannedHours}h</div>
+              </div>
+            </div>
+          `,
+            )
+            .join(``)}
+        `;
+        })
+        .join(``)}
+    </div></div>
+  `;
+  }
+  function J(e) {
+    return `<span class="badge ${{ High: `badge-danger`, Medium: `badge-warning`, Low: `badge-neutral` }[e]}">${{ High: `High`, Medium: `Medium`, Low: `Low` }[e]}</span>`;
+  }
+  function Y(e) {
+    return `<span class="badge ${{ Open: `badge-danger`, "In Progress": `badge-info`, Closed: `badge-success` }[e]}">${{ Open: `Open`, "In Progress": `In Progress`, Closed: `Closed` }[e]}</span>`;
+  }
+  function de(e) {
+    return X(
+      a.filter((t) => t.projectId === e.id),
+      `Issue`,
+      `ms-add-issue`,
+    );
+  }
+  function fe(e) {
+    return X(
+      o.filter((t) => t.projectId === e.id),
+      `Risk`,
+      `ms-add-risk`,
+    );
+  }
+  function X(e, t, n) {
+    return `
+    <div class="flex-between mb-16">
+      <span class="text-muted" style="font-size:13px;">${e.length} ${t}${e.length === 1 ? `` : `s`} total</span>
+    </div>
+    <div class="table-wrap"><table class="data-table">
+      <thead><tr><th>Title</th><th>Type</th><th>Severity</th><th>Owner</th><th>Planned Resolution Date</th><th>Status</th></tr></thead>
+      <tbody>
+        ${
+          e.length
+            ? e
+                .map(
+                  (e) => `
+          <tr>
+            <td><div style="font-weight:500;">${e.title}</div><div class="text-subtle" style="font-size:12px; margin-top:2px;">${e.description}</div></td>
+            <td class="text-muted">${e.type}</td>
+            <td>${J(e.severity)}</td>
+            <td class="text-muted">${e.owner}</td>
+            <td class="text-muted">${e.plannedDate}</td>
+            <td>${Y(e.status)}</td>
+          </tr>
+        `,
+                )
+                .join(``)
+            : `<tr><td colspan="6"><div class="empty-state">No records yet</div></td></tr>`
+        }
+      </tbody>
+    </table></div>
+  `;
+  }
+  function pe(e) {
+    return `<span class="badge ${{ "Under Review": `badge-warning`, Approved: `badge-success`, Rejected: `badge-danger`, "On Hold": `badge-neutral`, Implemented: `badge-info` }[e]}">${{ "Under Review": `Under Review`, Approved: `Approved`, Rejected: `Rejected`, "On Hold": `On Hold`, Implemented: `Implemented` }[e]}</span>`;
+  }
+  function me(e) {
+    let t = s.filter((t) => t.projectId === e.id),
+      n = t.reduce((e, t) => e + t.hoursImpact, 0),
+      r = t.reduce((e, t) => e + (t.commercial ? t.amount : 0), 0);
+    return `
+    <div class="flex-between mb-16">
+      <span class="text-muted" style="font-size:13px;">${t.length} change records total</span>
+    </div>
+    <div class="table-wrap"><table class="data-table">
+      <thead><tr><th>Change Type</th><th>Description</th><th>Impact Scope</th><th class="num">Hours Impact</th><th>Commercial Adjustment</th><th>Submitter</th><th>Approver</th><th>Status</th></tr></thead>
+      <tbody>
+        ${
+          t.length
+            ? t
+                .map(
+                  (e) => `
+          <tr>
+            <td><span class="badge badge-neutral">${e.type}</span></td>
+            <td style="max-width:220px;">${e.description}<div class="text-subtle" style="font-size:12px; margin-top:2px;">${e.reason}</div></td>
+            <td class="text-muted">${e.impact}</td>
+            <td class="num">${e.hoursImpact} person-days</td>
+            <td>${e.commercial ? `<span class="badge badge-warning">+${h(e.amount)}</span>` : `<span class="text-subtle">None</span>`}</td>
+            <td class="text-muted">${e.submitter}</td>
+            <td class="text-muted">${e.approver}</td>
+            <td>${pe(e.status)}</td>
+          </tr>
+        `,
+                )
+                .join(``)
+            : `<tr><td colspan="8"><div class="empty-state">No change records yet</div></td></tr>`
+        }
+      </tbody>
+    </table></div>
+    <div class="stat-grid mt-16">
+      <div class="stat-card"><div class="stat-label">Total Change Hours</div><div class="stat-value">${n} person-days</div></div>
+      <div class="stat-card"><div class="stat-label">Total Change Commercial Amount</div><div class="stat-value">${h(r)}</div></div>
+    </div>
+  `;
+  }
+  function he(e) {
+    return (
+      c[e.id],
+      `
+    <div class="view-toggle mb-16" id="pts-toggle">
+      <button data-v="team" class="active">Team Hours</button>
+      <button data-v="individual">My Hours</button>
+    </div>
+    <div id="pts-content"></div>
+  `
+    );
+  }
+  function escapeText(value) {
+    const cell = document.createElement("span");
+    cell.textContent = value;
+    return cell.innerHTML;
+  }
+  function ge(e) {
+    let n = (c[e.id] || []).map((e) => t.find((t) => t.id === e.id)),
+      r = document.getElementById(`pts-content`),
+      i = () => `
+    <div class="table-wrap"><table class="data-table">
+      <thead><tr><th>Member</th><th class="num">Hours Logged</th><th style="min-width:180px;">Contract Hours Progress</th></tr></thead>
+      <tbody>
+        ${n
+          .map((t, n) => {
+            let r = 80 + n * 37,
+              i = Math.min(100, Math.round((r / e.contractedHours) * 100 * 6));
+            return `<tr><td style="font-weight:500;">${t.name}</td><td class="num">${r}h</td>
+            <td><div class="progress-bar-track" style="margin-top:0;"><div class="progress-bar-fill ${i > 80 ? `danger` : i > 60 ? `warning` : ``}" style="width:${i}%"></div></div></td></tr>`;
+          })
+          .join(``)}
+      </tbody>
+    </table></div>
+    <div class="stat-grid mt-16">
+      <div class="stat-card"><div class="stat-label">Contract Hours Used</div><div class="stat-value ${e.consumedHours / e.contractedHours > 0.8 ? `danger` : e.consumedHours / e.contractedHours > 0.6 ? `warn` : ``}">${Math.round((e.consumedHours / e.contractedHours) * 100)}%</div></div>
+      <div class="stat-card"><div class="stat-label">Used / Contracted Hours</div><div class="stat-value">${e.consumedHours} / ${e.contractedHours}h</div></div>
+    </div>
+  `,
+      a = () => `
+    <div class="table-wrap"><table class="data-table">
+      <thead><tr><th>Date</th><th>Task</th><th>Type</th><th class="num">Hours</th><th>Remarks</th></tr></thead>
+      <tbody>${
+        R.filter((entry) => entry.project === e.name)
+          .map(
+            (e) =>
+              `<tr><td class="text-muted">${e.date}</td><td>${e.item}</td><td>${e.hourType}</td><td class="num">${e.hours}h</td><td class="text-muted">${escapeText(e.remarks)}</td></tr>`,
+          )
+          .join(``) ||
+        '<tr><td colspan="5" class="empty-state">No hours recorded for this project</td></tr>'
+      }</tbody>
+    </table></div>
+  `;
+    ((r.innerHTML = i()),
+      document.querySelectorAll(`#pts-toggle button`).forEach((e) => {
+        e.addEventListener(`click`, () => {
+          (document
+            .querySelectorAll(`#pts-toggle button`)
+            .forEach((e) => e.classList.remove(`active`)),
+            e.classList.add(`active`),
+            (r.innerHTML = e.dataset.v === `team` ? i() : a()));
+        });
+      }));
+  }
+  function _e(e) {
+    let n = (c[e.id] || []).map((e) => ({
+      ...t.find((t) => t.id === e.id),
+      role: e.role,
+    }));
+    return `
+    <div class="flex-between mb-16">
+      <span class="text-muted" style="font-size:13px;">${n.length} members total</span>
+    </div>
+    <div class="table-wrap"><table class="data-table">
+      <thead><tr><th>Name</th><th>Project Role</th><th>Email</th></tr></thead>
+      <tbody>
+        ${n
+          .map(
+            (e) => `
+          <tr><td style="font-weight:500;">${e.name}</td><td class="text-muted">${e.role}</td><td class="text-muted">${e.email}</td>
+          </tr>
+        `,
+          )
+          .join(``)}
+      </tbody>
+    </table></div>
+  `;
+  }
+  function ye() {
+    return `
+    <div class="page-header">
+      <div><h1 class="page-title">Project Dashboard</h1><p class="page-subtitle">Multi-project summary view</p></div>
+    </div>
+    <div class="tabs-track mb-16" id="pdash-tabs">
+      <button data-t="traffic" class="active">Status Board</button>
+      <button data-t="timeline">Milestone Timeline</button>
+      <button data-t="timesheet">Hours Overview</button>
+      <button data-t="risk">Risk Summary</button>
+    </div>
+    <div id="pdash-content"></div>
+  `;
+  }
+  function be() {
+    let e = document.getElementById(`pdash-content`),
+      t = { traffic: Se, timeline: we, timesheet: Ee, risk: Oe },
+      n = { traffic: Ce, timeline: Te, timesheet: De, risk: ke },
+      r = (r) => {
+        ((e.innerHTML = t[r]()), (n[r] || (() => {}))());
+      };
+    (r(`traffic`),
+      document.querySelectorAll(`#pdash-tabs button`).forEach((e) => {
+        e.addEventListener(`click`, () => {
+          (document
+            .querySelectorAll(`#pdash-tabs button`)
+            .forEach((e) => e.classList.remove(`active`)),
+            e.classList.add(`active`),
+            r(e.dataset.t));
+        });
+      }));
+  }
+  function xe(e) {
+    let t = Math.round((new Date(`2026-08-20`) - new Date(e)) / 864e5);
+    return t > 7
+      ? `<div class="text-danger" style="font-size:11px; margin-top:2px;">${y(`alert`, ``)} Data not updated for ${t} days</div>`
+      : ``;
+  }
+  function Se() {
+    return `
+    <div class="toolbar-row">
+      <div class="toolbar-left">
+        <div class="tabs-track" id="tl-filter">
+          <button data-h="all" class="active">All</button>
+          <button data-h="red">At Risk</button>
+          <button data-h="yellow">Needs Attention</button>
+          <button data-h="green">Healthy</button>
+        </div>
+        <div class="search-box">${y(`search`)}<input class="filter-input" id="tl-search" placeholder="Search projects..."></div>
+      </div>
+    </div>
+    <div class="table-wrap"><table class="data-table">
+      <thead><tr><th>Health</th><th>Project Name</th><th>Delivery Deadline</th><th style="min-width:140px;">Overall Progress</th><th>Next Milestone</th><th>Owner</th><th>Health Summary</th><th class="num">Hours Used</th><th>Change Count</th></tr></thead>
+      <tbody id="tl-tbody"></tbody>
+    </table></div>
+  `;
+  }
+  function Ce() {
+    let e = `all`,
+      t = ``,
+      r = document.getElementById(`tl-tbody`),
+      i = {
+        "on-track": [`On Track`, `badge-success`],
+        upcoming: [`Upcoming`, `badge-warning`],
+        overdue: [`Overdue`, `badge-danger`],
+      },
+      a = () => {
+        let a = n.filter(
+          (n) =>
+            (e === `all` || n.health === e) &&
+            (!t || n.name.toLowerCase().includes(t)),
+        );
+        r.innerHTML = a.length
+          ? a
+              .map((e) => {
+                let t = Math.round((e.consumedHours / e.contractedHours) * 100),
+                  [n, r] = i[e.nextMilestone.status];
+                return `
+        <tr>
+          <td><span class="health-dot ${e.health}"></span></td>
+          <td style="font-weight:500;"><a class="project-link" href="#/project-detail/${e.id}">${e.name}</a><div class="text-subtle" style="font-size:11.5px;">${e.client}</div></td>
+          <td class="text-muted">${e.endDate}</td>
+          <td><div class="flex-between" style="gap:8px;"><div class="progress-bar-track" style="margin-top:0; flex:1;"><div class="progress-bar-fill ${e.health === `red` ? `danger` : e.health === `yellow` ? `warning` : `success`}" style="width:${e.progress}%"></div></div><span style="font-size:12px; font-weight:600;">${e.progress}%</span></div></td>
+          <td>${e.nextMilestone.name}<div><span class="badge ${r}" style="margin-top:4px;">${n}</span></div></td>
+          <td class="text-muted">${e.owner}</td>
+          <td style="max-width:220px; font-size:12.5px;">${e.healthSummary}${xe(e.lastUpdate)}</td>
+          <td class="num">${t}%${t >= 80 ? ` <span class="badge badge-danger">Warning</span>` : t >= 60 ? ` <span class="badge badge-warning">Watch</span>` : ``}</td>
+          <td class="num">${e.changeOrders}</td>
+        </tr>
+      `;
+              })
+              .join(``)
+          : `<tr><td colspan="9"><div class="empty-state">No matching projects</div></td></tr>`;
+      };
+    (a(),
+      document.querySelectorAll(`#tl-filter button`).forEach((t) =>
+        t.addEventListener(`click`, () => {
+          (document
+            .querySelectorAll(`#tl-filter button`)
+            .forEach((e) => e.classList.remove(`active`)),
+            t.classList.add(`active`),
+            (e = t.dataset.h),
+            a());
+        }),
+      ),
+      document.getElementById(`tl-search`).addEventListener(`input`, (e) => {
+        ((t = e.target.value.toLowerCase()), a());
+      }));
+  }
+  function we() {
+    let e = r
+      .filter((e) => [`upcoming`, `overdue`, `in-progress`].includes(e.status))
+      .slice(0, 4);
+    return `
+    <div class="timeline-summary">
+      <button class="timeline-summary-header" id="tl-summary-toggle" style="width:100%" aria-expanded="true">
+        <span style="font-weight:600; font-size:14px;">Upcoming and overdue milestones</span>
+        ${y(`chevronDown`, ``)}
+      </button>
+      <div id="tl-summary-body" class="mt-16">
+        ${e
+          .map((e) => {
+            let t = g(e.projectId);
+            return `<div class="flex-between" style="padding:8px 0; border-bottom:1px solid var(--color-hairline); font-size:13px;">
+            <span>${e.name} <span class="text-subtle">(${t.name})</span></span>
+            <span>${O(e.status)} <span class="text-muted" style="margin-left:8px;">${t.owner}</span></span>
+          </div>`;
+          })
+          .join(``)}
+      </div>
+    </div>
+    <div class="flex-between mb-16">
+      <div style="display:flex; gap:8px; align-items:center;">
+        <button class="btn btn-secondary btn-sm" id="mt-prev" aria-label="Previous month">${y(`chevronRight`, `flip`)}</button>
+        <span style="font-weight:600; font-size:14px;" id="mt-title"></span>
+        <button class="btn btn-secondary btn-sm" id="mt-next" aria-label="Next month">${y(`chevronRight`, ``)}</button>
+      </div>
+    </div>
+    <div class="calendar-grid" id="mt-calendar"></div>
+  `;
+  }
+  function Te() {
+    const toggle = document.getElementById("tl-summary-toggle");
+    toggle.onclick = () => {
+      const body = document.getElementById("tl-summary-body");
+      body.hidden = !body.hidden;
+      toggle.setAttribute("aria-expanded", String(!body.hidden));
+    };
+    const month = new Date(2026, 7, 1);
+    const grid = document.getElementById("mt-calendar");
+    const colors = {
+      completed: "badge-success",
+      "in-progress": "badge-info",
+      upcoming: "badge-neutral",
+      overdue: "badge-danger",
+    };
+    function show() {
+      grid.replaceChildren();
+      document.getElementById("mt-title").textContent =
+        month.toLocaleDateString("en-US", { month: "long", year: "numeric" });
+      const days = new Date(
+        month.getFullYear(),
+        month.getMonth() + 1,
+        0,
+      ).getDate();
+      const prefix =
+        month.getFullYear() +
+        "-" +
+        String(month.getMonth() + 1).padStart(2, "0") +
+        "-";
+      for (const name of ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]) {
+        const cell = document.createElement("strong");
+        cell.style.cssText =
+          "font-size:12px;padding:8px;text-align:center;background:white";
+        cell.textContent = name;
+        grid.append(cell);
+      }
+      for (let day = 1 - ((month.getDay() + 6) % 7); day <= days; day++) {
+        const cell = document.createElement("div");
+        cell.className = "calendar-cell";
+        grid.append(cell);
+        if (day < 1) continue;
+        const milestones = r.filter(
+          (m) => m.end === prefix + String(day).padStart(2, "0"),
+        );
+        cell.innerHTML = `<div class="day-num">${day}</div>${milestones.map((m) => `<a class="calendar-event ${colors[m.status]}" href="#/project-detail/${m.projectId}">${m.name}</a>`).join("")}`;
+      }
+    }
+    document.getElementById("mt-prev").onclick = () => {
+      month.setMonth(month.getMonth() - 1);
+      show();
+    };
+    document.getElementById("mt-next").onclick = () => {
+      month.setMonth(month.getMonth() + 1);
+      show();
+    };
+    show();
+  }
+  function Ee() {
+    let e = n.reduce((e, t) => e + t.consumedHours, 0),
+      r = Math.round(e / t.filter((e) => e.status === `Enabled`).length),
+      i = t.filter((e) => e.status === `Enabled`).length - 5;
+    return `
+    <div class="stat-grid">
+      <div class="stat-card"><div class="stat-label">Total Project Hours</div><div class="stat-value">${e.toLocaleString()}h</div></div>
+      <div class="stat-card"><div class="stat-label">Average per Team Member</div><div class="stat-value">${r}h</div></div>
+      <div class="stat-card"><div class="stat-label">Members with Unlogged Hours</div><div class="stat-value ${i > 0 ? `warn` : ``}">${i}</div></div>
+    </div>
+    <h2 class="section-title">Project hours and contract progress</h2>
+    <div class="table-wrap mb-16"><table class="data-table">
+      <thead><tr><th>Project</th><th class="num">Used This Month</th><th style="min-width:160px;">Contract Hours Used</th><th class="num">Avg. Monthly Rate</th><th>Overrun Forecast</th></tr></thead>
+      <tbody>
+        ${n
+          .map((e) => {
+            let t = Math.round((e.consumedHours / e.contractedHours) * 100),
+              n = Math.round(t / 5);
+            return `<tr><td style="font-weight:500;">${e.name}</td><td class="num">${Math.round(e.consumedHours / 6)}h</td>
+            <td><div class="progress-bar-track" style="margin-top:0;"><div class="progress-bar-fill ${t >= 80 ? `danger` : t >= 60 ? `warning` : ``}" style="width:${t}%"></div></div></td>
+            <td class="num">${n}%</td>
+            <td>${t >= 80 ? `<span class="badge badge-danger">High Risk</span>` : t >= 60 ? `<span class="badge badge-warning">Watch</span>` : `<span class="badge badge-success">Normal</span>`}</td></tr>`;
+          })
+          .join(``)}
+      </tbody>
+    </table></div>
+    <h2 class="section-title">Hours by member</h2>
+    <div class="table-wrap"><table class="data-table">
+      <thead><tr><th>Member</th><th class="num">Hours This Month</th><th>Status</th></tr></thead>
+      <tbody>
+        ${t
+          .filter((e) => e.status === `Enabled`)
+          .map((e, t) => {
+            let n = f(t * 11 + 3) * 4,
+              r = n > 190,
+              i = n < 150;
+            return `<tr><td style="font-weight:500;">${e.name}</td><td class="num">${n}h</td><td>${r ? `<span class="badge badge-danger">Overloaded</span>` : i ? `<span class="badge badge-warning">Underutilized</span>` : `<span class="badge badge-success">Normal</span>`}</td></tr>`;
+          })
+          .join(``)}
+      </tbody>
+    </table></div>
+  `;
+  }
+  function De() {}
+  function Oe() {
+    return (
+      [
+        ...a.map((e) => ({ ...e, kind: `Issue` })),
+        ...o.map((e) => ({ ...e, kind: `Risk` })),
+      ],
+      `
+    <div class="toolbar-row">
+      <div class="tabs-track" id="risk-filter">
+        <button data-s="all" class="active">All</button>
+        <button data-s="High">High</button>
+        <button data-s="Medium">Medium</button>
+        <button data-s="Low">Low</button>
+      </div>
+    </div>
+    <div class="table-wrap"><table class="data-table">
+      <thead><tr><th>Project</th><th>Category</th><th>Title</th><th>Severity</th><th>Type</th><th>Owner</th><th>Planned Resolution Date</th><th>Status</th></tr></thead>
+      <tbody id="risk-tbody"></tbody>
+    </table></div>
+  `
+    );
+  }
+  function ke() {
+    let e = [
+        ...a.map((e) => ({ ...e, kind: `Issue` })),
+        ...o.map((e) => ({ ...e, kind: `Risk` })),
+      ],
+      t = document.getElementById(`risk-tbody`),
+      n = (n) => {
+        let r = n === `all` ? e : e.filter((e) => e.severity === n);
+        t.innerHTML = r.length
+          ? r
+              .map(
+                (e) => `
+      <tr>
+        <td class="text-muted">${g(e.projectId).name}</td>
+        <td><span class="badge ${e.kind === `Risk` ? `badge-warning` : `badge-danger`}">${e.kind}</span></td>
+        <td style="font-weight:500;">${e.title}</td>
+        <td>${J(e.severity)}</td>
+        <td class="text-muted">${e.type}</td>
+        <td class="text-muted">${e.owner}</td>
+        <td class="text-muted">${e.plannedDate}</td>
+        <td>${Y(e.status)}</td>
+      </tr>
+    `,
+              )
+              .join(``)
+          : `<tr><td colspan="8"><div class="empty-state">No records yet</div></td></tr>`;
+      };
+    (n(`all`),
+      document.querySelectorAll(`#risk-filter button`).forEach((e) =>
+        e.addEventListener(`click`, () => {
+          (document
+            .querySelectorAll(`#risk-filter button`)
+            .forEach((e) => e.classList.remove(`active`)),
+            e.classList.add(`active`),
+            n(e.dataset.s));
+        }),
+      ));
+  }
+  function Ae(count = 6) {
+    const weeks = d.slice(-count);
+    let e = [];
+    return (
+      p.forEach((t) =>
+        t.weeks.slice(-count).forEach((n, r) => {
+          n.hours > 48
+            ? e.push(`${t.member} is overloaded in ${weeks[r]} (${n.hours}h)`)
+            : n.hours < 45 &&
+              e.push(
+                `${t.member} is underutilized in ${weeks[r]} (${n.hours}h)`,
+              );
+        }),
+      ),
+      `
+    <div class="page-header">
+      <div><h1 class="page-title">Resource Allocation</h1><p class="page-subtitle">Member × weekly hours allocation matrix, at a glance for team saturation</p></div>
+      <div class="page-header-actions">
+        <div class="view-toggle" id="ra-range-toggle"><button data-r="4" class="${count === 4 ? "active" : ""}">4 Weeks</button><button data-r="6" class="${count === 6 ? "active" : ""}">6 Weeks</button></div>
+      </div>
+    </div>
+    <div class="conflict-banner">${y(`alert`, ``)} Detected ${e.length} workload conflicts: ${e.slice(0, 2).join(`; `)}${e.length > 2 ? ` and more` : ``}</div>
+    <div class="matrix-wrap"><table class="matrix-table">
+      <thead><tr><th>Member</th>${weeks.map((e) => `<th>${e}</th>`).join(``)}</tr></thead>
+      <tbody>
+        ${p
+          .map(
+            (e) => `
+          <tr><td>${e.member}</td>
+            ${e.weeks
+              .slice(-count)
+              .map(
+                (e) =>
+                  `<td><div class="matrix-cell ${e.hours > 48 ? `over` : e.hours < 45 ? `under` : `normal`}"><div class="hrs">${e.hours}h</div><div class="projs">${e.projects.join(` / `)}</div></div></td>`,
+              )
+              .join(``)}
+          </tr>
+        `,
+          )
+          .join(``)}
+      </tbody>
+    </table></div>
+    <div style="display:flex; gap:16px; margin-top:14px; font-size:12.5px;" class="text-muted">
+      <span><span class="health-dot green" style="background:#22c55e;"></span> 45-48h Normal</span>
+      <span><span class="health-dot yellow" style="background:#f5a623;"></span> &lt;45h Underutilized</span>
+      <span><span class="health-dot red" style="background:#e5484d;"></span> &gt;48h Overloaded</span>
+    </div>
+  `
+    );
+  }
+  function je() {
+    for (const btn of document.querySelectorAll("#ra-range-toggle button")) {
+      btn.onclick = () => {
+        document.getElementById("page-content").innerHTML = Ae(
+          Number(btn.dataset.r),
+        );
+        je();
+        document
+          .querySelector("#ra-range-toggle .active")
+          .focus({ preventScroll: true });
+      };
+    }
+  }
+  function Me(e) {
+    return `<span class="badge ${{ Enabled: `badge-success`, "Pending Activation": `badge-warning`, Disabled: `badge-neutral` }[e]}">${{ Enabled: `Enabled`, "Pending Activation": `Pending Activation`, Disabled: `Disabled` }[e]}</span>`;
+  }
+  function Z(e) {
+    let [t, n] = {
+      active: [`Active`, `badge-success`],
+      expiring: [`Expiring Soon`, `badge-warning`],
+      expired: [`Expired`, `badge-neutral`],
+    }[e];
+    return `<span class="badge ${n}">${t}</span>`;
+  }
+  function Ne() {
+    return `
+    <div class="page-header">
+      <div><h1 class="page-title">User Management</h1><p class="page-subtitle">Team members and client access</p></div>
+    </div>
+    <div class="tabs-track mb-16" id="um-tabs">
+      <button data-t="members" class="active">Member Management</button>
+      <button data-t="links">External Access</button>
+    </div>
+    <div id="um-content"></div>
+  `;
+  }
+  function Pe() {
+    let e = document.getElementById(`um-content`),
+      t = (t) => {
+        ((e.innerHTML = t === `members` ? Fe() : Le()),
+          (t === `members` ? Ie : Re)());
+      };
+    (t(`members`),
+      document.querySelectorAll(`#um-tabs button`).forEach((e) =>
+        e.addEventListener(`click`, () => {
+          (document
+            .querySelectorAll(`#um-tabs button`)
+            .forEach((e) => e.classList.remove(`active`)),
+            e.classList.add(`active`),
+            t(e.dataset.t));
+        }),
+      ));
+  }
+  function Fe() {
+    return `
+    <div class="toolbar-row">
+      <div class="toolbar-left">
+        <select class="filter-select" id="um-role-filter"><option value="all">All Roles</option><option value="Super Admin">Super Admin</option><option value="Team Member">Team Member</option></select>
+        <select class="filter-select" id="um-status-filter"><option value="all">All Statuses</option><option value="Enabled">Enabled</option><option value="Pending Activation">Pending Activation</option><option value="Disabled">Disabled</option></select>
+      </div>
+    </div>
+    <div class="table-wrap"><table class="data-table">
+      <thead><tr><th>Name</th><th>Email</th><th>Feishu Linked</th><th>Role</th><th>Status</th></tr></thead>
+      <tbody id="um-tbody"></tbody>
+    </table></div>
+  `;
+  }
+  function Ie() {
+    let e = `all`,
+      n = `all`,
+      r = document.getElementById(`um-tbody`),
+      i = () => {
+        let a = t.filter(
+          (t) =>
+            (e === `all` || t.role === e) && (n === `all` || t.status === n),
+        );
+        r.innerHTML =
+          a
+            .map(
+              (e) => `
+      <tr>
+        <td style="font-weight:500;">${e.name}</td>
+        <td class="text-muted">${e.email}</td>
+        <td>${e.feishu ? `<span class="badge badge-success">${y(`check`, ``)} Linked</span>` : `<span class="badge badge-neutral">Not Linked</span>`}</td>
+        <td class="text-muted">${e.role === `Super Admin` ? `Super Admin` : `Team Member`}</td>
+        <td>${Me(e.status)}</td>
+      </tr>
+    `,
+            )
+            .join(``) ||
+          '<tr><td colspan="5" class="empty-state">No matching members</td></tr>';
+      };
+    (i(),
+      document
+        .getElementById(`um-role-filter`)
+        .addEventListener(`change`, (t) => {
+          ((e = t.target.value), i());
+        }),
+      document
+        .getElementById(`um-status-filter`)
+        .addEventListener(`change`, (e) => {
+          ((n = e.target.value), i());
+        }));
+  }
+  function Le() {
+    return `
+    <div class="stat-grid">
+      <div class="stat-card"><div class="stat-label">Active Links</div><div class="stat-value">${m.filter((e) => e.status === `active`).length}</div></div>
+      <div class="stat-card"><div class="stat-label">Views in Last 30 Days</div><div class="stat-value">142</div></div>
+      <div class="stat-card"><div class="stat-label">Links Expiring Soon</div><div class="stat-value warn">${m.filter((e) => e.status === `expiring`).length}</div></div>
+    </div>
+    <div class="table-wrap"><table class="data-table">
+      <thead><tr><th>Project</th><th>Access Scope</th><th>Created By</th><th>Created At</th><th>Last Accessed</th><th>Expires At</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+        ${m
+          .map(
+            (e) => `
+          <tr>
+            <td style="font-weight:500;">${e.project}</td>
+            <td class="text-muted">${e.scope}</td>
+            <td class="text-muted">${e.creator}</td>
+            <td class="text-muted">${e.createdAt}</td>
+            <td class="text-muted">${e.lastAccessed}</td>
+            <td class="${e.status === `expiring` ? `text-danger` : ``}" style="${e.status === `expiring` ? `font-weight:600;` : ``}">${e.expiresAt}</td>
+            <td>${Z(e.status)}</td>
+            <td style="text-align:right; white-space:nowrap;">
+              <a class="btn btn-secondary btn-sm" href="#/progress-sharing/${e.id}">View Client Page</a>
+            </td>
+          </tr>
+        `,
+          )
+          .join(``)}
+      </tbody>
+    </table></div>
+  `;
+  }
+  function Re() {}
+  function Q() {
+    return `
+    <div class="page-header">
+      <div><h1 class="page-title">Progress Sharing</h1><p class="page-subtitle">Select a sharing link to preview the read-only progress page seen by clients</p></div>
+    </div>
+    <div class="table-wrap"><table class="data-table">
+      <thead><tr><th>Project</th><th>Access Scope</th><th>Expires At</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+        ${m
+          .map(
+            (e) => `
+          <tr class="clickable" data-link="${e.id}">
+            <td style="font-weight:500;">${e.project}</td>
+            <td class="text-muted">${e.scope}</td>
+            <td class="text-muted">${e.expiresAt}</td>
+            <td>${Z(e.status)}</td>
+            <td style="text-align:right;"><button class="btn btn-secondary btn-sm">View Client Page →</button></td>
+          </tr>
+        `,
+          )
+          .join(``)}
+      </tbody>
+    </table></div>
+  `;
+  }
+  function ze() {
+    document.querySelectorAll(`tr[data-link]`).forEach((e) =>
+      e.addEventListener(`click`, () => {
+        location.hash = `#/progress-sharing/` + e.dataset.link;
+      }),
+    );
+  }
+  function Be(e) {
+    let t = m.find((t) => t.id === e) || m[0],
+      r = n.find((e) => e.name === t.project) || n[0],
+      i = _(r.id);
+    return t.status === `expired`
+      ? `
+      <div class="share-shell">
+        <div class="empty-state" style="padding:80px 20px;">
+          <div style="font-size:32px; margin-bottom:12px;">${y(`alert`, ``)}</div>
+          <div style="font-size:16px; font-weight:600; margin-bottom:6px;">This sharing link has expired</div>
+          <div>The link has expired or been revoked. Please contact the project owner for a new sharing link.</div>
+          <button class="btn btn-secondary mt-16" id="ps-back">Back to ${Ue[returnRoute]}</button>
+        </div>
+      </div>
+    `
+      : `
+    <div class="share-shell">
+      <button class="btn btn-ghost btn-sm" id="ps-back">${y("chevronRight", "flip")} Back to ${Ue[returnRoute]}</button>
+      <div class="share-header">
+        <div style="display:flex; align-items:center; justify-content:center; gap:8px; margin-bottom:6px;">
+          <svg width="24" height="24" viewBox="0 0 28 28" fill="none"><path d="M6 22 14 4l8 18" stroke="#3b74e5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /><path d="M9.5 15h9" stroke="#3b74e5" stroke-width="2.6" stroke-linecap="round" /></svg>
+          <span style="font-weight:700; font-size:15px;">ProjectHub</span>
+        </div>
+        <h1 class="page-title" style="margin-bottom:4px;">${r.name}</h1>
+        <p class="page-subtitle">Client view · ${t.scope}</p>
+      </div>
+
+      <div class="card mb-16">
+        <div class="donut-wrap">
+          <div class="donut" style="background: conic-gradient(#3b74e5 0% ${r.progress}%, #e5e5e5 ${r.progress}% 100%);">
+            <div class="donut-center"><span class="pct">${r.progress}%</span><span class="lbl">Overall Completion</span></div>
+          </div>
+          <div>
+            <div class="stat-label">Delivery Deadline</div>
+            <div style="font-weight:600; font-size:16px; margin:4px 0 12px;">${r.endDate}</div>
+            <div class="stat-label">Next Milestone</div>
+            <div style="font-weight:600; font-size:14px; margin-top:4px;">${r.nextMilestone.name} (${r.nextMilestone.due})</div>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="section-title">Milestones & Tasks</h2>
+      ${
+        i
+          .map(
+            (e) => `
+        <div class="milestone-card">
+          <div class="milestone-header">
+            <div><div class="milestone-title-row"><span class="health-dot ${e.health}"></span><span class="milestone-name">${e.name}</span>${O(e.status)}</div>
+            <div class="milestone-dates">${e.start} → ${e.end}</div></div>
+            <div class="milestone-progress-wrap"><div class="progress-bar-track"><div class="progress-bar-fill ${e.status === `overdue` ? `danger` : e.status === `completed` ? `success` : ``}" style="width:${e.progress}%"></div></div><span style="font-size:12.5px; font-weight:600;">${e.progress}%</span></div>
+          </div>
+          ${v(e.id)
+            .slice(0, 3)
+            .map(
+              (e) => `
+            <div class="task-row" style="grid-template-columns: 1fr 100px 90px 70px;">
+              <div>${e.name}</div><div class="text-muted">${e.owner}</div><div class="text-muted">${e.plannedEnd}</div><div>${F(e.status)}</div>
+            </div>
+          `,
+            )
+            .join(``)}
+        </div>
+      `,
+          )
+          .join(``) || '<div class="empty-state">No milestones yet</div>'
+      }
+
+      <h2 class="section-title">Recent Updates</h2>
+      <div class="card">
+        <ul style="display:flex; flex-direction:column; gap:14px;">
+          <li style="font-size:13px;"><strong>${r.lastUpdate}</strong> — ${r.healthSummary}</li>
+        </ul>
+      </div>
+
+    </div>
+  `;
+  }
+  function Ve() {
+    document.getElementById("ps-back").onclick = goBack;
+  }
+  function He() {
+    let e = (location.hash.replace(/^#\//, ``) || `my-projects`).split(/\//);
+    return { name: e[0], param: e[1] };
+  }
+  var Ue = {
+    "my-projects": `My Projects`,
+    "my-todos": `My To-dos`,
+    "my-timesheet": `My Timesheet`,
+    "project-management": `Project Management`,
+    "project-detail": `Project Detail`,
+    "project-dashboard": `Project Dashboard`,
+    "resource-allocation": `Resource Allocation`,
+    "user-management": `User Management`,
+    "progress-sharing": `Progress Sharing`,
+  };
+  let returnRoute = "project-dashboard";
+  let listPage, currentList;
+  function goBack() {
+    location.replace("#/" + returnRoute);
+  }
+  function $() {
+    let { name: e, param: t } = He(),
+      n = document.getElementById(`app-root`);
+    const subpage = e === "project-detail" || (e === "progress-sharing" && t);
+    if (
+      !Object.hasOwn(Ue, e) ||
+      (e === "project-detail" && !g(t)) ||
+      (e === "progress-sharing" && t && !m.some((row) => row.id === t))
+    ) {
+      location.replace("#/project-dashboard");
+      return;
+    }
+    if (subpage && currentList) {
+      dismissMenus();
+      returnRoute = currentList;
+      const content = document.querySelector("#page-content");
+      listPage = {
+        nodes: [...n.children],
+        scroll: content.scrollTop,
+        y: scrollY,
+        focus: document.activeElement,
+        title: document.title,
+      };
+    }
+    currentList = subpage ? null : e;
+    if (!subpage && listPage && e === returnRoute) {
+      n.replaceChildren(...listPage.nodes);
+      document.title = listPage.title;
+      document.querySelector("#page-content").scrollTop = listPage.scroll;
+      window.scrollTo(0, listPage.y);
+      listPage.focus?.focus({ preventScroll: true });
+      listPage = null;
+      return;
+    }
+    if (!subpage) listPage = null;
+    if (e === `progress-sharing` && t) {
+      window.scrollTo(0, 0);
+      ((document.title = `ProjectHub · Client Progress Sharing`),
+        (n.innerHTML = Be(t)),
+        Ve());
+      return;
+    }
+    if (!x(e) && e !== `project-detail`) {
+      location.hash = `#/my-projects`;
+      return;
+    }
+    ((n.innerHTML = `
+    <div class="app-shell">
+      <div id="sidebar-slot"></div>
+      <div class="main-col">
+        <div id="topbar-slot"></div>
+        <div class="content" id="page-content"></div>
+      </div>
+    </div>
+    <div id="global-overlay"></div>
+  `),
+      oe(e === "project-detail" ? returnRoute : e),
+      (document.title = `ProjectHub · ` + (Ue[e] || ``)));
+    let r = document.getElementById(`page-content`);
+    switch (e) {
+      case `my-projects`:
+        ((r.innerHTML = k()), M());
+        break;
+      case `my-todos`:
+        ((r.innerHTML = I()), L());
+        break;
+      case `my-timesheet`:
+        ((r.innerHTML = z()), B());
+        break;
+      case `project-management`:
+        ((r.innerHTML = V()), H());
+        break;
+      case `project-detail`:
+        ((r.innerHTML = U(t)), W(t));
+        break;
+      case `project-dashboard`:
+        ((r.innerHTML = ye()), be());
+        break;
+      case `resource-allocation`:
+        ((r.innerHTML = Ae()), je());
+        break;
+      case `user-management`:
+        ((r.innerHTML = Ne()), Pe());
+        break;
+      case `progress-sharing`:
+        ((r.innerHTML = Q()), ze());
+        break;
+      default:
+        r.innerHTML = `<div class="empty-state">Page not found</div>`;
+    }
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", $);
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", $, { once: true });
+  else $();
+  window.__LIGHT_SYSTEM_REACT_SPA_READY__ = true;
+})();
+</script>
+<script>
+// The embedding page can mirror navigation without reading the app's DOM.
+if (window.parent !== window) {
+  const send = (type) =>
+    parent.postMessage(
+      { source: "projecthub-preview", type, route: location.hash },
+      "*",
+    );
+  addEventListener("load", () => {
+    if (document.querySelector("#app-root")?.childElementCount) send("ready");
+  });
+  addEventListener("hashchange", () => send("navigate"));
+  addEventListener("pointerdown", () => send("interact"), true);
+  addEventListener(
+    "keydown",
+    (e) => { if(!e.defaultPrevented) send(e.key === "Escape" ? "escape" : "interact") },
+  );
+  let hoverSent = false;
+  addEventListener("pointermove", (e) => {
+    if (
+      !hoverSent &&
+      e.pointerType === "mouse" &&
+      (e.movementX || e.movementY)
+    ) {
+      hoverSent = true;
+      send("hover");
+    }
+  });
+  document.documentElement.addEventListener("pointerleave", () => {
+    hoverSent = false;
+  });
+}
+</script></body></html>

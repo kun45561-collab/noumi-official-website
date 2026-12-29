@@ -1,0 +1,64 @@
+.cards.cards {
+  margin-top: clamp(16px, 1.55vw, 24px);
+  margin-bottom: clamp(88px, 9vw, 165px);
+  color: #15161a;
+}
+.expertise {
+  scroll-margin-top: 100px;
+  --tone: #234dac;
+  --text-gradient: linear-gradient(90deg, #1452c9, #355ee0 48%, #7743cb);
+}
+.guidance {
+  --tone: #93460e;
+  --text-gradient: linear-gradient(90deg, #c42544, #bf410d 55%, #ad5100);
+}
+.eyebrow {
+  margin: calc(var(--inset) + 4px) var(--inset) 0;
+  font:
+    600 14px/1.4 'Headlands Inter',
+    system-ui,
+    sans-serif;
+  color: var(--tone);
+  letter-spacing: -0.01em;
+}
+.cards article h2 {
+  margin-top: 13px;
+  max-width: 14em;
+}
+.cards article p {
+  color: #424953;
+}
+.cards ul {
+  margin: clamp(18px, 2cqw, 26px) var(--inset) var(--inset);
+  padding: 0 0 0 1.15em;
+  list-style: disc;
+  font:
+    400 clamp(15px, 1.26cqw, 17px)/1.48 'Headlands Inter',
+    system-ui,
+    sans-serif;
+  color: #2c3441;
+  letter-spacing: -0.014em;
+}
+.cards li {
+  padding-left: 0.22em;
+  text-wrap: pretty;
+}
+.cards li + li {
+  margin-top: 0.7em;
+}
+.cards li::marker {
+  color: var(--tone);
+}
+.cards strong {
+  font-weight: 610;
+  color: #17191e;
+}
+@media (max-width: 900px) {
+  .cards.cards {
+    margin-top: 18px;
+    margin-bottom: 64px;
+  }
+  .cards ul {
+    font-size: clamp(15px, 2.6cqw, 17px);
+  }
+}

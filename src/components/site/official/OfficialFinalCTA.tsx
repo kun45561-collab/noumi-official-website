@@ -6,6 +6,7 @@ import {
   OFFICIAL_PRODUCT_AUTH_TARGET_PATH,
   OFFICIAL_PRODUCT_AUTH_URL,
 } from '@/lib/site/official-site'
+import { productEntry } from './headlands/productEntry'
 import styles from './OfficialFinalCTA.module.css'
 
 /** Shared closing invitation, rendered once before the global footer. */
@@ -22,7 +23,7 @@ export function OfficialFinalCTA() {
         </div>
         <Link
           className="noumi-modern-cta"
-          href={OFFICIAL_PRODUCT_AUTH_URL}
+          href={pathname === '/' ? productEntry('/') : OFFICIAL_PRODUCT_AUTH_URL}
           data-analytics-cta-id="global_band_try_free"
           data-analytics-event="official_cta_clicked"
           data-analytics-placement="cta_band"

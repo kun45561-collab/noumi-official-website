@@ -75,6 +75,8 @@ Key 绑定用户继续受现有 Payload access 控制：
 | `cms_versions_list` / `cms_versions_restore`     | 版本历史与恢复                                              |
 | `cms_media_upload`                               | base64 图片上传，最大 4 MiB                                 |
 | `cms_preview_url`                                | 生成带预览密钥的草稿地址                                    |
+| `site_home_models_get` | 读取首页演示型号和版本，需要 `read` 或 `ops` |
+| `site_home_models_update` | 更新首页演示型号，需要 `ops` 和管理员角色 |
 | `page_changes_list`                              | 按北京时间日期、来源、模块和类型筛选页面变更明细            |
 | `page_changes_stats`                             | 按模块、日期或来源统计上新、更新次数和去重页数              |
 | `page_changes_history`                           | 按官网 URL 或路径查询该页变更历史和建档状态                 |
@@ -143,3 +145,11 @@ curl -sS http://localhost:3000/api/mcp \
 ```
 
 正式站发布后先检查 `/api/site/health` 的 `revision`，再对 `https://noumi.ai/api/mcp` 做一次 `initialize` 和 `tools/list`。MCP 不再提供 Staging/Preview 入口；测试请使用本地 `mode:start`，或在正式站使用独立测试 Key。
+
+## 更新首页演示模型
+
+在目标站点调用 `site_home_models_get`。保留返回的 `version`，编辑 `models` 中对应的位置，然后将整个 `{ version, models }` 交给 `site_home_models_update`。若提示版本冲突，请重新读取并只合并想改的型号。
+
+`claude`、`gemini`、`gpt` 各保留两个型号，`deepseek` 保留一个。请使用 1 至 48 个字符的不同显示名称。首选型号为 `claude` 的第一项。这里不接收密钥或路由参数。
+
+也可以进入当前站点的 [站点设置](/admin/globals/site-settings#home-model-settings)，在“首页演示模型”下点击“保存型号”。两种方式都按环境写入 R2。访客打开页面或重新打开模型菜单即可读取新名单，无需刷新快照或重新部署。

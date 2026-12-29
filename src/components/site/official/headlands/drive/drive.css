@@ -1,0 +1,109 @@
+/* Cloud drive scenes · shared stage ---------------------------------------- */
+.cds,
+.cds * {
+  box-sizing: border-box;
+}
+.cds {
+  position: absolute;
+  inset: 0;
+  container: drive / inline-size;
+  overflow: hidden;
+  border-radius: inherit;
+  background: #eff2f5;
+  color: #20262e;
+  line-height: 1.4;
+  font-family: 'Headlands Inter', Inter, system-ui, sans-serif;
+  font-feature-settings: 'cv11', 'ss03';
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.006em;
+  user-select: none;
+}
+.cds-stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 560px;
+  height: 560px;
+  transform: translate(-50%, -50%) scale(var(--cds-scale, 1));
+}
+.cds p {
+  margin: 0;
+}
+.cds img {
+  display: block;
+}
+.cds .cds-ficon {
+  flex: none;
+  display: block;
+}
+
+/* One full workspace window on a 560px square, with a visible edge on all sides. */
+.cds .win {
+  position: absolute;
+  inset: 14px;
+  overflow: hidden;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow:
+    0 0 0 1px rgb(34 53 78 / 8%),
+    0 3px 9px -4px rgb(34 53 78 / 15%);
+}
+.cds .win-bar {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  padding: 0 18px;
+  background: #fff;
+  border-bottom: 1px solid #e9edf1;
+}
+.cds .crumbs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  color: #586575;
+}
+.cds .crumbs strong {
+  font-weight: 600;
+  color: #20262e;
+}
+.cds .crumb-sep {
+  color: #99a6b2;
+}
+
+/* Cursor */
+.cds .cds-cursor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 50;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.cds .cds-cursor-arrow {
+  position: absolute;
+  left: -3px;
+  top: -2px;
+  transform-origin: 3px 2px;
+  filter: drop-shadow(0 1px 2px rgb(24 35 50 / 22%));
+}
+.cds .cds-cursor-ring {
+  position: absolute;
+  left: -14px;
+  top: -14px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgb(51 107 198 / 36%);
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cds .cds-cursor {
+    display: none;
+  }
+}

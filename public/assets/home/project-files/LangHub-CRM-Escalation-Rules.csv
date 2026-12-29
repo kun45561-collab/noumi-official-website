@@ -1,0 +1,7 @@
+Rule,Trigger,Action,Who
+D-3,Day 7,Send a private reminder,Rep
+D-3,Day 14,Flag the account at risk,Rep and manager
+D-3,Day 21,Review ownership,Sales Director
+D-4,Reason logged,Defer escalation by 14 days,Rep
+D-4,Second deferral,Acknowledge the exception,Manager
+D-5,Change in policy,Adjust all three thresholds,Sales Director

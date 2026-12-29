@@ -1,0 +1,7 @@
+Scenario,Test input,Expected result
+At the limit,Updated 13 Aug,No reminder at exactly 7 days
+Over the limit,Updated 12 Aug,Warn the manager on day 8
+Stale summary,Chenxi · 5 Aug,Show 15 days since the last update
+Drill down,Select Chenxi,Open the same project’s milestones
+Client link,Milestones only,Hide hours and resource allocations
+Revoked link,Use the old address,Deny access to the shared view

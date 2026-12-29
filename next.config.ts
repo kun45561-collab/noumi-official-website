@@ -1,5 +1,8 @@
 import { readFileSync, readdirSync } from 'node:fs'
+import { buildSync } from 'esbuild'
+import { homeRuntime } from './src/components/site/official/headlands/runtime'
 import type { NextConfig } from 'next'
+import { PHASE_DEVELOPMENT_SERVER, PHASE_PRODUCTION_BUILD } from 'next/constants'
 import { withPayload } from '@payloadcms/next/withPayload'
 import { renamedResources } from './src/lib/site/free-library-slugs'
 import { prepareResourceSlugs } from './tooling/free-library-slugs'
@@ -37,6 +40,18 @@ const nextConfig: NextConfig = {
     const rules = ['local', 'staging'].includes(process.env.NEXT_PUBLIC_APP_ENV || '')
       ? [{ source: '/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] }]
       : []
+    for (const source of ['/assets/home/headlands/:file*', '/assets/home/project-examples/:file*']) {
+      rules.push({
+        source,
+        headers: [
+          { key: 'Cache-Control', value: 'public, max-age=3600, stale-while-revalidate=86400' },
+        ],
+      })
+    }
+    rules.push({
+      source: '/assets/home/headlands/models.json',
+      headers: [{ key: 'Cache-Control', value: 'no-store' }],
+    })
     // Short-lived previews only. Keep editable files and share URLs revalidated.
     rules.push({
       source: '/assets/free-library/:slug/:file(.*\\.webp)',
@@ -141,4 +156,18 @@ if (siteHeaders) {
     })
 }
 
-export default config
+export default function loadConfig(phase: string) {
+  // Generate the early interactive workspace before Next inventories static files.
+  if (phase === PHASE_DEVELOPMENT_SERVER || phase === PHASE_PRODUCTION_BUILD) {
+    buildSync({
+      entryPoints: ['./src/components/site/official/headlands/start-home.js'],
+      bundle: true,
+      minify: true,
+      format: 'iife',
+      platform: 'browser',
+      target: 'es2022',
+      outfile: './public' + homeRuntime,
+    })
+  }
+  return config
+}

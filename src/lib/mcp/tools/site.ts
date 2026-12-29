@@ -2,7 +2,9 @@ import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { getCloudflareContext } from '@opennextjs/cloudflare'
 import * as z from 'zod'
 
-import { CMS_CONTENT_UPDATE_ROLES, CMS_LEGAL_UPDATE_ROLES } from '@/access/cms'
+import { CMS_ADMIN_ROLES, CMS_CONTENT_UPDATE_ROLES, CMS_LEGAL_UPDATE_ROLES } from '@/access/cms'
+import { readHomeModels, writeHomeModels } from '@/lib/site/home-models'
+import { providerSlots } from '@/lib/site/home-model-options'
 import { refreshOfficialSiteSnapshots } from '@/lib/site/official-cms'
 import {
   acquireOfficialSnapshotRefreshLock,
@@ -56,6 +58,50 @@ export function registerSiteTools(server: McpServer, auth: McpAuthContext): void
       ...(await readSiteHealth()),
       keyLabel: auth.key.label,
     })),
+  )
+
+  server.registerTool(
+    'site_home_models_get',
+    {
+      title: '读取首页演示模型',
+      description: '读取对话框中的七个型号及当前版本。修改前请先读取。',
+      annotations: { readOnlyHint: true, idempotentHint: true },
+    },
+    runMcpTool(async () => {
+      assertMcpScopes(auth, ['read', 'ops'])
+      return readHomeModels()
+    }),
+  )
+
+  const names = (n: number) => z.array(z.string().min(1).max(48)).length(n)
+  server.registerTool(
+    'site_home_models_update',
+    {
+      title: '更新首页演示模型',
+      description:
+        '仅更新官网演示中显示的型号。请保留其他型号并提交完整名单。需要 ops 权限和管理员角色。',
+      inputSchema: {
+        version: z.string().min(1).max(100).describe('site_home_models_get 返回的版本'),
+        models: z
+          .object({
+            claude: names(providerSlots.claude),
+            gemini: names(providerSlots.gemini),
+            gpt: names(providerSlots.gpt),
+            deepseek: names(providerSlots.deepseek),
+          })
+          .strict(),
+      },
+      annotations: { readOnlyHint: false, destructiveHint: false },
+    },
+    runMcpTool(async ({ models, version }) => {
+      assertMcpScopes(auth, ['ops'])
+      assertCmsRoles(auth, CMS_ADMIN_ROLES)
+      const result = await writeHomeModels(models, version)
+      if (result.error === 'version_conflict')
+        throw new McpToolError(result.error, '已有其他人更新，请重新读取后再修改。')
+      if (result.error) throw new McpToolError(result.error, '请检查型号数量、长度及重复的名称。')
+      return result
+    }),
   )
 
   server.registerTool(

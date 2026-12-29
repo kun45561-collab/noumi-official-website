@@ -1,0 +1,253 @@
+.cds-history .win {
+  background: #f0f3f6;
+}
+.cds-history .win-bar {
+  justify-content: space-between;
+}
+.cds-history .trace-version,
+.cds-history .trace-version-list,
+.cds-history .trace-version-list > div {
+  height: 26px;
+  line-height: 26px;
+  font-variant-numeric: tabular-nums;
+}
+.cds-history .trace-version {
+  overflow: hidden;
+}
+.cds-history .crumbs,
+.cds-history .trace-page-number {
+  color: #586575;
+  font-size: 16px;
+}
+.cds-history .trace-paper {
+  position: absolute;
+  inset: 58px 186px 10px 8px;
+  overflow: hidden;
+  background: white;
+  box-shadow:
+    0 0 0 1px #1c334413,
+    0 3px 7px -5px #1c334439;
+}
+.cds-history .trace-portrait {
+  position: absolute;
+  top: 11px;
+  left: 16px;
+  width: 306px;
+  height: 442px;
+}
+.cds-history .trace-record {
+  position: absolute;
+  inset: 0;
+  background: white;
+  isolation: isolate;
+}
+.cds-history .trace-record:not(.trace-record-10) {
+  clip-path: inset(125px 0 317px);
+}
+.cds-history .trace-portrait:after {
+  content: '';
+  position: absolute;
+  inset: 274px 0 0;
+  background: rgb(255 255 255 / 33%);
+}
+.cds-history .trace-mark {
+  position: absolute;
+  height: 21px;
+  border-radius: 3px;
+  background: #ffecad;
+  mix-blend-mode: multiply;
+}
+.cds-history .trace-record-10 .trace-mark {
+  background: #daeafd;
+}
+.cds-history .trace-wide {
+  position: absolute;
+  top: 14px;
+  left: 27px;
+  width: 462px;
+  isolation: isolate;
+  opacity: 0;
+}
+.cds-history .trace-wide img {
+  height: auto;
+  width: 100%;
+}
+.cds-history .trace-alert {
+  top: 28.3%;
+  left: 78.1%;
+  width: 20.4%;
+  height: 5.8%;
+}
+.cds-history .trace-hours {
+  top: 34.8%;
+  left: 0;
+  width: 54%;
+  height: 5.8%;
+}
+.cds-history .trace-versions {
+  --item: 84px;
+  position: absolute;
+  inset: 48px 0 0 auto;
+  width: 178px;
+  background: #fff;
+  border-left: 1px solid #e0e5eb;
+  padding-inline: 6px;
+}
+.cds-history :is(.trace-heading, .trace-citation, .trace-from, .trace-row-head, .trace-subject) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cds-history .trace-heading {
+  height: 54px;
+  padding-inline: 10px;
+  font-size: 18px;
+  font-weight: 600;
+}
+.cds-history .trace-list {
+  position: relative;
+}
+.cds-history .trace-selection {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--item);
+  border-radius: 8px;
+  background: #eaf2fe;
+  translate: 0 400%;
+}
+.cds-history .trace-row {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  height: var(--item);
+  padding: 0 10px;
+  font-size: 16px;
+  color: #4a5869;
+  gap: 3px;
+}
+.cds-history .trace-row-head {
+  font-variant-numeric: tabular-nums;
+  justify-content: space-between;
+  font-size: 14px;
+  color: #647184;
+}
+.cds-history .trace-row-head b {
+  font-weight: 600;
+  font-size: 17px;
+  color: #20262e;
+}
+.cds-history .trace-citation {
+  font-weight: 500;
+  gap: 6px;
+  font-size: 15px;
+  opacity: 0;
+  color: #2b62ab;
+}
+
+.cds-history .trace-mail {
+  position: absolute;
+  inset: 280px 8px 8px;
+  padding: 13px 19px;
+  background: white;
+  box-shadow:
+    0 0 0 1px #dfe4ea,
+    0 0 0 6px #f0f3f6;
+  border-radius: 10px;
+  translate: 0 110%;
+  color: #202124;
+  font:
+    18px/1.33 Arial,
+    sans-serif;
+  letter-spacing: normal;
+}
+.cds-history .trace-subject {
+  margin: 0 -19px 10px;
+  padding: 0 19px 11px;
+  border-bottom: 1px solid #edf0f3;
+  gap: 9px;
+}
+.cds-history .trace-subject strong {
+  font-weight: 500;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+}
+.cds-history .trace-inbox {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #edf0f2;
+  color: #4c5259;
+  font-size: 12px;
+}
+.cds-history .trace-from,
+.cds-history .trace-to {
+  color: #5f6368;
+  font-size: 14px;
+  line-height: 1.3;
+}
+.cds-history .trace-from b {
+  font-size: 16px;
+  color: #202124;
+}
+.cds-history .trace-from time {
+  margin-left: auto;
+  margin-right: 6px;
+}
+.cds-history .trace-to {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin: 1px 0 10px;
+}
+.cds-history .trace-greeting {
+  margin-bottom: 5px;
+}
+.cds-history .trace-unit {
+  white-space: nowrap;
+}
+.cds-history .trace-mail mark {
+  color: inherit;
+  border-radius: 3px;
+  background-color: transparent;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+@container drive (max-width:429px) {
+  .cds-history :is(.crumbs, .trace-page-number, .trace-heading, .trace-row-head b, .trace-from b) {
+    font-size: 20px;
+  }
+  .cds-history :is(.trace-row, .trace-citation, .trace-from) {
+    font-size: 18px;
+  }
+  .cds-history .trace-row-head {
+    font-size: 17px;
+  }
+  .cds-history .trace-row {
+    letter-spacing: -0.02em;
+    gap: 1px;
+  }
+  .cds-history .trace-subject {
+    margin-bottom: 8px;
+    padding-bottom: 7px;
+  }
+  .cds-history .trace-subject strong {
+    font-size: 21px;
+  }
+  .cds-history .trace-to {
+    font-size: 17px;
+    margin-bottom: 7px;
+  }
+  .cds-history .trace-greeting,
+  .cds-history .trace-company,
+  .cds-history .trace-subject strong span {
+    display: none;
+  }
+  .cds-history .trace-inbox {
+    font-size: 15px;
+  }
+  .cds-history .trace-mail {
+    font-size: 21px;
+    padding-block: 11px;
+    line-height: 1.24;
+  }
+}

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react'
 
+import { HomeModelSettings } from './HomeModelSettings'
 import './OfficialSnapshotControls.css'
 
 /** 快照刷新状态响应。 */
@@ -106,7 +107,7 @@ function formatRefreshSeconds(seconds: number | undefined): string {
  * Payload 后台官网快照控制面板。
  * @returns 快照控制 UI
  */
-export function OfficialSnapshotControls() {
+function SnapshotControls() {
   const [state, setState] = useState<SnapshotControlsState>({
     error: '',
     loading: true,
@@ -302,5 +303,14 @@ export function OfficialSnapshotControls() {
         </button>
       </div>
     </div>
+  )
+}
+
+export function OfficialSnapshotControls() {
+  return (
+    <>
+      <SnapshotControls />
+      <HomeModelSettings />
+    </>
   )
 }

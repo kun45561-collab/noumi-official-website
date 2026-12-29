@@ -1,0 +1,196 @@
+.cards {
+  container-type: inline-size;
+  width: min(91.6vw, 1320px);
+  margin: clamp(12px, 2vw, 36px) auto 0;
+  scroll-margin-top: 100px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(16px, 1.55vw, 24px);
+}
+.cards article {
+  overflow: hidden;
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  border-radius: clamp(22px, 2.2vw, 32px);
+  --inset: 3cqw;
+  text-align: left;
+}
+.connectors {
+  color: white;
+  background:
+    radial-gradient(
+      114% 60% at -48% -17%,
+      #3095fe,
+      #5a8dff 60%,
+      #4a8aff9f 71.5%,
+      #3b87ff44 83%,
+      transparent
+    ),
+    radial-gradient(180% 47% at 95% -31%, #738cff, #748aff 40%, #7b8cfdb7 66%, transparent),
+    radial-gradient(109% 74% at 127% 122%, #fc9400, #fe272e 50%, #fe0134c9 60%, transparent),
+    radial-gradient(
+      137% 158% at 93% 160%,
+      #ff006d,
+      #fe0199 66%,
+      #fd2facad 77%,
+      #fc5cbe5b 88%,
+      transparent
+    ),
+    #ff99fc;
+}
+.skills {
+  --text-gradient: linear-gradient(90deg, #3864ea, #8c4ee5 28%, #d42abc 49%, #eb006e 71%, #e23e13);
+}
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  @media (forced-colors: none) {
+    .cards .gradientText {
+      background-image: var(--text-gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+  }
+}
+.skills,
+.paper {
+  background: #f7f6f1;
+  color: #15161a;
+  box-shadow: inset 0 0 0 1px #1620320c;
+}
+.cards h2 {
+  margin: calc(var(--inset) + 4px) var(--inset) 0;
+  color: inherit;
+  font:
+    490 clamp(22px, 2.6cqw, 36px)/1.1 'Headlands Newsreader',
+    Georgia,
+    serif;
+  letter-spacing: -0.038em;
+  text-wrap: balance;
+}
+.cards p {
+  margin: 14px var(--inset) 0;
+  font:
+    400 clamp(15px, 1.315cqw, 17.5px)/1.52 'Headlands Inter',
+    system-ui,
+    sans-serif;
+  color: inherit;
+  letter-spacing: -0.014em;
+  text-wrap: pretty;
+}
+.skills p {
+  color: #53585f;
+}
+.cards article a {
+  margin: 24px var(--inset) 0;
+}
+.cards .connectors a {
+  background: white;
+  color: #1d1b24;
+}
+.cards .connectors a:hover {
+  background: #f1f5ff;
+  color: #1d1b24;
+}
+.wall {
+  width: 100%;
+  align-self: center;
+  /* Give the gradient mask room for the hop without shifting the rows. */
+  --hop-room: 2%;
+  padding-block: var(--hop-room);
+  margin-block: calc(var(--inset) - var(--hop-room)) calc(0px - var(--hop-room));
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #0002 10%,
+    #0005 18%,
+    #000b 31%,
+    #000 43%,
+    #000 57%,
+    #000b 69%,
+    #0005 82%,
+    #0002 90%,
+    transparent
+  );
+}
+.wall > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.55%;
+}
+.wall > div + div {
+  margin-top: 2.2%;
+}
+.wall span {
+  display: grid;
+  place-items: center;
+  flex: 0 0 10.3%;
+  min-width: 0;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(165deg, #fffffff5, #f8f7f5f2);
+}
+.wall span:is(:first-child, :last-child) {
+  filter: blur(0.4px);
+}
+.wall img {
+  width: 41%;
+  height: 41%;
+  object-fit: contain;
+}
+.wall [data-app='salesforce.svg'] img {
+  width: 54%;
+  height: 54%;
+}
+.preview {
+  width: 100%;
+  height: 27cqw;
+  margin-top: var(--inset);
+  position: relative;
+}
+.preview img {
+  position: absolute;
+  left: var(--inset);
+  top: 0;
+  width: 105%;
+  max-width: none;
+  height: auto;
+  border-radius: 1.2cqw;
+  box-shadow:
+    0 1px 3px #1722411a,
+    0 12px 40px #17224121;
+}
+@media (max-width: 900px) {
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 650px;
+    row-gap: 18px;
+  }
+  .cards article {
+    --inset: 6cqw;
+    grid-row: auto;
+    grid-template-rows: auto;
+  }
+  .cards h2 {
+    font-size: clamp(29px, 5.22cqw, 36px);
+  }
+  .cards p {
+    font-size: clamp(15px, 2.63cqw, 17.5px);
+  }
+  .wall {
+    margin-block: calc(8cqw - var(--hop-room));
+  }
+  .preview {
+    height: 54cqw;
+    margin-top: 8cqw;
+  }
+  .preview img {
+    border-radius: 2.4cqw;
+  }
+  .cards article a {
+    margin-top: 20px;
+  }
+}

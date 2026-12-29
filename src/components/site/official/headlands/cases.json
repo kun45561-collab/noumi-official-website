@@ -1,0 +1,334 @@
+{
+  "discoveryRecord": {
+    "file": "discovery-meeting-confirmation-record.docx",
+    "label": "Meeting notes",
+    "url": "/assets/free-library/discovery-meeting-confirmation-record/discovery-meeting-confirmation-record.docx"
+  },
+  "changes": {
+    "file": "requirements-revision-log.xlsx",
+    "label": "Revision log",
+    "url": "/assets/free-library/requirements-revision-log/requirements-revision-log.xlsx"
+  },
+  "workflow": {
+    "file": "workflow-scope-checklist.xlsx",
+    "label": "Workflow scope",
+    "url": "/assets/free-library/workflow-scope-checklist/workflow-scope-checklist.xlsx"
+  },
+  "milestones": {
+    "file": "implementation-milestone-acceptance-tracker.xlsx",
+    "label": "Milestone sign-off",
+    "url": "/assets/free-library/implementation-milestone-acceptance-tracker/implementation-milestone-acceptance-tracker.xlsx"
+  },
+  "gaps": {
+    "file": "rfp-product-capability-gap-matrix.xlsx",
+    "label": "Gap matrix",
+    "url": "/assets/free-library/rfp-product-capability-gap-matrix/rfp-product-capability-gap-matrix.xlsx"
+  },
+  "response": {
+    "file": "word-rfp-answer-sheet.docx",
+    "label": "RFP answer sheet",
+    "url": "/assets/free-library/word-rfp-answer-sheet/word-rfp-answer-sheet.docx"
+  },
+  "review": {
+    "file": "technical-proposal-evidence-review-checklist.xlsx",
+    "label": "Proposal review",
+    "url": "/assets/free-library/technical-proposal-evidence-review-checklist/technical-proposal-evidence-review-checklist.xlsx"
+  },
+  "agendaTemplate": {
+    "file": "buyer-review-agenda-for-a-software-proposal.docx",
+    "label": "Review agenda",
+    "url": "/assets/free-library/buyer-review-agenda-for-a-software-proposal/buyer-review-agenda-for-a-software-proposal.docx"
+  },
+  "benefits": {
+    "file": "business-benefits-evidence-register.xlsx",
+    "label": "Benefits register",
+    "url": "/assets/free-library/business-benefits-evidence-register/business-benefits-evidence-register.xlsx"
+  },
+  "baseline": {
+    "file": "how-to-establish-a-baseline-for-processing-time.pdf",
+    "label": "Time baseline",
+    "url": "/assets/free-library/how-to-establish-a-baseline-for-processing-time/how-to-establish-a-baseline-for-processing-time.pdf"
+  },
+  "brd": {
+    "file": "LangHub-CRM-Business-Requirements-Document.pdf",
+    "label": "CRM requirements",
+    "url": "/assets/home/preview-documents/crm-requirements.pdf"
+  },
+  "openQuestions": {
+    "file": "LangHub-CRM-Requirements-Clarification.md",
+    "label": "Open questions"
+  },
+  "stories": {
+    "file": "LangHub-CRM-User-Stories-Backlog.pdf",
+    "label": "User stories",
+    "url": "/assets/home/preview-documents/crm-stories.pdf"
+  },
+  "handover": {
+    "file": "crm-project-handover.docx",
+    "label": "Project handover"
+  },
+  "brief": {
+    "file": "executive-business-brief.pdf",
+    "label": "Executive brief"
+  },
+  "asIs": {
+    "file": "current-process.jpg",
+    "label": "Current process",
+    "url": "/assets/home/project-files/current-process.jpg"
+  },
+  "alex": {
+    "file": "interview-alex-martinez-sales-rep.md",
+    "label": "Alex Martinez"
+  },
+  "david": {
+    "file": "interview-david-park-sales-director.md",
+    "label": "David Park"
+  },
+  "james": {
+    "file": "interview-james-lee-ecosystem-manager.md",
+    "label": "James Lee"
+  },
+  "jennifer": {
+    "file": "interview-jennifer-walsh-marketing-manager.md",
+    "label": "Jennifer Walsh"
+  },
+  "kevin": {
+    "file": "interview-kevin-zhao-it-system-administrator.md",
+    "label": "Kevin Zhao"
+  },
+  "laura": {
+    "file": "interview-laura-bennett-legal-counsel.md",
+    "label": "Laura Bennett"
+  },
+  "rachel": {
+    "file": "interview-rachel-kim-presales-engineer.md",
+    "label": "Rachel Kim"
+  },
+  "process": {
+    "file": "LangHub-CRM-Lead-to-Contract-Process.svg",
+    "label": "Lead to contract",
+    "url": "/assets/usecases-gallery/assets/cases/BApackage-BPMN.svg"
+  },
+  "functions": {
+    "file": "LangHub-CRM-Functional-Scope.md",
+    "label": "Functional scope",
+    "url": "/assets/home/project-files/LangHub-CRM-Functional-Scope.md"
+  },
+  "storyGuide": {
+    "file": "User-story-template.md",
+    "label": "User story template",
+    "url": "/assets/home/project-files/User-story-template.md"
+  },
+  "conflictGuide": {
+    "file": "Interview-evidence-checks.md",
+    "label": "Interview checks",
+    "url": "/assets/home/project-files/Interview-evidence-checks.md"
+  },
+  "swimlane": {
+    "file": "CRM-Lead-Ownership-Followup-Governance-BPMN-Swimlane.drawio",
+    "label": "Lead follow-up",
+    "url": "/assets/home/project-files/crm-lead-governance.drawio"
+  },
+  "minutes": {
+    "file": "decision-session-lead-ownership-and-followup-governance-2026-08-26.md",
+    "label": "DS-03 minutes"
+  },
+  "decisionTable": {
+    "file": "LangHub-CRM-Escalation-Rules.csv",
+    "label": "Escalation rules",
+    "url": "/assets/home/project-files/LangHub-CRM-Escalation-Rules.csv"
+  },
+  "decisionTests": {
+    "file": "LangHub-CRM-Follow-up-Tests.csv",
+    "label": "Scenario checks",
+    "url": "/assets/home/project-files/LangHub-CRM-Follow-up-Tests.csv"
+  },
+  "notation": {
+    "file": "BPMN-review-guide.md",
+    "label": "Swimlane review",
+    "url": "/assets/home/project-files/BPMN-review-guide.md"
+  },
+  "decisionGuide": {
+    "file": "Decision-record-template.md",
+    "label": "Decision record",
+    "url": "/assets/home/project-files/Decision-record-template.md"
+  },
+  "prototype": {
+    "file": "ProjectHub Interactive Prototype.html",
+    "label": "ProjectHub",
+    "url": "/assets/home/project-examples/web/projecthub.html"
+  },
+  "spec": {
+    "file": "Functional Specification Document.md",
+    "label": "Functional spec",
+    "url": "/assets/home/project-files/functional-specification.md"
+  },
+  "reference": {
+    "file": "noumi-crm-reference.jpg",
+    "label": "CRM layout",
+    "url": "/assets/home/project-files/noumi-crm-reference.jpg"
+  },
+  "status": {
+    "file": "ProjectHub-Status-2026-08-20.csv",
+    "label": "Project updates",
+    "url": "/assets/home/project-files/ProjectHub-Status-2026-08-20.csv"
+  },
+  "reviewCases": {
+    "file": "ProjectHub-Dashboard-Checks.csv",
+    "label": "Dashboard tests",
+    "url": "/assets/home/project-files/ProjectHub-Dashboard-Checks.csv"
+  },
+  "chenxi": {
+    "file": "Chenxi-Logistics-Project-Details.html",
+    "label": "Chenxi · Details",
+    "href": "https://app.noumi.ai/light-systems/ls-3c5e953500d4fa932e0e1bd2bac28f01/#/project-detail/p3"
+  },
+  "hengchang": {
+    "file": "Hengchang-Client-View.html",
+    "label": "Hengchang · Client",
+    "href": "https://app.noumi.ai/light-systems/ls-3c5e953500d4fa932e0e1bd2bac28f01/#/progress-sharing/l1"
+  },
+  "statusGuide": {
+    "file": "Dashboard-freshness-checks.md",
+    "label": "Data freshness",
+    "url": "/assets/home/project-files/Dashboard-freshness-checks.md"
+  },
+  "sharingGuide": {
+    "file": "Read-only-sharing-checks.md",
+    "label": "Client access",
+    "url": "/assets/home/project-files/Read-only-sharing-checks.md"
+  },
+  "matrix": {
+    "file": "AsterVale-Initial-Matrix.xlsx",
+    "label": "Initial matrix",
+    "url": "/assets/home/project-files/AsterVale-Initial-Matrix.xlsx"
+  },
+  "buyerQuestions": {
+    "file": "AsterVale_Questions_for_Customer.docx",
+    "label": "Buyer questions"
+  },
+  "rfp": {
+    "file": "AsterVale_RFP.docx",
+    "label": "Customer RFP",
+    "url": "/assets/home/project-files/astervale-rfp.docx"
+  },
+  "checklist": {
+    "file": "AsterVale_Specifications_Checklist.xlsx",
+    "label": "Customer checklist",
+    "url": "/assets/home/project-files/astervale-specifications.xlsx"
+  },
+  "qa": {
+    "file": "AsterVale_Official_QA.pdf",
+    "label": "Official Q&A",
+    "url": "/assets/home/project-files/astervale-official-qa.pdf"
+  },
+  "fitCaps": {
+    "file": "Noumi_Product_Capabilities.md",
+    "label": "Capabilities"
+  },
+  "accessCaps": {
+    "file": "Noumi_Product_Capabilities.md",
+    "label": "Capabilities"
+  },
+  "authoringCaps": {
+    "file": "Noumi_Product_Capabilities.md",
+    "label": "Capabilities"
+  },
+  "analysisCaps": {
+    "file": "Noumi_Product_Capabilities.md",
+    "label": "Capabilities"
+  },
+  "security": {
+    "file": "Noumi_Security_and_Data_Handling.md",
+    "label": "Data handling"
+  },
+  "agreement": {
+    "file": "Noumi_Standard_Service_Agreement.docx",
+    "label": "Service terms"
+  },
+  "pricing": {
+    "file": "Noumi_Pricing_and_Service_Scope.xlsx",
+    "label": "Standard rates"
+  },
+  "solution": {
+    "file": "AsterVale_Solution_Proposal.docx",
+    "label": "Solution proposal",
+    "url": "/assets/home/preview-documents/astervale-solution-proposal.docx"
+  },
+  "proposal": {
+    "file": "AsterVale_RFP_Response_v1.1_Controlled_Draft.docx",
+    "label": "Proposal v1.1",
+    "url": "/assets/home/project-files/astervale-proposal.docx"
+  },
+  "answers": {
+    "file": "AsterVale_Specifications_Checklist_Response_v1.1.xlsx",
+    "label": "Checklist v1.1"
+  },
+  "tracker": {
+    "file": "AsterVale-Response-Tracker-v1.1.xlsx",
+    "label": "Response tracker"
+  },
+  "quote": {
+    "file": "AsterVale_Quote.xlsx",
+    "label": "Customer quote"
+  },
+  "workload": {
+    "file": "AsterVale-Workload-Brief.md",
+    "label": "Workload brief"
+  },
+  "model": {
+    "file": "AsterVale_ROI_Model.xlsx",
+    "label": "ROI model",
+    "url": "/assets/se-use-cases/files/AsterVale_ROI_Model.xlsx"
+  },
+  "slides": {
+    "file": "AsterVale_Evaluation_Brief.pptx",
+    "label": "Evaluation brief",
+    "url": "/assets/home/preview-documents/astervale-evaluation.pptx"
+  },
+  "deckTemplate": {
+    "file": "Noumi_Customer_Presentation_Template.pptx",
+    "label": "Slide template",
+    "url": "/assets/home/project-files/customer-slide-template.pptx"
+  },
+  "agenda": {
+    "file": "AsterVale-Evaluation-Agenda.docx",
+    "label": "Meeting agenda"
+  },
+  "actionPlan": {
+    "file": "AsterVale_Mutual_Action_Plan.xlsx",
+    "label": "Pilot action plan"
+  },
+  "pilot": {
+    "file": "AsterVale-Pilot-Measurement.md",
+    "label": "Pilot measures",
+    "url": "/assets/home/project-files/AsterVale-Pilot-Measurement.md"
+  },
+  "rollout": {
+    "file": "AsterVale_RFP_Response_v1.1_Controlled_Draft.docx",
+    "label": "Proposal v1.1"
+  },
+  "pilotRfp": {
+    "file": "AsterVale_RFP.docx",
+    "label": "Customer RFP"
+  },
+  "pilotQa": {
+    "file": "AsterVale_Official_QA.pdf",
+    "label": "Official Q&A"
+  },
+  "roi": {
+    "file": "AsterVale_ROI_One_Pager.html",
+    "label": "ROI brief",
+    "url": "/assets/home/preview-documents/astervale-roi.html"
+  },
+  "roiTemplate": {
+    "file": "ROI_Calculation_Template.xlsx",
+    "label": "ROI template",
+    "url": "/assets/home/project-files/roi-template.xlsx"
+  },
+  "effort": {
+    "file": "AsterVale-Internal-Effort.csv",
+    "label": "Internal effort",
+    "url": "/assets/home/project-files/AsterVale-Internal-Effort.csv"
+  }
+}

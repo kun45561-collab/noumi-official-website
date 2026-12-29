@@ -1,0 +1,6 @@
+Scenario,Condition,Expected result
+Quiet account,7 days without activity,Remind the rep privately
+Escalation,14 days without activity,Alert the rep and manager
+Review,21 days without activity,Review ownership before reassignment
+Deferred,Rep records a reason,Delay escalation by 14 days
+Second deferral,No manager acknowledgement,Do not defer again

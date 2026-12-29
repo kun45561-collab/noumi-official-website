@@ -1,0 +1,6 @@
+{
+  "claude": ["Claude Opus 5.6", "Claude Sonnet 5.6"],
+  "gemini": ["Gemini 4 Carbon", "Gemini 4 Neon"],
+  "gpt": ["GPT-6.3 Astra", "GPT-6.2 Sol"],
+  "deepseek": ["DeepSeek V4.1 Flash"]
+}

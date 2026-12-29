@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AsterVale Advisory | Return on a 60-seat rollout</title>
+<style>
+:root {
+  color-scheme:light;
+  --ink:#162b44;--body:#334b62;--quiet:#486079;--blue:#234fa5;--sea:#116a61;--loss:#963e33;
+  --pale:#edf3ff;--mist:#f3f6fa;
+  font:clamp(12px,1.57vw,16px)/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  color:var(--ink);background:white;font-variant-numeric:tabular-nums lining-nums;
+}
+* {box-sizing:border-box}
+body,h1,h2,p,dl,dd,figure {margin:0}
+.sheet {max-width:1024px;margin:auto;padding:3.8% 4.4% 4.7%}
+h1,h2,.amount,.rate {font:400 2.65rem/1.09 Georgia,"Times New Roman",serif;letter-spacing:-.04em}
+h2 {font-size:1.57rem;line-height:1.16;letter-spacing:-.028em}
+p {color:var(--body);text-wrap:pretty}
+strong {color:var(--ink);font-weight:650}
+header p {font-size:1.08rem;margin-top:.55rem;max-width:80ch}
+.ledger {display:grid;grid-template-columns: .9fr 1.15fr;align-items:stretch;margin:1.4rem 0 1.75rem;
+  background:linear-gradient(103deg,#e7efff 0%,#eff4ff 37%,#f4f7fb 56%,#f5f8fb 100%);border-radius:.72rem}
+.result {padding:1.4rem 0 1.5rem 1.55rem;align-self:center}
+.result h2 {font:600 1.05rem/1.25 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:0}
+.amount {font-size:3.85rem;line-height:1.16;color:var(--blue);white-space:nowrap;letter-spacing:-.055em;margin:.2rem 0 .18rem}
+.result p {font-size:1rem;color:var(--ink);font-weight:550}
+.drivers {display:grid;grid-template-columns:1.06fr .94fr;gap:1.05rem .8rem;align-content:center;padding:1.45rem .9rem 1.5rem .7rem}
+.drivers dt {font-size:.94rem;line-height:1.25;color:var(--quiet)}
+.drivers dd {font-weight:640;letter-spacing:-.03em;font-size:1.55rem;line-height:1.2;margin-top:.22rem}
+.drivers .cash dd {color:var(--sea)}
+.intro {display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.45rem;margin-bottom:.85rem}
+.intro p {font-size:.91rem;color:var(--quiet)}
+table {width:100%;border-collapse:collapse;table-layout:fixed;font-size:1rem;line-height:1.32}
+th,td {font-weight:450;padding:.45rem .82rem;text-align:right;vertical-align:middle}
+th:first-child {text-align:left;width:48%;color:var(--body)}
+thead {background:#e9eff6}
+thead th {font-weight:650}
+thead th:nth-child(2){background:#e0eafe;color:var(--blue)}
+thead th:nth-child(3){background:#e1f0ee;color:#165f5d}
+tbody tr:nth-child(even){background:#f6f8fb}
+td {white-space:nowrap}
+tfoot {font-size:1.07rem;background:#eaf0f8}
+tfoot th:first-child,tfoot td {font-weight:650;color:var(--ink)}
+tfoot td:nth-child(2){color:var(--blue)}
+tfoot td:last-child{color:var(--loss)}
+tfoot tr:first-child > * {padding-top:.7rem;padding-bottom:.12rem}
+tfoot tr:last-child > * {padding-top:.12rem;padding-bottom:.7rem}
+.basis,.costs p,.timing p,.timing figcaption {font-size:.94rem;line-height:1.42;color:var(--quiet)}
+.basis {margin-top:.73rem}
+.blocks {margin:1.65rem 0 1.45rem;display:grid;grid-template-columns:1fr 1fr;gap:2.5rem}
+.blocks h2 {margin-bottom:.85rem}
+.costs dl {margin:0 0 .6rem}
+.costs dl div {display:flex;justify-content:space-between;gap:.65rem;padding:.21rem 0}
+.costs dd {font-weight:540}
+.costs .total {background:var(--mist);padding:.48rem .62rem;margin-top:.36rem}
+.total dt,.total dd {font-weight:650}
+.curve {display:block;width:100%;margin-bottom:.75rem;overflow:visible}
+.curve text {fill:#3f5872;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:15px}
+.curve .point text {fill:#155e59;font-weight:600}
+.timing figcaption {color:var(--body)}
+.limit {display:grid;grid-template-columns:auto 1fr;gap:1.4rem;padding:1.14rem 1.45rem;align-items:center;background:#eaf5f3;border-radius:.72rem}
+.rate {font-size:2.9rem;line-height:1.15;color:var(--sea)}
+.limit h2 {font:650 1.1rem/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:#134f4d;letter-spacing:-.01em;margin-bottom:.26rem}
+.limit p {color:#28494c;font-size:.97rem}
+.decision {margin-top:1.55rem}
+.decision h2 {margin-bottom:.55rem}
+.decision p + p {margin-top:.48rem}
+@media(min-width:1024px){.sheet{padding:38px 46px 48px}}
+@media(max-width:780px){
+ .sheet{padding:3.7% 4.1% 4.5%}
+ h1{font-size:2.32rem}
+ .ledger{margin:1.22rem 0 1.45rem;grid-template-columns:.89fr 1.11fr}
+ .amount{font-size:3.3rem}
+ .drivers{gap:1rem .64rem;padding:1.2rem .85rem 1.2rem .55rem}
+ .drivers dd{font-size:1.43rem}
+ .result{padding:1.25rem 0 1.25rem 1.25rem}
+ .blocks{gap:1.8rem}
+ .curve text{font-size:17px}
+ .intro p{font-size:.93rem}
+ th,td{padding:.41rem .73rem}
+}
+@media(max-width:565px){
+ :root{font-size:13px}
+ .sheet{padding:1.4rem 4.6% 1.8rem}
+ h1{font-size:clamp(1.7rem,6.5vw,2.23rem)}
+ h2{font-size:1.48rem}
+ header p{font-size:1rem}
+ .ledger{display:block;background:linear-gradient(145deg,#e8efff,#f3f7fa 85%);margin:1.2rem 0 1.55rem}
+ .result{padding:1.18rem 1.2rem 0}
+ .amount{font-size:3.2rem;line-height:1.05;margin:.23rem 0}
+ .drivers{padding:1.25rem 1.2rem 1.2rem;gap:.9rem .5rem;grid-template-columns:1fr 1fr}
+ .drivers dt{font-size:.92rem}
+ .drivers dd{font-size:1.36rem}
+ .intro{gap:.3rem;margin-bottom:.64rem}
+ th,td{padding:.52rem .37rem}
+ th:first-child{width:44%}
+ table{font-size:.93rem}
+ tfoot{font-size:.96rem}
+ .blocks{grid-template-columns:1fr;gap:1.55rem}
+ .timing svg{max-width:400px}
+ .curve text{font-size:16px}
+ .limit{display:block;padding:1rem 1.17rem 1.1rem}
+ .rate{font-size:2.15rem;margin:0 0 .32rem}
+}
+@media(max-width:354px){
+ :root{font-size:12px}
+ .sheet{padding-inline:4%}
+ .drivers{column-gap:.3rem}
+ th:first-child{width:43%}
+ th,td{padding-inline:.29rem}
+ table{font-size:.92rem}
+ tfoot{font-size:.96rem}
+}
+@page {size:A4;margin:12mm 14mm}
+@media print {
+ :root{font-size:9.5pt;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .sheet{padding:0;max-width:none}
+ .curve text{font-size:16px}
+ .decision{margin-top:1rem}
+ .ledger{margin:1rem 0 1.2rem}
+ .blocks{margin:1rem 0}
+ .intro,.blocks h2{margin-bottom:.58rem}
+ th,td{padding-block:.33rem}
+ .rate{font-size:2.72rem}
+ .limit p, .decision p {line-height:1.35}
+ .drivers{padding-block:1.02rem}
+ .curve{max-height:8.3rem;margin-bottom:.55rem}
+ .costs dl div{padding-block:.15rem}
+ .result{padding-block:.85rem}
+ .limit{padding-block:1rem}
+}
+</style>
+</head>
+<body>
+<main class="sheet">
+<header>
+  <h1>AsterVale’s first-year return</h1>
+  <p>Start with 12 users before committing to 60 seats. The return depends on how much time the team can redirect to client work.</p>
+</header>
+<section class="ledger" aria-labelledby="result-title">
+  <div class="result">
+    <h2 id="result-title">Projected net benefit</h2>
+    <div class="amount">+$33,622</div>
+    <p>30.3% economic ROI in year one</p>
+  </div>
+  <dl class="drivers">
+    <div><dt>Value of time saved</dt><dd>$144,442</dd></div>
+    <div class="cash"><dt>Cash savings</dt><dd>$0</dd></div>
+    <div><dt>Supplier fees</dt><dd>$79,200</dd></div>
+    <div><dt>Internal time cost</dt><dd>$31,620</dd></div>
+  </dl>
+</section>
+<section aria-labelledby="cases">
+  <div class="intro">
+    <h2 id="cases">First-year scenarios</h2>
+    <p>Dec 2026 to Nov 2027 · USD before tax</p>
+  </div>
+  <table aria-labelledby="cases">
+    <thead><tr><th scope="col">Measure</th><th scope="col">Plan</th><th scope="col">Conservative</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Less time per task</th><td>35%</td><td>20%</td></tr>
+      <tr><th scope="row">Adoption after rollout</th><td>70%</td><td>50%</td></tr>
+      <tr><th scope="row">Time put to other work</th><td>100%</td><td>75%</td></tr>
+      <tr><th scope="row">Hours saved</th><td>1,699</td><td>694</td></tr>
+      <tr><th scope="row">Value of time reused</th><td>$144,442</td><td>$44,217</td></tr>
+      <tr><th scope="row">Total economic cost</th><td>$110,820</td><td>$110,820</td></tr>
+    </tbody>
+    <tfoot>
+      <tr><th scope="row">Net benefit</th><td>+$33,622</td><td>−$66,603</td></tr>
+      <tr><th scope="row">Economic ROI</th><td>30.3%</td><td>−60.1%</td></tr>
+    </tfoot>
+  </table>
+  <p class="basis">The team spends 816 hours a month on bids, briefs and slides. Both cases value time at $85 an hour and assume no cuts to payroll or other spending.</p>
+</section>
+<div class="blocks">
+  <section class="costs" aria-labelledby="costs">
+    <h2 id="costs">Cost of the rollout</h2>
+    <dl>
+      <div><dt>60 seats</dt><dd>$64,800</dd></div>
+      <div><dt>24/7 P1 support</dt><dd>$4,800</dd></div>
+      <div><dt>Implementation</dt><dd>$9,600</dd></div>
+      <div><dt>Staff time at $85 an hour</dt><dd>$31,620</dd></div>
+      <div class="total"><dt>First-year cost</dt><dd>$110,820</dd></div>
+    </dl>
+    <p>Setup takes 96 hours, training 180 and administration 8 a month. Total cost is $14,180 below the $125,000 review limit.</p>
+  </section>
+  <figure class="timing" aria-labelledby="ramp">
+    <h2 id="ramp">When the benefits start</h2>
+    <svg class="curve" viewBox="0 0 368 144" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Share of expected monthly benefit. December and January 0%, February 25%, March 50%, April 75%, May through November 100%.">
+      <defs><linearGradient id="wash" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#afdcd5"/><stop offset="1" stop-color="#e6f5f2"/></linearGradient></defs>
+      <path d="M10 112H68V90H97V68H126V46H155V24H358V112Z" fill="url(#wash)"/>
+      <path d="M10 112H68V90H97V68H126V46H155V24H358" fill="none" stroke="#187b72" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+      <g class="point" text-anchor="end">
+        <text x="43" y="104">0%</text><text x="88" y="82">25%</text><text x="117" y="60">50%</text><text x="146" y="38">75%</text><text x="279" y="16">100%</text>
+      </g>
+      <g text-anchor="middle"><text x="22" y="135">Dec</text><text x="81" y="135">Feb</text><text x="169" y="135">May</text><text x="256" y="135">Aug</text><text x="343" y="135">Nov</text></g>
+    </svg>
+    <figcaption>No benefit is assumed for the first two months. From May, the annual value of time reused is $203,918 under the plan and $62,424 in the conservative case.</figcaption>
+  </figure>
+</div>
+<section class="limit" aria-label="Break-even threshold">
+  <div class="rate">76.7%</div>
+  <div><h2>Share of saved time needed to break even</h2>
+    <p>With 70% adoption and 35% less time per task, reusing only 75% of the hours saved leaves a <strong>$2,488 shortfall</strong>. The model shows no cash payback.</p>
+  </div>
+</section>
+<section class="decision">
+  <h2>What to verify in the pilot</h2>
+  <p>Jonah and Rachel will check ten assignments for accuracy, traceable sources and editable files. Count failed attempts and track reviewer time separately. Elena and Victor can update the forecast with actual usage.</p>
+  <p>Before expanding, confirm the return stays positive at 60 seats and obtain security, budget and contract approvals. Procurement needs a new quote. AV-Q-2026-041 expired on 30 November 2026.</p>
+</section>
+</main>
+</body>
+</html>

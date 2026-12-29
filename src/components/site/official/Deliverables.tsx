@@ -94,8 +94,12 @@ export function Deliverables() {
   }, [nearby])
 
   async function preview(file: string) {
-    const path = '/assets/home/project-examples/gallery/gallery.js?reader=6'
-    const gallery = await import(/* webpackIgnore: true */ path)
+    // Resolve in the browser so OpenNext doesn't bundle this public module into the worker.
+    const url = new URL(
+      '/assets/home/project-examples/gallery/gallery.js?reader=6',
+      window.location.origin,
+    )
+    const gallery = await import(/* webpackIgnore: true */ url.href)
     if (viewer.current) cleanup.current = gallery.mount(viewer.current, { previewFile: file })
   }
 

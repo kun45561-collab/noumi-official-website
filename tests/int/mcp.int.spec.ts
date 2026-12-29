@@ -1,7 +1,12 @@
 // @vitest-environment node
-import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
+import { DatabaseSync, type SQLInputValue } from 'node:sqlite'
+import type { SQL } from 'drizzle-orm'
+import { SQLiteSyncDialect } from 'drizzle-orm/sqlite-core'
+import { up } from '@/migrations/20261228_100000_page_changes'
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 
 const mocks = vi.hoisted(() => ({
+  db: { prepare: vi.fn() },
   payload: {
     auth: vi.fn(),
     config: { collections: [] as unknown[], globals: [] as unknown[] },
@@ -15,7 +20,7 @@ vi.mock('@/lib/site/payload-client', () => ({
   getSitePayloadClient: async () => mocks.payload,
 }))
 vi.mock('@opennextjs/cloudflare', () => ({
-  getCloudflareContext: async () => ({ env: {} }),
+  getCloudflareContext: async () => ({ env: { D1: mocks.db } }),
 }))
 vi.mock('@/lib/site/official-cms', () => ({
   refreshOfficialSiteSnapshots: vi.fn(),
@@ -303,5 +308,197 @@ describe('MCP permission mechanism', () => {
       operations: ['find', 'update'],
       slug: 'llms',
     })
+  })
+})
+
+describe('MCP page change reports', () => {
+  let sqlite: DatabaseSync
+  beforeEach(async () => {
+    mockKey(['read'], ['viewer'])
+    sqlite = new DatabaseSync(':memory:')
+    const dialect = new SQLiteSyncDialect()
+    await up({
+      db: { run: (sql: SQL) => sqlite.exec(dialect.sqlToQuery(sql).sql) },
+    } as unknown as Parameters<typeof up>[0])
+    mocks.db.prepare.mockImplementation((query: string) => {
+      const stmt = sqlite.prepare(query)
+      let params: SQLInputValue[] = []
+      return {
+        bind(...values: SQLInputValue[]) {
+          params = values
+          return this
+        },
+        first: () => stmt.get(...params) ?? null,
+        all: () => ({ results: stmt.all(...params) }),
+      }
+    })
+    sqlite.exec(`
+    INSERT INTO page_change_runs(release_id, deployment, source, started_at) VALUES
+      ('r1','v1','deploy','2026-10-01T00:00:00.000Z'),('r2','v1','cms','2026-10-02T00:00:00.000Z'),
+      ('r3','v1','mcp','2026-10-02T12:00:00.000Z'),('r4','v1','mcp','2026-10-02T16:00:00.000Z');
+    INSERT INTO page_change_state(url,run_id,baseline,pending,priority,attempts,checked_at) VALUES
+      ('https://noumi.ai/blog/a',4,0,0,0,0,'2026-10-02T16:00:00.000Z'),
+      ('https://noumi.ai/',1,0,0,0,0,'2026-10-01T00:00:00.000Z'),
+      ('https://noumi.ai/pricing',4,0,1,0,3,NULL);
+    INSERT INTO page_change_logs(url,module,change_type,effective_at,source,changed_fields,content_hash,release_id) VALUES
+      ('https://noumi.ai/resources?page=2','resources','new','2026-10-01T15:59:59.999Z','deploy','["title"]','internal','r1'),
+      ('https://noumi.ai/blog/a','blog','new','2026-10-01T16:00:00.000Z','deploy','["body"]','internal','r1'),
+      ('https://noumi.ai/blog/a','blog','updated','2026-10-02T00:00:00.000Z','cms','["title"]','internal','r2'),
+      ('https://noumi.ai/blog/a','blog','updated','2026-10-02T15:59:59.999Z','mcp','["body","h1"]','internal','r3'),
+      ('https://noumi.ai/blog/a','blog','updated','2026-10-02T16:00:00.000Z','mcp','["links"]','internal','r4');
+    PRAGMA query_only = ON;
+    `)
+  })
+  afterEach(() => {
+    sqlite.close()
+    vi.restoreAllMocks()
+  })
+  async function call(name: string, args: Record<string, unknown> = {}) {
+    const response = await POST(toolCallRequest('page_changes_' + name, args))
+    expect(response.status).toBe(200)
+    const { result } = (await response.json()) as {
+      result: {
+        isError?: boolean
+        content: { text: string }[]
+        structuredContent: {
+          totals: { events: number }
+          groups: unknown[]
+          items: unknown[]
+          range: unknown
+          coverage: unknown
+          nextBeforeId: number | null
+          tracked: boolean
+        }
+      }
+    }
+    expect(result.isError, result.content[0].text).not.toBe(true)
+    return result.structuredContent
+  }
+  it('advertises the three read-only tools, requires read even for admins and rejects unassigned roles', async () => {
+    const { result } = (await (await POST(toolsListRequest())).json()) as {
+      result: { tools: unknown[] }
+    }
+    for (const name of ['page_changes_list', 'page_changes_stats', 'page_changes_history']) {
+      expect(result.tools).toContainEqual(
+        expect.objectContaining({
+          name,
+          annotations: expect.objectContaining({ readOnlyHint: true }),
+        }),
+      )
+      mockKey(['ops', 'write', 'publish'])
+      const denied = await POST(toolCallRequest(name, name.endsWith('history') ? { url: '/' } : {}))
+      expect(await denied.text()).toContain('insufficient_mcp_scope')
+    }
+    mockKey(['read'], [])
+    expect((await POST(toolCallRequest('page_changes_list', {}))).status).toBe(403)
+    expect(mocks.db.prepare).not.toHaveBeenCalled()
+  })
+  it('counts multiple changes, unique URLs and inclusive China dates without double-counting across groups', async () => {
+    const daily = await call('stats', { groupBy: 'day' })
+    expect(daily.totals).toEqual({
+      events: 5,
+      newPages: 2,
+      updates: 3,
+      updatedPages: 1,
+      changedPages: 2,
+    })
+    expect(daily.groups).toMatchObject([
+      { groupKey: '2026-10-01', events: 1 },
+      { groupKey: '2026-10-02', events: 3 },
+      { groupKey: '2026-10-03', events: 1 },
+    ])
+    const report = await call('stats', { from: '2026-10-02', to: '2026-10-02' })
+    expect(report.totals).toEqual({
+      events: 3,
+      newPages: 1,
+      updates: 2,
+      updatedPages: 1,
+      changedPages: 1,
+    })
+    expect(report.groups).toMatchObject([{ groupKey: 'blog', events: 3 }])
+    expect(report.coverage).toMatchObject({
+      pendingPages: 1,
+      failedPages: 1,
+      trackingStartedAt: '2026-10-01T00:00:00.000Z',
+    })
+    const empty = await call('stats', { module: "blog' OR 1=1 --" })
+    expect(empty.groups).toEqual([])
+    expect(empty.totals.events).toBe(0)
+  })
+  it('resolves relative periods at Beijing midnight and groups by publication source', async () => {
+    vi.spyOn(Date, 'now').mockReturnValue(Date.parse('2026-10-02T16:00:00Z'))
+    const report = await call('stats', {
+      period: 'yesterday',
+      groupBy: 'source',
+      changeType: 'updated',
+    })
+    expect(report.groups).toMatchObject([
+      { groupKey: 'cms', events: 1 },
+      { groupKey: 'mcp', events: 1 },
+    ])
+    expect((await call('stats', { period: 'today' })).totals.events).toBe(1)
+    expect((await call('stats', { period: 'last7' })).range).toMatchObject({
+      from: '2026-09-27',
+      to: '2026-10-03',
+    })
+  })
+  it('filters and pages events, exposing no private hashes or internal release metadata', async () => {
+    const args = { module: 'blog', source: 'mcp', changeType: 'updated', limit: 1 }
+    const first = await call('list', args)
+    expect(first.nextBeforeId).toBe(5)
+    const next = await call('list', { ...args, beforeId: first.nextBeforeId })
+    expect(next.nextBeforeId).toBeNull()
+    expect(next.items).toEqual([
+      {
+        id: 4,
+        url: 'https://noumi.ai/blog/a',
+        module: 'blog',
+        source: 'mcp',
+        changeType: 'updated',
+        effectiveAt: '2026-10-02T15:59:59.999Z',
+        changedFields: ['body', 'h1'],
+      },
+    ])
+  })
+  it('normalizes paths, keeps resource pagination and distinguishes baseline, pending and unknown pages', async () => {
+    const page = await call('history', { url: 'https://noumi.ai/blog/a/?utm_source=x#top' })
+    expect(page.items).toHaveLength(4)
+    expect(page.tracked).toBe(true)
+    expect((await call('history', { url: '/resources?utm_id=x&page=2' })).items).toHaveLength(1)
+    expect(await call('history', { url: '/' })).toMatchObject({ tracked: true, items: [] })
+    expect(await call('history', { url: '/missing' })).toMatchObject({
+      tracked: false,
+      items: [],
+      pending: false,
+    })
+    expect(await call('history', { url: '/pricing' })).toMatchObject({
+      tracked: false,
+      pending: true,
+    })
+  })
+  it('rejects invalid filters, foreign URLs and internal paths', async () => {
+    for (const args of [
+      { from: '2026-02-30' },
+      { limit: 51 },
+      { period: 'today', to: '2026-10-01' },
+      { from: '2026-02-02', to: '2026-02-01' },
+      { url: 'https://other.test/blog' },
+      { url: '/api/mcp' },
+      { url: '//example.test' },
+      { url: '/blog?preview=1' },
+    ]) {
+      const response = await POST(
+        toolCallRequest('url' in args ? 'page_changes_history' : 'page_changes_list', args),
+      )
+      expect(await response.json()).toMatchObject({ result: { isError: true } })
+    }
+  })
+  it('does not return query details or an empty report on database errors', async () => {
+    mocks.db.prepare.mockImplementationOnce(() => {
+      throw new Error('sensitive SQL')
+    })
+    const result = await (await POST(toolCallRequest('page_changes_stats', {}))).text()
+    expect(result).toContain('page_changes_unavailable')
+    expect(result).not.toContain('sensitive SQL')
   })
 })

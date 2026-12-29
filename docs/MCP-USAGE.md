@@ -289,6 +289,33 @@ curl -sS "$MCP_URL" \
 
 需要 Key 具备 `ops` scope，且用户具备内容/法务角色。
 
+### 查询官网页面变更
+
+使用现有 `read` Key 即可。若客户端没有看到三个新工具，重新连接正式站 MCP，刷新工具列表。以下是 `tools/call` 的 `params` 示例。
+
+昨天按模块统计，近七天只看 MCP 发布引起的更新，或查询定价页的完整记录，分别调用以下工具。
+
+```json
+{ "name": "page_changes_stats", "arguments": { "period": "yesterday", "groupBy": "module" } }
+```
+
+```json
+{
+  "name": "page_changes_list",
+  "arguments": { "period": "last7", "source": "mcp", "changeType": "updated", "limit": 20 }
+}
+```
+
+```json
+{ "name": "page_changes_history", "arguments": { "url": "/pricing" } }
+```
+
+- 默认包含跟踪开始以来的记录。按北京时间选择 `period`（`today`、`yesterday`、`last7`、`last30`，近几天含今天），也可以另选 `from` 和/或 `to`（格式 `YYYY-MM-DD`，含起止日）。明细的 `effectiveAt` 为 UTC 首次核实时间。
+- 可按 `source`（`deploy`、`cms`、`mcp`、`reconcile`）或 `changeType`（`new`、`updated`）筛选。统计和明细还支持精确匹配 `module`。
+- 统计的 `groupBy` 支持 `module`（默认）、`day`、`source`。`totals` 对整个范围去重，`groups` 中每组按 `groupKey` 独立计算。`events` 是变更次数，`newPages` 是新增页数，`updates` 是更新次数，`updatedPages` 是去重更新页数，`changedPages` 是所有涉及网址的去重页数。跨日去重应直接使用 `totals`。
+- 历史查询接受正式站绝对 URL 或以 `/` 开头的路径。忽略跟踪参数及锚点，保留资源库分页。`tracked` 表示曾经确认公开，`lastCheckedAt` 是最近核对时间。初始建档不产生新增记录。明细和历史均按入账顺序倒序，默认 20 条，最多 50 条。保持过滤条件不变，把 `nextBeforeId` 作为下一次的 `beforeId`，直到返回 `null`。
+- `coverage` 反映全站核对进度。`trackingStartedAt` 之前的历史未补录，若为 `null` 则尚未初始化。`pendingPages` 包括等待重试或下次刷新的 `failedPages`。仍有待核对页面时，请在报告中注明数据可能尚未收齐。数据库不可用时返回错误，不能当作零变更。
+
 ## 6. 错误排查
 
 | HTTP / 错误                  | 含义                         | 处理                               |

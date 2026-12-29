@@ -21,7 +21,7 @@ export function pageModule(path: string) {
   return path.split('/')[1] || 'home'
 }
 
-function pageURL(path: string) {
+export function pageURL(path: string) {
   try {
     // These canonical pagination URLs are published as separate pages in sitemap.xml.
     if (/^\/resources(?:\/(?:templates|ai-skills))?\?page=[1-9]\d*$/.test(path)) return site + path

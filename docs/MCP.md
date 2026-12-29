@@ -36,14 +36,14 @@ Key scope 是能力上限；即使用户是 admin，Key 没开 `publish` 也不�
 
 ### Scopes
 
-| Scope     | 允许的操作                                                          |
-| --------- | ------------------------------------------------------------------- |
-| `read`    | `cms_describe`、`cms_find`、`cms_get`、全局读取、版本列表、预览地址 |
-| `write`   | `cms_create`、`cms_update`、全局更新、版本恢复                      |
-| `publish` | `cms_publish` 发布/下线                                             |
-| `delete`  | `cms_delete`                                                        |
-| `media`   | `cms_media_upload`                                                  |
-| `ops`     | `site_snapshot_status`、`site_snapshot_refresh`；仍需内容/法务角色  |
+| Scope     | 允许的操作                                                                        |
+| --------- | --------------------------------------------------------------------------------- |
+| `read`    | `cms_describe`、`cms_find`、`cms_get`、全局读取、版本列表、预览地址、页面变更查询 |
+| `write`   | `cms_create`、`cms_update`、全局更新、版本恢复                                    |
+| `publish` | `cms_publish` 发布/下线                                                           |
+| `delete`  | `cms_delete`                                                                      |
+| `media`   | `cms_media_upload`                                                                |
+| `ops`     | `site_snapshot_status`、`site_snapshot_refresh`；仍需内容/法务角色                |
 
 建议按用途拆 Key，不要把 `read/write/publish/delete/ops` 全开给一个长期 Key。只读集成只发 `read`。
 
@@ -75,8 +75,13 @@ Key 绑定用户继续受现有 Payload access 控制：
 | `cms_versions_list` / `cms_versions_restore`     | 版本历史与恢复                                              |
 | `cms_media_upload`                               | base64 图片上传，最大 4 MiB                                 |
 | `cms_preview_url`                                | 生成带预览密钥的草稿地址                                    |
+| `page_changes_list`                              | 按北京时间日期、来源、模块和类型筛选页面变更明细            |
+| `page_changes_stats`                             | 按模块、日期或来源统计上新、更新次数和去重页数              |
+| `page_changes_history`                           | 按官网 URL 或路径查询该页变更历史和建档状态                 |
 | `site_health`                                    | D1/R2 健康与 deployment revision                            |
 | `site_snapshot_status` / `site_snapshot_refresh` | 快照状态与手动刷新                                          |
+
+页面变更工具要求 Key 具备 `read` 且绑定有效后台角色，支持 `viewer`。工具只读 D1 日志及核对状态，不读取草稿、正文、访客信息或内部哈希。[统计口径](PAGE-CHANGE-LOG.md)和[查询示例](MCP-USAGE.md#查询官网页面变更)可用于日常报表。
 
 写入规则：
 

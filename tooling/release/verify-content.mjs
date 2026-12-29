@@ -1,4 +1,5 @@
 import { JSDOM } from 'jsdom'
+import responsiveImages from '../../src/lib/site/responsive-images.json' with { type: 'json' }
 
 const normalize = (text = '') => text.replace(/[’']/g, "'").replace(/\s+/g, ' ').trim()
 
@@ -22,9 +23,10 @@ export async function verifyPublishedContent(origin, snapshotRoutes) {
     throw new Error('/about: published heading differs from Payload')
   }
   for (const person of (about.people ?? []).filter((person) => person.portraitSrc).slice(0, 4)) {
+    // Match the same content-addressed fallback that ResponsivePicture renders.
+    const expected = responsiveImages[person.portraitSrc]?.fallback ?? person.portraitSrc
     const found = [...aboutPage.querySelectorAll('#people img')].some(
-      (img) =>
-        img.getAttribute('src') === person.portraitSrc && img.getAttribute('alt') === person.name,
+      (img) => img.getAttribute('src') === expected && img.getAttribute('alt') === person.name,
     )
     if (!found) throw new Error(`/about: missing published portrait for ${person.name}`)
   }

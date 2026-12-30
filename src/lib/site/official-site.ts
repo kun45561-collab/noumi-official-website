@@ -27,7 +27,7 @@ export const OFFICIAL_PRODUCT_AUTH_TARGET_PATH = '/auth'
 /**
  * 默认分享图
  */
-export const OFFICIAL_OG_IMAGE = '/assets/social/og-cover.webp?v=project-1'
+export const OFFICIAL_OG_IMAGE = '/assets/social/og-cover.webp?v=project-2'
 
 /**
  * 标准品牌标识，适合浅色背景。
@@ -75,16 +75,17 @@ export const OFFICIAL_SHORTCUT_ICON = '/favicon.ico'
 export const OFFICIAL_APPLE_TOUCH_ICON = '/apple-touch-icon.png'
 
 const defaultCover = buildPreferredAbsoluteUrl(OFFICIAL_OG_IMAGE, OFFICIAL_SITE_URL)
-const unversionedCover = defaultCover.split('?')[0]
-
-// The original journalist upload is a duplicate of the retired Digital Twin cover.
-// Match only that file so a dedicated replacement from the CMS still takes priority.
-const legacyJournalistCover = buildPreferredAbsoluteUrl(
-  '/api/media/file/' +
-    encodeURIComponent(
-      'Noumi AI assistant for journalists — internalizes your beat, tracks sources, and keeps your style consistent',
-    ),
-  OFFICIAL_SITE_URL,
+// Only replace known retired covers. New artwork selected in the CMS takes priority.
+const retiredCovers = new Set(
+  [
+    '/assets/social/og-cover.webp',
+    '/assets/social/og-cover.webp?v=project-1',
+    '/api/media/file/Noumi-OG-Home-1200x630.png',
+    '/api/media/file/' +
+      encodeURIComponent(
+        'Noumi AI assistant for journalists — internalizes your beat, tracks sources, and keeps your style consistent',
+      ),
+  ].map((path) => buildPreferredAbsoluteUrl(path, OFFICIAL_SITE_URL)),
 )
 
 /**
@@ -97,9 +98,7 @@ function resolveOfficialImageUrl(image?: null | string): string {
   if (!rawImage) return defaultCover
 
   const imageUrl = buildPreferredAbsoluteUrl(rawImage, OFFICIAL_SITE_URL)
-  return imageUrl === legacyJournalistCover || imageUrl === unversionedCover
-    ? defaultCover
-    : imageUrl
+  return retiredCovers.has(imageUrl) ? defaultCover : imageUrl
 }
 
 /**

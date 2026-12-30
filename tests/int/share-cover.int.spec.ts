@@ -11,7 +11,10 @@ const legacy =
 
 describe('project share cover', () => {
   it.each([
+    ['/', '/api/media/file/Noumi-OG-Home-1200x630.png'],
+    ['/', new URL('/api/media/file/Noumi-OG-Home-1200x630.png', OFFICIAL_SITE_URL).href],
     ['/about', undefined],
+    ['/about', '/assets/social/og-cover.webp?v=project-1'],
     ['/pricing', '/assets/social/og-cover.webp'],
     ['/features', new URL('/assets/social/og-cover.webp', OFFICIAL_SITE_URL).href],
     ['/use-cases/journalist', legacy],

@@ -285,3 +285,4 @@ export function DriveHistory() {
 }
 
 DriveHistory.duration = DURATION * 1000
+DriveHistory.previews = [...pages.map(({ id }) => asset('record-' + id)), asset('trace-v11')]

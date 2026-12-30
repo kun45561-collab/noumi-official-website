@@ -1,4 +1,3 @@
-import Image from 'next/image'
 import { assetFor, pathFor, root } from '@/lib/site/free-library-paths'
 import { TemplateStrip } from './TemplateStrip'
 import { ReviewRail } from './ReviewRail'
@@ -16,13 +15,48 @@ export async function previewPalette(
   return palette === 'grove' || palette === 'iris' ? palette : 'linen'
 }
 
-// The covers and destinations are shared with the library. Keep its full catalogue
-// and downloadable files off the homepage, and load the images only as needed.
-// The kickoff deck preview shows the two-week action register on slide 10.
+// These catalogue covers are cropped differently from the full first page.
+const croppedCovers = new Set([
+  'vendor-security-pdf-form-extraction-skill',
+  'software-implementation-statement-of-work',
+  'interactive-html-prototype-for-design-review',
+])
+
+// Use the library's static previews without loading the full catalogue on the homepage.
 function preview(slug: string, column: number) {
-  if (slug === 'software-implementation-kickoff-roadmap-deck')
-    return '/assets/home/headlands/kickoff-roadmap.webp'
-  return assetFor(slug + (column % 2 ? '/page-1.webp' : '/cover.webp'))
+  // The kickoff deck shows the two-week action register on slide 10.
+  if (slug === 'software-implementation-kickoff-roadmap-deck') {
+    const src = '/assets/home/headlands/kickoff-roadmap.webp'
+    return {
+      src,
+      srcSet: `/assets/home/preview-sizes/kickoff-800.webp 800w, ${src} 1440w`,
+      sizes: '(max-width: 760px) clamp(210px, 63vw, 330px), clamp(280px, 24.8vw, 506px)',
+    }
+  }
+
+  const dir = assetFor(slug + '/')
+  if (column % 2) {
+    const small = croppedCovers.has(slug) ? 'page-1-480.webp' : 'cover-480.webp'
+    const medium =
+      slug === 'buyer-review-agenda-for-a-software-proposal' ? `${dir}page-1-576.webp 576w, ` : ''
+    return {
+      src: dir + 'page-1.webp',
+      srcSet: `${dir}${small} 480w, ${medium}${dir}page-1-720.webp 720w`,
+      sizes:
+        column === 1 || column === 5
+          ? '(max-width: 760px) clamp(192px, 55vw, 255px), clamp(212px, 19vw, 350px)'
+          : '(max-width: 760px) clamp(150px, 41vw, 199px), clamp(175px, 15vw, 298px)',
+    }
+  }
+  const budget = slug === 'capex-and-opex-cloud-budget-transition-model'
+  return {
+    className: budget ? styles.budgetSheet : undefined,
+    src: dir + 'cover.webp',
+    srcSet: `${dir}cover-480.webp 480w, ${dir}cover-800.webp 800w, ${dir}cover.webp 1200w`,
+    sizes: budget
+      ? '(max-width: 760px) clamp(296px, 89vw, 465px), clamp(412px, 37vw, 734px)'
+      : '(max-width: 760px) clamp(210px, 63vw, 330px), clamp(292px, 26vw, 520px)',
+  }
 }
 
 const columns = [
@@ -46,7 +80,7 @@ const columns = [
     ['software-upgrade-business-case-and-funding-request', 'Funding request', 'PDF'],
   ],
   [
-    ['kubernetes-architecture-icons-and-visio-stencil', 'Kubernetes architecture', 'Visio'],
+    ['kubernetes-architecture-icons-and-visio-stencil', 'Kubernetes architecture'],
     ['aws-architecture-diagrams-in-draw-io', 'AWS architecture', 'Draw.io'],
     ['interactive-executive-dashboard-skill', 'Executive dashboard', 'HTML'],
   ],
@@ -110,12 +144,13 @@ export function TemplateWall({ palette }: { palette: Palette }) {
                 key={slug}
                 href={pathFor(slug)}
                 className={styles.sample}
-                aria-label={name + ' (' + format + ')'}
+                data-title={name}
+                aria-label={format ? name + ' (' + format + ')' : name}
               >
-                <Image
-                  unoptimized
-                  fill
-                  src={preview(slug, index)}
+                {/* The sheet crop is controlled by CSS, including its printable margins. */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  {...preview(slug, index)}
                   loading="lazy"
                   draggable={false}
                   decoding="async"

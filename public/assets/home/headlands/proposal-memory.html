@@ -233,7 +233,8 @@ document.addEventListener('focusin', event => {
 })
 document.addEventListener('click', takeControl, true)
 window.addEventListener('message',event=>{
- if(event.source===parent && event.data==='memory:replay' && !edited && !reduce.matches) play()
+ if(event.source!==parent || edited || reduce.matches) return
+ if(event.data==='memory:start' || event.data==='memory:replay') play()
 })
 function finish(skip){
  if(skip) chips.forEach(x=>x.hidden=true)
@@ -282,8 +283,16 @@ window.addEventListener('resize', fit)
 fit()
 review()
 play()
+if(location.hash==='#standby' && parent!==window){
+ if(!reduce.matches){
+  cancelAnimationFrame(typingFrame)
+  document.getAnimations().forEach(a=>a.pause())
+ }
+ parent.postMessage('memory:ready','*')
+}
 reduce.addEventListener('change', () => {
  if (!reduce.matches) return
+ typeMessage()
  document.getAnimations().forEach(a => a.finish())
 })
 </script></body></html>

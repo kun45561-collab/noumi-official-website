@@ -40,16 +40,42 @@ it('pairs each library entry with its actual preview across all formats', () => 
   expect(new Set(entries.map((link) => link.getAttribute('href'))).size).toBe(entries.length)
   for (const link of entries) {
     const slug = link.getAttribute('href')!.split('/').pop()
-    const src = link.querySelector('img')!.getAttribute('src')
+    expect(link.dataset.title).toBe(link.getAttribute('aria-label')!.split(' (')[0])
+    expect(link.dataset.title).not.toContain('Visio')
+    const image = link.querySelector('img')!
+    const src = image.getAttribute('src')
+    expect(image.getAttribute('loading')).toBe('lazy')
+    expect(image.style.width).toBe('')
     const file = stacks.indexOf(link.parentElement!) % 2 ? '/page-1.webp' : '/cover.webp'
-    if (slug === 'software-implementation-kickoff-roadmap-deck')
+    if (slug === 'software-implementation-kickoff-roadmap-deck') {
       expect(src).toBe('/assets/home/headlands/kickoff-roadmap.webp')
-    else expect(src).toBe('/assets/free-library/' + slug + file)
+      expect(image.srcset).toContain('/assets/home/preview-sizes/kickoff-800.webp 800w')
+      expect(existsSync('public/assets/home/preview-sizes/kickoff-800.webp')).toBe(true)
+    } else {
+      const directory = '/assets/free-library/' + slug
+      expect(src).toBe(directory + file)
+      expect(image.sizes).toContain('max-width')
+      const candidates = image.srcset.split(', ')
+      expect(candidates.length).toBeGreaterThan(1)
+      for (const candidate of candidates) {
+        const [path, width] = candidate.split(' ')
+        expect(path.startsWith(directory + '/')).toBe(true)
+        expect(width).toMatch(/^\d+w$/)
+        expect(existsSync('public' + path), path).toBe(true)
+      }
+    }
     expect(existsSync('public' + src)).toBe(true)
   }
   expect(
-    new Set(entries.map((link) => link.getAttribute('aria-label')!.match(/\(([^)]+)\)$/)?.[1])),
-  ).toEqual(new Set(['DOCX', 'PDF', 'PPTX', 'XLSX', 'HTML', 'Draw.io', 'Visio', 'PNG', 'Slidev']))
+    new Set(
+      entries
+        .map((link) => link.getAttribute('aria-label')!.match(/\(([^)]+)\)$/)?.[1])
+        .filter(Boolean),
+    ),
+  ).toEqual(new Set(['DOCX', 'PDF', 'PPTX', 'XLSX', 'HTML', 'Draw.io', 'PNG', 'Slidev']))
+  expect(screen.getByRole('link', { name: 'Kubernetes architecture' }).getAttribute('href')).toBe(
+    '/resources/kubernetes-architecture-icons-and-visio-stencil',
+  )
 })
 
 it('links the highest-rated reviews first and keeps their original G2 scores', () => {

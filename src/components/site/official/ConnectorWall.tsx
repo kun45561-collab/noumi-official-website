@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
+import { prepareImages, prepareNear } from './homePreviews'
 import styles from './WorkflowCards.module.css'
 
 const centerIcon = 'gmail.svg'
@@ -35,6 +36,8 @@ export function ConnectorWall() {
   const wall = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const el = wall.current!
+    const cards = el.closest('section')!
+    const cancel = prepareNear(cards, 2050, () => prepareImages(cards))
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
     const icons = Array.from(el.querySelectorAll<HTMLElement>('[data-app]'))
     let visible = false
@@ -67,6 +70,7 @@ export function ConnectorWall() {
     motion.addEventListener('change', sync)
     document.addEventListener('visibilitychange', sync)
     return () => {
+      cancel?.()
       observer.disconnect()
       motion.removeEventListener('change', sync)
       document.removeEventListener('visibilitychange', sync)

@@ -182,13 +182,12 @@
   pointer-events: none;
 }
 
-/* Use the populated range and cash-flow chart, without the print margins. */
-.stack:first-child .sample:last-child img {
-  inset: auto auto 0 50%;
-  transform: translateX(-40.5%);
+/* The printed table spans 9.5% to 71% of this sheet. Keep its margins even. */
+.sample .budgetSheet {
+  inset: 0 auto 0 -7%;
   width: 141%;
   max-width: none;
-  object-position: center 100%;
+  object-position: center bottom;
 }
 .stack:nth-child(3) .sample:nth-child(2) img {
   object-position: center;
@@ -212,16 +211,40 @@
 .caption {
   position: absolute;
   z-index: 4;
-  transform: translate(-50%, -50%);
+  transform: translateY(-100%);
+  box-sizing: border-box;
   width: max-content;
-  max-width: 90%;
-  border-radius: 8px;
-  padding: 8px 12px;
-  background: rgb(var(--shade) / 0.94);
-  color: white;
-  font: 510 13px/1.4 var(--body-face);
-  text-align: center;
+  border-radius: 15px;
+  padding: 7px 10px 7px 12px;
+  background: linear-gradient(160deg, rgb(249 250 252 / 0.85), rgb(226 230 237 / 0.69));
+  backdrop-filter: blur(14px) saturate(135%);
+  box-shadow:
+    0 2px 4px rgb(30 36 54 / 0.05),
+    0 5px 12px -4px rgb(30 36 54 / 0.14);
+  color: #343843;
+  font: 520 12px/16px var(--body-face);
+  letter-spacing: -0.01em;
+  text-align: left;
   pointer-events: none;
+}
+.caption:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.caption svg {
+  flex: none;
+  color: #636877;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .caption:not([hidden]) {
+    animation: captionIn 140ms ease-out;
+  }
+}
+@keyframes captionIn {
+  from {
+    opacity: 0;
+  }
 }
 
 .invitation {
@@ -312,10 +335,6 @@
     top: -4%;
     height: 107%;
     grid-template-rows: 39% 1fr;
-  }
-  .caption {
-    padding: 7px;
-    font-size: 12px;
   }
   .invitation h2 {
     font-size: clamp(26px, 8.7vw, 46px);

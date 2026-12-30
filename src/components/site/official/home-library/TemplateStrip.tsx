@@ -1,6 +1,8 @@
 'use client'
 
 import { type ReactNode, useEffect, useRef } from 'react'
+import { recoverCover } from '../../recover-library-cover'
+import { previewMargin } from '../homePreviews'
 import styles from './HomeLibrary.module.css'
 
 // Each stack travels the same distance at the same speed. Wrap it only when
@@ -12,6 +14,7 @@ export function TemplateStrip({ children }: { children: ReactNode }) {
     const rail = ref.current!
     const caption = captionRef.current!
     const intro = rail.parentElement!.querySelector('.' + styles.invitation)!
+    rail.querySelectorAll('img').forEach(recoverCover)
     if (!rail.animate || !window.IntersectionObserver || !window.ResizeObserver) return
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
     const stacks = Array.from(rail.children) as HTMLElement[]
@@ -90,29 +93,29 @@ export function TemplateStrip({ children }: { children: ReactNode }) {
       if (link && !drag) showCaption(link, event.clientY)
     }
     function showCaption(link: HTMLElement, pointerY?: number) {
-      caption.textContent = link.getAttribute('aria-label')
-      caption.hidden = false
       const bounds = rail.getBoundingClientRect()
       const paper = link.getBoundingClientRect()
       const title = intro.getBoundingClientRect()
-      const inset = caption.offsetWidth / 2 + 12
       const left = Math.max(bounds.left, paper.left)
       const right = Math.min(bounds.right, paper.right)
-      const x = Math.min(bounds.right - inset, Math.max(bounds.left + inset, (left + right) / 2))
       const top = Math.max(bounds.top, paper.top)
       const bottom = Math.min(bounds.bottom, paper.bottom)
-      let y = Math.max(top + 26, bottom - 29)
-      if (
-        x + inset > title.left &&
-        x - inset < title.right &&
-        y > title.top - 32 &&
-        y < title.bottom + 32
-      ) {
+      const inset = 12
+
+      caption.firstElementChild!.textContent = link.dataset.title ?? link.getAttribute('aria-label')
+      caption.style.maxWidth = Math.max(126, right - left - 2 * inset) + 'px'
+      caption.hidden = false
+      const { width, height } = caption.getBoundingClientRect()
+      const x = Math.min(left + inset, bounds.right - inset - width)
+      let y = bottom - inset
+      if (x + width > title.left && x < title.right && y > title.top && y - height < title.bottom) {
         const anchor = pointerY ?? (top + bottom) / 2
-        y = anchor > title.top + title.height / 2 ? title.bottom + 32 : title.top - 32
+        // Keep the title and the primary action clear, even on a clipped sheet.
+        y = anchor > title.top + title.height / 2 ? title.bottom + height + 4 : title.top - 4
       }
       caption.style.left = x - bounds.left + 'px'
-      caption.style.top = Math.min(bounds.height - 26, y - bounds.top) + 'px'
+      caption.style.top =
+        Math.max(height + inset, Math.min(bounds.height - inset, y - bounds.top)) + 'px'
     }
     function focus(event: FocusEvent) {
       const link = event.target as HTMLElement
@@ -158,6 +161,19 @@ export function TemplateStrip({ children }: { children: ReactNode }) {
     const { signal } = controller
     const size = new ResizeObserver(layout)
     size.observe(rail)
+    // Prepare the upper sheets first so the bottom row doesn't compete with
+    // the document reader above the wall. Playback still waits for visibility.
+    const previews = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue
+          previews.unobserve(entry.target)
+          if (entry.target instanceof HTMLImageElement) entry.target.loading = 'eager'
+        }
+      },
+      { rootMargin: previewMargin(2200) },
+    )
+    for (const image of rail.querySelectorAll('img')) previews.observe(image)
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting
       sync()
@@ -206,14 +222,35 @@ export function TemplateStrip({ children }: { children: ReactNode }) {
     return () => {
       controller.abort()
       size.disconnect()
+      previews.disconnect()
       observer.disconnect()
       for (const anim of animations) anim.cancel()
     }
   }, [])
   return (
     <>
-      <span ref={captionRef} className={styles.caption} aria-hidden="true" hidden />
-      <div ref={ref} className={styles.wall}>
+      <span ref={captionRef} className={styles.caption} aria-hidden="true" hidden>
+        <span />
+        <svg
+          width="13"
+          height="13"
+          viewBox="0 0 20 20"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M5 15 15 5M5 5h10v10" />
+        </svg>
+      </span>
+      <div
+        ref={ref}
+        className={styles.wall}
+        onErrorCapture={(event) => {
+          if (event.target instanceof HTMLImageElement) recoverCover(event.target)
+        }}
+      >
         {children}
       </div>
     </>

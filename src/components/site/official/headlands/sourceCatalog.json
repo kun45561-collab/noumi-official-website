@@ -859,7 +859,7 @@
     "pages": [
       {
         "image": "/assets/home/headlands/crm-page-7.webp",
-        "previewSet": "/assets/home/headlands/crm-page-7-850.webp 850w, /assets/home/headlands/crm-page-7.webp 1836w",
+        "previewSet": "/assets/home/headlands/crm-page-7-850.webp 850w, /assets/home/preview-sizes/crm-page-7-1280.webp 1280w, /assets/home/headlands/crm-page-7.webp 1836w",
         "label": "Page 7",
         "caption": "Lead-to-contract workflow, six process gaps and the open alert decision.",
         "layout": "page",

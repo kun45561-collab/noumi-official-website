@@ -1,6 +1,7 @@
 'use client'
 
-import type { CSSProperties } from 'react'
+import { useEffect, type CSSProperties } from 'react'
+import { prepareImages, prepareNear } from '../../homePreviews'
 import { EASE, type Key, type Timeline, useScene } from './timeline'
 import {
   Check,
@@ -310,6 +311,10 @@ function Folder({
 
 export function DriveOrganize() {
   const root = useScene('organize', DURATION, build)
+  useEffect(() => {
+    const stage = root.current!
+    return prepareNear(stage, 2300, () => prepareImages(stage))
+  }, [root])
   return (
     <Stage scene="organize">
       <div

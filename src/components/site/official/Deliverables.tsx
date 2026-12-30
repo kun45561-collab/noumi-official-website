@@ -2,6 +2,8 @@
 
 import Link from 'next/link'
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { HomePreview } from './HomePreview'
+import { prepareNear } from './homePreviews'
 import { productEntry } from './headlands/productEntry'
 import styles from './Deliverables.module.css'
 
@@ -16,6 +18,27 @@ const assets: Record<string, [string, string]> = {
   prototype: ['headlands/dashboard.webp', 'html'],
   proposal: ['preview-documents/solution-1.webp', 'word'],
   handoff: ['create-deliverables/handoff.webp', 'excel'],
+}
+
+// The mobile rail uses a fixed ten-pixel unit except for the slide deck.
+function previewSize(file: string) {
+  switch (file) {
+    case 'requirements':
+    case 'proposal':
+      return { widths: [336, 512, 784], sizes: '(max-width: 900px) 160px, min(16vw, 384px)' }
+    case 'matrix':
+    case 'milestones':
+    case 'schedule':
+    case 'prototype':
+      return { widths: [304, 448, 704], sizes: '(max-width: 900px) 140px, min(14vw, 336px)' }
+    case 'slides':
+      return {
+        widths: [600, 800, 1200],
+        sizes: '(max-width: 900px) min(64vw, 300px), min(25vw, 600px)',
+      }
+    default:
+      return { widths: [480, 720, 1080], sizes: '(max-width: 900px) 220px, min(22vw, 528px)' }
+  }
 }
 
 function FileIcon({ type }: { type: string }) {
@@ -83,14 +106,18 @@ export function Deliverables() {
   // Give it a head start before the rail enters view, independently of playback.
   useEffect(() => {
     if (nearby) return
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) setNearby(true)
-      },
-      { rootMargin: '560px 0px' },
-    )
-    observer.observe(rail.current!)
-    return () => observer.disconnect()
+    const el = rail.current!
+    return prepareNear(el, 2200, () => {
+      setNearby(true)
+      // Only warm columns the visitor will actually see in the first frame.
+      for (const button of el.querySelectorAll('button')) {
+        const bounds = button.getBoundingClientRect()
+        if (bounds.right > 0 && bounds.left < window.innerWidth) {
+          const image = button.querySelector('img')
+          if (image) image.loading = 'eager'
+        }
+      }
+    })
   }, [nearby])
 
   async function preview(file: string) {
@@ -258,11 +285,9 @@ export function Deliverables() {
                       if (!e.detail || !moved.current) void preview(file)
                     }}
                   >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      loading="lazy"
-                      decoding="async"
-                      draggable={false}
+                    <HomePreview
+                      name={file}
+                      {...previewSize(file)}
                       alt={alt}
                       src={'/assets/home/' + assets[file][0]}
                     />

@@ -1,4 +1,5 @@
 import { setupWorkbench } from './workbench'
+import { recoverCover } from '../../recover-library-cover'
 import { conversation, documentActions, projectName } from './workbenchUI'
 import { spreadsheet } from './worksheet'
 import { mountPdf } from './pdfReader'
@@ -56,6 +57,11 @@ export function mountExamples(root) {
     stage = $('workspaceStage'),
     preview = $('preview'),
     big = $('big')
+  // The first responsive page may have failed before the interactive demo mounted.
+  app.querySelectorAll('.paper img[srcset]').forEach(recoverCover)
+  app.addEventListener('error', ({ target }) => {
+    if (target instanceof HTMLImageElement) recoverCover(target)
+  }, { capture: true, signal })
   const reduced = matchMedia('(prefers-reduced-motion: reduce)'),
     narrow = matchMedia('(max-width: 1000px)')
   const currentHash = () => stories.findIndex((s) => s.key === location.hash.slice(1))
@@ -176,6 +182,12 @@ export function mountExamples(root) {
   function playing() {
     return !signal.aborted && auto && visible && !document.hidden && !reduced.matches
   }
+  // A visitor already scrolling past the workspace needs the next section
+  // before the next slide. Only defer speculation, never a requested page.
+  let scrollSettlesAt = 0
+  window.addEventListener('scroll', () => {
+    if (visible && auto && !upcoming) scrollSettlesAt = performance.now() + 240
+  }, { signal, passive: true })
   // CSS draws the progress tint. The timer only wakes for preloading,
   // advancing, or the bounded grace period for a late image.
   function syncTimer() {
@@ -183,8 +195,9 @@ export function mountExamples(root) {
     const now = performance.now()
     if (startedAt) elapsed += now - startedAt
     startedAt = 0
+    const warmAt = Math.min(2200, Math.max(1100, elapsed + scrollSettlesAt - now))
     if (playing() && !preview.hasAttribute('data-waiting')) {
-      if (elapsed >= 1100 && !navigator.connection?.saveData) warmNext()
+      if (elapsed >= warmAt && !navigator.connection?.saveData) warmNext()
       if (elapsed >= duration()) advance()
     }
     const running = playing() && !preview.hasAttribute('data-waiting')
@@ -192,8 +205,8 @@ export function mountExamples(root) {
     ex.toggleAttribute('data-tour', auto && !reduced.matches)
     if (!running) return
     startedAt = performance.now()
-    const preload = elapsed < 1100 && !navigator.connection?.saveData
-    const deadline = preload ? 1100 : elapsed < duration() ? duration() : duration() + 1250
+    const preload = !upcoming && elapsed < warmAt && !navigator.connection?.saveData
+    const deadline = preload ? warmAt : elapsed < duration() ? duration() : duration() + 1250
     tourTimer = setTimeout(syncTimer, Math.max(1, deadline - elapsed))
   }
   function inspectProject() {

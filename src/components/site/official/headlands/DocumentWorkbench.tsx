@@ -1,5 +1,6 @@
 import dynamic from 'next/dynamic'
 import { useEffect, useRef, useState } from 'react'
+import { prepareNear } from '../homePreviews'
 
 // Use the same trusted product example, styles and controller as the comparison page.
 // The frame keeps its desktop breakpoints independent of the width of the homepage.
@@ -8,7 +9,16 @@ const Reader = dynamic(async () => {
   const start = chatgpt.html.indexOf('<div class="pg-workbench ')
   const end = chatgpt.html.indexOf('</div></section><section class="pf-section pf-outputs"', start)
   const example = chatgpt.html.slice(start, end)
-  const frame = `<!doctype html>
+  // The sheet and its detail lenses all share one full-resolution preview.
+  // Leave the shared comparison page and the full-size reader untouched.
+  const preview = example.replace(
+    /<img [^>]*src="\/compare-pages\/assets\/parsing\/enterprise-slide\.png"[^>]*>/g,
+    (img) =>
+      '<picture style="display:contents"><source type="image/avif" srcset="/assets/home/preview-sizes/enterprise-2880.avif">' +
+      img.replace('loading="lazy"', 'loading="eager" fetchpriority="high"') +
+      '</picture>',
+  )
+  const frame = (content: string) => `<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <link rel="stylesheet" href="/compare-pages/v3.css">
 <link rel="stylesheet" href="/compare-pages/v3-proof.css">
@@ -32,14 +42,23 @@ const Reader = dynamic(async () => {
     .pg-block { padding-inline: 8px; }
     .pg-md td, .pg-md th { padding-inline: 3px; }
   }
-</style></head>
-<body class="ed-standalone"><div class="pf-section">${example}</div>
+</style>
+<script>
+  document.addEventListener('error', ({ target }) => {
+    if (target instanceof HTMLImageElement && target.previousElementSibling instanceof HTMLSourceElement) {
+      target.previousElementSibling.media = 'not all'
+    }
+  }, true)
+</script></head>
+<body class="ed-standalone"><div class="pf-section">${content}</div>
 <script type="module">
   import { bindProof } from '/compare-pages/v3-proof.js'
   bindProof(document)
 </script></body></html>`
-  return function DocumentFrame({ title }: { title: string }) {
-    return <iframe title={title} srcDoc={frame} />
+  const thumbnail = frame(preview)
+  const original = frame(example)
+  return function DocumentFrame({ title, full = false }: { title: string; full?: boolean }) {
+    return <iframe title={title} srcDoc={full ? original : thumbnail} />
   }
 })
 
@@ -52,15 +71,8 @@ export default function DocumentWorkbench() {
     const area = preview.current
     if (!area) return
     // Keep the launcher available even before the reader and its assets load.
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return
-        setNearby(true)
-        observer.disconnect()
-      },
-      { rootMargin: '1200px 0px' },
-    )
-    observer.observe(area)
+    // Discover the reader bundle before the large template wall starts fetching.
+    const cancel = prepareNear(area, 3300, () => setNearby(true))
     const resize = new ResizeObserver(([entry]) => {
       const { width, height } = entry.contentRect
       if (!width || !height) return
@@ -71,7 +83,7 @@ export default function DocumentWorkbench() {
     })
     resize.observe(area)
     return () => {
-      observer.disconnect()
+      cancel?.()
       resize.disconnect()
     }
   }, [])
@@ -91,7 +103,7 @@ export default function DocumentWorkbench() {
         <form method="dialog">
           <button type="submit">Close</button>
         </form>
-        {open && <Reader title="Original documents and parsed Markdown" />}
+        {open && <Reader full title="Original documents and parsed Markdown" />}
       </dialog>
     </div>
   )

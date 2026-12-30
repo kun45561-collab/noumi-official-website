@@ -1,23 +1,29 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { preload } from 'react-dom'
 import Image from 'next/image'
+import { HomePreview, previewSet } from '../HomePreview'
+import { prepareNear, savingData } from '../homePreviews'
 import { DocumentElements, elementCycle } from './DocumentElements'
 import { DocumentProcessing } from './DocumentProcessing'
 import DocumentWorkbench from './DocumentWorkbench'
 import { DriveHistory, DriveLinked, DriveOrganize } from './CloudDriveScenes'
 
+const citations = {
+  name: 'citations',
+  widths: [768, 1280, 1830],
+  sizes: '(max-width: 900px) 90vw, min(49vw, 660px)',
+}
+
 function CitationExample() {
   const viewer = useRef<HTMLDialogElement>(null)
-  const screenshot = (
-    <Image
-      unoptimized
-      src="/assets/home/headlands/precise-citations.webp"
-      width={1830}
-      height={1384}
-      alt="Noumi highlights the source documents, versions and sections for security requirement AV-040 in the AsterVale RFP response."
-    />
-  )
+  const image = {
+    src: '/assets/home/headlands/precise-citations.webp',
+    width: 1830,
+    height: 1384,
+    alt: 'Noumi highlights the source documents, versions and sections for security requirement AV-040 in the AsterVale RFP response.',
+  }
 
   return (
     <>
@@ -28,13 +34,13 @@ function CitationExample() {
         aria-haspopup="dialog"
         onClick={() => viewer.current?.showModal()}
       >
-        {screenshot}
+        <HomePreview {...image} {...citations} />
       </button>
       <dialog ref={viewer} className="citation-viewer" aria-label="RFP citation example">
         <form method="dialog">
           <button type="submit">Close</button>
         </form>
-        {screenshot}
+        <Image {...image} alt={image.alt} unoptimized />
       </dialog>
     </>
   )
@@ -110,6 +116,23 @@ const cards = [
 
 const durations = [9200, 12000, 11100, 12000]
 
+type Illustration = Exclude<(typeof cards)[number], { id: 'memory' }>['features'][number][2]
+
+function prepareIllustration(scene: Illustration | null) {
+  if (!scene || savingData()) return
+  if ('previews' in scene) {
+    for (const url of scene.previews) preload(url, { as: 'image', fetchPriority: 'low' })
+  } else if (scene === CitationExample) {
+    preload('/assets/home/preview-sizes/citations-768.avif', {
+      as: 'image',
+      type: 'image/avif',
+      imageSrcSet: previewSet(citations.name, citations.widths),
+      imageSizes: citations.sizes,
+      fetchPriority: 'low',
+    })
+  }
+}
+
 function MemoryDemo({ onInteract }: { onInteract: () => void }) {
   const frame = useRef<HTMLIFrameElement>(null)
 
@@ -117,20 +140,28 @@ function MemoryDemo({ onInteract }: { onInteract: () => void }) {
     const target = frame.current
     const sheet = target?.closest<HTMLElement>('.project-stack-card')
     if (!target || !sheet) return
-    // Start once, when the stack exposes this card. Keep the draft across point changes.
+    // Prepare the sandbox before scrolling exposes it, then start its clock
+    // once both the draft and the sheet are ready. Never replace an edited draft.
+    let ready = false
     const observer = new MutationObserver(start)
     function start() {
-      if (target && sheet?.hasAttribute('data-playing')) {
+      if (ready && sheet?.hasAttribute('data-playing')) {
         observer.disconnect()
-        target.src = '/assets/home/headlands/proposal-memory.html?v=2'
+        target?.contentWindow?.postMessage('memory:start', '*')
       }
     }
     observer.observe(sheet, { attributes: true, attributeFilter: ['data-playing'] })
-    start()
+    const cancel = prepareNear(target, 1750, () => {
+      target.src = '/assets/home/headlands/proposal-memory.html?v=3#standby'
+    })
     // Only the actual draft frame can take control of its carousel. Keeping
     // the pause latched on blur protects edits when users scroll away and back.
     const onEditing = (event: MessageEvent) => {
       if (event.source !== target.contentWindow) return
+      if (event.data === 'memory:ready' && !ready) {
+        ready = true
+        start()
+      }
       if (event.data === 'memory:interact') onInteract()
       if (event.data?.type === 'memory:height' && Number.isFinite(event.data.height)) {
         const height = Math.max(290, Math.min(640, event.data.height))
@@ -150,6 +181,7 @@ function MemoryDemo({ onInteract }: { onInteract: () => void }) {
     sheet.addEventListener('animationend', onProgressEnd)
     window.addEventListener('message', onEditing)
     return () => {
+      cancel?.()
       observer.disconnect()
       sheet.removeEventListener('animationend', onProgressEnd)
       window.removeEventListener('message', onEditing)
@@ -167,6 +199,7 @@ function MemoryDemo({ onInteract }: { onInteract: () => void }) {
 }
 
 function ProjectCard({ card }: { card: (typeof cards)[number] }) {
+  const sheet = useRef<HTMLElement>(null)
   const [active, setActive] = useState(0)
   const { id, title, features } = card
   const drive = id === 'cloud-drive'
@@ -174,6 +207,35 @@ function ProjectCard({ card }: { card: (typeof cards)[number] }) {
   const [paused, setPaused] = useState(false)
   const pauseMemory = useCallback(() => setPaused(true), [])
   const Illustration = memory ? null : features[active][2]
+  const next = memory ? null : features[(active + 1) % features.length][2]
+  useEffect(() => {
+    const area = sheet.current
+    if (
+      !area ||
+      paused ||
+      savingData() ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    )
+      return
+    if (next !== DriveHistory && next !== DriveLinked && next !== CitationExample) return
+    // Prepare only the next illustration, and only if the visitor stops here.
+    let timer = 0
+    const observer = new MutationObserver(schedule)
+    function schedule() {
+      window.clearTimeout(timer)
+      if (!area?.hasAttribute('data-playing')) return
+      timer = window.setTimeout(() => {
+        observer.disconnect()
+        prepareIllustration(next)
+      }, 1800)
+    }
+    observer.observe(area, { attributes: true, attributeFilter: ['data-playing'] })
+    schedule()
+    return () => {
+      window.clearTimeout(timer)
+      observer.disconnect()
+    }
+  }, [next, paused])
   const hasIllustrations = memory || Boolean(Illustration)
   const duration =
     (Illustration as { duration?: number } | undefined)?.duration ??
@@ -188,6 +250,7 @@ function ProjectCard({ card }: { card: (typeof cards)[number] }) {
 
   return (
     <section
+      ref={sheet}
       className="project-stack-card"
       aria-labelledby={id + '-title'}
       data-drive-paused={drive && paused ? '' : undefined}
@@ -216,6 +279,13 @@ function ProjectCard({ card }: { card: (typeof cards)[number] }) {
                       type="button"
                       aria-expanded={expanded}
                       aria-controls={panel}
+                      onPointerEnter={(event) => {
+                        if (!expanded && !memory && event.pointerType === 'mouse')
+                          prepareIllustration(features[index][2])
+                      }}
+                      onFocus={() => {
+                        if (!expanded && !memory) prepareIllustration(features[index][2])
+                      }}
                       aria-describedby={
                         expanded && (drive || memory) ? panel + '-action' : undefined
                       }

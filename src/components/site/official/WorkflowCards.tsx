@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { ConnectorWall } from './ConnectorWall'
+import { HomePreview } from './HomePreview'
 import styles from './WorkflowCards.module.css'
 
 export function WorkflowCards() {
@@ -28,13 +29,14 @@ export function WorkflowCards() {
           Explore Skills
         </Link>
         <div className={styles.preview}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <HomePreview
+            name="tasks"
+            widths={[768, 1120, 1440, 1878]}
+            sizes="(max-width: 900px) min(96.2vw, 683px), min(47.4vw, 683px)"
             src="/assets/home/scheduled-tasks.webp"
             alt="Noumi scheduled tasks for competitor updates, Slack dashboard reports and database sync"
             width={1878}
             height={1154}
-            loading="lazy"
           />
         </div>
       </article>

@@ -8,6 +8,8 @@ import {
   INTRO_VIDEO_POSTER_PATH,
 } from '@/lib/site/intro-video'
 
+import { recoverPreview } from './HomePreview'
+import { prepareNear } from './homePreviews'
 import { ResponsivePicture } from './ResponsivePicture'
 import './lazy-film.css'
 
@@ -51,29 +53,28 @@ export function LazyFilm({
   const video = useRef<HTMLVideoElement>(null)
   const source = useRef<string | null>(null)
   const warmed = useRef(false)
-  const [posterVisible, setPosterVisible] = useState(false)
+  // Let the browser discover the homepage cover without waiting for hydration.
+  // Native lazy loading keeps this request out of the window load event.
+  const [posterVisible, setPosterVisible] = useState(glassPlayButton)
   const [started, setStarted] = useState(false)
   const [playing, setPlaying] = useState(false)
+
+  function reflectCover(image: HTMLImageElement) {
+    host.current?.style.setProperty('--film-reflection', `url(${JSON.stringify(image.currentSrc)})`)
+  }
 
   useEffect(() => {
     const node = host.current
     if (!node) return
-    if (!('IntersectionObserver' in window)) {
-      setPosterVisible(true)
+    if (glassPlayButton) {
+      // A server-rendered cover may already have loaded or failed before hydration.
+      const cover = node.querySelector<HTMLImageElement>('.lazy-film__poster')
+      if (cover?.naturalWidth) reflectCover(cover)
+      else recoverPreview(cover)
       return
     }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setPosterVisible(true)
-          observer.disconnect()
-        }
-      },
-      { rootMargin: '0px' },
-    )
-    observer.observe(node)
-    return () => observer.disconnect()
-  }, [])
+    return prepareNear(node, 0, () => setPosterVisible(true))
+  }, [glassPlayButton])
 
   function videoSource() {
     if (!source.current) {
@@ -137,18 +138,10 @@ export function LazyFilm({
           alt="Noumi requirements matrix showing which requirements are met, need configuration or have gaps"
           sizes={sizes}
           className="lazy-film__poster"
-          loading="eager"
-          onLoad={
-            glassPlayButton
-              ? ({ currentTarget }) => {
-                  // Reflect the already selected responsive cover in the two ends of the glass.
-                  host.current?.style.setProperty(
-                    '--film-reflection',
-                    `url(${JSON.stringify(currentTarget.currentSrc)})`,
-                  )
-                }
-              : undefined
-          }
+          loading={glassPlayButton ? 'lazy' : 'eager'}
+          fetchPriority={glassPlayButton ? 'low' : undefined}
+          onLoad={glassPlayButton ? (event) => reflectCover(event.currentTarget) : undefined}
+          onError={glassPlayButton ? (event) => recoverPreview(event.currentTarget) : undefined}
         />
       ) : null}
       {!started && posterVisible ? (

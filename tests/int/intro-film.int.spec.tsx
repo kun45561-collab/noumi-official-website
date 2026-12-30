@@ -55,6 +55,8 @@ describe('Homepage introduction video', () => {
     expect(container.querySelectorAll('img')).toHaveLength(1)
     expect(cover.querySelector('img, canvas, video')).toBeNull()
     const poster = container.querySelector('img')!
+    expect(poster.getAttribute('loading')).toBe('lazy')
+    expect(poster.getAttribute('fetchpriority')).toBe('low')
     const film = container.querySelector<HTMLElement>('.lazy-film')!
     const sources = Array.from(film.querySelectorAll('source'))
     expect(sources.length).toBeGreaterThan(0)

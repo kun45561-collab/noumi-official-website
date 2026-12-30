@@ -19,6 +19,16 @@ function checkAssets(root: HTMLElement) {
     expect(src).toMatch(/^\/assets\//)
     expect(existsSync('public' + src), src ?? 'Missing image').toBe(true)
   }
+  for (const source of root.querySelectorAll<HTMLSourceElement>(
+    'picture source[type="image/avif"]',
+  )) {
+    expect(source.sizes).toContain('max-width')
+    for (const candidate of source.srcset.split(', ')) {
+      const [url, size] = candidate.split(' ')
+      expect(size).toMatch(/^\d+w$/)
+      expect(existsSync('public' + url), url).toBe(true)
+    }
+  }
 }
 
 describe('Homepage project examples', () => {
@@ -33,6 +43,9 @@ describe('Homepage project examples', () => {
       10,
     )
     expect(section.querySelector('[aria-hidden="true"] button[tabindex="0"]')).toBeNull()
+    for (const button of documents) {
+      expect(button.querySelector('picture source[type="image/avif"]')).not.toBeNull()
+    }
     checkAssets(section)
   })
 

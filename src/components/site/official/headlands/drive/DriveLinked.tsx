@@ -261,3 +261,10 @@ export function DriveLinked() {
   )
 }
 DriveLinked.duration = DURATION * 1000
+DriveLinked.previews = [
+  ...project.map(asset),
+  ...['order', 'commercial', 'slide', 'pitch'].flatMap((name) => [
+    asset(name + '-60'),
+    asset(name + '-80'),
+  ]),
+]

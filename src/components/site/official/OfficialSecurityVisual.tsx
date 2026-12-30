@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import { COOKIE_CONSENT_CHANGE_EVENT } from '@/lib/site/consent'
+import { previewMargin } from './homePreviews'
 import styles from './OfficialSecurityVisual.module.css'
 
 // A small derivative of the existing Free Library statement of work, page 1.
@@ -201,7 +202,7 @@ export function OfficialSecurityVisual() {
             if (near) void prepare()
             else if (art) releaseTimer = window.setTimeout(release, 15000)
           },
-          { rootMargin: '600px 0px' },
+          { rootMargin: previewMargin(1600) },
         )
     const observer = inView
       ? null

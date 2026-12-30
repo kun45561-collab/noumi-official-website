@@ -408,7 +408,7 @@
   width: min(100%, 128cqh);
   padding: min(2.4cqw, 3.07cqh);
   border-radius: min(3.6cqw, 4.6cqh);
-  background: linear-gradient(138deg, #eae4ff 0%, #c7b8ff 42%, #a294ef 76%, #c9bafd 100%);
+  background: #eff2f5;
   cursor: zoom-in;
 }
 .citation-preview img,
@@ -420,8 +420,8 @@
 }
 .citation-preview img {
   box-shadow:
-    0 0 0 1px #3926651a,
-    0 0.55cqw 1.2cqw #35216d26;
+    0 0 0 1px rgb(34 53 78 / 8%),
+    0 3px 9px -4px rgb(34 53 78 / 15%);
 }
 .citation-viewer {
   width: min(96vw, 114svh, 1830px);

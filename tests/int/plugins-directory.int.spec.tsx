@@ -5,11 +5,28 @@ import { expect, it } from 'vitest'
 import { DeliverableCard } from '@/components/site/plugins/PluginCards'
 import { PluginsDirectory } from '@/components/site/plugins/PluginsDirectory'
 import { RelatedLibraryCards } from '@/components/site/plugins/RelatedLibraryCards'
-import { getAllPlugins, getCrossClusterLinks, getPluginBySlug } from '@/lib/site/plugins-catalog'
+import {
+  PLUGINS_HUB_META,
+  getAllPlugins,
+  getCrossClusterLinks,
+  getPluginBySlug,
+} from '@/lib/site/plugins-catalog'
 
 function markup(element: React.ReactElement) {
   return new DOMParser().parseFromString(renderToStaticMarkup(element), 'text/html')
 }
+
+it('keeps the app link in category headers and out of the plugin overview header', () => {
+  const overview = markup(<PluginsDirectory />)
+  expect(overview.querySelector('.pl-hero-head p')?.textContent).toBe(PLUGINS_HUB_META.lead)
+  expect(overview.querySelector('.pl-hero-head a')).toBeNull()
+  expect(overview.querySelector('.pl-endcta a[href]')).not.toBeNull()
+
+  const skills = markup(<PluginsDirectory activeCategory="skills" />)
+  expect(skills.querySelector('.pl-hero-head a[href]')?.getAttribute('data-analytics-cta-id')).toBe(
+    'plugins_skills_hero',
+  )
+})
 
 it.each([
   { activeCategory: 'all', initialQuery: '' },

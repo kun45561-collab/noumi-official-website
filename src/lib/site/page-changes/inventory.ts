@@ -6,11 +6,12 @@ import { deliverablePaths } from '../usecase-deliverables'
 import { PRESALES_PLAYBOOK_PATH } from '../usecase-library-routes'
 
 // Reuse the sitemap catalogues without treating their lastmod values as publication dates.
-// Public noindex pages (deliverables, etc.) also belong in the ledger.
+// The ledger also includes unlisted plugins that stay out of the sitemap.
 export function publicRoutes(snapshotRoutes: string[]) {
   return [
     ...snapshotRoutes,
     '/security',
+    '/use-cases/business-analyst',
     '/open-source-notices',
     PRESALES_PLAYBOOK_PATH,
     PLUGINS_PATH,

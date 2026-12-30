@@ -22,12 +22,19 @@ test.describe('Frontend', () => {
       await expect(page.locator(`head meta[${attribute}]`)).toHaveAttribute('content', value)
     }
 
+    for (const attribute of ['property="og:image"', 'name="twitter:image"']) {
+      await expect(page.locator(`head meta[${attribute}]`)).toHaveAttribute(
+        'content',
+        /\/assets\/social\/og-cover\.webp\?v=project-2$/,
+      )
+    }
+
     const heading = page.locator('h1')
     await expect(heading).toHaveCount(1)
     await expect(heading).toBeVisible()
     await expect(heading).toHaveText('From complex requirements to Trustworthy deliverables')
     await expect(page.locator('.home-intro h2')).toHaveText(
-      'The All-in-one AI workspace for your project',
+      'The specialized AI workspace for your project',
     )
   })
 })

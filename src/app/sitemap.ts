@@ -9,6 +9,7 @@ import {
   useCaseLibraryIndex as listCasePages,
 } from '@/lib/site/usecase-library-cms'
 import { libraryModifiedAt, resourcePaths } from '@/lib/site/free-library'
+import { deliverablePaths } from '@/lib/site/usecase-deliverables'
 import { PRESALES_PLAYBOOK_PATH } from '@/lib/site/usecase-library-routes'
 import type { MetadataRoute } from 'next'
 
@@ -53,13 +54,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const base = toTimestamp(floor)
     return candidate > base ? candidate : base
   }
+  // Business Analyst is served by the static prototype, independent of CMS navigation.
+  const caseSlugs = new Set(['business-analyst', ...useCases.map(({ slug }) => slug)])
+  caseSlugs.delete('solutions-engineer')
+
   return [
-    entry('/', '2026-12-29'),
+    entry('/', '2026-12-30'),
+    entry('/faqs', '2026-12-30'),
     ...[
       '/about',
       '/compare',
       '/contact',
-      '/faqs',
       '/links',
       '/pricing',
       '/privacy',
@@ -81,11 +86,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ),
     ),
     ...comparisons.map(({ path, updatedAt }) => entry(path, latest(updatedAt))),
-    ...useCases
-      .filter((page) => page.slug !== 'solutions-engineer')
-      .map((page) =>
-        entry('/use-cases/' + page.slug, page.slug === 'journalist' ? revised : undefined),
-      ),
+    ...Array.from(caseSlugs, (slug) => entry('/use-cases/' + slug)),
     entry('/features', FEATURE_HUB_UPDATED),
     ...getPluginsSitemapPaths().map(({ path, lastModified }) => entry(path, lastModified)),
     ...features.map(({ href, updatedAt }) =>
@@ -100,6 +101,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       entry(path, libraryModifiedAt(path)),
     ),
     ...MEME_INDEX_PATHS.map((path) => entry(path, '2026-12-24')),
+    ...deliverablePaths.map((path) => entry(path, '2026-12-30')),
     ...listCasePages(library).map(({ path, updatedAt }) =>
       entry(path, presalesRevisions[path] ? latest(updatedAt, presalesRevisions[path]) : updatedAt),
     ),

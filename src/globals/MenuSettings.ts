@@ -61,7 +61,7 @@ export const MenuSettings: GlobalConfig = {
       name: 'description',
       label: '页脚说明',
       type: 'textarea',
-      defaultValue: 'The trustworthy AI teammate for presales & solution consultants.',
+      defaultValue: footerDefaults.description,
     },
     {
       name: 'copyright',

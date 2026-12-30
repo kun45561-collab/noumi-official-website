@@ -16,8 +16,6 @@ import {
   previewPalette,
 } from '@/components/site/official/home-library/HomeLibrary'
 import { StructuredData } from '@/components/site/StructuredData'
-import { INTRO_VIDEO_POSTER_PATH } from '@/lib/site/intro-video'
-import { getResponsiveImage } from '@/lib/site/responsive-images'
 import { HOME_INTRO_VIDEO_JSON_LD, HOME_JSON_LD } from '@/lib/site/json-ld'
 import './homepage.css'
 import './home-edition.css'
@@ -110,6 +108,5 @@ export function generateMetadata() {
     title: 'Noumi.ai | Specialized AI for Professional Work',
     description:
       'Noumi brings expert execution and guidance to your work. Analyze requirements, verify information, and deliver professional proposals, quotes and more.',
-    image: getResponsiveImage(INTRO_VIDEO_POSTER_PATH)?.fallback ?? INTRO_VIDEO_POSTER_PATH,
   })
 }

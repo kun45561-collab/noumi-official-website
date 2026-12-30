@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 import libraryStyles from '@/components/site/usecase-library/library.module.css'
+import { createOfficialMetadata } from '@/lib/site/official-site'
 import { getCaseDeliverables } from '@/lib/site/usecase-deliverables'
 
 import styles from './deliverables.module.css'
@@ -13,12 +14,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const example = getCaseDeliverables(slug)
   if (!example) notFound()
-  return {
+  return createOfficialMetadata({
     title: `${example.title} | Noumi`,
     description: example.description,
-    alternates: { canonical: `/use-cases-library/files/${slug}` },
-    robots: { index: false, follow: true },
-  }
+    pathname: `/use-cases-library/files/${slug}`,
+  })
 }
 
 export default async function CaseDeliverablesPage({ params }: Props) {

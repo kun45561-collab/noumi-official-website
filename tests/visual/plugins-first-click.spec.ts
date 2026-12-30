@@ -1,0 +1,30 @@
+import { expect, test } from '@playwright/test'
+
+test('workflow filters survive a first click before the client scripts load', async ({ page }) => {
+  await page.route('**/_next/static/**/*.js*', (route) => route.abort())
+  await page.goto('/plugins')
+  const insights = page.locator('.pl-wf-chip[value="insights"]')
+  await insights.click()
+  await expect(page).toHaveURL(/\/plugins\?workflow=insights#browse$/)
+  await expect(insights).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/)
+  await page.locator('.pl-wf-chip[value="all"]').click()
+  await expect(page.locator('.pl-wf-chip[value="all"]')).toHaveAttribute('aria-pressed', 'true')
+  expect(new URL(page.url()).search).toBe('')
+})
+
+test('hydrated workflow buttons filter in place without a navigation', async ({ page }) => {
+  await page.goto('/plugins')
+  const search = page.getByRole('searchbox', { name: 'Search plugins' })
+  await search.fill('Gmail')
+  await page.getByRole('button', { name: 'Clear search' }).click()
+  await expect(search).toHaveValue('')
+  const url = page.url()
+  const insights = page.locator('.pl-wf-chip[value="insights"]')
+  await insights.click()
+  await expect(insights).toHaveAttribute('aria-pressed', 'true')
+  await expect(page).toHaveURL(url)
+  await page.locator('.pl-wf-chip[value="all"]').click()
+  await expect(insights).toHaveAttribute('aria-pressed', 'false')
+  await expect(page).toHaveURL(url)
+})

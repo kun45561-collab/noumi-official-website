@@ -98,3 +98,19 @@ it('links directly to the presales playbook from the directory and related cards
   expect(links.length).toBeGreaterThan(0)
   for (const link of links) expect(link.href).toBe(path)
 })
+
+it('offers a native workflow submission on cold page loads with the same category and search', () => {
+  const doc = markup(<PluginsDirectory activeCategory="skills" initialQuery="sales" />)
+  const form = doc.querySelector<HTMLFormElement>('#plugin-workflows')!
+  expect(form.getAttribute('action')).toBe('/plugins/skills#browse')
+  expect(form.method).toBe('get')
+  expect(form.querySelector<HTMLInputElement>('input[name="q"]')?.value).toBe('sales')
+  const buttons = doc.querySelectorAll<HTMLButtonElement>('.pl-wf-chip, .pl-s-lens, .pl-core-hub')
+  expect(buttons.length).toBeGreaterThan(5)
+  for (const button of buttons) {
+    expect(button.form).toBe(form)
+    expect(button.type).toBe('submit')
+    expect(button.name).toBe(button.value === 'all' ? '' : 'workflow')
+    expect(button.value).toBe(button.dataset.pluginValue)
+  }
+})

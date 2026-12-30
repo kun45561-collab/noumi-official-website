@@ -9,6 +9,7 @@ import {
   useRef,
   useState,
   type Dispatch,
+  type MouseEvent,
   type SetStateAction,
 } from 'react'
 
@@ -222,6 +223,21 @@ function searchableText(item: PluginRecord) {
 }
 
 type Workflow = WorkflowParam | 'all'
+// A click before React hydrates submits the same workflow that the server already reads.
+// Once hydrated, keep filtering in place without changing the current URL.
+function workflowButton(value: Workflow, select: (value: Workflow) => void) {
+  return {
+    form: 'plugin-workflows',
+    type: 'submit' as const,
+    name: value === 'all' ? undefined : 'workflow',
+    value,
+    onClick(event: MouseEvent<HTMLButtonElement>) {
+      event.preventDefault()
+      select(value)
+    },
+  }
+}
+
 const primaryActions = {
   connectors: 'Connect an app in Noumi',
   mcp: 'Set up MCP in Noumi',
@@ -305,19 +321,14 @@ const Constellation = memo(function Constellation({
     )
   }, [activeLens])
 
-  const toggleWorkflow = (w: WorkflowParam) => {
-    setWorkflow((prev) => (prev === w ? 'all' : w))
-  }
-
   const hub = { x: layout.cx, y: layout.cy }
   const hubButton = (
     <button
       className="pl-core-hub"
-      type="button"
+      {...workflowButton('all', setWorkflow)}
       aria-label="Noumi.ai, reset workflow selection"
       data-plugin-action={workflow !== 'all' ? 'select_workflow' : undefined}
       data-plugin-value="all"
-      onClick={() => setWorkflow('all')}
     >
       Noumi.ai
     </button>
@@ -438,7 +449,7 @@ const Constellation = memo(function Constellation({
             return (
               <button
                 key={sc.param}
-                type="button"
+                {...workflowButton(workflow === sc.param ? 'all' : sc.param, setWorkflow)}
                 aria-pressed={workflow === sc.param}
                 className={`pl-s-lens${isAct ? ' active' : ''}${dim ? ' dim' : ''}`}
                 style={{ left: `${(lp.x / layout.W) * 100}%`, top: `${(lp.y / layout.H) * 100}%` }}
@@ -448,7 +459,6 @@ const Constellation = memo(function Constellation({
                 onBlur={() => setHoveredLens(null)}
                 data-plugin-action="select_workflow"
                 data-plugin-value={workflow === sc.param ? 'all' : sc.param}
-                onClick={() => toggleWorkflow(sc.param)}
               >
                 <WorkflowIcon type={sc.param} />
                 <span>{sc.short}</span>
@@ -565,6 +575,9 @@ export function PluginsDirectory({
 
   return (
     <main className="pl-page" id="main-content" data-plugins-page data-category={activeCategory}>
+      <form hidden id="plugin-workflows" action={landingPage + '#browse'} method="get">
+        {initialQuery && <input type="hidden" name="q" value={initialQuery} />}
+      </form>
       <Constellation category={activeCategory} workflow={workflow} setWorkflow={setWorkflow} />
 
       {/* Free Library Native Browse Bar (Real semantic links + instant workflow/search filter) */}
@@ -631,12 +644,11 @@ export function PluginsDirectory({
           <div className="pl-filter-row">
             <div className="pl-wf-chips" role="group" aria-label="Workflow stages">
               <button
-                type="button"
+                {...workflowButton('all', setWorkflow)}
                 aria-pressed={workflow === 'all'}
                 data-plugin-action={workflow !== 'all' ? 'select_workflow' : undefined}
                 data-plugin-value="all"
                 className={`pl-wf-chip${workflow === 'all' ? ' on' : ''}`}
-                onClick={() => setWorkflow('all')}
               >
                 All workflows
               </button>
@@ -645,12 +657,11 @@ export function PluginsDirectory({
                 return (
                   <button
                     key={sc.param}
-                    type="button"
+                    {...workflowButton(sc.param, setWorkflow)}
                     aria-pressed={workflow === sc.param}
                     data-plugin-action={workflow !== sc.param ? 'select_workflow' : undefined}
                     data-plugin-value={sc.param}
                     className={`pl-wf-chip${workflow === sc.param ? ' on' : ''}`}
-                    onClick={() => setWorkflow(sc.param)}
                   >
                     <WorkflowIcon type={sc.param} />
                     <span>{sc.short}</span>

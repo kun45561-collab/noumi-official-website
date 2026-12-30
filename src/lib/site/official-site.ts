@@ -27,7 +27,7 @@ export const OFFICIAL_PRODUCT_AUTH_TARGET_PATH = '/auth'
 /**
  * 默认分享图
  */
-export const OFFICIAL_OG_IMAGE = '/assets/social/og-cover.webp'
+export const OFFICIAL_OG_IMAGE = '/assets/social/og-cover.webp?v=project-1'
 
 /**
  * 标准品牌标识，适合浅色背景。
@@ -74,15 +74,32 @@ export const OFFICIAL_SHORTCUT_ICON = '/favicon.ico'
  */
 export const OFFICIAL_APPLE_TOUCH_ICON = '/apple-touch-icon.png'
 
+const defaultCover = buildPreferredAbsoluteUrl(OFFICIAL_OG_IMAGE, OFFICIAL_SITE_URL)
+const unversionedCover = defaultCover.split('?')[0]
+
+// The original journalist upload is a duplicate of the retired Digital Twin cover.
+// Match only that file so a dedicated replacement from the CMS still takes priority.
+const legacyJournalistCover = buildPreferredAbsoluteUrl(
+  '/api/media/file/' +
+    encodeURIComponent(
+      'Noumi AI assistant for journalists — internalizes your beat, tracks sources, and keeps your style consistent',
+    ),
+  OFFICIAL_SITE_URL,
+)
+
 /**
  * 解析分享图地址
  * @param image 页面级分享图
  * @returns 绝对 URL
  */
 function resolveOfficialImageUrl(image?: null | string): string {
-  const rawImage = image?.trim() || OFFICIAL_OG_IMAGE
+  const rawImage = image?.trim()
+  if (!rawImage) return defaultCover
 
-  return buildPreferredAbsoluteUrl(rawImage, OFFICIAL_SITE_URL)
+  const imageUrl = buildPreferredAbsoluteUrl(rawImage, OFFICIAL_SITE_URL)
+  return imageUrl === legacyJournalistCover || imageUrl === unversionedCover
+    ? defaultCover
+    : imageUrl
 }
 
 /**
@@ -149,7 +166,10 @@ export function createOfficialMetadata(options: {
           url: imageUrl,
           width: 1200,
           height: 630,
-          alt: `${OFFICIAL_SITE_NAME} social preview`,
+          alt:
+            imageUrl === defaultCover
+              ? 'Noumi.ai | From complex requirements to trustworthy deliverables. The specialized AI workspace for your project.'
+              : `${OFFICIAL_SITE_NAME} social preview`,
         },
       ],
     },

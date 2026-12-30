@@ -341,12 +341,14 @@ export function OfficialHomeHeader(props: {
  * @returns 官网统一页脚
  */
 export function OfficialHomeFooter({ menu }: { menu?: MenuSetting | null } = {}) {
+  const description = menu?.description?.trim()
   const footerDescription =
-    !menu?.description ||
-    menu.description.trim() ===
-      'A personal AI workspace built for Business & Solutions professionals'
-      ? 'The trustworthy AI teammate for presales and solution consultants.'
-      : menu.description
+    !description ||
+    description === 'A personal AI workspace built for Business & Solutions professionals' ||
+    description === 'The trustworthy AI teammate for presales & solution consultants.' ||
+    description === 'The trustworthy AI teammate for presales and solution consultants.'
+      ? footerDefaults.description
+      : description
 
   const oldCopyright = [
     '© 2026 Noumi. All rights reserved.',
@@ -368,9 +370,13 @@ export function OfficialHomeFooter({ menu }: { menu?: MenuSetting | null } = {})
       return { ...column, links }
     }
     if (column.title.trim().toLowerCase() === 'resources') {
-      const links = withWhatsNewLink(column.links ?? [], '/blog')
+      const links = withWhatsNewLink(column.links ?? [], '/blog').map((link) =>
+        link.href === '/resources/memes' && link.label.trim() === 'Presales Memes'
+          ? { ...link, label: 'Project Memes' }
+          : link,
+      )
       if (!links.some((link) => link.href === '/resources/memes')) {
-        links.push({ label: 'Presales Memes', href: '/resources/memes', hidden: false })
+        links.push({ label: 'Project Memes', href: '/resources/memes', hidden: false })
       }
       return { ...column, links }
     }
@@ -404,20 +410,7 @@ export function OfficialHomeFooter({ menu }: { menu?: MenuSetting | null } = {})
             />
             <span className="brand__wordmark">Noumi.ai</span>
           </Link>
-          <p className="footer-note">
-            {footerDescription ===
-            'The trustworthy AI teammate for presales and solution consultants.' ? (
-              <>
-                <span className="footer-note__first-line">
-                  The trustworthy AI teammate for presales and
-                </span>
-                <br />
-                solution consultants.
-              </>
-            ) : (
-              footerDescription
-            )}
-          </p>
+          <p className="footer-note">{footerDescription}</p>
           <nav className="footer-social-icons" aria-label="Social media">
             {[
               { label: 'YouTube', href: 'https://www.youtube.com/@Noumi-AI', icon: 'youtube' },

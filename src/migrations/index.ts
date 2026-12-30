@@ -1,3 +1,4 @@
+import * as projectWorkspaceCopy from './20261230_140000_project_workspace_copy'
 import * as pageChanges from './20261228_100000_page_changes'
 import * as updateSchema from './20261223_123300_update_schema'
 import * as updateEditor from './20261223_121800_update_editor'
@@ -217,4 +218,9 @@ export const migrations = [
     name: '20261224_100000_add_pricing_page',
   },
   { up: pageChanges.up, down: pageChanges.down, name: '20261228_100000_page_changes' },
+  {
+    up: projectWorkspaceCopy.up,
+    down: projectWorkspaceCopy.down,
+    name: '20261230_140000_project_workspace_copy',
+  },
 ]

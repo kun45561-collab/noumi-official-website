@@ -8,9 +8,18 @@ test('shared footer uses the dark brand panel, social icons and copy-email conta
   await footer.scrollIntoViewIfNeeded()
   await expect(footer).toHaveCSS('background-color', 'rgb(20, 20, 19)')
   await expect(footer.locator('.footer-note')).toHaveText(
-    /The trustworthy AI teammate for presales\s*&\s*solution consultants\./,
+    'The specialized AI workspace for your project',
   )
-  await expect(footer.locator('.footer-heading')).toHaveText(['Product', 'Resources', 'Company'])
+  await expect(footer.getByRole('link', { name: 'Project Memes' })).toHaveAttribute(
+    'href',
+    '/resources/memes',
+  )
+  await expect(footer.locator('.footer-heading')).toHaveText([
+    'Product',
+    'Compare',
+    'Resources',
+    'Company',
+  ])
 
   const social = footer.getByRole('navigation', { name: 'Social media' })
   const links = social.locator('a.footer-social-icon')

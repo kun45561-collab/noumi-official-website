@@ -27,7 +27,7 @@ test.describe('Frontend', () => {
     await expect(heading).toBeVisible()
     await expect(heading).toHaveText('From complex requirements to Trustworthy deliverables')
     await expect(page.locator('.home-intro h2')).toHaveText(
-      'The All-in-one AI workspace for your project',
+      'The specialized AI workspace for your project',
     )
   })
 })

@@ -3,7 +3,7 @@
     "customer-requirements-analysis": {
       "previewAlt": "AsterVale initial RFP matrix linking requirement text to fit, evidence, and clarification status.",
       "previewCaption": "The initial AsterVale RFP compliance matrix keeps identified gaps and buyer questions alongside the original clauses.",
-      "definition": "Customer Requirements Analysis is a specialized AI skill inside Noumi (LangCore's specialized AI workspace for presales, bid, and delivery teams) that turns raw customer RFPs and annexes into a source-traced RFP compliance matrix, requirements traceability matrix, and fit gap analysis.",
+      "definition": "Customer Requirements Analysis is a specialized AI skill inside Noumi that turns raw customer RFPs and annexes into a source-traced RFP compliance matrix, requirements traceability matrix, and fit gap analysis.",
       "audienceLead": "Customer Requirements Analysis serves presales, bid, and architecture teams working under strict tender deadlines where one missed mandatory clause can disqualify a bid.",
       "tableLead": "Upload multi-volume tender PDFs and product documentation to produce an auditable Excel compliance matrix and fit gap analysis.",
       "scenarios": [
@@ -62,7 +62,7 @@
     "drawio-diagramming": {
       "previewAlt": "Network topology diagram showing access, security, application, and deployment layers for an on-premises system.",
       "previewCaption": "The diagram traces network boundaries, access paths, and service layers for an on-premises deployment.",
-      "definition": "draw.io Diagramming is a specialized AI skill inside Noumi (LangCore's specialized AI workspace for presales, bid, and delivery teams) that generates clean, fully editable draw.io system architecture diagrams, integration topologies, and swimlane diagrams directly from project specs.",
+      "definition": "draw.io Diagramming is a specialized AI skill inside Noumi that generates clean, fully editable draw.io system architecture diagrams, integration topologies, and swimlane diagrams directly from project specs.",
       "audienceLead": "draw.io Diagramming supports architects, sales engineers, and analysts who need crisp visual architecture inside a technical proposal without spending hours nudging boxes and arrows by hand.",
       "tableLead": "Provide deployment notes, API specs, or an existing cluttered diagram to export clean, editable .drawio files.",
       "scenarios": [
@@ -121,7 +121,7 @@
     "customer-solution-word": {
       "previewAlt": "Page 16 of the AsterVale Word proposal with a secure on-premises deployment topology under security and data handling.",
       "previewCaption": "A page of the AsterVale proposal explains how the on-premises deployment handles access and data.",
-      "definition": "Customer Solution Proposal is a specialized AI skill inside Noumi (LangCore's specialized AI workspace for presales, bid, and delivery teams) that turns discovery notes and verified capabilities into structured Word technical proposals, technical proposal templates, and RFP proposals.",
+      "definition": "Customer Solution Proposal is a specialized AI skill inside Noumi that turns discovery notes and verified capabilities into structured Word technical proposals, technical proposal templates, and RFP proposals.",
       "audienceLead": "Customer Solution Proposal helps presales and bid teams stop stitching together stale Word drafts from past deals and eliminate copy-paste bid errors.",
       "tableLead": "Combine discovery transcripts, RFP rubrics, and approved capability briefs into a single structured technical proposal template (.docx).",
       "scenarios": [
@@ -180,7 +180,7 @@
     "customer-solution-ppt": {
       "previewAlt": "AsterVale presentation slide showing how an RFP response and a meeting pack use the same approved files.",
       "previewCaption": "The buyer evaluation deck uses one diagram to show how two proposed workflows share a controlled workspace.",
-      "definition": "Customer Solution Deck is a specialized AI skill inside Noumi (LangCore's specialized AI workspace for presales, bid, and delivery teams) that turns technical proposals and deal notes into executive-ready PowerPoint presentations tailored to each buying committee.",
+      "definition": "Customer Solution Deck is a specialized AI skill inside Noumi that turns technical proposals and deal notes into executive-ready PowerPoint presentations tailored to each buying committee.",
       "audienceLead": "Customer Solution Deck equips sales engineers, AEs, and customer success leads preparing finalist pitches, CIO briefings, or QBR value reviews under tight turnaround windows.",
       "tableLead": "Feed your approved technical proposal, rollout milestones, and ROI figures to build a buyer-specific PowerPoint presentation.",
       "scenarios": [
@@ -239,7 +239,7 @@
     "cost-benefit-analysis": {
       "previewAlt": "AsterVale Excel ROI model with decision metrics and comparisons across downside, planning, and upside assumptions.",
       "previewCaption": "The workbook lets reviewers compare the financial decision across different benefit assumptions.",
-      "definition": "Cost-Benefit Analysis is a specialized AI skill inside Noumi (LangCore's specialized AI workspace for presales, bid, and delivery teams) that builds transparent 3-year TCO models, payback workbooks, and CFO justification tables paired with your Excel quotation template and bill of materials template.",
+      "definition": "Cost-Benefit Analysis is a specialized AI skill inside Noumi that builds transparent 3-year TCO models, payback workbooks, and CFO justification tables paired with your Excel quotation template and bill of materials template.",
       "audienceLead": "Cost-Benefit Analysis supports presales, value engineering, and commercial teams who need transparent Excel numbers a CFO will trust instead of vague percentage claims.",
       "tableLead": "Input seat counts, pricing tiers, and bill of materials lines to export a formula-driven 3-year ROI and commercial justification workbook.",
       "scenarios": [
@@ -298,7 +298,7 @@
     "prototype-system-generator": {
       "previewAlt": "ProjectHub web prototype showing a project dashboard and a project detail view with a colored Gantt chart.",
       "previewCaption": "The interactive ProjectHub prototype turns functional requirements into screens that buyers can explore and review.",
-      "definition": "Prototype Generator is a specialized AI skill inside Noumi (LangCore's specialized AI workspace for presales, bid, and delivery teams) that turns written requirements, FRDs, and workshop notes into interactive, clickable web prototypes buyers can test live.",
+      "definition": "Prototype Generator is a specialized AI skill inside Noumi that turns written requirements, FRDs, and workshop notes into interactive, clickable web prototypes buyers can test live.",
       "audienceLead": "Prototype Generator helps presales, product, and BA teams put a realistic clickable workflow in front of buyers instead of asking them to imagine screens from static slides.",
       "tableLead": "Turn field lists, FRDs, and workshop sketches into an interactive browser prototype ready for live PoC demos and UX sign-off.",
       "scenarios": [
@@ -357,7 +357,7 @@
     "customer-background-research": {
       "previewAlt": "Robert Bosch discovery report section with an ownership diagram and a breakdown of revenue mix.",
       "previewCaption": "The company profile maps ownership and operating units before a first meeting.",
-      "definition": "Customer Background Research is a specialized AI skill inside Noumi (LangCore's specialized AI workspace for presales, bid, and delivery teams) that compiles source-cited account dossiers covering company model, buying committee roles, and strategic initiatives before outreach.",
+      "definition": "Customer Background Research is a specialized AI skill inside Noumi that compiles source-cited account dossiers covering company model, buying committee roles, and strategic initiatives before outreach.",
       "audienceLead": "Customer Background Research gives presales, sales, and capture teams trustworthy account context without juggling a dozen browser tabs before every call.",
       "tableLead": "Provide a prospect domain, stakeholder list, or CRM export to generate a structured Word dossier with explicit source citations.",
       "scenarios": [
@@ -416,7 +416,7 @@
     "customer-visit-prep": {
       "previewAlt": "AsterVale meeting agenda showing scheduled durations, demonstration topics, and proof discussion.",
       "previewCaption": "A timed customer evaluation agenda sets out what to demonstrate, who leads, and which questions to explore.",
-      "definition": "Customer Visit Prep is a specialized AI skill inside Noumi (LangCore's specialized AI workspace for presales, bid, and delivery teams) that turns scattered account notes, emails, and calendar invites into a focused meeting agenda, discovery question bank, and structured meeting minutes template.",
+      "definition": "Customer Visit Prep is a specialized AI skill inside Noumi that turns scattered account notes, emails, and calendar invites into a focused meeting agenda, discovery question bank, and structured meeting minutes template.",
       "audienceLead": "Customer Visit Prep helps presales, sales, and consulting teams prepare sharp discovery agendas even when juggling back-to-back client meetings.",
       "tableLead": "Combine calendar invites, attendee names, and prior email threads into a 1-page briefing and ready meeting minutes template.",
       "scenarios": [
@@ -475,7 +475,7 @@
     "conduct-business-research": {
       "previewAlt": "Competitive positioning workbook showing AsterVale buyer priorities and how two products address them.",
       "previewCaption": "The buyer’s priorities sit next to each vendor’s response, the remaining gaps and the evidence behind the comparison.",
-      "definition": "Business Research is a specialized AI skill inside Noumi (LangCore's specialized AI workspace for presales, bid, and delivery teams) that synthesizes stakeholder interviews, operational docs, and market context into a source-cited business context brief and requirements gathering summary.",
+      "definition": "Business Research is a specialized AI skill inside Noumi that synthesizes stakeholder interviews, operational docs, and market context into a source-cited business context brief and requirements gathering summary.",
       "audienceLead": "Business Research helps business analysts and consultants untangle conflicting multi-department operations before scoping an enterprise rollout.",
       "tableLead": "Upload interview transcripts, meeting minutes, and SOPs to map stakeholders, workflow bottlenecks, and open policy conflicts.",
       "scenarios": [
@@ -534,7 +534,7 @@
     "data-report-studio": {
       "previewAlt": "AsterVale CRM analysis with an executive finding and four deal metrics.",
       "previewCaption": "The executive report puts one finding and the size of the sample next to the win rate.",
-      "definition": "Data Report Studio is a specialized AI skill inside Noumi (LangCore's specialized AI workspace for presales, bid, and delivery teams) that turns raw CSV exports, pipeline tables, and operational telemetry into structured analytical reports and executive project status summaries.",
+      "definition": "Data Report Studio is a specialized AI skill inside Noumi that turns raw CSV exports, pipeline tables, and operational telemetry into structured analytical reports and executive project status summaries.",
       "audienceLead": "Data Report Studio equips presales ops, analysts, and project managers to turn messy spreadsheets into executive briefings without manual chart work.",
       "tableLead": "Upload CRM exports, SLA logs, or adoption tables to generate reconciled charts, anomaly callouts, and segment breakdowns.",
       "scenarios": [
@@ -593,7 +593,7 @@
     "swot-analysis": {
       "previewAlt": "AsterVale product evaluation slide separating supported capabilities, gaps, and unresolved commercial clauses.",
       "previewCaption": "This product comparison groups supported capabilities, product gaps, and open clauses as evidence for a SWOT discussion.",
-      "definition": "SWOT Analysis is a specialized AI skill inside Noumi (LangCore's specialized AI workspace for presales, bid, and delivery teams) that structures deal strengths, product gaps, competitive threats, and commercial positioning into a clear decision matrix and sales battlecard input.",
+      "definition": "SWOT Analysis is a specialized AI skill inside Noumi that structures deal strengths, product gaps, competitive threats, and commercial positioning into a clear decision matrix and sales battlecard input.",
       "audienceLead": "SWOT Analysis helps bid, presales, and account teams run honest go/no-go reviews and sharpen competitive differentiation before pitching.",
       "tableLead": "Combine buyer evaluation criteria, competitor notes, and capability sheets into an objective SWOT and go/no-go workbook.",
       "scenarios": [
@@ -652,7 +652,7 @@
     "map-business-process": {
       "previewAlt": "CRM lead governance swimlane diagram mapping process decisions, responsibilities, and handoffs.",
       "previewCaption": "The swimlane diagram shows who owns a lead at each handoff.",
-      "definition": "Business Process Mapping is a specialized AI skill inside Noumi (LangCore's specialized AI workspace for presales, bid, and delivery teams) that turns stakeholder transcripts and SOPs into visual swimlane diagrams and As-Is vs To-Be process maps.",
+      "definition": "Business Process Mapping is a specialized AI skill inside Noumi that turns stakeholder transcripts and SOPs into visual swimlane diagrams and As-Is vs To-Be process maps.",
       "audienceLead": "Business Process Mapping enables business analysts and solution consultants to make complex multi-team workflows visible before proposing automation.",
       "tableLead": "Feed interview notes and SOP files to map actors, approval gates, exception loops, and measurable automation gains.",
       "scenarios": [
@@ -711,7 +711,7 @@
     "write-and-update-requirements-frd": {
       "previewAlt": "Table of contents for the LangHub CRM functional requirements, organized by feature and requirement ID.",
       "previewCaption": "The CRM specification groups numbered requirements by feature, from lead intake to contract approval.",
-      "definition": "Functional Requirements (FRD) is a specialized AI skill inside Noumi (LangCore's specialized AI workspace for presales, bid, and delivery teams) that drafts and updates numbered functional specifications with clear scope boundaries, interface rules, and acceptance criteria linked to a requirements traceability matrix.",
+      "definition": "Functional Requirements (FRD) is a specialized AI skill inside Noumi that drafts and updates numbered functional specifications with clear scope boundaries, interface rules, and acceptance criteria linked to a requirements traceability matrix.",
       "audienceLead": "Functional Requirements (FRD) supports business analysts, product managers, and technical leads who need unambiguous, engineering-ready specifications with zero conflicting clauses.",
       "tableLead": "Convert approved BRDs, workshop decisions, and change requests into numbered functional rules ready for development and QA.",
       "scenarios": [
@@ -770,7 +770,7 @@
     "prioritization-frameworks": {
       "previewAlt": "Weighted scorecard comparing product features and total cost of ownership.",
       "previewCaption": "With a weighted scorecard, reviewers can see how criteria and their weights change the rankings.",
-      "definition": "Prioritization Frameworks is a specialized AI skill inside Noumi (LangCore's specialized AI workspace for presales, bid, and delivery teams) that scores requested features, PoC scope items, and vendor options using transparent weighted evaluation models.",
+      "definition": "Prioritization Frameworks is a specialized AI skill inside Noumi that scores requested features, PoC scope items, and vendor options using transparent weighted evaluation models.",
       "audienceLead": "Prioritization Frameworks gives presales, product, and BA teams objective scope discipline when every stakeholder treats their request as top priority.",
       "tableLead": "Score candidate PoC features, integration options, or vendor shortlists in an editable weighted Excel matrix.",
       "scenarios": [
@@ -829,7 +829,7 @@
     "define-solution-and-scope-brd": {
       "previewAlt": "LangHub CRM business requirements document page with a target-state process diagram and release boundaries.",
       "previewCaption": "This BRD page places a target-state process beside the release boundaries it supports.",
-      "definition": "Solution Scope & BRD is a specialized AI skill inside Noumi (LangCore's specialized AI workspace for presales, bid, and delivery teams) that turns discovery findings into an executive-ready Business Requirements Document and statement of work template scope baseline.",
+      "definition": "Solution Scope & BRD is a specialized AI skill inside Noumi that turns discovery findings into an executive-ready Business Requirements Document and statement of work template scope baseline.",
       "audienceLead": "Solution Scope & BRD helps business analysts, presales leads, and project managers lock clear in-scope and out-of-scope boundaries before contracts are signed.",
       "tableLead": "Translate discovery notes and RFP clauses into a formal BRD and SOW scope baseline with explicit milestones and exclusions.",
       "scenarios": [
@@ -888,7 +888,7 @@
     "audience-first-deliverables": {
       "previewAlt": "AsterVale decision memo that puts a conditional go recommendation and approval conditions at the top.",
       "previewCaption": "This decision memo illustrates how to surface the recommendation and sign-off conditions for an executive reader.",
-      "definition": "Audience-First Review is a specialized AI skill inside Noumi (LangCore's specialized AI workspace for presales, bid, and delivery teams) that audits and rewrites technical proposals, RFP executive summaries, and project memos so every claim reads naturally for its specific decision-maker.",
+      "definition": "Audience-First Review is a specialized AI skill inside Noumi that audits and rewrites technical proposals, RFP executive summaries, and project memos so every claim reads naturally for its specific decision-maker.",
       "audienceLead": "Audience-First Review serves technical experts whose analysis is rock-solid, but whose final Word drafts get bogged down in jargon or multi-author repetition.",
       "tableLead": "Submit any draft technical proposal, RFP executive summary, or architecture memo to sharpen clarity without altering facts.",
       "scenarios": [
@@ -947,7 +947,7 @@
     "template-based-docx-xlsx": {
       "previewAlt": "The AsterVale supplier checklist showing requirement rows, supplier responses, and instructions for filling the workbook.",
       "previewCaption": "The supplier response keeps requirements and answers in the buyer’s workbook template.",
-      "definition": "Template-Based Word & Excel is a specialized AI skill inside Noumi (LangCore's specialized AI workspace for presales, bid, and delivery teams) that fills customer-supplied RFP response templates, sales quote templates, Excel quotation templates, bill of materials templates, and SOW forms without breaking original styles or formulas.",
+      "definition": "Template-Based Word & Excel is a specialized AI skill inside Noumi that fills customer-supplied RFP response templates, sales quote templates, Excel quotation templates, bill of materials templates, and SOW forms without breaking original styles or formulas.",
       "audienceLead": "Template-Based Word & Excel protects bid, presales, and delivery teams facing strict procurement rules that forbid altering a buyer's supplied Word or Excel file.",
       "tableLead": "Provide any locked buyer Word or Excel template alongside verified product docs to populate answers with zero layout or formula breakage.",
       "scenarios": [
@@ -1006,7 +1006,7 @@
     "business-process-modeling": {
       "previewAlt": "Langhub product architecture diagram showing user entry points, agent runtime, collaboration, and shared services.",
       "previewCaption": "This reference architecture connects the layers and capabilities that support an end-to-end workflow.",
-      "definition": "Business Process Modeling is a specialized AI skill inside Noumi (LangCore's specialized AI workspace for presales, bid, and delivery teams) that models end-to-end enterprise workflows, approval boundaries, and cross-system operational handoffs in structured visual specifications.",
+      "definition": "Business Process Modeling is a specialized AI skill inside Noumi that models end-to-end enterprise workflows, approval boundaries, and cross-system operational handoffs in structured visual specifications.",
       "audienceLead": "Business Process Modeling helps systems analysts and solution consultants align business stakeholders on multi-system operational flows before technical scoping.",
       "tableLead": "Provide process rules, department roles, and system inventories to map clear swimlane and operational handoff models.",
       "scenarios": [
@@ -1067,7 +1067,7 @@
     "official-sales-plugin": {
       "previewAlt": "Robert Bosch account research page with an executive assessment, company profile, and discovery context.",
       "previewCaption": "An executive assessment and company profile help the team prepare for a first conversation with Bosch.",
-      "definition": "The Sales Role Package inside Noumi (LangCore's specialized AI workspace for presales, bid, and delivery teams) coordinates 9 specialized skills covering account research, call prep, battlecards, outreach, and pipeline forecast defense.",
+      "definition": "The Sales Role Package inside Noumi coordinates 9 specialized skills covering account research, call prep, battlecards, outreach, and pipeline forecast defense.",
       "boundary": "Scope note: Noumi grounds account briefs, battlecards, and forecasts in your connected mail, files, and public sources; final pricing discounts and commit calls always stay with the account owner.",
       "crossLinks": [
         {
@@ -1090,7 +1090,7 @@
     "official-product-management-plugin": {
       "previewAlt": "Gantt chart showing milestones and dependencies by project phase.",
       "previewCaption": "The product team can see which milestones depend on the previous phase finishing on time.",
-      "definition": "The Product Management Role Package inside Noumi (LangCore's specialized AI workspace for presales, bid, and delivery teams) bundles 9 skills for user research synthesis, feature specs, competitor briefs, and stakeholder roadmap alignment.",
+      "definition": "The Product Management Role Package inside Noumi bundles 9 skills for user research synthesis, feature specs, competitor briefs, and stakeholder roadmap alignment.",
       "boundary": "Scope note: synthesized user insights and draft PRDs cite original feedback sources; engineering feasibility estimates and release dates always require R&D confirmation.",
       "crossLinks": [
         {
@@ -1113,7 +1113,7 @@
     "official-data-analyst-plugin": {
       "previewAlt": "AsterVale win and loss rates by cohort with the outcome distribution and a dot plot.",
       "previewCaption": "The analyst compares outcomes by cohort to see where deals stalled.",
-      "definition": "The Data Analyst Role Package inside Noumi (LangCore's specialized AI workspace for presales, bid, and delivery teams) bundles 10 skills for dataset profiling, SQL queries, variance diagnosis, and interactive executive dashboards.",
+      "definition": "The Data Analyst Role Package inside Noumi bundles 10 skills for dataset profiling, SQL queries, variance diagnosis, and interactive executive dashboards.",
       "boundary": "Scope note: SQL queries and dashboards reflect the exact schema and data quality of uploaded tables; warehouse permissions and production ETL governance remain with your data team.",
       "crossLinks": [
         {
@@ -1136,7 +1136,7 @@
     "official-legal-plugin": {
       "previewAlt": "AsterVale contract review workbook with approval gates, decision counts, and a clause review dashboard.",
       "previewCaption": "A bid contract review tracks the clauses and exceptions that need sign-off before submission.",
-      "definition": "The Legal Role Package inside Noumi (LangCore's specialized AI workspace for presales, bid, and delivery teams) bundles 9 skills for NDA triage, MSA clause review, compliance checks, and fallback escalation memos.",
+      "definition": "The Legal Role Package inside Noumi bundles 9 skills for NDA triage, MSA clause review, compliance checks, and fallback escalation memos.",
       "boundary": "Scope note: contract triage and fallback memos accelerate internal preparation and are not formal legal advice; qualified legal counsel must approve final redlines and binding signatures.",
       "crossLinks": [
         {
@@ -1159,7 +1159,7 @@
     "official-finance-plugin": {
       "previewAlt": "First-year economics slide with cost against budget and separate planning and downside cases.",
       "previewCaption": "A business-case slide compares first-year costs with the buyer’s allocation and shows the planning and downside scenarios.",
-      "definition": "The Finance & Accounting Role Package inside Noumi (LangCore's specialized AI workspace for presales, bid, and delivery teams) bundles 8 skills for variance analysis, reconciliations, close checklists, and CFO investment packs.",
+      "definition": "The Finance & Accounting Role Package inside Noumi bundles 8 skills for variance analysis, reconciliations, close checklists, and CFO investment packs.",
       "boundary": "Scope note: financial models and reconciliations rely on source ledgers and assumptions provided; statutory filings, audit sign-off, and accounting policy judgments require certified finance review.",
       "crossLinks": [
         {
@@ -1182,7 +1182,7 @@
     "official-design-plugin": {
       "previewAlt": "Relay homepage with a webhook diagram, headline and two calls to action.",
       "previewCaption": "In this Relay concept, a designer can check whether the diagram draws attention away from the primary button.",
-      "definition": "The Design Role Package inside Noumi (LangCore's specialized AI workspace for presales, bid, and delivery teams) bundles 7 skills covering user-research synthesis, structured UX critiques, WCAG accessibility checks, and engineering handoff specs.",
+      "definition": "The Design Role Package inside Noumi bundles 7 skills covering user-research synthesis, structured UX critiques, WCAG accessibility checks, and engineering handoff specs.",
       "boundary": "Scope note: automated WCAG and UX critiques catch structural issues quickly, but assistive-technology testing with real screen readers remains essential before production launch.",
       "crossLinks": [
         {
@@ -1205,7 +1205,7 @@
     "official-marketing-plugin": {
       "previewAlt": "AsterVale sales battlecard with columns for competitor claims, suggested responses, and evidence to check.",
       "previewCaption": "The marketing team can use this competitive brief to check claims before a sales meeting.",
-      "definition": "The Marketing Role Package inside Noumi (LangCore's specialized AI workspace for presales, bid, and delivery teams) bundles 8 skills for campaign planning, positioning audits, customer-facing messaging, and channel performance reviews.",
+      "definition": "The Marketing Role Package inside Noumi bundles 8 skills for campaign planning, positioning audits, customer-facing messaging, and channel performance reviews.",
       "boundary": "Scope note: campaign copy and positioning audits ground claims in your verified product assets; external customer quotes and benchmark numbers require brand and legal clearance.",
       "crossLinks": [
         {
@@ -1228,7 +1228,7 @@
     "official-productivity-plugin": {
       "previewAlt": "Updated AsterVale action plan workbook with follow-up actions, owners, dependencies, and working guidance.",
       "previewCaption": "Meeting follow-up goes into a live action plan with one owner and clear dependencies for each commitment.",
-      "definition": "The Productivity Role Package inside Noumi (LangCore's specialized AI workspace for presales, bid, and delivery teams) bundles 4 skills for daily briefings, task capture, workspace memory, and weekly stakeholder updates.",
+      "definition": "The Productivity Role Package inside Noumi bundles 4 skills for daily briefings, task capture, workspace memory, and weekly stakeholder updates.",
       "boundary": "Scope note: daily briefings and mutual action plans stay synced with your connected tools; external target dates should always be confirmed directly with customer stakeholders.",
       "crossLinks": [
         {
@@ -1251,7 +1251,7 @@
     "official-hr-plugin": {
       "previewAlt": "Role workload table showing who owns the work, who signs off and where assignments are concentrated.",
       "previewCaption": "Before assigning another project, HR can check the workload and sign-off duties for each role.",
-      "definition": "The HR Role Package inside Noumi (LangCore's specialized AI workspace for presales, bid, and delivery teams) bundles 9 skills for role charters, structured interview kits, compensation bands, and 30-60-90 onboarding schedules.",
+      "definition": "The HR Role Package inside Noumi bundles 9 skills for role charters, structured interview kits, compensation bands, and 30-60-90 onboarding schedules.",
       "boundary": "Scope note: role charters, interview guides, and policy drafts accelerate HR execution; employment compliance and final compensation offers must be reviewed against local labor regulations.",
       "crossLinks": [
         {
@@ -1450,7 +1450,7 @@
     },
     "skills": {
       "heading": "How specialized AI skills differ from generic chat prompts",
-      "definition": "Noumi Skills are structured domain methods inside Noumi (LangCore's specialized AI workspace for presales, bid, and delivery teams) that follow proven presales and business-analysis frameworks to produce technical proposals, RFP response templates, requirements traceability matrices, fit gap analyses, statement of work templates, and sales quote workbooks.",
+      "definition": "Noumi Skills are structured domain methods inside Noumi that follow proven presales and business-analysis frameworks to produce technical proposals, RFP response templates, requirements traceability matrices, fit gap analyses, statement of work templates, and sales quote workbooks.",
       "rows": [
         {
           "c1": "Discovery & Research Skills",
@@ -1489,7 +1489,7 @@
     },
     "packages": {
       "heading": "When to activate a Role Package instead of individual skills",
-      "definition": "Role Packages bundle 4 to 10 coordinated skills inside Noumi (LangCore's specialized AI workspace for presales, bid, and delivery teams) so Sales, Product, Legal, Finance, Design, Data, HR, and Marketing teams can activate an entire end-to-end workflow in one click.",
+      "definition": "Role Packages bundle 4 to 10 coordinated skills inside Noumi so Sales, Product, Legal, Finance, Design, Data, HR, and Marketing teams can activate an entire end-to-end workflow in one click.",
       "rows": [
         {
           "c1": "Customer-Facing Packages (Sales, Marketing)",

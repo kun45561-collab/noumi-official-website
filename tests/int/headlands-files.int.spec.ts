@@ -74,7 +74,7 @@ describe('Home example workspaces', () => {
     expect(title).not.toMatch(/<(a|svg|img|button)\b/)
     expect(frame).not.toContain('Explore the Use Case Library')
     const offer = intro.split('<div class="offer">')[1] ?? ''
-    expect(offer).toContain('<h2 class="kicker">The All-in-one AI workspace for your project</h2>')
+    expect(offer).toContain('<h2 class="kicker">The specialized AI workspace for your project</h2>')
     expect(offer).toContain('<span>Start free</span><span class="promise">Get 500 credits')
     expect(offer).toContain('href="https://www.g2.com/products/noumi-ai/reviews"')
     expect(offer).toContain('href="/security"')

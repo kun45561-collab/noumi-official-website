@@ -9,7 +9,7 @@ export type JsonLdObject = Record<string, unknown>
 
 /** Noumi 产品介绍，供首页和定价页复用。 */
 const NOUMI_PRODUCT_DESCRIPTION =
-  'Noumi is an AI workspace for presales teams and solution consultants. It helps them turn customer requirements and project knowledge into technical proposals, compliance matrices, and editable presentations.'
+  'Noumi is a specialized AI workspace for your project. It helps you turn customer requirements and project knowledge into technical proposals, compliance matrices, and editable presentations.'
 
 /** 官网根地址，JSON-LD 文档要求首页保留结尾斜杠。 */
 const OFFICIAL_HOME_URL = `${OFFICIAL_SITE_URL}/`

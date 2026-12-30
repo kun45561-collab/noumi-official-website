@@ -1,4 +1,5 @@
 {
+  "description": "The specialized AI workspace for your project",
   "footer": [
     {
       "title": "Product",
@@ -86,7 +87,7 @@
           "href": "/blog"
         },
         {
-          "label": "Presales Memes",
+          "label": "Project Memes",
           "href": "/resources/memes"
         },
         {

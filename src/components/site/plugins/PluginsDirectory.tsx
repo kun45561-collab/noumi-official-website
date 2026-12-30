@@ -871,11 +871,10 @@ export function PluginsDirectory({
           <div className="pl-seo">
             <h2>What are Noumi plugins?</h2>
             <p>
-              Noumi plugins are modular workplace connections and domain methods inside Noumi
-              (LangCore&apos;s specialized AI workspace for presales, bid, and project delivery
-              teams). Connectors and MCP servers pull live files, mail, chat threads, and company
-              records across deal stages, while skills and role packages turn that context into
-              editable Word, Excel, PowerPoint, HTML, and draw.io deliverables.
+              Noumi plugins are modular workplace connections and domain methods inside Noumi.
+              Connectors and MCP servers pull live files, mail, chat threads, and company records
+              across deal stages, while skills and role packages turn that context into editable
+              Word, Excel, PowerPoint, HTML, and draw.io deliverables.
             </p>
             <h2>How plugins work</h2>
           </div>

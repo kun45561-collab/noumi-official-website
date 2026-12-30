@@ -17,6 +17,9 @@ it('uses the project positioning in organization and visible FAQ answers', () =>
   expect(answer('Who is Noumi built for?')).toContain(
     'people who turn complex requirements into project deliverables',
   )
+  expect(answer('Do I need technical skills to use Noumi?')).toBe(
+    'No. If you can write a message, you can use Noumi.',
+  )
   expect(pages['/faqs'].html).toContain('href="/use-cases/journalist"')
 })
 

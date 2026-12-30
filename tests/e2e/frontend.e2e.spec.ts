@@ -22,6 +22,13 @@ test.describe('Frontend', () => {
       await expect(page.locator(`head meta[${attribute}]`)).toHaveAttribute('content', value)
     }
 
+    for (const attribute of ['property="og:image"', 'name="twitter:image"']) {
+      await expect(page.locator(`head meta[${attribute}]`)).toHaveAttribute(
+        'content',
+        /\/assets\/social\/og-cover\.webp\?v=project-2$/,
+      )
+    }
+
     const heading = page.locator('h1')
     await expect(heading).toHaveCount(1)
     await expect(heading).toBeVisible()

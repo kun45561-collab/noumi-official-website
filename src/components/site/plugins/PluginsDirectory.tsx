@@ -223,13 +223,37 @@ function searchableText(item: PluginRecord) {
 
 type Workflow = WorkflowParam | 'all'
 const primaryActions = {
-  all: 'Explore plugins in Noumi',
   connectors: 'Connect an app in Noumi',
   mcp: 'Set up MCP in Noumi',
   skills: 'Choose a skill in Noumi',
   packages: 'Add a package in Noumi',
   integrations: 'Open your Noumi workspace',
 } as const
+
+function CategoryHeroLink({ category }: { category: PluginCategoryId }) {
+  const landingPage = PLUGINS_PATH + '/' + category
+  const primaryLink = new URL(
+    buildPluginAppUrl({ category, placement: 'category_' + category + '_hero', landingPage }),
+  )
+  return (
+    <a
+      className="pl-open-app"
+      href={primaryLink.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      data-analytics-event="official_cta_clicked"
+      data-analytics-placement="hero"
+      data-analytics-action="try_in_noumi"
+      data-analytics-page-type="plugins_category"
+      data-analytics-content-cluster={'plugins_' + category}
+      data-analytics-landing-page={landingPage}
+      data-analytics-cta-id={'plugins_' + category + '_hero'}
+      data-analytics-target-path={primaryLink.pathname + primaryLink.search}
+    >
+      {primaryActions[category]} <ArrowRightIcon />
+    </a>
+  )
+}
 
 const Constellation = memo(function Constellation({
   workflow,
@@ -240,18 +264,6 @@ const Constellation = memo(function Constellation({
   workflow: Workflow
   setWorkflow: Dispatch<SetStateAction<Workflow>>
 }) {
-  const landingPage = category === 'all' ? PLUGINS_PATH : PLUGINS_PATH + '/' + category
-  const primaryLink = useMemo(
-    () =>
-      new URL(
-        buildPluginAppUrl({
-          category,
-          placement: category === 'all' ? 'hub_hero' : 'category_' + category + '_hero',
-          landingPage,
-        }),
-      ),
-    [category, landingPage],
-  )
   const heroRef = useRef<HTMLElement>(null)
   useEffect(() => {
     const node = heroRef.current
@@ -329,23 +341,13 @@ const Constellation = memo(function Constellation({
             <span className="pl-topic">{topic}</span> <span className="pl-scope">{scope}</span>
           </h1>
           <p>
-            {PLUGINS_HUB_META.lead}{' '}
-            <a
-              className="pl-open-app"
-              href={primaryLink.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-analytics-event="official_cta_clicked"
-              data-analytics-placement="hero"
-              data-analytics-action="try_in_noumi"
-              data-analytics-page-type={category === 'all' ? 'plugins_hub' : 'plugins_category'}
-              data-analytics-content-cluster={'plugins_' + category}
-              data-analytics-landing-page={landingPage}
-              data-analytics-cta-id={'plugins_' + category + '_hero'}
-              data-analytics-target-path={primaryLink.pathname + primaryLink.search}
-            >
-              {primaryActions[category]} <ArrowRightIcon />
-            </a>
+            {PLUGINS_HUB_META.lead}
+            {category !== 'all' && (
+              <>
+                {' '}
+                <CategoryHeroLink category={category} />
+              </>
+            )}
           </p>
         </div>
 

@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react'
 import { pageGraph, visibleQuestions } from '@/lib/site/page-evidence'
+import { OFFICIAL_SITE_URL } from '@/lib/site/official-site'
+import { getCaseDeliverables } from '@/lib/site/usecase-deliverables'
 import { headers } from 'next/headers'
 import { getManagedJsonLd } from '@/lib/site/managed-settings'
 import { StructuredData } from '@/components/site/StructuredData'
@@ -27,14 +29,52 @@ const PAGE_JSON_LD_FALLBACKS = new Map<string, object>([
 export default async function FrontendTemplate({ children }: { children: ReactNode }) {
   const pathname = (await headers()).get('x-noumi-pathname') || '/'
   const hasDefaultJsonLd =
-    ['/', '/about', '/contact', '/blog', '/links', '/security', PRESALES_PLAYBOOK_PATH].includes(pathname) ||
-    pathname.startsWith('/blog/')
+    ['/', '/about', '/contact', '/blog', '/links', '/security', PRESALES_PLAYBOOK_PATH].includes(
+      pathname,
+    ) || pathname.startsWith('/blog/')
   const isPricing = pathname === '/pricing'
   const jsonLd =
     hasDefaultJsonLd || isPricing
       ? null
       : await getManagedJsonLd(pathname, PAGE_JSON_LD_FALLBACKS.get(pathname))
   let schema = jsonLd
+  // Respect published CMS schemas. Otherwise describe the same files shown on the page.
+  if (!jsonLd && pathname === '/use-cases/business-analyst') {
+    const { getPrototypePage } = await import('@/lib/site/prototype/pages')
+    const page = getPrototypePage(pathname)
+    if (page) {
+      schema = pageGraph(pathname, {
+        '@type': 'WebPage',
+        name: page.title,
+        description: page.description,
+        url: OFFICIAL_SITE_URL + pathname,
+      })
+    }
+  }
+  if (!jsonLd && pathname.startsWith('/use-cases-library/files/')) {
+    const example = getCaseDeliverables(pathname.slice('/use-cases-library/files/'.length))
+    if (example) {
+      schema = pageGraph(pathname, {
+        '@type': 'CollectionPage',
+        name: example.title,
+        description: example.description,
+        url: OFFICIAL_SITE_URL + pathname,
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: example.files.length,
+          itemListElement: example.files.map((file, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            name: file.title,
+            url:
+              file.read || file.download
+                ? OFFICIAL_SITE_URL + (file.read ?? file.download)
+                : undefined,
+          })),
+        },
+      })
+    }
+  }
   if (pathname === '/features' && jsonLd) schema = completeFeatureGraph(jsonLd)
   if (pathname === '/faqs') {
     // Dynamic import keeps the ~340 kB prototype pages payload out of every other route's bundle.

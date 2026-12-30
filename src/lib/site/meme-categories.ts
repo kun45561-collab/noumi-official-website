@@ -64,7 +64,7 @@ export const MEME_CATEGORIES = [
     heading: 'Cross-Role',
     seoTitle: 'Cross-Role Memes',
     description: 'Memes about the meetings and handoffs that bring client project teams together.',
-    index: false,
+    index: true,
   },
 ] as const
 

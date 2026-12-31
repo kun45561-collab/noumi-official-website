@@ -1,0 +1,18 @@
+{
+  "entry": "SKILL.md",
+  "source": "https://cdn.prod.web.uta.edu/-/media/project/website/campus-ops/facilities/files/dsgn_spec_guidelines/division_27/uta-27-00-00-communications.pdf",
+  "license": "Method reference only",
+  "sha256": {
+    "LICENSE": "a7435c368757d9c38c11a4aab9ba6ed1e0b5ba130e503a41e59b96de8c33c9a0",
+    "SKILL.md": "2a3debfb8e18e45d6779fedd43a85796565cecdbe80433f3a9d04597e0d02b5d",
+    "START.md": "250e6febe98cd419c2143462a0785144d37d4064a76f73b87ada086108893690",
+    "compare.py": "a8dae6f3fe1c384da6ca91932a51812f7ec01fc9cfd650f560be7ec2cc66c263",
+    "inputs/A.json": "00f14ccf53ab41cefef26bdd4fae19ea0ac891d7e045439aaee503fd41d76e36",
+    "inputs/B.json": "4fc1a4bd71a96284ea362d5e33f3d3be5046a1225d875fec6c1320ad221f500f",
+    "results/A1/report.txt": "772c00a456ebbda573addb4c78ba668a63a0f0d8c24290b63248506ec518414c",
+    "results/A2/report.txt": "772c00a456ebbda573addb4c78ba668a63a0f0d8c24290b63248506ec518414c",
+    "results/B1/report.txt": "432eb3d4ac3e5b826fcabb9b56ae1eeb9f7ff73d421b17860dd697f236821156",
+    "results/B2/report.txt": "432eb3d4ac3e5b826fcabb9b56ae1eeb9f7ff73d421b17860dd697f236821156",
+    "results/runs.json": "12f0935122371539ae6f6d1e4a6ec8b68c7b70eb8bbce6e7e7936385bb7c441d"
+  }
+}

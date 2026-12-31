@@ -1,0 +1,37 @@
+Fictional maintenance tender | Question log
+Internal review | Do not circulate the raw question log
+
+Q1 | Clause 6.2 | Lot 1 | Must we submit the pricing file in Excel?
+Q2 | Clause 6.2 | Lot 1 | Do we have to provide the pricing file in Excel by noon?
+Q3 | Clause 6.4 | Lot 1 | Must we submit the pricing file in Excel?
+Q4 | Clause 6.2 | Lot 1 | Must we submit the pricing file in PDF?
+Q5 | Clause 6.2 | Lot 2 | Must we submit the pricing file in Excel?
+Q7 | Clause 6.2 | Lot 1 | May we submit the pricing file in Excel?
+
+Possible shared answers (0)
+None
+
+Separate handling
+Q6 | Confidentiality review. Text withheld.
+Q1 | Keep separate
+Q2 | Keep separate
+Q3 | Keep separate
+Q4 | Keep separate
+Q5 | Keep separate
+Q7 | Keep separate
+
+Similar text to keep apart
+Q1 and Q2 | Check wording
+Q1 and Q3 | Check clause
+Q1 and Q4 | Check wording
+Q1 and Q5 | Check lot
+Q1 and Q7 | Check wording
+Q2 and Q3 | Check clause, wording
+Q2 and Q5 | Check lot, wording
+Q3 and Q4 | Check clause, wording
+Q3 and Q5 | Check clause, lot
+Q3 and Q7 | Check clause, wording
+Q4 and Q5 | Check lot, wording
+Q5 and Q7 | Check lot, wording
+
+Verify scope and redact supplier details before drafting a common answer.

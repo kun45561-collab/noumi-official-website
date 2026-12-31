@@ -1,0 +1,54 @@
+[
+  {
+    "case": "A1",
+    "command": "python3 bids.py inputs/A.json",
+    "python": "3.9.6",
+    "scriptVersion": "1.0",
+    "startedUTC": "2026-12-30T17:21:21+00:00",
+    "exitCode": 0,
+    "stderr": "",
+    "stdout": "results/A1/report.txt",
+    "inputSHA256": "1ac0bdc6ba0e8dec1a2269d1c9c07be66d5532f69e7b23fdca1385e45aa17b2d",
+    "scriptSHA256": "8f8f8aa574926f7db5625b9e48634d2009c7cac8564517ec3f665a0059ad9e1c",
+    "stdoutSHA256": "8389d66282e1b2e6ca99f106f826c189412709c84da874a5d1e647f37b5d0e7a"
+  },
+  {
+    "case": "A2",
+    "command": "python3 bids.py inputs/A.json",
+    "python": "3.9.6",
+    "scriptVersion": "1.0",
+    "startedUTC": "2026-12-30T17:21:21+00:00",
+    "exitCode": 0,
+    "stderr": "",
+    "stdout": "results/A2/report.txt",
+    "inputSHA256": "1ac0bdc6ba0e8dec1a2269d1c9c07be66d5532f69e7b23fdca1385e45aa17b2d",
+    "scriptSHA256": "8f8f8aa574926f7db5625b9e48634d2009c7cac8564517ec3f665a0059ad9e1c",
+    "stdoutSHA256": "8389d66282e1b2e6ca99f106f826c189412709c84da874a5d1e647f37b5d0e7a"
+  },
+  {
+    "case": "B1",
+    "command": "python3 bids.py inputs/B.json",
+    "python": "3.9.6",
+    "scriptVersion": "1.0",
+    "startedUTC": "2026-12-30T17:21:21+00:00",
+    "exitCode": 0,
+    "stderr": "",
+    "stdout": "results/B1/report.txt",
+    "inputSHA256": "82bdc454389c19e9d184997a0c261639cc57a220e0adcf81aa8f92b3f8709753",
+    "scriptSHA256": "8f8f8aa574926f7db5625b9e48634d2009c7cac8564517ec3f665a0059ad9e1c",
+    "stdoutSHA256": "fb162eba223fb806e6820b25965a7f152296bd519f4b8548854adf4abf623949"
+  },
+  {
+    "case": "B2",
+    "command": "python3 bids.py inputs/B.json",
+    "python": "3.9.6",
+    "scriptVersion": "1.0",
+    "startedUTC": "2026-12-30T17:21:21+00:00",
+    "exitCode": 0,
+    "stderr": "",
+    "stdout": "results/B2/report.txt",
+    "inputSHA256": "82bdc454389c19e9d184997a0c261639cc57a220e0adcf81aa8f92b3f8709753",
+    "scriptSHA256": "8f8f8aa574926f7db5625b9e48634d2009c7cac8564517ec3f665a0059ad9e1c",
+    "stdoutSHA256": "fb162eba223fb806e6820b25965a7f152296bd519f4b8548854adf4abf623949"
+  }
+]

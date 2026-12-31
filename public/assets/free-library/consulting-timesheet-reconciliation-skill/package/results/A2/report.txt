@@ -1,0 +1,27 @@
+Fictional engagement | Transit depot review
+WO-42 | 2026-06-01 through 2026-06-05 | USD
+
+Activity terms
+  INT | Interviews | 150.00 per hour | cap 4.00 h
+  MAP | Process mapping | 180.00 per hour | cap 2.00 h
+  ADM | Internal administration | Nonbillable
+
+Timesheet reconciliation
+T1 | 2026-06-01 | JM | INT | 2.00 h | Invoice candidate | USD 300.00
+  Approval E1 | Work record Notes N1
+T2 | 2026-06-02 | JM | MAP | 1.50 h | Invoice candidate | USD 270.00
+  Approval E2 | Work record Map M2
+T3 | 2026-06-02 | JM | ADM | 0.75 h | Nonbillable | Excluded by the work order
+  Approval absent | Work record absent
+T4 | 2026-06-03 | JM | INT | 1.25 h | Hold | Approval is not signed
+  Approval E4 | Work record Notes N4
+T5 | 2026-06-04 | JM | TRN | 1.00 h | Hold | Activity outside approved list
+  Approval absent | Work record absent
+T6 | 2026-06-05 | JM | MAP | 0.50 h | Hold | Missing work record
+  Approval E6 | Work record absent
+
+Recorded | 7.00 h
+Draft invoice | 3.50 h | USD 570.00
+Hold | 2.75 h
+Nonbillable | 0.75 h
+Open the approvals and work records before releasing the invoice.

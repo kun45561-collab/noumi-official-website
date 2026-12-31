@@ -1,5 +1,6 @@
 import { useId, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { initializeCaseLayout } from '@/components/site/official/use-cases/controller'
+import { reviewFileLabel } from '@/lib/site/usecase-review-labels'
 import { FileIcon } from './FileIcon'
 import type { WorkspaceOutput } from './workspace-data'
 import '@/components/site/official/use-cases/gallery.css'
@@ -27,6 +28,7 @@ export function CaseArtifactRail({ files }: { files: WorkspaceOutput[] }) {
       .map((file) => ({
         path: file.filename,
         title: file.filename,
+        shortTitle: reviewFileLabel(file.filename),
         previewOnly: file.kind === 'preview',
         download: file.url,
         downloadable: file.kind === 'download',
@@ -259,8 +261,12 @@ export function CaseArtifactRail({ files }: { files: WorkspaceOutput[] }) {
             <div className="modal-body">
               <img id="se-modal-image" alt="" />
             </div>
-            <a id="se-modal-original" download>
-              Download original file
+            <a
+              id="se-modal-original"
+              hidden={previewable[0].kind === 'preview'}
+              download={previewable[0].kind === 'download' || undefined}
+            >
+              {previewable[0].kind === 'download' ? 'Download original file' : 'Open original file'}
             </a>
           </dialog>
         </>

@@ -1,0 +1,44 @@
+{
+  "meeting": "Fictional pilot review",
+  "date": "2026-04-13",
+  "action_verbs": [
+    "send",
+    "reserve",
+    "verify",
+    "publish",
+    "request",
+    "update"
+  ],
+  "lines": [
+    {
+      "id": "L1",
+      "speaker": "Maya",
+      "quote": "I'll send the revised checklist by April 15, 2026."
+    },
+    {
+      "id": "L2",
+      "speaker": "Ravi",
+      "quote": "I will reserve the test room by April 16, 2026."
+    },
+    {
+      "id": "L3",
+      "speaker": "Lena",
+      "quote": "I agree to verify the sample file."
+    },
+    {
+      "id": "L4",
+      "speaker": "Maya",
+      "quote": "Could you publish the roster today?"
+    },
+    {
+      "id": "L5",
+      "speaker": "Ravi",
+      "quote": "I will request a spare unit if the trial slips."
+    },
+    {
+      "id": "L6",
+      "speaker": "Lena",
+      "quote": "We should update the training notes."
+    }
+  ]
+}

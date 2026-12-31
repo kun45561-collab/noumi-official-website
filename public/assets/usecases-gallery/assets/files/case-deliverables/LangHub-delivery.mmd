@@ -1,0 +1,33 @@
+flowchart TB
+%% Reconstructed from the public LangHub diagram and case summary.
+%% See LangHub-source-excerpts.docx for the two passages and the node key.
+    A1["A1 · Enterprise IM<br/>WhatsApp, Slack or Telegram"]
+    A2["A2 · Main Agent<br/>Identify intent, match the project<br/>and route the task"]
+    A3["A3 · Agent Runtime<br/>Plan the work, run tools<br/>and reuse workflows"]
+    B1["B1 · Team collaboration<br/>Shared spaces, files and capabilities"]
+    B2["B2 · External systems<br/>Business applications, browser,<br/>MCP and command-line tools"]
+    B3["B3 · File delivery<br/>PowerPoint, Word, Excel,<br/>PDF and Markdown"]
+    C1["C1 · Skills and memory<br/>Workflow capture and reuse<br/>User, project and task memory"]
+    C2["C2 · Project context<br/>Workspace files, topics,<br/>progress and review"]
+    C3["C3 · Special capabilities<br/>Business apps, scheduled tasks,<br/>training and long workflows"]
+    A1 --> A2
+    A2 --> A3
+    A3 --> B1
+    B1 --> B2
+    B1 --> B3
+    C1 <--> A3
+    C2 <--> A3
+    C1 <--> B1
+    C2 <--> B1
+    C3 <-.-> A3
+    classDef route fill:#eef5ff,stroke:#39669e,color:#153764,stroke-width:1.5px
+    classDef core fill:#16386e,stroke:#16386e,color:#ffffff,stroke-width:2px
+    classDef output fill:#e7f9f4,stroke:#107a69,color:#064b40,stroke-width:1.6px
+    classDef context fill:#f7f9fc,stroke:#7290ac,color:#203c59,stroke-width:1.2px
+    classDef optional fill:#fff6e7,stroke:#ad6516,color:#704207,stroke-width:1.2px
+    class A1,A2,B1 route
+    class A3 core
+    class B2,B3 output
+    class C1,C2 context
+    class C3 optional
+%% https://noumi.ai/use-cases-library/solution-architecture-diagram?src=companion_file&utm_source=free_library_share&utm_medium=companion_file&utm_content=example

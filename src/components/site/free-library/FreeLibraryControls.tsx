@@ -47,8 +47,8 @@ import {
   IconShare,
 } from './icons'
 
-type ResourceEventData = { slug: string; stage: string; format: string }
-function eventProps(item: ResourceEventData) {
+export type ResourceEventData = { slug: string; stage: string; format: string }
+export function eventProps(item: ResourceEventData) {
   const resourceSource =
     typeof window === 'undefined' ? '' : parseOfficialResourceSource(window.location.search)
   return {
@@ -334,7 +334,7 @@ const keepEarlySearch = `(function () {
 })()`
 
 const subscribe = () => () => {}
-function useHydrated() {
+export function useHydrated() {
   return useSyncExternalStore(
     subscribe,
     () => true,
@@ -2150,6 +2150,7 @@ function usePreviewIntent(
 }
 
 type GalleryProps = {
+  deferred?: boolean
   hasCompactPreview: boolean
   item: ResourceEventData
   pages: string[]
@@ -2384,7 +2385,8 @@ export function Gallery(props: GalleryProps) {
                 alt={current.alt}
                 width={width}
                 height={height}
-                fetchPriority="high"
+                loading={props.deferred ? 'lazy' : undefined}
+                fetchPriority={props.deferred ? 'low' : 'high'}
                 decoding="async"
               />
             </a>
@@ -2560,7 +2562,39 @@ export function Cover({
   )
 }
 
+function EmailTemplateLink({ item, compact }: { item: CardData; compact: boolean }) {
+  const { capture } = useOfficialAnalytics()
+  const placement = compact ? 'card' : 'detail'
+  return (
+    <a
+      className="fl-btn fl-btn-primary"
+      href={(compact ? pathFor(item.slug) : '') + '#email-template'}
+      aria-label={compact ? 'Open template, ' + item.title : undefined}
+      data-resource-action="preview"
+      data-resource-placement={placement}
+      onClick={(event) => {
+        capture('official_cta_clicked', {
+          ...eventProps(item),
+          action: 'open_resource_preview',
+          placement,
+          cta_id: 'free_resource_email_template_' + placement,
+          source_path: window.location.pathname,
+        })
+        if (compact || event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return
+        // Re-select the template even if the fragment hasn't changed since the last visit.
+        const tab = document.getElementById('email-template')
+        tab?.click()
+        tab?.focus({ preventScroll: true })
+      }}
+    >
+      {compact ? <span className="fl-quick-label">Open template</span> : 'Use blank template'}
+      <IconArrow />
+    </a>
+  )
+}
+
 export function PrimaryAction({ item, compact = false }: { item: CardData; compact?: boolean }) {
+  if (item.format === 'Email') return <EmailTemplateLink item={item} compact={compact} />
   if (!item.download)
     return (
       <CopyResource
@@ -2652,7 +2686,7 @@ export const Card = memo(function Card({
   )
 })
 
-async function copyText(value: string) {
+export async function copyText(value: string) {
   try {
     if (navigator.clipboard?.writeText) {
       await navigator.clipboard.writeText(value)

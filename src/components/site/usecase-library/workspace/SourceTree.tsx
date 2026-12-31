@@ -1,5 +1,13 @@
-import { useId, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
+import {
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type MouseEvent,
+} from 'react'
 import { FileIcon, fileIcons } from './FileIcon'
+import { reviewFileLabel } from '@/lib/site/usecase-review-labels'
 import type { FileLocation, FileNode, WorkspaceExample } from './workspace-data'
 
 function FolderIcon() {
@@ -28,6 +36,27 @@ function Paperclip() {
   )
 }
 
+// A tree link opens the full gallery, with the first page as the no-script fallback.
+function openTreePreview(event: MouseEvent<HTMLAnchorElement>, filename: string) {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+  const link = event.currentTarget
+  const root = link.closest('.case-workspace')
+  const dialog = root?.querySelector('dialog')
+  if (!root || !dialog) return
+  const card = Array.from(root.querySelectorAll<HTMLElement>('[data-output-filename]')).find(
+    (item) => item.dataset.outputFilename === filename,
+  )
+  const choice = card?.querySelector<HTMLButtonElement>('[data-choose]')
+  if (!choice) return
+  choice.click()
+  const page = root.querySelector<HTMLButtonElement>('.preview-rail .page-image')
+  if (!page) return
+  page.click()
+  if (!dialog.open) return
+  event.preventDefault()
+  dialog.addEventListener('close', () => link.focus({ preventScroll: true }), { once: true })
+}
+
 function fileLabel(name: string) {
   return name
     .replace(/^(AsterVale_|LangHub-CRM-)/, '')
@@ -49,7 +78,8 @@ function filterTree(nodes: FileNode[], query: string): FileNode[] {
     const name = typeof node === 'string' ? node : node.name
     if (
       name.toLowerCase().replaceAll('_', ' ').includes(query) ||
-      fileLabel(name).toLowerCase().includes(query)
+      fileLabel(name).toLowerCase().includes(query) ||
+      reviewFileLabel(name)?.toLowerCase().includes(query)
     )
       return [node]
     if (typeof node === 'string') return []
@@ -163,6 +193,8 @@ export function SourceTree({
             )
           }
           const file = outputFiles.get(node)
+          const shortName = reviewFileLabel(node)
+          const label = shortName ?? fileLabel(node)
           const used = usedFiles.has(node)
           const attached = attachedFiles.has(node)
           const state = used ? 'Used in this example' : attached ? 'Attached to the message' : ''
@@ -172,6 +204,7 @@ export function SourceTree({
               className="case-workspace-tree-row case-workspace-file"
               data-workspace-row
               data-workspace-source={used ? node : undefined}
+              data-workspace-short-name={shortName ? '' : undefined}
               data-workspace-used={showSelection && used ? '' : undefined}
               data-workspace-attached={showSelection && attached ? '' : undefined}
               title={state && showSelection ? node + ' · ' + state : node}
@@ -182,15 +215,18 @@ export function SourceTree({
                 <a
                   className="case-workspace-tree-name"
                   href={file.url}
+                  onClick={
+                    file.kind === 'preview' ? (event) => openTreePreview(event, node) : undefined
+                  }
                   download={file.kind === 'download' || undefined}
                   aria-label={file.kind === 'preview' ? 'Open preview of ' + node : node}
                   target={file.kind === 'preview' ? '_blank' : undefined}
                   rel={file.kind === 'preview' ? 'noreferrer' : undefined}
                 >
-                  {fileLabel(node)}
+                  {label}
                 </a>
               ) : (
-                <span className="case-workspace-tree-name">{fileLabel(node)}</span>
+                <span className="case-workspace-tree-name">{label}</span>
               )}
               {used && (
                 <span className="case-workspace-check" aria-hidden="true">

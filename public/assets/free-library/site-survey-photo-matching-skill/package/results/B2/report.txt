@@ -1,0 +1,24 @@
+East Yard | Fictional site survey
+6 points | 6 photo entries
+A name match still needs a visual check against the field log.
+
+Candidate matches (3)
+  R-01_front.jpg | R-01 | West rack | name and register agree
+  R-02_side.jpg | R-02 | East rack | name and register agree
+  R-10_dock.jpg | R-10 | Dock switch | name only
+
+Photos to review (3)
+  IMG_2041.jpg | no point ID in filename | ID tokens none | referenced by none
+  R-03_R-04.jpg | ambiguous filename with R-03, R-04 | ID tokens R-03, R-04 | referenced by none
+  R-05_tag.jpg | register and filename disagree | ID tokens R-05 | referenced by R-04
+
+Referenced files missing from inventory (1)
+  R-04_roof.jpg | referenced by R-04
+
+Points without a candidate (3)
+  R-03 | Gate box
+  R-04 | Roof riser
+  R-05 | Pump panel
+
+Check disputed names against the original shots and field notes.
+Ask the survey lead for missing files or a new photo. Keep the originals.

@@ -1,0 +1,18 @@
+{
+  "entry": "SKILL.md",
+  "source": "https://regulations.utah.edu/general/guidelines/g1-002.pdf",
+  "license": "Method reference only",
+  "sha256": {
+    "LICENSE": "a7435c368757d9c38c11a4aab9ba6ed1e0b5ba130e503a41e59b96de8c33c9a0",
+    "SKILL.md": "ec4c0a902c3cde186ef9c86cda9060c6e9f720736ad5d573260a8d5d6b67f9f6",
+    "START.md": "d514ba109610ca5acd9597b58f89a497e84931c7fc524c6c15c65c31b1293c99",
+    "actions.py": "54b19b9fdb9d7b87027f0122accc479d8e2ebc6bac3c95dd830b5b46271af9ad",
+    "inputs/A.json": "821ef76f3dcc8aa49dc82e4bee40a0a304935c59a67f8eb4eac0f3d308240115",
+    "inputs/B.json": "c9ee792ba14d6ad41ac0c7ef4c70947713bbdd3201335402fb1bc6fffa8b0486",
+    "results/A1/report.txt": "589b5bbc0f565c49ca964f5be9078794d7ff0b2fa079610328234f7d039fe58f",
+    "results/A2/report.txt": "589b5bbc0f565c49ca964f5be9078794d7ff0b2fa079610328234f7d039fe58f",
+    "results/B1/report.txt": "918e46de55aa5a9d0fd8ab61e0fac57bc26fe6e2e84731733878a73ce810cf16",
+    "results/B2/report.txt": "918e46de55aa5a9d0fd8ab61e0fac57bc26fe6e2e84731733878a73ce810cf16",
+    "results/runs.json": "84d7f54731edc39ea21a270222d4d297696caebad79d1d9c8c7c3be8f1274c5e"
+  }
+}

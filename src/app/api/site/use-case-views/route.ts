@@ -1,5 +1,5 @@
 import { getCloudflareContext } from '@opennextjs/cloudflare'
-import { exampleBySlug, USECASE_EXAMPLES } from '@/lib/site/usecase-library-examples'
+import { exampleBySlug, USECASE_CATALOG } from '@/lib/site/usecase-library-examples'
 
 export const dynamic = 'force-dynamic'
 
@@ -16,11 +16,14 @@ export async function GET() {
     ).all<ViewRow>()
     const saved = new Map(results.map(({ slug, views }) => [slug, views]))
     const counts = Object.fromEntries(
-      USECASE_EXAMPLES.map(({ slug, initialViews, localViewBaseline }) => {
-        // The internal database already holds the visits included in the launch baseline.
-        const baseline = isPreview ? (localViewBaseline ?? initialViews) : initialViews
-        return [slug, baseline + (saved.get(slug) ?? 0)]
-      }),
+      // A new card already displays zero. Add it to the live counts on its first real visit.
+      USECASE_CATALOG.filter(({ slug, initialViews }) => initialViews > 0 || saved.has(slug)).map(
+        ({ slug, initialViews, localViewBaseline }) => {
+          // The internal database already holds the visits included in the launch baseline.
+          const baseline = isPreview ? (localViewBaseline ?? initialViews) : initialViews
+          return [slug, baseline + (saved.get(slug) ?? 0)]
+        },
+      ),
     )
     return Response.json({ counts, isPreview }, { headers })
   } catch (error) {

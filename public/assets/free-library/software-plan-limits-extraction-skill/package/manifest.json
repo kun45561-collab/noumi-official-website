@@ -1,0 +1,18 @@
+{
+  "entry": "SKILL.md",
+  "source": "https://docs.github.com/en/billing/reference/product-usage-included",
+  "license": "Method reference only",
+  "sha256": {
+    "LICENSE": "a7435c368757d9c38c11a4aab9ba6ed1e0b5ba130e503a41e59b96de8c33c9a0",
+    "SKILL.md": "d244b7c995a52f58d3612fbe305174cf4050ded468a1e3668e78245e3e9b62d3",
+    "START.md": "dd2567bc3f8680d9a23f2ba6ce2cf8c99b4e33aa149c0e61813f57f219e91cff",
+    "inputs/A.json": "dad8dfe64fab57d24a3fcf5a93b113b5b2517272e0ea15a3078167fb9530a6a7",
+    "inputs/B.json": "ce0bd87fb10ae8743e3376882413b48a2e916196197081ec7765281a624fa4c5",
+    "limits.py": "0bf4ea5c02014fd1cf2576fc46c4cb0cb1c8682511fd44a09ed10822108b3864",
+    "results/A1/report.txt": "8f7b783695dfa6e9a2e9e8914e26377011aec31b5c46405d25f10295ed23c6f0",
+    "results/A2/report.txt": "8f7b783695dfa6e9a2e9e8914e26377011aec31b5c46405d25f10295ed23c6f0",
+    "results/B1/report.txt": "cd9f1e7925da780505aecba0c86398bd41afc99d98537a3954e8890986bcc838",
+    "results/B2/report.txt": "cd9f1e7925da780505aecba0c86398bd41afc99d98537a3954e8890986bcc838",
+    "results/runs.json": "3c7b4fdb9223961553c12326d50230bab74778bd845dd3bef59c5de89d0077d2"
+  }
+}

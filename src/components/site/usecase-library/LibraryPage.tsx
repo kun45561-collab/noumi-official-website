@@ -14,6 +14,7 @@ import {
 } from '@/lib/site/official-site'
 import { renderMarkdownToHtml } from '@/lib/site/markdown'
 import { restoreCaseDeliverableLinks } from '@/lib/site/usecase-deliverables'
+import { reviewFileLabels } from '@/lib/site/usecase-review-labels'
 import {
   findUseCaseExample,
   getCategoryExamples,
@@ -23,7 +24,7 @@ import {
 import {
   libraryCover,
   libraryShare,
-  USECASE_EXAMPLES,
+  USECASE_CATALOG,
   type LibraryExample,
 } from '@/lib/site/usecase-library-examples'
 import {
@@ -60,8 +61,10 @@ export async function libraryMetadata(pathSlug: string, search = ''): Promise<Me
       ? '/assets/usecase-library/library-overview-share.jpg'
       : leadExample && socialImage(leadExample.slug)
   // The page already displays the long guide label next to the H1.
-  const topic = entry.title.split(CASE_GUIDE_TITLE_SUFFIX)[0]
-    .replace(/\s*[—–|]\s*(?:Noumi(?:\.ai)?)?\s*$/i, '').trim()
+  const topic = entry.title
+    .split(CASE_GUIDE_TITLE_SUFFIX)[0]
+    .replace(/\s*[—–|]\s*(?:Noumi(?:\.ai)?)?\s*$/i, '')
+    .trim()
   const copy = caseExample(slug)
   const title = copy?.title ?? (list ? entry.title : topic + ' | Noumi')
   const base = createOfficialMetadata({
@@ -194,18 +197,39 @@ function caseLabel(slug: string, fallback: string) {
 }
 
 function Editorial({ entry, detail = false }: { entry: UseCaseLibraryEntry; detail?: boolean }) {
-  const body = (detail && caseExample(entry.slug)?.body) || normalizeApostrophes(entry.body ?? '')
+  const original =
+    (detail && caseExample(entry.slug)?.body) || normalizeApostrophes(entry.body ?? '')
+  // Older CMS entries cite the original test filenames, which remain in the evidence.
+  const body =
+    entry.slug === 'security-questionnaire-response'
+      ? original
+          .replaceAll(
+            'SurveyQA.xlsx',
+            reviewFileLabels['AsterVale_Security_Questionnaire_v1.0.xlsx'],
+          )
+          .replaceAll(
+            'SurveyReviewed.xlsx',
+            reviewFileLabels['AsterVale_Security_Questionnaire_v1.1.xlsx'],
+          )
+      : original
   if (!body.trim()) return null
   // Published Markdown can still contain the former case names.
   const linkedBody = restoreCaseDeliverableLinks(body).replace(
     /\[(?:Controlled RFP response|(?:Controlled )?solution proposal)\](?=\(\/use-cases-library\/solution-proposal\))/gi,
     '[Technical Proposal]',
   )
+  const evidence = detail ? findUseCaseExample(entry.slug)?.evidence : undefined
   const blocks = renderMarkdownToHtml(linkedBody)
     .split(detail ? /(?=<h[23][ >])/ : /(?=<h2[ >])/)
     .filter((block) => block.trim())
+  const comparison = evidence
+    ? blocks.findIndex((block) => block.includes('class="case-table"'))
+    : -1
   return (
-    <section className={styles.editorial} aria-label="Guide">
+    <section
+      className={evidence ? styles.editorial + ' ' + styles.reviewGuide : styles.editorial}
+      aria-label="Guide"
+    >
       {blocks.map((block, index) => {
         const heading = block.match(/^<h([23])(?=[ >])[\s\S]*?<\/h\1>/)?.[0]
         if (!heading)
@@ -221,8 +245,30 @@ function Editorial({ entry, detail = false }: { entry: UseCaseLibraryEntry; deta
         )
         return (
           <div key={index} className={styles.articleRow}>
-            <div className={styles.articleTitle} dangerouslySetInnerHTML={{ __html: headingText }} />
-            {copy}
+            <div
+              className={styles.articleTitle}
+              dangerouslySetInnerHTML={{ __html: headingText }}
+            />
+            {evidence && index === (comparison < 0 ? blocks.length - 1 : comparison) ? (
+              <div>
+                {copy}
+                <details className={styles.reviewEvidence}>
+                  <summary>{evidence.title}</summary>
+                  <p>{evidence.description}</p>
+                  {evidence.pages.map(({ src, width, height, caption }) => (
+                    <figure key={src}>
+                      <a href={src} target="_blank" rel="noreferrer">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={src} width={width} height={height} loading="lazy" alt={caption} />
+                      </a>
+                      <figcaption>{caption}</figcaption>
+                    </figure>
+                  ))}
+                </details>
+              </div>
+            ) : (
+              copy
+            )}
           </div>
         )
       })}
@@ -235,7 +281,10 @@ function PlaybookEntry() {
     <aside className={styles.playbook} aria-label="Presales Playbook">
       <Link href={PRESALES_PLAYBOOK_PATH}>
         <div className={styles.playbookCopy}>
-          <h2>Presales Playbook<IconArrow size={18} /></h2>
+          <h2>
+            Presales Playbook
+            <IconArrow size={18} />
+          </h2>
           <p>Follow one deal from its first RFP through the final buyer review.</p>
           <span className={styles.playbookAction}>
             Explore the playbook <IconArrow size={17} />
@@ -318,7 +367,7 @@ function Collection({
   const cases = getCategoryExamples(entries, filter.slug)
   const allCases = filter.slug === 'all' ? cases : getCategoryExamples(entries, 'all')
   const hero = entries.find(({ slug }) => slug === 'all') ?? entry
-  const summary = filter.slug === 'all' ? '' : categorySummaries[filter.slug] ?? filter.label
+  const summary = filter.slug === 'all' ? '' : (categorySummaries[filter.slug] ?? filter.label)
   const pageName = summary ? libraryTitle + ': ' + summary : libraryTitle
   const crumbs = [
     { href: '/', label: 'Home' },
@@ -371,6 +420,8 @@ function Collection({
 }
 
 const casesWithWorkflowCta = new Set([
+  'consulting-proposal-example',
+  'security-questionnaire-response',
   'rfp-compliance-matrix',
   'go-no-go-decision',
   'account-research',
@@ -393,31 +444,48 @@ async function Detail({
   const copy = caseExample(entry.slug)
   const demoIntro = {
     heading: copy?.heading ?? entry.heading,
-    introduction: copy?.intro ?? entry.intro,
-    standaloneHeading: Boolean(copy),
+    introduction: ['consulting-proposal-example', 'security-questionnaire-response'].includes(
+      entry.slug,
+    )
+      ? normalizeApostrophes(copy?.intro ?? entry.intro)
+      : (copy?.intro ?? entry.intro),
+    standaloneHeading: Boolean(copy || example.source.project),
+    continuousHeading: Boolean(example.evidence),
     tryHref: OFFICIAL_PRODUCT_AUTH_URL,
   }
   const category = USECASE_FILTERS.find((f) => f.slug === getPrimaryUseCaseCategory(entry))
   const crumbs = [
     { href: USECASE_LIBRARY_PATH, label: 'Use Cases Library' },
     ...(category ? [category] : []),
-    { href: libraryPath(entry.slug), label: caseLabel(entry.slug, entry.cardTitle || example.name) },
+    {
+      href: libraryPath(entry.slug),
+      label: caseLabel(entry.slug, entry.cardTitle || example.name),
+    },
   ]
   const related = example.related
     .flatMap((id) => {
-      const record = USECASE_EXAMPLES.find((ex) => ex.id === id)
+      const record = USECASE_CATALOG.find((ex) => ex.id === id)
       const published = record && entries.find((row) => row.slug === record.slug)
       return published ? [published] : []
     })
     .slice(0, 3)
   return (
-    <main className={styles.page} data-case-library="detail" data-case-slug={entry.slug} data-category={category?.slug}>
+    <main
+      className={styles.page}
+      data-case-library="detail"
+      data-case-slug={entry.slug}
+      data-category={category?.slug}
+    >
       {shouldRecordView && <RecordLibraryView key={entry.slug} slug={entry.slug} />}
       <LibrarySchema
         entry={copy ? { ...entry, description: copy.description } : entry}
         path={libraryPath(entry.slug)}
         items={crumbs}
-        pageName={copy?.heading ?? `${entry.heading} ${CASE_GUIDE_TITLE_SUFFIX}`}
+        pageName={
+          demoIntro.standaloneHeading
+            ? demoIntro.heading
+            : `${entry.heading} ${CASE_GUIDE_TITLE_SUFFIX}`
+        }
       />
       <article className={styles.shell + ' ' + styles.detailShell}>
         <LibraryBreadcrumbs items={crumbs} />

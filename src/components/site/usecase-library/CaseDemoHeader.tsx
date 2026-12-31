@@ -5,6 +5,7 @@ export const CASE_GUIDE_TITLE_SUFFIX = 'Prompts, Examples and How-to Guide'
 
 export type CaseDemoIntro = {
   standaloneHeading?: boolean
+  continuousHeading?: boolean
   heading: string
   introduction: string
   tryHref: string
@@ -31,15 +32,17 @@ export function CaseDemoHeader({
   demoId,
   onPlay,
   playLabel,
+  playReady = true,
   playDisabled = false,
 }: {
   intro: CaseDemoIntro
   demoId: string
   onPlay: () => void
   playLabel: 'Play' | 'Playing…'
+  playReady?: boolean
   playDisabled?: boolean
 }) {
-  const headingParts = intro.heading.match(/^([^:]+:) (.+)$/) ?? intro.heading.match(/^(RFP Compliance Matrix) (Example in Excel)$/)
+  const headingParts = intro.continuousHeading ? null : intro.heading.match(/^([^:]+:) (.+)$/) ?? intro.heading.match(/^(RFP Compliance Matrix) (Example in Excel)$/)
 
   return (
     <header className={styles.detailHero}>
@@ -62,7 +65,9 @@ export function CaseDemoHeader({
             className={styles.play}
             type="button"
             aria-controls={demoId}
-            aria-disabled={playDisabled || undefined}
+            disabled={!playReady}
+            aria-busy={!playReady || undefined}
+            aria-disabled={playDisabled || !playReady || undefined}
             data-replay-action="replay"
             data-analytics-event="official_cta_clicked"
             data-analytics-action="play"
@@ -72,7 +77,7 @@ export function CaseDemoHeader({
           >
             <span className={styles.playIcon} aria-hidden="true">
               <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.65">
-                {playDisabled ? (
+                {playDisabled || !playReady ? (
                   <path
                     className={styles.playActivity}
                     d="M10 4.3a5.7 5.7 0 1 1-5.7 5.7"

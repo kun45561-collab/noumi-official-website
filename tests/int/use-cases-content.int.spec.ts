@@ -45,5 +45,8 @@ it('ships all reviewed case content, previews and original deliverables on the s
     }
   }
   expect(content.cases).toHaveLength(12)
-  expect(downloads.size).toBe(20)
+  const clarificationEmail = '/assets/se-use-cases/files/AsterVale_Clarification_Email.docx'
+  expect(downloads.has(clarificationEmail)).toBe(true)
+  expect([...downloads].filter((url) => url !== clarificationEmail)).toHaveLength(20)
+  expect(downloads.size).toBe(21)
 })

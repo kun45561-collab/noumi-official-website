@@ -1,0 +1,28 @@
+Fictional document service | Plan review
+One workspace | 240 exports per calendar month
+Usage | U1 120, U2 120
+
+Solo | Plan sheet p. 1
+  Billed monthly. Includes 200 exports per user per calendar month. Exports stop at the cap.
+  Billing | monthly
+  Limit | 200 exports | scope user | reset calendar month
+  Overage | usage stops at cap
+  Unused per person | U1 80, U2 80
+  Above allowance | 0 exports
+
+Team | Plan sheet p. 2
+  Billed annually. Includes 200 exports per workspace per calendar month.
+  Billing | annually
+  Limit | 200 exports | scope workspace | reset calendar month
+  Overage | unknown
+  Above allowance | 40 exports
+  Ask what happens at the cap. No charge estimated.
+
+Studio | Plan sheet p. 3
+  Billed annually. Includes 300 exports per calendar month.
+  Billing | annually
+  Limit | 300 exports | scope unknown | reset calendar month
+  Overage | unknown
+  Hold | Verify scope, unit and reset before comparing usage.
+
+Confirm the published terms before budgeting. Base subscriptions are excluded.

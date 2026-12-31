@@ -1,12 +1,13 @@
+import { caseCompanions } from '@/lib/site/usecase-companions'
 import {
-  USECASE_EXAMPLES,
+  USECASE_CATALOG,
   type ExampleFile,
   type LibraryExample,
 } from '@/lib/site/usecase-library-examples'
 import { exampleConnectors, exampleMemory } from '../case-replay'
 import sourcePaths from '../case-source-paths.json'
-import { categories } from '../../official/home-usecases/content.json'
-import { cases } from '../../official/use-cases/content.json'
+import homeContent from '../../official/home-usecases/content.json'
+import playbook from '../../official/use-cases/content.json'
 import { outputFormat } from './FileIcon'
 import baWorkspace from './ba-workspace-tree.json'
 import asterValeWorkspace from './tree.json'
@@ -33,7 +34,7 @@ type HomeCase = {
   inputAttachments?: { name: { en: string } }[]
   artifacts?: { name: { en: string }; files: { name: { en: string } }[] }[]
 }
-const homeCases = categories.flatMap<HomeCase>((category) => category.cases)
+const homeCases = homeContent.categories.flatMap<HomeCase>((category) => category.cases)
 const folders = sourcePaths as Record<string, string[]>
 // The published demo uses short names for these two archived files.
 const baInputAliases: Record<string, string> = {
@@ -43,6 +44,7 @@ const baInputAliases: Record<string, string> = {
 }
 
 function outputFolder(example: LibraryExample) {
+  if (example.source.outputFolder) return example.source.outputFolder
   if (example.source.playbook === 1) return 'RFP Analysis'
   if (example.source.playbook === 2) return 'Contract_Review'
   return example.name
@@ -59,7 +61,8 @@ const reviewCaptions: Partial<Record<string, Record<string, string>>> = {
     'Product gap disclosures': 'A product gap still needs disclosure',
   },
   'solution-proposal': {
-    'Supporting visual: secure on-premises network topology': 'Check network boundaries before confirming scope',
+    'Supporting visual: secure on-premises network topology':
+      'Check network boundaries before confirming scope',
     'Support & pricing table': 'Check support costs against the quote',
     'Requirements & supplier responses': 'Keep buyer IDs with supplier responses',
     'Supplier response instructions': 'Use the buyer’s required response format',
@@ -68,7 +71,8 @@ const reviewCaptions: Partial<Record<string, Record<string, string>>> = {
   },
   'ai-architecture-diagram-generator': {
     'Product architecture diagram': 'Product layers show how services interact',
-    'On-premises deployment network topology diagram': 'Network zones show where traffic crosses boundaries',
+    'On-premises deployment network topology diagram':
+      'Network zones show where traffic crosses boundaries',
     'Backup and recovery architecture diagram': 'Check backup access as well as timing',
   },
   'change-impact-analysis': {
@@ -154,19 +158,18 @@ function reviewedRfpPreview(src: string) {
 }
 
 export function caseWorkspaceData(example: LibraryExample, availableSourceSlugs: string[]) {
-  const playbookCase = cases.find(({ id }) => id === example.source.playbook)
+  const playbookCase = playbook.cases.find(({ id }) => id === example.source.playbook)
   const homeCase = homeCases.find(({ id }) => id === example.source.home)
   const rfp = playbookCase?.id === 1
-  const project = playbookCase ? 'AsterVale' : 'Use Cases'
+  const project = example.source.project ?? (playbookCase ? 'AsterVale' : 'Use Cases')
   const title = rfp ? outputFolder(example) : example.name
   const inputNames = new Map(example.inputs.map((name) => [normalizeFilename(name), name]))
-  // These are the original AsterVale film and archive, and the BA showcase archive.
-  // The gallery website has its own project, with the inputs from its published demo.
-  const tree: FileTree = playbookCase
+  const asterVale = project === 'AsterVale'
+  const tree: FileTree = asterVale
     ? structuredClone(asterValeWorkspace)
     : {
         mine:
-          homeCase?.id === 'usecase-gallery-website'
+          example.source.project || homeCase?.id === 'usecase-gallery-website'
             ? []
             : alignArchiveNames(baWorkspace, inputNames),
         shared: [],
@@ -190,8 +193,8 @@ export function caseWorkspaceData(example: LibraryExample, availableSourceSlugs:
     }
   }
 
-  if (playbookCase) {
-    for (const related of USECASE_EXAMPLES) {
+  if (asterVale) {
+    for (const related of USECASE_CATALOG) {
       if (!related.source.playbook) continue
       for (const file of related.files) {
         const name = file.filename ?? file.label
@@ -202,11 +205,25 @@ export function caseWorkspaceData(example: LibraryExample, availableSourceSlugs:
     }
   }
 
+  // The two reviews happen after the evaluation meeting. File their shared working
+  // papers in the existing project, without backdating them into the earlier replays.
+  if (asterVale && !playbookCase) {
+    addFile(tree.mine, [project, '02_Opportunity'], 'AsterVale_Willow_Estimate.xlsx')
+    addFile(tree.mine, [project, '03_Meetings'], 'AsterVale_Willow_Discovery_Notes.docx')
+    addFile(tree.mine, [project, '03_Meetings'], 'AsterVale_Control_Owner_Notes.md')
+    addFile(
+      tree.mine,
+      [project, '03_Deliverables', 'RFP_Response'],
+      'AsterVale_Security_Questionnaire_v1.0.xlsx',
+    )
+  }
+
   const sources = example.inputs.filter((name) => !attachments.includes(name))
   for (const name of sources) {
     if (hasFile(tree.mine, name) || hasFile(tree.shared, name)) continue
-    if (!playbookCase) {
-      addFile(tree.mine, ['Project files'], name)
+    if (!asterVale) {
+      const folder = example.source.project ? example.groups?.[0]?.name : undefined
+      addFile(tree.mine, [folder ?? 'Project files'], name)
       continue
     }
     const path = folders[name]
@@ -215,7 +232,7 @@ export function caseWorkspaceData(example: LibraryExample, availableSourceSlugs:
     else addFile(tree.shared, path ?? ['Library files'], name)
   }
 
-  const outputs: WorkspaceOutput[] = example.files.map((file) => {
+  const files: WorkspaceOutput[] = example.files.map((file) => {
     const original = playbookCase?.data.outputs.find(({ download }) => download === file.url)
     const previews =
       file.previews.length > 0
@@ -241,19 +258,27 @@ export function caseWorkspaceData(example: LibraryExample, availableSourceSlugs:
           }),
           ...(page.src.includes('/evaluation/new-slide-') && { width: 1040, height: 585 }),
           src: rfp ? reviewedRfpPreview(page.src) : page.src,
-          caption: reviewCaptions[example.publicSlug]?.[page.caption] ??
+          caption:
+            reviewCaptions[example.publicSlug]?.[page.caption] ??
             (rfp ? (previewCaptions[page.caption] ?? page.caption) : page.caption),
           page: ('page' in page ? page.page : undefined) ?? index + 1,
         }
       }),
     }
   })
+  // A reviewed input stays in the tree throughout playback. It is available for
+  // side-by-side inspection at the end, but it is not a newly generated file.
+  const originals = files.filter((file) => sources.includes(file.filename))
+  const outputs = files.filter((file) => !originals.includes(file))
   // Keep the first rendered preview paired with the first visible artifact card.
   outputs.sort((a, b) => Number(b.previews.length > 0) - Number(a.previews.length > 0))
   const completedTree = structuredClone(tree)
-  const outputPath = playbookCase
+  const outputPath = asterVale
     ? [project, '03_Deliverables', outputFolder(example)]
-    : ['Deliverables']
+    : [example.source.notes ? 'Replies' : 'Deliverables']
+  // During a two-turn review the initial result exists before the owner requests changes.
+  const draftTree = example.followUp ? structuredClone(tree) : null
+  if (draftTree && outputs[0]) addFile(draftTree.mine, outputPath, outputs[0].filename)
   for (const { filename } of outputs) {
     if (!hasFile(completedTree.mine, filename)) addFile(completedTree.mine, outputPath, filename)
   }
@@ -271,7 +296,10 @@ export function caseWorkspaceData(example: LibraryExample, availableSourceSlugs:
     title,
     caseId: example.source.playbook,
     tree,
+    draftTree,
     completedTree,
+    notes: example.source.notes,
+    followUp: example.followUp,
     inputs: example.inputs,
     sources,
     sourcesByScope,
@@ -287,10 +315,22 @@ export function caseWorkspaceData(example: LibraryExample, availableSourceSlugs:
         }
       : null,
     prompt: rfp ? playbookCase.data.prompt : example.prompt,
-    promptHighlights: playbookCase?.data.prompt_highlights ?? [],
+    promptHighlights: playbookCase?.data.prompt_highlights ?? example.promptHighlights ?? [],
     result: example.result,
-    resultHighlights: rfp ? ['77 requirements', '12 customer questions (Q-01 to Q-12)'] : [],
+    resultHighlights: rfp
+      ? ['77 requirements', '12 customer questions (Q-01 to Q-12)']
+      : (example.resultHighlights ?? []),
     duration: example.duration,
+    supporting: caseCompanions(example).map(
+      (file): WorkspaceOutput => ({
+        ...file,
+        filename: file.filename ?? file.label,
+        format: outputFormat(file),
+        caption: file.caption ? 'Supporting file · ' + file.caption : 'Supporting file',
+        previews: file.previews.map((page, index) => ({ ...page, page: page.page ?? index + 1 })),
+      }),
+    ),
+    originals,
     outputs,
   }
 }

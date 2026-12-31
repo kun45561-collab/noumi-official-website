@@ -33,7 +33,7 @@ describe('Free Library public catalogue', () => {
       expect(r.pageSizes).toHaveLength(r.pages.length)
       expect(r.pageSizes.every(([w, h]) => w > 0 && h > 0)).toBe(true)
       if (r.pageFiles) expect(r.pageFiles).toHaveLength(r.pages.length)
-      expect(r.skill?.zip || r.file || r.body).toBeTruthy()
+      expect(r.skill?.zip || r.file || r.body || r.messages?.length).toBeTruthy()
       expect(detailSchema(r)['@graph']).toContainEqual(
         expect.objectContaining({ '@type': 'WebPage', name: r.title }),
       )
@@ -113,7 +113,9 @@ describe('Free Library public catalogue', () => {
 
   it('keeps the proposal edition searchable, shareable and paired with real examples', () => {
     const edition = resources.filter((r) => r.edition)
-    expect(edition).toHaveLength(106)
+    expect(edition).toHaveLength(186)
+    expect(edition.filter((r) => r.edition?.batch === 'proposal-01')).toHaveLength(106)
+    expect(edition.filter((r) => r.edition?.batch === 'delivery-dec')).toHaveLength(80)
     for (const r of edition) {
       expect(r.shareParam).toBe('share_link')
       expect(r.shareTitle).toBeTruthy()
@@ -121,7 +123,20 @@ describe('Free Library public catalogue', () => {
       expect(r.pageLabels).toHaveLength(r.pages.length)
       const graph = detailSchema(r)['@graph']
       expect(graph).toContainEqual(expect.objectContaining({ '@type': 'HowTo' }))
-      if (r.skill) {
+      if (r.format === 'Email') {
+        expect(r.slug).toBe('vendor-escalation-email-template')
+        expect(r.messages).toHaveLength(3)
+        expect(r.file).toBeNull()
+        expect(r.companion).toBeUndefined()
+        expect(r.emailExample?.summary).toBeTruthy()
+        for (const letter of r.messages!) {
+          expect(letter.trigger).toBeTruthy()
+          for (const variant of [letter.template, letter.example]) {
+            expect(variant.subject).toBeTruthy()
+            expect(variant.body).toBeTruthy()
+          }
+        }
+      } else if (r.skill) {
         expect(r.skill.zip).toBeTruthy()
         expect(r.skill.outputs.length).toBeGreaterThan(0)
       } else {

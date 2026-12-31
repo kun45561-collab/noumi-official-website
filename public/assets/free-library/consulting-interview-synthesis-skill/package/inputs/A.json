@@ -1,0 +1,115 @@
+{
+  "study": "Fictional service study | Repairs on 4 June",
+  "late_after_minutes": 60,
+  "branches": [
+    {
+      "id": "Wharf",
+      "roles": [
+        "Coordinator",
+        "Approver",
+        "Dispatcher"
+      ]
+    },
+    {
+      "id": "Ridge",
+      "roles": [
+        "Coordinator",
+        "Approver",
+        "Dispatcher"
+      ]
+    }
+  ],
+  "themes": [
+    {
+      "id": "approval",
+      "role": "Approver",
+      "phrases": [
+        "wait for approval",
+        "approval queue",
+        "waiting for approval"
+      ]
+    },
+    {
+      "id": "dispatch",
+      "role": "Dispatcher",
+      "phrases": [
+        "dispatch queue",
+        "waiting for dispatch"
+      ]
+    }
+  ],
+  "quotes": [
+    {
+      "id": "I1",
+      "branch": "Wharf",
+      "respondent": "P1",
+      "role": "Coordinator",
+      "quote": "Most slow jobs wait for approval."
+    },
+    {
+      "id": "I2",
+      "branch": "Wharf",
+      "respondent": "P2",
+      "role": "Dispatcher",
+      "quote": "I see a long approval queue."
+    },
+    {
+      "id": "I3",
+      "branch": "Ridge",
+      "respondent": "P3",
+      "role": "Coordinator",
+      "quote": "We lose time waiting for approval."
+    },
+    {
+      "id": "I4",
+      "branch": "Ridge",
+      "respondent": "P4",
+      "role": "Approver",
+      "quote": "The dispatch queue holds approved jobs."
+    }
+  ],
+  "transactions": [
+    {
+      "id": "W17",
+      "branch": "Wharf",
+      "received": "2026-06-04T08:10",
+      "approved": "2026-06-04T09:08",
+      "dispatched": "2026-06-04T09:17"
+    },
+    {
+      "id": "W18",
+      "branch": "Wharf",
+      "received": "2026-06-04T11:20",
+      "approved": "2026-06-04T12:20",
+      "dispatched": "2026-06-04T12:28"
+    },
+    {
+      "id": "W19",
+      "branch": "Wharf",
+      "received": "2026-06-04T14:00",
+      "approved": "2026-06-04T14:15",
+      "dispatched": "2026-06-04T15:00"
+    },
+    {
+      "id": "R21",
+      "branch": "Ridge",
+      "received": "2026-06-04T08:00",
+      "approved": "2026-06-04T08:08",
+      "dispatched": "2026-06-04T09:13"
+    },
+    {
+      "id": "R22",
+      "branch": "Ridge",
+      "received": "2026-06-04T09:10",
+      "approved": "2026-06-04T09:22",
+      "dispatched": "2026-06-04T10:27"
+    },
+    {
+      "id": "R23",
+      "branch": "Ridge",
+      "received": "2026-06-04T11:30",
+      "approved": "2026-06-04T12:28",
+      "dispatched": "2026-06-04T12:39"
+    }
+  ]
+}

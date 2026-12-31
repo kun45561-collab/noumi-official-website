@@ -1,0 +1,52 @@
+Fictional service tender | RFP 41
+Scoring schedule review | All weights are points out of 100.
+
+Lot 1 | READY FOR SCORING
+Source pages
+  schedule | RFP p. 12 line 1 | Mandatory M1. Supply a signed service declaration.
+  schedule | RFP p. 12 line 2 | Method S1. Rate each quality item from 0 to 5. Multiply its weight by rating divided by 5.
+  schedule | RFP p. 12 line 3 | Method S2. Multiply the price weight by the lowest eligible price divided by the bid price.
+  schedule | RFP p. 12 line 4 | Q Quality 60%
+  schedule | RFP p. 12 line 5 | Q.1 Staffing 35%
+  schedule | RFP p. 12 line 6 | Q.2 Training 25%
+  schedule | RFP p. 12 line 7 | P Price 40%
+  amendment | A1 p. 2 line 1 | Q Quality 60%
+  amendment | A1 p. 2 line 2 | Q.1 Staffing 30%
+  amendment | A1 p. 2 line 3 | Q.2 Training 30%
+Effective schedule
+  Mandatory M1 | Supply a signed service declaration. | RFP p. 12 line 1
+  Method S1 | Rate each quality item from 0 to 5. Multiply its weight by rating divided by 5. | RFP p. 12 line 2
+  Method S2 | Multiply the price weight by the lowest eligible price divided by the bid price. | RFP p. 12 line 3
+  P | Price | 40% | RFP p. 12 line 7
+  Q | Quality | 60% | A1 p. 2 line 1
+  Q.1 | Staffing | 30% | A1 p. 2 line 2
+  Q.2 | Training | 30% | A1 p. 2 line 3
+  Parent total | 100%
+  Q | known components 60% of 60%
+
+Lot 2 | HOLD
+Source pages
+  schedule | RFP p. 18 line 1 | Mandatory M2. Include the site attendance record.
+  schedule | RFP p. 18 line 2 | Method S1. Rate each quality item from 0 to 5. Multiply its weight by rating divided by 5.
+  schedule | RFP p. 18 line 3 | Method S2. Multiply the price weight by the lowest eligible price divided by the bid price.
+  schedule | RFP p. 18 line 4 | Q Quality 55%
+  schedule | RFP p. 18 line 5 | Q.1 Rollout 20%
+  schedule | RFP p. 18 line 6 | Q.2 Handover 35%
+  schedule | RFP p. 18 line 7 | P Price 45%
+  amendment | A1 p. 3 line 1 | Q Quality 55%
+  amendment | A1 p. 3 line 2 | Q.1 Rollout 25%
+  amendment | A1 p. 3 line 3 | Q.2 Handover
+Effective schedule
+  Mandatory M2 | Include the site attendance record. | RFP p. 18 line 1
+  Method S1 | Rate each quality item from 0 to 5. Multiply its weight by rating divided by 5. | RFP p. 18 line 2
+  Method S2 | Multiply the price weight by the lowest eligible price divided by the bid price. | RFP p. 18 line 3
+  P | Price | 45% | RFP p. 18 line 7
+  Q | Quality | 55% | A1 p. 3 line 1
+  Q.1 | Rollout | 25% | A1 p. 3 line 2
+  Q.2 | Handover | unknown | A1 p. 3 line 3
+  Parent total | 100%
+  Q | known components 25% of 55%
+  Check | Confirm weight for Q.2
+  Check | Q has an unknown component. Do not allocate the remainder.
+
+Apply the mandatory checks to each submission before awarding points.

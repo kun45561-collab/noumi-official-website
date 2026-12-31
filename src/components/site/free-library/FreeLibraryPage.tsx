@@ -1,5 +1,7 @@
 import Link from 'next/link'
 import { preload } from 'react-dom'
+import { supplementFor } from '@/lib/site/free-library-supplements'
+import { EmailReader, EmailSnippet } from './EmailReader'
 import { pageSize } from '@/lib/site/free-library-pagination'
 import { LibraryConnection } from '../LibraryConnection'
 import { cardFor, catalogue, coverFor } from '@/lib/site/free-library-cards'
@@ -52,6 +54,7 @@ import { fileFormat } from '@/lib/site/free-library-formats'
 import { OFFICIAL_PRODUCT_AUTH_URL } from '@/lib/site/official-site'
 import '../library-chrome.css'
 import './free-library.css'
+import './EmailReader.css'
 import './latin.css'
 
 // Keep the same cached web fonts across the library and the rest of the site.
@@ -659,10 +662,10 @@ function SkillDownloads({ item }: { item: Resource }) {
     const group =
       path === skill.entry || path === 'START.md' || path === 'CHECKS.md'
         ? 'Skill instructions'
-        : path.startsWith('exercises/')
+        : path.startsWith('exercises/') || path.startsWith('inputs/')
           ? 'Practice inputs'
           : path.startsWith('results/')
-            ? path.includes('/history/')
+            ? path.includes('/history/') || path === 'results/runs.json'
               ? 'Run history'
               : 'Sample results'
             : 'Supporting files'
@@ -990,8 +993,192 @@ function fileFacts(item: Resource) {
   return { description, by, licence: fromPublisher ? source.license : 'Free to use and adapt' }
 }
 
+function ExampleBridge({
+  item,
+  example,
+}: {
+  item: Resource
+  example: { bridgePrompt?: string; bridgeCta?: string }
+}) {
+  return (
+    <aside className="library-connection fl-companion-bridge">
+      <span>{example.bridgePrompt ?? 'Preparing a review from customer architecture docs?'}</span>
+      <a
+        href={OFFICIAL_PRODUCT_AUTH_URL}
+        data-analytics-event="free_resource_try_clicked"
+        data-analytics-action="try"
+        data-analytics-resource-id={item.slug}
+        data-analytics-resource-format={item.format}
+        data-analytics-resource-stage={item.stage}
+        data-analytics-cta-id="free_resource_worked_example_try_noumi"
+        data-analytics-placement="worked_example"
+      >
+        <span>{example.bridgeCta ?? 'Pre-fill readiness checklists in Noumi'}</span>
+        <IconArrow size={15} />
+      </a>
+    </aside>
+  )
+}
+
+function ResourceLead({ item }: { item: Resource }) {
+  const lead = item.edition?.lead ?? item.description
+  const extra = supplementFor(item.slug)
+  if (extra?.jumpLabel && extra.files?.length) {
+    return (
+      <>
+        {lead}{' '}
+        <a className="fl-jump-file" href="#fl-included">
+          {extra.jumpLabel}
+        </a>
+        .
+      </>
+    )
+  }
+  const jump: Record<string, string> = {
+    'software-proposal-template': 'SaaS',
+    'consulting-proposal-template': 'Excel',
+    'it-equipment-bill-of-materials-template': 'separate BOQ',
+  }
+  const label = jump[item.slug]
+  if (!label || !lead.includes(label) || !extra?.files?.length) return lead
+  const start = lead.indexOf(label)
+  return (
+    <>
+      {lead.slice(0, start)}
+      <a className="fl-jump-file" href="#fl-included">
+        {label}
+      </a>
+      {lead.slice(start + label.length)}
+    </>
+  )
+}
+
+function contextText(item: Resource, text: string) {
+  const links = (item.contextLinks ?? [])
+    .map((link) => ({ ...link, from: text.indexOf(link.label) }))
+    .filter((link) => link.from >= 0)
+    .sort((a, b) => a.from - b.from)
+  if (!links.length) return text
+  let start = 0
+  const content = links.flatMap(({ label, slug, from }) => {
+    const before = text.slice(start, from)
+    start = from + label.length
+    return [
+      before,
+      <Link key={slug} prefetch={false} href={pathFor(slug)}>
+        {label}
+      </Link>,
+    ]
+  })
+  return (
+    <span>
+      {content}
+      {text.slice(start)}
+    </span>
+  )
+}
+
+export function Supplements({
+  item,
+  extra,
+}: {
+  item: Resource
+  extra: ReturnType<typeof supplementFor>
+}) {
+  if (!extra) return null
+  const files = extra.files ?? []
+  const tree =
+    item.slug === 'swimlane-diagram-template'
+      ? files.filter((file) => file.path.includes('network-tree'))
+      : []
+  const groups = [
+    {
+      id: 'fl-included',
+      title: 'Included files',
+      files: files.filter((file) => !tree.includes(file)),
+    },
+    { id: 'fl-network-tree', title: 'Network tree', files: tree },
+  ]
+  return (
+    <>
+      {extra.copyEmail && (
+        <Section
+          id="fl-email"
+          title={
+            item.slug === 'project-meeting-minutes-template'
+              ? 'Confirmation email'
+              : 'Invitation email'
+          }
+        >
+          <EmailSnippet item={ev(item)} letter={extra.copyEmail} />
+        </Section>
+      )}
+      {groups.map(
+        (group) =>
+          group.files.length > 0 && (
+            <Section key={group.id} id={group.id} title={group.title}>
+              <div className="fl-supplements">
+                {group.files.map((file) => {
+                  const resource = { ...ev(item), format: file.format }
+                  const filename = file.path.split('/').pop()!
+                  // Older records use the complete download action as a file label.
+                  const label = cap(
+                    file.label.replace(/^Download (?:the )?/i, '').replace(/ \([A-Z0-9]+\)$/, ''),
+                  )
+                  return (
+                    <div className="fl-supplement" key={file.path}>
+                      <h3>
+                        <FormatMark format={file.format} />
+                        {label}
+                      </h3>
+                      <p>{file.summary}</p>
+                      <ResourceAction
+                        item={resource}
+                        action="download"
+                        placement="file"
+                        className="fl-btn fl-btn-secondary"
+                        notice={{
+                          kind: item.kind,
+                          title: item.title,
+                          shareSource: item.shareParam ?? item.companion?.shareParam,
+                        }}
+                        href={assetFor(file.path)}
+                        label={'Download ' + label + ' (' + file.format + ')'}
+                      >
+                        Download {file.format} <IconDownload />
+                      </ResourceAction>
+                      {file.pages.length > 0 && (
+                        <details>
+                          <summary aria-label={'Preview ' + label}>
+                            Preview <IconChevron />
+                          </summary>
+                          <Gallery
+                            deferred
+                            hasCompactPreview={false}
+                            item={resource}
+                            pages={file.pages.map(assetFor)}
+                            alts={file.pageAlts}
+                            sizes={file.pageSizes}
+                            labels={file.pageLabels}
+                            chrome={{ file: filename, format: file.format, activeSheet: null }}
+                          />
+                        </details>
+                      )}
+                    </div>
+                  )
+                })}
+              </div>
+            </Section>
+          ),
+      )}
+    </>
+  )
+}
+
 export function FreeResourcePage({ item }: { item: Resource }) {
   preloadLibraryFonts()
+  const isEmail = item.format === 'Email'
+  const extra = supplementFor(item.slug)
   const isDealDesk = item.slug === 'deal-desk-approval-request-template'
   const scenario = scenarioFor(item)
   const updated = libraryModifiedAt(pathFor(item.slug))
@@ -1005,7 +1192,7 @@ export function FreeResourcePage({ item }: { item: Resource }) {
   return (
     <DownloadFeedback>
       <main
-        className="fl-page fl-detail"
+        className={isEmail ? 'fl-page fl-detail fl-email' : 'fl-page fl-detail'}
         data-free-library="detail"
         data-resource-slug={item.slug}
         data-scenario={item.stage}
@@ -1036,10 +1223,14 @@ export function FreeResourcePage({ item }: { item: Resource }) {
                 ),
               )}
             </h1>
-            <p className="fl-lead">{item.edition?.lead ?? item.description}</p>
+            <p className="fl-lead">
+              <ResourceLead item={item} />
+            </p>
             {item.edition && item.skill && (
               <p className="fl-prereq">
-                Use an offline AI assistant that can read and write local Markdown files.
+                {item.skill.tools?.some((tool) => tool.includes('Python'))
+                  ? 'Run locally with ' + item.skill.tools.join(', ') + '.'
+                  : 'Use an offline AI assistant that can read and write local Markdown files.'}
               </p>
             )}
             <DetailActions
@@ -1052,7 +1243,10 @@ export function FreeResourcePage({ item }: { item: Resource }) {
                   file: item.companion.file,
                   format: item.companion.format,
                   shareParam: item.companion.shareParam,
-                  originalLabel: item.companion.originalLabel,
+                  originalLabel:
+                    item.slug === 'software-proposal-template'
+                      ? 'Download general template (DOCX)'
+                      : item.companion.originalLabel,
                 }
               }
             />
@@ -1060,17 +1254,17 @@ export function FreeResourcePage({ item }: { item: Resource }) {
               <div>
                 <dt>Format</dt>
                 <dd>
-                  <FormatMark format={item.format} size={16} />
+                  {!isEmail && <FormatMark format={item.format} size={16} />}
                   {facts.description}
                 </dd>
               </div>
               <div>
-                <dt>{facts.by ? 'Source' : 'Made by'}</dt>
+                <dt>{isEmail ? 'Created by' : facts.by ? 'Source' : 'Made by'}</dt>
                 <dd>{facts.by ?? 'Noumi'}</dd>
               </div>
               <div>
-                <dt>Licence</dt>
-                <dd>{facts.licence}</dd>
+                <dt>{isEmail ? 'Includes' : 'Licence'}</dt>
+                <dd>{isEmail ? item.messages?.length + ' email examples' : facts.licence}</dd>
               </div>
               <div>
                 <dt>Price</dt>
@@ -1084,43 +1278,49 @@ export function FreeResourcePage({ item }: { item: Resource }) {
           {isDealDesk && item.companion && (
             <DealDeskWorkedExample item={item} example={item.companion} />
           )}
-          <figure className="fl-proof">
-            {item.kind === 'prompt' ? (
-              <div className="fl-proof-prompt" id="fl-prompt">
-                <pre tabIndex={0} aria-label="Copy-ready prompt text">
-                  {item.body}
-                </pre>
-              </div>
-            ) : (
-              <Gallery
-                hasCompactPreview={Boolean(item.edition)}
-                item={{ slug: item.slug, stage: item.stage, format: item.format }}
-                pages={item.pages.map(assetFor)}
-                alts={item.pageAlts}
-                sizes={item.pageSizes}
-                viewHeights={item.pageViewHeights}
-                files={item.pageFiles}
-                labels={item.pageLabels}
-                chrome={{
-                  file: item.previewFile,
-                  format: item.previewFormat,
-                  activeSheet: item.previewSheet,
-                }}
-              />
-            )}
-            <figcaption>
-              <strong>
-                {item.companion
-                  ? 'Included files: '
-                  : item.kind === 'skill'
-                    ? 'Real output: '
-                    : item.kind === 'guide'
-                      ? 'Preview: '
-                      : 'Worked example: '}
-              </strong>
-              {item.example}
-            </figcaption>
-          </figure>
+          {isEmail && item.messages ? (
+            <EmailReader key={item.slug} item={ev(item)} messages={item.messages} />
+          ) : (
+            <figure className="fl-proof">
+              {item.kind === 'prompt' ? (
+                <div className="fl-proof-prompt" id="fl-prompt">
+                  <pre tabIndex={0} aria-label="Copy-ready prompt text">
+                    {item.body}
+                  </pre>
+                </div>
+              ) : (
+                <Gallery
+                  hasCompactPreview={Boolean(item.edition)}
+                  item={{ slug: item.slug, stage: item.stage, format: item.format }}
+                  pages={item.pages.map(assetFor)}
+                  alts={item.pageAlts}
+                  sizes={item.pageSizes}
+                  viewHeights={item.pageViewHeights}
+                  files={item.pageFiles}
+                  labels={item.pageLabels}
+                  chrome={{
+                    file: item.previewFile,
+                    format: item.previewFormat,
+                    activeSheet: item.previewSheet,
+                  }}
+                />
+              )}
+              <figcaption>
+                <strong>
+                  {extra?.files?.length
+                    ? 'Preview: '
+                    : item.companion
+                      ? 'Included files: '
+                      : item.kind === 'skill'
+                        ? 'Real output: '
+                        : item.kind === 'guide'
+                          ? 'Preview: '
+                          : 'Worked example: '}
+                </strong>
+                {item.example}
+              </figcaption>
+            </figure>
+          )}
 
           <article className="fl-article">
             <Section
@@ -1138,7 +1338,7 @@ export function FreeResourcePage({ item }: { item: Resource }) {
               }
             >
               <p>
-                {item.intro}
+                {contextText(item, item.intro)}
                 {item.slug === 'it-request-for-quotation-pricing-schedule' && (
                   <>
                     {' '}
@@ -1234,8 +1434,16 @@ export function FreeResourcePage({ item }: { item: Resource }) {
                   </>
                 )}
               </p>
-              {item.kind === 'template' && item.body && !item.inside.length && <p>{item.body}</p>}
+              {!isEmail && item.kind === 'template' && item.body && !item.inside.length && (
+                <p>{item.body}</p>
+              )}
             </Section>
+            {isEmail && item.emailExample && (
+              <Section id="fl-worked-example" title={item.emailExample.workedTitle}>
+                {item.emailExample.summary !== item.intro && <p>{item.emailExample.summary}</p>}
+                <ExampleBridge item={item} example={item.emailExample} />
+              </Section>
+            )}
             {item.companion && !isDealDesk && (
               <Section id="fl-worked-example" title={item.companion.sectionTitle}>
                 <p>{item.companion.summary}</p>
@@ -1363,29 +1571,10 @@ export function FreeResourcePage({ item }: { item: Resource }) {
                     label="Copy link with example"
                   />
                 </div>
-                <aside className="library-connection fl-companion-bridge">
-                  <span>
-                    {item.companion.bridgePrompt ??
-                      'Preparing a review from customer architecture docs?'}
-                  </span>
-                  <a
-                    href={OFFICIAL_PRODUCT_AUTH_URL}
-                    data-analytics-event="free_resource_try_clicked"
-                    data-analytics-action="try"
-                    data-analytics-resource-id={item.slug}
-                    data-analytics-resource-format={item.format}
-                    data-analytics-resource-stage={item.stage}
-                    data-analytics-cta-id="free_resource_worked_example_try_noumi"
-                    data-analytics-placement="worked_example"
-                  >
-                    <span>
-                      {item.companion.bridgeCta ?? 'Pre-fill readiness checklists in Noumi'}
-                    </span>
-                    <IconArrow size={15} />
-                  </a>
-                </aside>
+                <ExampleBridge item={item} example={item.companion} />
               </Section>
             )}
+            <Supplements item={item} extra={extra} />
             {item.inside.length > 0 && (
               <Section
                 id="fl-inside"
@@ -1401,13 +1590,13 @@ export function FreeResourcePage({ item }: { item: Resource }) {
             <Section id="fl-how" title={item.howTitle || 'How to use ' + item.topic}>
               <ol className="fl-numbered">
                 {item.steps.map((s) => (
-                  <li key={s}>{s}</li>
+                  <li key={s}>{contextText(item, s)}</li>
                 ))}
               </ol>
               <h3>What to bring</h3>
               <ul className="fl-bring">
                 {item.inputs.map((x) => (
-                  <li key={x}>{x}</li>
+                  <li key={x}>{contextText(item, x)}</li>
                 ))}
               </ul>
               {isDealDesk && (
@@ -1457,6 +1646,15 @@ export function FreeResourcePage({ item }: { item: Resource }) {
                   to explain which services the quoted price covers.
                 </p>
               )}
+              {item.slug === 'enterprise-it-and-cloud-rfp-response-template' && (
+                <p>
+                  Submitting the Cascade bid? Attach the{' '}
+                  <Link prefetch={false} href={pathFor('rfp-cover-letter-template')}>
+                    matching cover letter
+                  </Link>{' '}
+                  if the buyer asks for one.
+                </p>
+              )}
               <LibraryConnection resource={item.slug} />
               {item.slug === 'rfp-bid-no-bid' && item.file && (
                 <FederalRfpScreen item={item} download={item.file} />
@@ -1466,7 +1664,10 @@ export function FreeResourcePage({ item }: { item: Resource }) {
               <Section id="fl-skill" title="Run the skill locally">
                 <p>
                   Unzip the files, open <code>START.md</code> and follow the instructions for{' '}
-                  <code>{item.skill.entry}</code> with networking and external tools off.
+                  <code>{item.skill.entry}</code>
+                  {item.skill.tools?.some((tool) => tool.includes('Python'))
+                    ? ' in a terminal. The sample runs offline.'
+                    : ' with networking and external tools off.'}
                 </p>
                 <p>{item.skill.instructions}</p>
                 <p>{item.skill.limit}</p>
@@ -1553,7 +1754,7 @@ export function FreeResourcePage({ item }: { item: Resource }) {
               id="fl-limits"
               title={item.edition?.limitHeading ?? cap(item.topic) + ' verification limits'}
             >
-              <p>{item.limits}</p>
+              <p>{contextText(item, item.limits)}</p>
             </Section>
             {item.faq.length > 0 && (
               <Section id="fl-faq" title={cap(item.topic) + ' FAQ'}>
@@ -1561,7 +1762,7 @@ export function FreeResourcePage({ item }: { item: Resource }) {
                   {item.faq.map((f) => (
                     <details key={f.q}>
                       <summary>{f.q}</summary>
-                      <p>{f.a}</p>
+                      <p>{contextText(item, f.a)}</p>
                     </details>
                   ))}
                 </div>
@@ -1585,14 +1786,15 @@ export function FreeResourcePage({ item }: { item: Resource }) {
                 {item.source.url ? (
                   <span className="fl-reference">
                     <a href={item.source.url} rel="noopener noreferrer">
-                      {item.source.label}
+                      {item.source.label.trimEnd().replace(/\.+$/, '')}
                     </a>
                     .
                   </span>
                 ) : (
-                  item.source.label + '.'
+                  item.source.label.trimEnd().replace(/\.+$/, '') + '.'
                 )}{' '}
-                {item.edition ? 'Terms' : 'Licence'}: {item.source.license}.{' '}
+                {item.edition ? 'Terms' : 'Licence'}:{' '}
+                {item.source.license.trimEnd().replace(/\.+$/, '')}.{' '}
                 {item.edition && item.source.note
                   ? item.source.note.split(/(https:\/\/[^\s]+)/g).map((part, i) =>
                       part.startsWith('https://') ? (

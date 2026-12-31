@@ -1,0 +1,54 @@
+[
+  {
+    "case": "A1",
+    "command": "python3 timecheck.py inputs/A.json",
+    "python": "3.9.6",
+    "scriptVersion": "1.0",
+    "startedUTC": "2026-12-30T17:25:47+00:00",
+    "exitCode": 0,
+    "stderr": "",
+    "stdout": "results/A1/report.txt",
+    "inputSHA256": "83feee4cec63b6c14327151ff3af11d7611eb4ab318a6e58ad8f33733eb43f97",
+    "scriptSHA256": "c2c3feb2522da522d1746119474d3d73690b5971c25076e0ebb50a60c1570a09",
+    "stdoutSHA256": "d6f4a6d9a2bb07f17d49be8a8bfb819daf34556592710f69cd4daba4f105cb37"
+  },
+  {
+    "case": "A2",
+    "command": "python3 timecheck.py inputs/A.json",
+    "python": "3.9.6",
+    "scriptVersion": "1.0",
+    "startedUTC": "2026-12-30T17:25:47+00:00",
+    "exitCode": 0,
+    "stderr": "",
+    "stdout": "results/A2/report.txt",
+    "inputSHA256": "83feee4cec63b6c14327151ff3af11d7611eb4ab318a6e58ad8f33733eb43f97",
+    "scriptSHA256": "c2c3feb2522da522d1746119474d3d73690b5971c25076e0ebb50a60c1570a09",
+    "stdoutSHA256": "d6f4a6d9a2bb07f17d49be8a8bfb819daf34556592710f69cd4daba4f105cb37"
+  },
+  {
+    "case": "B1",
+    "command": "python3 timecheck.py inputs/B.json",
+    "python": "3.9.6",
+    "scriptVersion": "1.0",
+    "startedUTC": "2026-12-30T17:25:47+00:00",
+    "exitCode": 0,
+    "stderr": "",
+    "stdout": "results/B1/report.txt",
+    "inputSHA256": "3f722f46e9adea714c7e890b31a4e80047651a1f2859bfeb5304ec46fcca044d",
+    "scriptSHA256": "c2c3feb2522da522d1746119474d3d73690b5971c25076e0ebb50a60c1570a09",
+    "stdoutSHA256": "890b84951700f66dc973511f028799a4bddbdd6ec0b56d7f540b8a385d8a74a5"
+  },
+  {
+    "case": "B2",
+    "command": "python3 timecheck.py inputs/B.json",
+    "python": "3.9.6",
+    "scriptVersion": "1.0",
+    "startedUTC": "2026-12-30T17:25:47+00:00",
+    "exitCode": 0,
+    "stderr": "",
+    "stdout": "results/B2/report.txt",
+    "inputSHA256": "3f722f46e9adea714c7e890b31a4e80047651a1f2859bfeb5304ec46fcca044d",
+    "scriptSHA256": "c2c3feb2522da522d1746119474d3d73690b5971c25076e0ebb50a60c1570a09",
+    "stdoutSHA256": "890b84951700f66dc973511f028799a4bddbdd6ec0b56d7f540b8a385d8a74a5"
+  }
+]

@@ -1,0 +1,25 @@
+Fictional returns policy | Depot 3
+Wording review
+
+R1 | Send returns with at most 5 parcels to the counter.
+
+R2 | Send returns with at least 6 parcels to the dock.
+
+R3 | Notify a supervisor about large returns by close of business.
+
+R4 | Log the return promptly.
+  Defined "promptly" | Within 30 minutes of a scan.
+
+Boundary checks | route
+  parcels = 0 | R1
+  parcels = 1 | R1
+  parcels = 4 | R1
+  parcels = 5 | R1
+  parcels = 6 | R2
+  parcels = 7 | R2
+
+Questions (3)
+R3 | "large" | Which quantity, unit and cutoff decide this case?
+R3 | "close of business" | What start time, calendar and time zone apply?
+R3 | Missing exception "chilled goods" | Which rule applies to this case?
+Test the boundary with the policy owner. Other wording may still be ambiguous.

@@ -1,0 +1,34 @@
+Fictional records platform | Bid comparison
+Text and citation coverage. Read cited passages before scoring.
+
+E1 | Can users export both CSV and JSON files?
+Expected terms | CSV, JSON
+Alder | Terms and citation present
+  p. 3 line 1 | "Both CSV and JSON exports are available [A1]."
+  [A1] p. 8 | "Choose CSV or JSON for the export."
+Bay | Partial wording
+  p. 2 line 1 | "Users can download a CSV file [B1]."
+  [B1] p. 6 | "Export as CSV."
+  Missing in reply | JSON
+  Missing in linked evidence | JSON
+
+E2 | Does each change log the actor and timestamp?
+Expected terms | actor, timestamp
+Alder | Unsupported
+  p. 3 line 2 | "Each log entry shows the actor and timestamp."
+  No exhibit cited
+Bay | Terms and citation present
+  p. 2 line 2 | "The log includes actor and timestamp [B2]."
+  [B2] p. 7 | "Change history includes the actor and timestamp."
+
+E3 | Can administrators schedule a weekly export by email?
+Expected terms | weekly, email
+Alder | Qualified
+  p. 4 line 1 | "Weekly email delivery is planned [A3]."
+  [A3] p. 10 | "The roadmap lists weekly email delivery."
+  Check qualification | planned
+Bay | Unanswered | No substantive reply
+  p. 2 line 3 | "To be confirmed."
+
+Unmapped lines
+None

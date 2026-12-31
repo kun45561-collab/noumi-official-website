@@ -1,0 +1,16 @@
+Fictional request | AD-6 adapters
+12 devices | AD-6 | USD
+
+Q-17 | Quarry | AD-6 | USD 186.00 per carton | count 10
+  USD 18.6000 per device | 2 selling units to order | 8 spare devices | USD 372.00 total
+Q-31 | Birch | AD-6 | USD 20.00 each | count 1
+  USD 20.0000 per device | 12 selling units to order | 0 spare devices | USD 240.00 total
+Q-44 | Slate | AD-6 | USD 57.60 per kit | count unconfirmed
+  Hold | confirm devices per pack
+Q-52 | Cove | AD-6 | EUR 165.00 per carton | count 10
+  Hold | currency differs
+
+Only comparable offers enter the rankings.
+Lowest unit price | Q-17
+Lowest whole-pack spend | Q-31
+Check freight, taxes, minimum orders and delivery terms separately.

@@ -1,0 +1,28 @@
+{
+  "comparison": "Fictional document service | Plan review",
+  "usage": {
+    "metric": "exports",
+    "period": "calendar month",
+    "users": {
+      "U1": 120,
+      "U2": 120
+    }
+  },
+  "plans": [
+    {
+      "id": "Solo",
+      "source": "Plan sheet p. 1",
+      "description": "Billed monthly. Includes 200 exports per user per calendar month. Exports stop at the cap."
+    },
+    {
+      "id": "Team",
+      "source": "Plan sheet p. 2",
+      "description": "Billed annually. Includes 200 exports per workspace per calendar month."
+    },
+    {
+      "id": "Studio",
+      "source": "Plan sheet p. 3",
+      "description": "Billed annually. Includes 300 exports per calendar month."
+    }
+  ]
+}

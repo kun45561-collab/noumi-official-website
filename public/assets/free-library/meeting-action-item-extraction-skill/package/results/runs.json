@@ -1,0 +1,54 @@
+[
+  {
+    "case": "A1",
+    "command": "python3 actions.py inputs/A.json",
+    "python": "3.9.6",
+    "scriptVersion": "1.0",
+    "startedUTC": "2026-12-30T17:18:24+00:00",
+    "exitCode": 0,
+    "stderr": "",
+    "stdout": "results/A1/report.txt",
+    "inputSHA256": "821ef76f3dcc8aa49dc82e4bee40a0a304935c59a67f8eb4eac0f3d308240115",
+    "scriptSHA256": "54b19b9fdb9d7b87027f0122accc479d8e2ebc6bac3c95dd830b5b46271af9ad",
+    "stdoutSHA256": "589b5bbc0f565c49ca964f5be9078794d7ff0b2fa079610328234f7d039fe58f"
+  },
+  {
+    "case": "A2",
+    "command": "python3 actions.py inputs/A.json",
+    "python": "3.9.6",
+    "scriptVersion": "1.0",
+    "startedUTC": "2026-12-30T17:18:24+00:00",
+    "exitCode": 0,
+    "stderr": "",
+    "stdout": "results/A2/report.txt",
+    "inputSHA256": "821ef76f3dcc8aa49dc82e4bee40a0a304935c59a67f8eb4eac0f3d308240115",
+    "scriptSHA256": "54b19b9fdb9d7b87027f0122accc479d8e2ebc6bac3c95dd830b5b46271af9ad",
+    "stdoutSHA256": "589b5bbc0f565c49ca964f5be9078794d7ff0b2fa079610328234f7d039fe58f"
+  },
+  {
+    "case": "B1",
+    "command": "python3 actions.py inputs/B.json",
+    "python": "3.9.6",
+    "scriptVersion": "1.0",
+    "startedUTC": "2026-12-30T17:18:24+00:00",
+    "exitCode": 0,
+    "stderr": "",
+    "stdout": "results/B1/report.txt",
+    "inputSHA256": "c9ee792ba14d6ad41ac0c7ef4c70947713bbdd3201335402fb1bc6fffa8b0486",
+    "scriptSHA256": "54b19b9fdb9d7b87027f0122accc479d8e2ebc6bac3c95dd830b5b46271af9ad",
+    "stdoutSHA256": "918e46de55aa5a9d0fd8ab61e0fac57bc26fe6e2e84731733878a73ce810cf16"
+  },
+  {
+    "case": "B2",
+    "command": "python3 actions.py inputs/B.json",
+    "python": "3.9.6",
+    "scriptVersion": "1.0",
+    "startedUTC": "2026-12-30T17:18:24+00:00",
+    "exitCode": 0,
+    "stderr": "",
+    "stdout": "results/B2/report.txt",
+    "inputSHA256": "c9ee792ba14d6ad41ac0c7ef4c70947713bbdd3201335402fb1bc6fffa8b0486",
+    "scriptSHA256": "54b19b9fdb9d7b87027f0122accc479d8e2ebc6bac3c95dd830b5b46271af9ad",
+    "stdoutSHA256": "918e46de55aa5a9d0fd8ab61e0fac57bc26fe6e2e84731733878a73ce810cf16"
+  }
+]

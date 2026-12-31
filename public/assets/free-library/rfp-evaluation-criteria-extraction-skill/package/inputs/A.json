@@ -1,0 +1,51 @@
+{
+  "procurement": "Fictional service tender | RFP 41",
+  "schedule": [
+    {
+      "lot": "1",
+      "page": "RFP p. 12",
+      "lines": [
+        "Mandatory M1. Supply a signed service declaration.",
+        "Method S1. Rate each quality item from 0 to 5. Multiply its weight by rating divided by 5.",
+        "Method S2. Multiply the price weight by the lowest eligible price divided by the bid price.",
+        "Q Quality 60%",
+        "Q.1 Staffing 35%",
+        "Q.2 Training 25%",
+        "P Price 40%"
+      ]
+    },
+    {
+      "lot": "2",
+      "page": "RFP p. 18",
+      "lines": [
+        "Mandatory M2. Include the site attendance record.",
+        "Method S1. Rate each quality item from 0 to 5. Multiply its weight by rating divided by 5.",
+        "Method S2. Multiply the price weight by the lowest eligible price divided by the bid price.",
+        "Q Quality 55%",
+        "Q.1 Rollout 20%",
+        "Q.2 Handover 35%",
+        "P Price 45%"
+      ]
+    }
+  ],
+  "amendment": [
+    {
+      "lot": "1",
+      "page": "A1 p. 2",
+      "lines": [
+        "Q Quality 60%",
+        "Q.1 Staffing 30%",
+        "Q.2 Training 30%"
+      ]
+    },
+    {
+      "lot": "2",
+      "page": "A1 p. 3",
+      "lines": [
+        "Q Quality 55%",
+        "Q.1 Rollout 25%",
+        "Q.2 Handover"
+      ]
+    }
+  ]
+}

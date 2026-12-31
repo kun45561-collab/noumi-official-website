@@ -1,0 +1,44 @@
+{
+  "request": "Fictional request | AD-6 adapters",
+  "part": "AD-6",
+  "quantity": 12,
+  "currency": "USD",
+  "offers": [
+    {
+      "id": "Q-17",
+      "vendor": "Quarry",
+      "part": "AD-6",
+      "unit": "carton",
+      "price": "186.00",
+      "per_pack": 10,
+      "currency": "USD"
+    },
+    {
+      "id": "Q-31",
+      "vendor": "Birch",
+      "part": "AD-6",
+      "unit": "each",
+      "price": "20.00",
+      "per_pack": 1,
+      "currency": "USD"
+    },
+    {
+      "id": "Q-44",
+      "vendor": "Slate",
+      "part": "AD-6",
+      "unit": "kit",
+      "price": "57.60",
+      "per_pack": 3,
+      "currency": "USD"
+    },
+    {
+      "id": "Q-52",
+      "vendor": "Cove",
+      "part": "AD-6",
+      "unit": "carton",
+      "price": "165.00",
+      "per_pack": 10,
+      "currency": "EUR"
+    }
+  ]
+}

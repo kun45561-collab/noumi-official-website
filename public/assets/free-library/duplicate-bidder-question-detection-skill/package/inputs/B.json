@@ -1,0 +1,61 @@
+{
+  "tender": "Fictional maintenance tender | Question log",
+  "questions": [
+    {
+      "id": "Q1",
+      "bidder": "A",
+      "clause": "6.2",
+      "lot": "1",
+      "private": false,
+      "question": "Must we submit the pricing file in Excel?"
+    },
+    {
+      "id": "Q2",
+      "bidder": "B",
+      "clause": "6.2",
+      "lot": "1",
+      "private": false,
+      "question": "Do we have to provide the pricing file in Excel by noon?"
+    },
+    {
+      "id": "Q3",
+      "bidder": "C",
+      "clause": "6.4",
+      "lot": "1",
+      "private": false,
+      "question": "Must we submit the pricing file in Excel?"
+    },
+    {
+      "id": "Q4",
+      "bidder": "D",
+      "clause": "6.2",
+      "lot": "1",
+      "private": false,
+      "question": "Must we submit the pricing file in PDF?"
+    },
+    {
+      "id": "Q5",
+      "bidder": "E",
+      "clause": "6.2",
+      "lot": "2",
+      "private": false,
+      "question": "Must we submit the pricing file in Excel?"
+    },
+    {
+      "id": "Q6",
+      "bidder": "F",
+      "clause": "6.2",
+      "lot": "1",
+      "private": true,
+      "question": "Must we submit the pricing file in Excel with our internal discount grid?"
+    },
+    {
+      "id": "Q7",
+      "bidder": "G",
+      "clause": "6.2",
+      "lot": "1",
+      "private": false,
+      "question": "May we submit the pricing file in Excel?"
+    }
+  ]
+}

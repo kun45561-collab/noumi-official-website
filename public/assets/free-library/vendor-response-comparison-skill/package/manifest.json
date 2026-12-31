@@ -1,0 +1,18 @@
+{
+  "entry": "SKILL.md",
+  "source": "https://www.acquisition.gov/far/15.305",
+  "license": "Method reference only",
+  "sha256": {
+    "LICENSE": "a7435c368757d9c38c11a4aab9ba6ed1e0b5ba130e503a41e59b96de8c33c9a0",
+    "SKILL.md": "21900af58a0a8958e1ff00e250b39c42a25ad43c2ce006e7255adf874da3c24f",
+    "START.md": "0da0a1523c283c7c499f75992cfe09573ab799032c193b3492e0f8c052f63708",
+    "bids.py": "8f8f8aa574926f7db5625b9e48634d2009c7cac8564517ec3f665a0059ad9e1c",
+    "inputs/A.json": "1ac0bdc6ba0e8dec1a2269d1c9c07be66d5532f69e7b23fdca1385e45aa17b2d",
+    "inputs/B.json": "82bdc454389c19e9d184997a0c261639cc57a220e0adcf81aa8f92b3f8709753",
+    "results/A1/report.txt": "8389d66282e1b2e6ca99f106f826c189412709c84da874a5d1e647f37b5d0e7a",
+    "results/A2/report.txt": "8389d66282e1b2e6ca99f106f826c189412709c84da874a5d1e647f37b5d0e7a",
+    "results/B1/report.txt": "fb162eba223fb806e6820b25965a7f152296bd519f4b8548854adf4abf623949",
+    "results/B2/report.txt": "fb162eba223fb806e6820b25965a7f152296bd519f4b8548854adf4abf623949",
+    "results/runs.json": "97566349d54471dfaa75a9f7a2183e7852442bd1edecd9629be49b01489810be"
+  }
+}

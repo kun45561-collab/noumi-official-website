@@ -10748,7 +10748,7 @@
     "hero": 0,
     "coverOrient": "landscape",
     "description": "Deal desks and presales architects enter user counts, contract terms and tier rates in Excel to model multi-option quotes and present clear TCV tradeoffs.",
-    "intro": "This Excel pricing schedule helps presales engineers, deal desks and procurement reviewers compare multi-year software quotation tiers on an equivalent commercial basis. Teams use the workbook during RFQ responses or vendor evaluations when normalizing user counts, discount rates and contract periods across Standard, Enterprise and third-tier alternatives. An illustrative retail enterprise quote links detailed line items on the RFQ Detail tab to an Executive Comparison view, alongside a Seat Sensitivity worksheet and a Blank Template tab for live pricing.",
+    "intro": "This Excel pricing schedule helps presales engineers, deal desks and procurement reviewers compare multi-year software quotation tiers on an equivalent commercial basis. Teams use the workbook during RFQ responses or vendor evaluations when normalizing user counts, discount rates and contract periods across Core, Enterprise and Plus. An illustrative retail enterprise quote links detailed line items on the RFQ Detail tab to an Executive Comparison view, alongside a Seat Sensitivity worksheet and a Blank Template tab for live pricing.",
     "inputs": [
       "Baseline user count and term",
       "Unit list prices and discounts",
@@ -10760,7 +10760,7 @@
       "Test headcount changes on the Seat Sensitivity sheet to see how volume shifts affect annual spend and per-user monthly rates.",
       "Review scope exclusions, support tiers and discount assumptions on the Executive Comparison tab with commercial leadership before issuing the quote."
     ],
-    "example": "The preview shows the Executive Comparison sheet linking live RFQ Detail formulas into summary metrics for a recommended three-year option alongside a side-by-side Standard, Enterprise and Option C table.",
+    "example": "Vespera Retail compares first-year charges and renewal prices for Core, Enterprise and Plus. The first year includes one-time fees.",
     "body": "",
     "file": "it-request-for-quotation-pricing-schedule/it-request-for-quotation-pricing-schedule.xlsx",
     "sheets": [
@@ -10773,13 +10773,16 @@
     "previewFile": "it-request-for-quotation-pricing-schedule.xlsx",
     "previewFormat": "XLSX",
     "cover": "it-request-for-quotation-pricing-schedule/cover.webp",
-    "coverAlt": "Executive Comparison sheet showing three-year TCV, annual cost, blended discount, monthly user rate and a three-option comparison table.",
+    "coverAlt": "Executive Comparison worksheet in it request for quotation pricing schedule.",
     "pages": [
-      "it-request-for-quotation-pricing-schedule/page-1.webp"
+      "it-request-for-quotation-pricing-schedule/page-1.webp",
+      "it-request-for-quotation-pricing-schedule/page-2.webp",
+      "it-request-for-quotation-pricing-schedule/page-3.webp",
+      "it-request-for-quotation-pricing-schedule/page-4.webp"
     ],
     "inside": [
-      "Executive Comparison tab highlighting recommended three-year TCV, effective annual cost, blended discount and monthly per-user rate",
-      "Side-by-side three-year commercial matrix comparing Option A Standard, Option B Enterprise and Option C tiers",
+      "Executive Comparison showing total cost, annual average, savings and monthly cost per user for Option B",
+      "First-year and renewal prices for Core, Enterprise and Plus",
       "RFQ Detail and Seat Sensitivity worksheets linked by live Excel formulas for volume modeling",
       "Blank Template worksheet ready for building a clean customer quotation schedule"
     ],
@@ -10811,15 +10814,42 @@
     "share": "it-request-for-quotation-pricing-schedule/share.jpg",
     "skill": null,
     "pageAlts": [
-      "Executive Comparison sheet showing three-year TCV, annual cost, blended discount, monthly user rate and a three-option comparison table."
+      "Executive Comparison worksheet in it request for quotation pricing schedule.",
+      "RFQ Detail worksheet in it request for quotation pricing schedule.",
+      "Seat Sensitivity worksheet in it request for quotation pricing schedule.",
+      "Blank Template worksheet in it request for quotation pricing schedule."
     ],
     "pageSizes": [
       [
-        1600,
-        1236
+        1440,
+        1019
+      ],
+      [
+        1440,
+        1019
+      ],
+      [
+        1440,
+        1019
+      ],
+      [
+        1440,
+        1019
       ]
     ],
-    "howTitle": "How to model IT RFQ tier pricing and seat volume sensitivity"
+    "howTitle": "How to model IT RFQ tier pricing and seat volume sensitivity",
+    "pageFiles": [
+      "it-request-for-quotation-pricing-schedule.xlsx",
+      "it-request-for-quotation-pricing-schedule.xlsx",
+      "it-request-for-quotation-pricing-schedule.xlsx",
+      "it-request-for-quotation-pricing-schedule.xlsx"
+    ],
+    "pageLabels": [
+      "Workbook · Executive Comparison",
+      "Workbook · RFQ Detail",
+      "Workbook · Seat Sensitivity",
+      "Workbook · Blank Template"
+    ]
   },
   {
     "slug": "enterprise-it-and-cloud-rfp-response-template",
@@ -10851,11 +10881,12 @@
     "previewFile": "enterprise-it-and-cloud-rfp-response-template.docx",
     "previewFormat": "DOCX",
     "cover": "enterprise-it-and-cloud-rfp-response-template/cover.webp",
-    "coverAlt": "Header and summary table for an illustrative Cascade Energy RFP response showing user scope, SLA, timeline, and contract value.",
+    "coverAlt": "IT bid cover and response contents.",
     "pages": [
       "enterprise-it-and-cloud-rfp-response-template/page-1.webp",
       "enterprise-it-and-cloud-rfp-response-template/page-2.webp",
-      "enterprise-it-and-cloud-rfp-response-template/page-3.webp"
+      "enterprise-it-and-cloud-rfp-response-template/page-3.webp",
+      "enterprise-it-and-cloud-rfp-response-template/page-4.webp"
     ],
     "inside": [
       "Sections 1 and 2 of the IT RFP template cover the executive summary and vendor profile. Replace the sample staffing figures.",
@@ -10891,25 +10922,42 @@
     "share": "enterprise-it-and-cloud-rfp-response-template/share.jpg",
     "skill": null,
     "pageAlts": [
-      "Header and summary table for an illustrative Cascade Energy RFP response showing user scope, SLA, timeline, and contract value.",
-      "Corporate profile table pairing enterprise footprint, engineering headcount, and ISO/IEC 27001 certification with verification artifacts.",
-      "Information security section and compliance table mapping an audit log requirement to a WORM audit ledger and webhook sink."
+      "IT bid cover and response contents.",
+      "Solution architecture and technical response.",
+      "Implementation stages and limits of acceptance.",
+      "Commercial offer and validity period."
     ],
     "pageSizes": [
       [
-        1347,
-        1743
+        1440,
+        1864
       ],
       [
-        1347,
-        1743
+        1440,
+        1864
       ],
       [
-        1347,
-        1743
+        1440,
+        1864
+      ],
+      [
+        1440,
+        1864
       ]
     ],
-    "howTitle": "How to draft an IT RFP response with verification evidence"
+    "howTitle": "How to draft an IT RFP response with verification evidence",
+    "pageFiles": [
+      "enterprise-it-and-cloud-rfp-response-template.docx",
+      "enterprise-it-and-cloud-rfp-response-template.docx",
+      "enterprise-it-and-cloud-rfp-response-template.docx",
+      "enterprise-it-and-cloud-rfp-response-template.docx"
+    ],
+    "pageLabels": [
+      "Page 1",
+      "Page 2",
+      "Page 3",
+      "Page 4"
+    ]
   },
   {
     "slug": "rfp-compliance-matrix-excel-skill",
@@ -11224,7 +11272,7 @@
     "hero": 0,
     "coverOrient": "landscape",
     "description": "Enter 1 to 5 ratings and weights across 20 criteria for four vendors to calculate a score out of 100 with a Scoring Rubric and Blank Template.",
-    "intro": "This Excel vendor evaluation scorecard helps technical buyers and sales engineers compare four finalists during a software selection decision. Align reviewers on the Scoring Rubric sheet first so everyone applies the 1 to 5 scale consistently across 20 criteria. On the Criteria Scoring tab, illustrative item C-01 has an 8% weight and a 4.7 rating, contributing 7.52 out of 8 points toward a score out of 100.",
+    "intro": "This Excel vendor evaluation scorecard includes a two-product eligibility check and a separate comparison of four finalists. For the four finalists, use the Scoring Rubric sheet to agree on a 1 to 5 scale across 20 criteria. On the Criteria Scoring tab, illustrative item C-01 has an 8% weight and a 4.7 rating, contributing 7.52 out of 8 points toward a score out of 100.",
     "inputs": [
       "Evaluation domains and weights",
       "Vendor bid evidence",
@@ -11234,24 +11282,31 @@
       "Save a copy and overwrite the sample weights and ratings in Criteria Scoring while keeping all formulas intact.",
       "Define evaluation domains, individual criteria, and percentage weights in the Criteria Scoring tab until the weight check balances.",
       "Score each shortlisted vendor against the Scoring Rubric anchors using verified proposal evidence.",
-      "Inspect the Executive Scorecard domain breakdown and lead margin to test sensitivity and mandatory pass rules."
+      "Check the lead margin on Executive Scorecard. For the two-product review, open Product summary to see any failed mandatory checks."
     ],
-    "example": "The preview illustrates a Solstice Bank evaluation scorecard comparing shortlisted bidders across weighted domains with live SUMPRODUCT totals and lead margins.",
+    "example": "Product summary shows why a high score alone cannot qualify a bidder. Harbor Lending failed the audit log test because two overrides had no actor ID.",
     "body": "",
     "file": "weighted-it-vendor-evaluation-scorecard/weighted-it-vendor-evaluation-scorecard.xlsx",
     "sheets": [
+      "Product summary",
+      "Product scores",
       "Executive Scorecard",
       "Criteria Scoring",
       "Blank Template",
       "Scoring Rubric"
     ],
-    "previewSheet": "Executive Scorecard",
+    "previewSheet": "Product summary",
     "previewFile": "weighted-it-vendor-evaluation-scorecard.xlsx",
     "previewFormat": "XLSX",
     "cover": "weighted-it-vendor-evaluation-scorecard/cover.webp",
-    "coverAlt": "Executive Scorecard for an illustrative Solstice Bank model showing top-ranked bidder, weighted score, lead margin, and weight check.",
+    "coverAlt": "Product summary worksheet in weighted it vendor evaluation scorecard.",
     "pages": [
-      "weighted-it-vendor-evaluation-scorecard/page-1.webp"
+      "weighted-it-vendor-evaluation-scorecard/page-1.webp",
+      "weighted-it-vendor-evaluation-scorecard/page-2.webp",
+      "weighted-it-vendor-evaluation-scorecard/page-3.webp",
+      "weighted-it-vendor-evaluation-scorecard/page-4.webp",
+      "weighted-it-vendor-evaluation-scorecard/page-5.webp",
+      "weighted-it-vendor-evaluation-scorecard/page-6.webp"
     ],
     "inside": [
       "Executive Scorecard tab displaying top-ranked bidder, winning weighted score, lead margin, and weight total validation",
@@ -11295,15 +11350,56 @@
     "share": "weighted-it-vendor-evaluation-scorecard/share.jpg",
     "skill": null,
     "pageAlts": [
-      "Executive Scorecard for an illustrative Solstice Bank model showing top-ranked bidder, weighted score, lead margin, and weight check."
+      "Product summary worksheet in weighted it vendor evaluation scorecard.",
+      "Product scores worksheet in weighted it vendor evaluation scorecard.",
+      "Executive Scorecard worksheet in weighted it vendor evaluation scorecard.",
+      "Criteria Scoring worksheet in weighted it vendor evaluation scorecard.",
+      "Blank Template worksheet in weighted it vendor evaluation scorecard.",
+      "Scoring Rubric worksheet in weighted it vendor evaluation scorecard."
     ],
     "pageSizes": [
       [
-        1600,
-        1236
+        1440,
+        1019
+      ],
+      [
+        1440,
+        1019
+      ],
+      [
+        1440,
+        1019
+      ],
+      [
+        1440,
+        1019
+      ],
+      [
+        1440,
+        1019
+      ],
+      [
+        1440,
+        1019
       ]
     ],
-    "howTitle": "How to weight evaluation criteria and score shortlisted IT vendors"
+    "howTitle": "How to weight evaluation criteria and score shortlisted IT vendors",
+    "pageFiles": [
+      "weighted-it-vendor-evaluation-scorecard.xlsx",
+      "weighted-it-vendor-evaluation-scorecard.xlsx",
+      "weighted-it-vendor-evaluation-scorecard.xlsx",
+      "weighted-it-vendor-evaluation-scorecard.xlsx",
+      "weighted-it-vendor-evaluation-scorecard.xlsx",
+      "weighted-it-vendor-evaluation-scorecard.xlsx"
+    ],
+    "pageLabels": [
+      "Workbook · Product summary",
+      "Workbook · Product scores",
+      "Workbook · Executive Scorecard",
+      "Workbook · Criteria Scoring",
+      "Workbook · Blank Template",
+      "Workbook · Scoring Rubric"
+    ]
   },
   {
     "slug": "vendor-security-pdf-form-extraction-skill",
@@ -15576,9 +15672,12 @@
     "previewFile": "deliverable-expectations-and-acceptance-criteria.docx",
     "previewFormat": "DOCX",
     "cover": "deliverable-expectations-and-acceptance-criteria/cover.webp",
-    "coverAlt": "Header of a Crestline Financial Services Deliverable Expectation Document showing Phase 2 milestone metadata and a 5-day review window.",
+    "coverAlt": "Project deliverables and acceptance gates.",
     "pages": [
-      "deliverable-expectations-and-acceptance-criteria/page-1.webp"
+      "deliverable-expectations-and-acceptance-criteria/page-1.webp",
+      "deliverable-expectations-and-acceptance-criteria/page-2.webp",
+      "deliverable-expectations-and-acceptance-criteria/page-3.webp",
+      "deliverable-expectations-and-acceptance-criteria/page-4.webp"
     ],
     "inside": [
       "Worked milestone specification for Crestline Financial Services alongside a reusable DED governance template",
@@ -15614,15 +15713,42 @@
     "share": "deliverable-expectations-and-acceptance-criteria/share.jpg",
     "skill": null,
     "pageAlts": [
-      "Header of a Crestline Financial Services Deliverable Expectation Document showing Phase 2 milestone metadata and a 5-day review window."
+      "Project deliverables and acceptance gates.",
+      "Quality standards and limits for the four deliverables.",
+      "UAT crosswalk and retest evidence.",
+      "Prerequisites and outstanding dependencies."
     ],
     "pageSizes": [
       [
-        1233,
-        1595
+        1440,
+        1864
+      ],
+      [
+        1440,
+        1864
+      ],
+      [
+        1440,
+        1864
+      ],
+      [
+        1440,
+        1864
       ]
     ],
-    "howTitle": "How to set pass-fail acceptance criteria for SOW deliverables"
+    "howTitle": "How to set pass-fail acceptance criteria for SOW deliverables",
+    "pageFiles": [
+      "deliverable-expectations-and-acceptance-criteria.docx",
+      "deliverable-expectations-and-acceptance-criteria.docx",
+      "deliverable-expectations-and-acceptance-criteria.docx",
+      "deliverable-expectations-and-acceptance-criteria.docx"
+    ],
+    "pageLabels": [
+      "Page 1",
+      "Page 2",
+      "Page 3",
+      "Page 4"
+    ]
   },
   {
     "slug": "customer-reference-and-past-performance-brief",
@@ -15654,9 +15780,12 @@
     "previewFile": "customer-reference-and-past-performance-brief.docx",
     "previewFormat": "DOCX",
     "cover": "customer-reference-and-past-performance-brief/cover.webp",
-    "coverAlt": "Header of an enterprise past performance brief showing three illustrative reference cases and portfolio summary metrics for RFP use.",
+    "coverAlt": "Reference index and permission to share.",
     "pages": [
-      "customer-reference-and-past-performance-brief/page-1.webp"
+      "customer-reference-and-past-performance-brief/page-1.webp",
+      "customer-reference-and-past-performance-brief/page-2.webp",
+      "customer-reference-and-past-performance-brief/page-3.webp",
+      "customer-reference-and-past-performance-brief/page-4.webp"
     ],
     "inside": [
       "A portfolio overview connects completed work to RFP criteria.",
@@ -15692,15 +15821,42 @@
     "share": "customer-reference-and-past-performance-brief/share.jpg",
     "skill": null,
     "pageAlts": [
-      "Header of an enterprise past performance brief showing three illustrative reference cases and portfolio summary metrics for RFP use."
+      "Reference index and permission to share.",
+      "Utility reporting rollout with current permission.",
+      "Medical device audit with expired permission.",
+      "Freight settlement awaiting permission."
     ],
     "pageSizes": [
       [
-        1233,
-        1595
+        1440,
+        1864
+      ],
+      [
+        1440,
+        1864
+      ],
+      [
+        1440,
+        1864
+      ],
+      [
+        1440,
+        1864
       ]
     ],
-    "howTitle": "How to assemble a customer reference brief for an RFP"
+    "howTitle": "How to assemble a customer reference brief for an RFP",
+    "pageFiles": [
+      "customer-reference-and-past-performance-brief.docx",
+      "customer-reference-and-past-performance-brief.docx",
+      "customer-reference-and-past-performance-brief.docx",
+      "customer-reference-and-past-performance-brief.docx"
+    ],
+    "pageLabels": [
+      "Page 1",
+      "Page 2",
+      "Page 3",
+      "Page 4"
+    ]
   },
   {
     "slug": "word-statement-of-work-redlining-skill",
@@ -16092,9 +16248,12 @@
     "previewFile": "software-implementation-statement-of-work.docx",
     "previewFormat": "DOCX",
     "cover": "software-implementation-statement-of-work/cover.webp",
-    "coverAlt": "Enterprise software implementation SOW header showing fixed-fee milestone billing, delivery window, artifact count and stage gates.",
+    "coverAlt": "Implementation services and eight deliverables.",
     "pages": [
-      "software-implementation-statement-of-work/page-1.webp"
+      "software-implementation-statement-of-work/page-1.webp",
+      "software-implementation-statement-of-work/page-2.webp",
+      "software-implementation-statement-of-work/page-3.webp",
+      "software-implementation-statement-of-work/page-4.webp"
     ],
     "inside": [
       "Engagement header linking SOW authority, billing basis and master agreement dates",
@@ -16134,15 +16293,42 @@
     "share": "software-implementation-statement-of-work/share.jpg",
     "skill": null,
     "pageAlts": [
-      "Enterprise software implementation SOW header showing fixed-fee milestone billing, delivery window, artifact count and stage gates."
+      "Implementation services and eight deliverables.",
+      "Four phases of rollout and the support window.",
+      "Acceptance and changes after signature.",
+      "Pre-signature checklist for the buyer and supplier."
     ],
     "pageSizes": [
       [
-        1233,
-        1595
+        1440,
+        1864
+      ],
+      [
+        1440,
+        1864
+      ],
+      [
+        1440,
+        1864
+      ],
+      [
+        1440,
+        1864
       ]
     ],
-    "howTitle": "How to draft a phased software implementation SOW from your estimate"
+    "howTitle": "How to draft a phased software implementation SOW from your estimate",
+    "pageFiles": [
+      "software-implementation-statement-of-work.docx",
+      "software-implementation-statement-of-work.docx",
+      "software-implementation-statement-of-work.docx",
+      "software-implementation-statement-of-work.docx"
+    ],
+    "pageLabels": [
+      "Page 1",
+      "Page 2",
+      "Page 3",
+      "Page 4"
+    ]
   },
   {
     "slug": "services-agreement-sow-and-mutual-nda-pack",
@@ -16653,9 +16839,11 @@
     "previewFile": "presales-implementation-handoff.docx",
     "previewFormat": "DOCX",
     "cover": "presales-implementation-handoff/cover.webp",
-    "coverAlt": "Header and deal snapshot for the Bramble BioSystems SE-to-CSM technical handoff showing closed-won metadata and receiving delivery roles.",
+    "coverAlt": "Signed commitments and the installation handoff.",
     "pages": [
-      "presales-implementation-handoff/page-1.webp"
+      "presales-implementation-handoff/page-1.webp",
+      "presales-implementation-handoff/page-2.webp",
+      "presales-implementation-handoff/page-3.webp"
     ],
     "inside": [
       "Worked Bramble BioSystems transfer dossier alongside a reusable blank Word handoff template",
@@ -16695,15 +16883,35 @@
     "share": "presales-implementation-handoff/share.jpg",
     "skill": null,
     "pageAlts": [
-      "Header and deal snapshot for the Bramble BioSystems SE-to-CSM technical handoff showing closed-won metadata and receiving delivery roles."
+      "Signed commitments and the installation handoff.",
+      "Limits of the prototype and production scope.",
+      "Owners for open risks after signature."
     ],
     "pageSizes": [
       [
-        1233,
-        1595
+        1440,
+        1864
+      ],
+      [
+        1440,
+        1864
+      ],
+      [
+        1440,
+        1864
       ]
     ],
-    "howTitle": "How to hand off presales technical scope and risks to delivery"
+    "howTitle": "How to hand off presales technical scope and risks to delivery",
+    "pageFiles": [
+      "presales-implementation-handoff.docx",
+      "presales-implementation-handoff.docx",
+      "presales-implementation-handoff.docx"
+    ],
+    "pageLabels": [
+      "Page 1",
+      "Page 2",
+      "Page 3"
+    ]
   },
   {
     "slug": "systems-implementation-and-onboarding-plan",
@@ -16794,18 +17002,18 @@
     "hero": 0,
     "coverOrient": "landscape",
     "description": "Delivery leads and solutions engineers turn agreed scope, integration milestones and governance roles into a kickoff presentation for joint customer review.",
-    "intro": "This editable PowerPoint implementation kickoff deck helps delivery managers and solutions engineers align client sponsors on rollout phases, scope boundaries and stage-gate approvals during the opening project meeting. Use it once internal handoff is complete and both organizations need a visual delivery charter before configuration starts. The worked Talon Industrial presentation models a 90-day, four-phase enterprise deployment with core system integrations, a midpoint pilot cohort target, explicit Phase 2 backlog deferrals and an escalation matrix.",
+    "intro": "This editable PowerPoint implementation kickoff deck helps delivery managers and solutions engineers align client sponsors on rollout phases, scope boundaries and stage-gate approvals during the opening project meeting. Use it once internal handoff is complete and both organizations need a visual delivery charter before configuration starts. The worked Talon Industrial presentation models a 16-week, four-phase enterprise deployment with core system integrations, a midpoint pilot cohort target, work deferred beyond week 16 and an escalation matrix.",
     "inputs": [
       "Approved implementation phase schedule",
-      "Phase 1 scope and deferred backlog",
+      "Scope for weeks 1 to 16 and deferred work",
       "Joint steering and escalation contacts"
     ],
     "steps": [
       "Populate the slide layouts with your customer success metrics, target integration scope and phase exit criteria.",
-      "Walk executive sponsors and technical leads through the Phase 1 boundaries and escalation cadence during kickoff.",
+      "Walk executive sponsors and technical leads through the rollout scope and escalation schedule during kickoff.",
       "Record any date adjustments or dependency owners raised in the meeting before freezing the baseline schedule."
     ],
-    "example": "The title slide sets up a 90-day stage-gated rollout charter for Talon Industrial, highlighting four delivery phases, pilot first-value timing and core integration scope.",
+    "example": "The title slide sets up a 16-week rollout for Talon Industrial, with pilot approval in week 8 and a target launch in week 14.",
     "body": "",
     "file": "software-implementation-kickoff-roadmap-deck/software-implementation-kickoff-roadmap-deck.pptx",
     "sheets": null,
@@ -16813,21 +17021,30 @@
     "previewFile": "software-implementation-kickoff-roadmap-deck.pptx",
     "previewFormat": "PPTX",
     "cover": "software-implementation-kickoff-roadmap-deck/cover.webp",
-    "coverAlt": "Title slide for the Talon Industrial 90-day enterprise kickoff deck showing four rollout phases and pilot first-value milestones.",
+    "coverAlt": "Enterprise software implementation kickoff.",
     "pages": [
-      "software-implementation-kickoff-roadmap-deck/page-1.webp"
+      "software-implementation-kickoff-roadmap-deck/page-1.webp",
+      "software-implementation-kickoff-roadmap-deck/page-2.webp",
+      "software-implementation-kickoff-roadmap-deck/page-3.webp",
+      "software-implementation-kickoff-roadmap-deck/page-4.webp",
+      "software-implementation-kickoff-roadmap-deck/page-5.webp",
+      "software-implementation-kickoff-roadmap-deck/page-6.webp",
+      "software-implementation-kickoff-roadmap-deck/page-7.webp",
+      "software-implementation-kickoff-roadmap-deck/page-8.webp",
+      "software-implementation-kickoff-roadmap-deck/page-9.webp",
+      "software-implementation-kickoff-roadmap-deck/page-10.webp"
     ],
     "inside": [
-      "Worked 90-day Talon Industrial kickoff slide deck covering four stage-gated rollout phases",
-      "Business outcomes slide tying pilot cohort first-value targets to production uptime metrics",
-      "Scope comparison layout separating committed Phase 1 deliverables from Phase 2 backlog items",
+      "Worked 16-week Talon Industrial kickoff slide deck covering four stage-gated rollout phases",
+      "Business outcomes slide with targets for approval times, savings, active users and access controls",
+      "Scope comparison showing what the team will deliver in 16 weeks and what requires a change request",
       "Project governance chart defining meeting cadence, core delivery roles and escalation paths"
     ],
     "limits": "Kickoff slides establish a shared executive baseline and do not track daily task completion once engineering work starts. The project manager must maintain live dates and dependency shifts in an operational schedule.",
     "faq": [
       {
         "q": "How does the deck prevent scope creep during the kickoff call?",
-        "a": "A dedicated slide contrasts committed Phase 1 deliverables against the deferred Phase 2 backlog so stakeholders confirm boundaries on day one."
+        "a": "Slide 4 lists the work planned for weeks 1 to 16 alongside requests that need separate approval."
       },
       {
         "q": "Can I customize the four-phase timeline in PowerPoint?",
@@ -16844,24 +17061,93 @@
       "systems-implementation-and-onboarding-plan",
       "presales-implementation-handoff"
     ],
-    "searchTerms": "dependencies commitments assumptions enterprise onboarding powerpoint decisions timeline template handoff project rollout giving shared signed slides teams sales noumi the day 90",
+    "searchTerms": "dependencies commitments assumptions enterprise onboarding powerpoint decisions timeline template handoff project rollout giving shared signed slides teams sales noumi the week 16",
     "topic": "implementation kickoff roadmap deck",
     "metaTitle": "Implementation kickoff deck PPTX template — Noumi",
-    "metaDescription": "Present rollout phases and exit gates in an editable PPTX kickoff roadmap deck featuring a worked 90-day Talon Industrial enterprise example.",
+    "metaDescription": "Present rollout phases and exit gates in an editable PPTX kickoff roadmap deck featuring a worked 16-week Talon Industrial enterprise example.",
     "share": "software-implementation-kickoff-roadmap-deck/share.jpg",
     "skill": null,
     "typeHero": 3,
     "stageHero": 2,
     "pageAlts": [
-      "Title slide for the Talon Industrial 90-day enterprise kickoff deck showing four rollout phases and pilot first-value milestones."
+      "Enterprise software implementation kickoff.",
+      "Business outcomes and measures of success.",
+      "Four implementation phases and exit conditions.",
+      "Scope and exclusions in the sixteen-week rollout.",
+      "Project roles, reporting and escalation.",
+      "Integration design and prerequisites.",
+      "Migration checks and data access.",
+      "User testing and role-specific training.",
+      "Implementation risks and controls.",
+      "Actions for the first three weeks."
     ],
     "pageSizes": [
       [
-        1600,
-        900
+        1440,
+        811
+      ],
+      [
+        1440,
+        811
+      ],
+      [
+        1440,
+        811
+      ],
+      [
+        1440,
+        811
+      ],
+      [
+        1440,
+        811
+      ],
+      [
+        1440,
+        811
+      ],
+      [
+        1440,
+        811
+      ],
+      [
+        1440,
+        811
+      ],
+      [
+        1440,
+        811
+      ],
+      [
+        1440,
+        811
       ]
     ],
-    "howTitle": "How to present a stage-gated implementation roadmap at customer kickoff"
+    "howTitle": "How to present a stage-gated implementation roadmap at customer kickoff",
+    "pageFiles": [
+      "software-implementation-kickoff-roadmap-deck.pptx",
+      "software-implementation-kickoff-roadmap-deck.pptx",
+      "software-implementation-kickoff-roadmap-deck.pptx",
+      "software-implementation-kickoff-roadmap-deck.pptx",
+      "software-implementation-kickoff-roadmap-deck.pptx",
+      "software-implementation-kickoff-roadmap-deck.pptx",
+      "software-implementation-kickoff-roadmap-deck.pptx",
+      "software-implementation-kickoff-roadmap-deck.pptx",
+      "software-implementation-kickoff-roadmap-deck.pptx",
+      "software-implementation-kickoff-roadmap-deck.pptx"
+    ],
+    "pageLabels": [
+      "Slide 1",
+      "Slide 2",
+      "Slide 3",
+      "Slide 4",
+      "Slide 5",
+      "Slide 6",
+      "Slide 7",
+      "Slide 8",
+      "Slide 9",
+      "Slide 10"
+    ]
   },
   {
     "slug": "delivery-raci-and-phase-schedule-workbook",
@@ -16874,7 +17160,7 @@
     "hero": 0,
     "coverOrient": "landscape",
     "description": "Project managers and solutions architects map workstream tasks, target weeks and RACI roles in Excel to catch unassigned handoffs before delivery begins.",
-    "intro": "This Excel delivery RACI and phase schedule workbook helps implementation managers and solutions leads verify that every project deliverable has a single accountable owner and a scheduled window. Open it during mobilization when vendor engineers, partner consultants and client administrators share overlapping configuration and testing duties. The worked Talon Industrial sheet tracks tasks across a 12-week rollout and feeds an Executive Dashboard that checks RACI governance compliance and overall completion alongside a Blank Template tab.",
+    "intro": "This Excel delivery RACI and phase schedule workbook helps implementation managers and solutions leads verify that every project deliverable has a single accountable owner and a scheduled window. Open it during mobilization when vendor engineers, partner consultants and client administrators share overlapping configuration and testing duties. The worked Talon Industrial sheet tracks tasks across a 16-week rollout and feeds an Executive Dashboard that checks RACI governance compliance and overall completion alongside a Blank Template tab.",
     "inputs": [
       "Workstream deliverables and task list",
       "Phase timeline and target weeks",
@@ -16898,13 +17184,17 @@
     "previewFile": "delivery-raci-and-phase-schedule-workbook.xlsx",
     "previewFormat": "XLSX",
     "cover": "delivery-raci-and-phase-schedule-workbook/cover.webp",
-    "coverAlt": "Executive Dashboard tab of the Talon Industrial 12-week RACI workbook displaying task totals, completion percentage and compliance audit.",
+    "coverAlt": "Dashboard worksheet in delivery raci and phase schedule workbook.",
     "pages": [
-      "delivery-raci-and-phase-schedule-workbook/page-1.webp"
+      "delivery-raci-and-phase-schedule-workbook/page-1.webp",
+      "delivery-raci-and-phase-schedule-workbook/page-2.webp",
+      "delivery-raci-and-phase-schedule-workbook/page-3.webp",
+      "delivery-raci-and-phase-schedule-workbook/page-4.webp",
+      "delivery-raci-and-phase-schedule-workbook/page-5.webp"
     ],
     "inside": [
       "Executive Dashboard tab summarizing total tasks, overall completion percentage and RACI compliance",
-      "Worked RACI and Schedule worksheet modeling a 12-week rollout for Talon Industrial",
+      "Worked RACI and Schedule worksheet modeling a 16-week rollout for Talon Industrial",
       "Formula-driven governance check confirming exactly one Accountable owner per deliverable",
       "Blank Template worksheet ready for your own delivery workstreams, role columns and week spans"
     ],
@@ -16912,7 +17202,7 @@
     "faq": [
       {
         "q": "What rule does the RACI governance audit check in this workbook?",
-        "a": "The audit verifies that every listed deliverable assigns exactly one Accountable role so sign-off authority never splits across two teams."
+        "a": "Each deliverable needs exactly one accountable owner (A) and at least one person responsible for doing the work (R)."
       },
       {
         "q": "Why doesn't filling out delivery roles and milestones on Blank Template update Executive Dashboard?",
@@ -16937,15 +17227,49 @@
     "skill": null,
     "stageHero": 3,
     "pageAlts": [
-      "Executive Dashboard tab of the Talon Industrial 12-week RACI workbook displaying task totals, completion percentage and compliance audit."
+      "Dashboard worksheet in delivery raci and phase schedule workbook.",
+      "Worked roles worksheet in delivery raci and phase schedule workbook.",
+      "Worked dates worksheet in delivery raci and phase schedule workbook.",
+      "Blank roles worksheet in delivery raci and phase schedule workbook.",
+      "Blank dates worksheet in delivery raci and phase schedule workbook."
     ],
     "pageSizes": [
       [
-        1600,
-        1236
+        2160,
+        1528
+      ],
+      [
+        2160,
+        1528
+      ],
+      [
+        2160,
+        1528
+      ],
+      [
+        2160,
+        1528
+      ],
+      [
+        2160,
+        1528
       ]
     ],
-    "howTitle": "How to assign delivery RACI roles across project phases"
+    "howTitle": "How to assign delivery RACI roles across project phases",
+    "pageFiles": [
+      "delivery-raci-and-phase-schedule-workbook.xlsx",
+      "delivery-raci-and-phase-schedule-workbook.xlsx",
+      "delivery-raci-and-phase-schedule-workbook.xlsx",
+      "delivery-raci-and-phase-schedule-workbook.xlsx",
+      "delivery-raci-and-phase-schedule-workbook.xlsx"
+    ],
+    "pageLabels": [
+      "Workbook · Dashboard",
+      "Workbook · Worked roles",
+      "Workbook · Worked dates",
+      "Workbook · Blank roles",
+      "Workbook · Blank dates"
+    ]
   },
   {
     "slug": "user-acceptance-test-plan-and-sign-off-workbook",
@@ -17679,16 +18003,16 @@
     "description": "Log rival pitches and discovery questions in this Word template to give sales engineers hands-on evaluation tests during competitive deals.",
     "intro": "An editable Word battlecard organizes competitive objection responses for live technical sales evaluations. Section 2 asks how long it took a team to change an approval rule. When a rival claims easy configuration, the rep chooses when to request a live build test. Both vendors build and publish the same three-step approval rule live in ten minutes without code. That prompt serves strictly as a sample test format and makes no real claims about fictional or commercial vendors.",
     "inputs": [
-      "Top five buyer objections",
-      "Verified architectural proof points",
-      "Primary and secondary rival profiles"
+      "Five buyer concerns",
+      "Product editions, plans and test results",
+      "Dated quotes and renewal terms"
     ],
     "steps": [
-      "Duplicate the blank intake worksheet in Word and enter verified weaknesses and proof points for your primary rival.",
-      "Replace the sample LegacyVault scripts with concise counter-responses and discovery questions tailored to your top five objections.",
-      "Review the five-minute snapshot with the account executive before the call and park unverified claims for post-meeting follow-up."
+      "Record the product edition, the buyer’s question and a dated source in the intake worksheet.",
+      "Adapt the five questions to the buyer’s concerns. Ask each supplier to run the same test.",
+      "Compare observed results before the meeting and assign a follow-up owner for each open question."
     ],
-    "example": "The preview shows a rapid five-minute pre-call layout built around primary rival LegacyVault Enterprise and secondary competitors QuickBid Pro and CloudDesk Suite, complete with a defined audience and quarterly refresh cadence.",
+    "example": "The buyer already has an approved supplier with a lower first-year price. The team requests comparable three-year quotes and times a change to the approval rule.",
     "body": "",
     "file": "competitive-battlecard-and-objection-playbook/competitive-battlecard-and-objection-playbook.docx",
     "sheets": null,
@@ -17696,15 +18020,16 @@
     "previewFile": "competitive-battlecard-and-objection-playbook.docx",
     "previewFormat": "DOCX",
     "cover": "competitive-battlecard-and-objection-playbook/cover.webp",
-    "coverAlt": "Title block of a B2B SaaS competitive battlecard playbook listing primary rival LegacyVault Enterprise and quarterly refresh metadata.",
+    "coverAlt": "Five buyer objections and a timed approval test.",
     "pages": [
-      "competitive-battlecard-and-objection-playbook/page-1.webp"
+      "competitive-battlecard-and-objection-playbook/page-1.webp",
+      "competitive-battlecard-and-objection-playbook/page-2.webp"
     ],
     "inside": [
-      "Five-minute pre-call executive snapshot benchmarked against illustrative rival LegacyVault Enterprise",
-      "Discovery landmine questions structured to surface rival architectural constraints early",
-      "Top five buyer objections paired with word-for-word counter-scripts and proof points",
-      "Multi-competitor field matrix and blank battlecard intake worksheet ready to clone in Word"
+      "Five-minute snapshot for a fictional purchasing team",
+      "Approval test with a ten-minute limit and a record of the result",
+      "Five buyer concerns with follow-up questions and evidence fields",
+      "Comparison of three options and an editable intake worksheet"
     ],
     "limits": "This static Word template stores reference talking points and cannot verify whether a competitor has patched an older architectural gap. An owner on the presales or product marketing team must recheck each claim on a regular cadence before field teams use it in active deals.",
     "faq": [
@@ -17738,15 +18063,28 @@
     "share": "competitive-battlecard-and-objection-playbook/share.jpg",
     "skill": null,
     "pageAlts": [
-      "Title block of a B2B SaaS competitive battlecard playbook listing primary rival LegacyVault Enterprise and quarterly refresh metadata."
+      "Five buyer objections and a timed approval test.",
+      "Product comparison and blank evidence worksheet."
     ],
     "pageSizes": [
       [
-        1233,
-        1595
+        1440,
+        1864
+      ],
+      [
+        1440,
+        1864
       ]
     ],
-    "howTitle": "How to prepare a call battlecard and five-objection playbook"
+    "howTitle": "How to prepare a call battlecard and five-objection playbook",
+    "pageFiles": [
+      "competitive-battlecard-and-objection-playbook.docx",
+      "competitive-battlecard-and-objection-playbook.docx"
+    ],
+    "pageLabels": [
+      "Page 1",
+      "Page 2"
+    ]
   },
   {
     "slug": "competitive-annual-cost-and-value-positioning",

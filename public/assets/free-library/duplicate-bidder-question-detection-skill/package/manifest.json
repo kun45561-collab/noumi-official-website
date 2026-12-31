@@ -1,0 +1,18 @@
+{
+  "entry": "SKILL.md",
+  "source": "https://www.procurement.govt.nz/government-procurement-framework/government-procurement-rules/approaching-the-market/responding-to-queries/",
+  "license": "Method reference only",
+  "sha256": {
+    "LICENSE": "a7435c368757d9c38c11a4aab9ba6ed1e0b5ba130e503a41e59b96de8c33c9a0",
+    "SKILL.md": "dd78a3ffaabac75083a15815e56d6720dd07897bdb9aebab828737ca3901d5ce",
+    "START.md": "f1f00c855128aaccc6f5de76f80a3d590fdb474db97989d28b27b2c48d46538a",
+    "inputs/A.json": "70e0f7dc4e0956585f7bf8b9d80195066893fe1b58e70629e2fa3c2decddf0da",
+    "inputs/B.json": "a94ac06bb3d6b70fdb017baf1edd912fb153dff33e4c20b474725d270864c5bb",
+    "questions.py": "9b7dfd98a1b6214819df25e7c6bde78dd082d69e69799d713316086a95575350",
+    "results/A1/report.txt": "a61ed75ab8946ea7a1eb3c89e6e6798ef69918f04a905c700f1ac95f36aada05",
+    "results/A2/report.txt": "a61ed75ab8946ea7a1eb3c89e6e6798ef69918f04a905c700f1ac95f36aada05",
+    "results/B1/report.txt": "215fcdcc6a8b0450347d5e73568459c3af0bd743665469f82dea1869afc4def4",
+    "results/B2/report.txt": "215fcdcc6a8b0450347d5e73568459c3af0bd743665469f82dea1869afc4def4",
+    "results/runs.json": "d9d575ecbc583f9cd5bc9bf51e6f190a02032a4ba0a5f47463e6064feda54cdf"
+  }
+}

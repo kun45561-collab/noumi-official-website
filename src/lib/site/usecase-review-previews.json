@@ -1,0 +1,80 @@
+{
+  "AsterVale_Willow_Consulting_Proposal.docx": [
+    {
+      "src": "/assets/usecase-library/willow-proposal-1.webp",
+      "caption": "Scope and revised fees",
+      "width": 1500,
+      "height": 2122
+    },
+    {
+      "src": "/assets/usecase-library/willow-proposal-2.webp",
+      "caption": "Six-day schedule and time study",
+      "width": 1500,
+      "height": 2122
+    },
+    {
+      "src": "/assets/usecase-library/willow-proposal-3.webp",
+      "caption": "CSV test and reconciliation",
+      "width": 1500,
+      "height": 2122
+    },
+    {
+      "src": "/assets/usecase-library/willow-proposal-4.webp",
+      "caption": "Deliverables and sponsor approval",
+      "width": 1500,
+      "height": 2122
+    }
+  ],
+  "AsterVale_Security_Questionnaire_v1.1.xlsx": [
+    {
+      "src": "/assets/usecase-library/survey-reviewed-1.webp",
+      "caption": "Security · S2 and S3 need review",
+      "width": 1800,
+      "height": 1273
+    },
+    {
+      "src": "/assets/usecase-library/survey-summary.webp",
+      "caption": "QA Summary · flags from the first draft",
+      "width": 1800,
+      "height": 1273
+    },
+    {
+      "src": "/assets/usecase-library/survey-evidence-register.webp",
+      "caption": "Evidence register · A1 to A5",
+      "width": 1800,
+      "height": 1273
+    },
+    {
+      "src": "/assets/usecase-library/survey-review-log.webp",
+      "caption": "Review log · approvals still pending",
+      "width": 1800,
+      "height": 1273
+    }
+  ],
+  "AsterVale_Security_Questionnaire_v1.0.xlsx": [
+    {
+      "src": "/assets/usecase-library/survey-draft-1.webp",
+      "caption": "Security · S1 and S3 flagged in the first draft",
+      "width": 1800,
+      "height": 1273
+    },
+    {
+      "src": "/assets/usecase-library/survey-summary.webp",
+      "caption": "QA Summary · flags from the first draft",
+      "width": 1800,
+      "height": 1273
+    },
+    {
+      "src": "/assets/usecase-library/survey-evidence-register.webp",
+      "caption": "Evidence register · A1 to A5",
+      "width": 1800,
+      "height": 1273
+    },
+    {
+      "src": "/assets/usecase-library/survey-review-log.webp",
+      "caption": "Review log · approvals still pending",
+      "width": 1800,
+      "height": 1273
+    }
+  ]
+}

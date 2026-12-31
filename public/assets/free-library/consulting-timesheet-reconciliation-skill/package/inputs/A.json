@@ -1,0 +1,140 @@
+{
+  "project": "Fictional engagement | Transit depot review",
+  "order": {
+    "id": "WO-42",
+    "from": "2026-06-01",
+    "through": "2026-06-05",
+    "currency": "USD",
+    "activities": [
+      {
+        "id": "INT",
+        "label": "Interviews",
+        "billable": true,
+        "rate": "150.00",
+        "max_hours": "4.00"
+      },
+      {
+        "id": "MAP",
+        "label": "Process mapping",
+        "billable": true,
+        "rate": "180.00",
+        "max_hours": "2.00"
+      },
+      {
+        "id": "ADM",
+        "label": "Internal administration",
+        "billable": false,
+        "rate": "0.00",
+        "max_hours": "0.00"
+      }
+    ]
+  },
+  "entries": [
+    {
+      "id": "T1",
+      "order": "WO-42",
+      "consultant": "JM",
+      "date": "2026-06-01",
+      "start": "09:00",
+      "end": "11:00",
+      "activity": "INT",
+      "approval": "E1"
+    },
+    {
+      "id": "T2",
+      "order": "WO-42",
+      "consultant": "JM",
+      "date": "2026-06-02",
+      "start": "10:00",
+      "end": "11:30",
+      "activity": "MAP",
+      "approval": "E2"
+    },
+    {
+      "id": "T3",
+      "order": "WO-42",
+      "consultant": "JM",
+      "date": "2026-06-02",
+      "start": "11:30",
+      "end": "12:15",
+      "activity": "ADM",
+      "approval": null
+    },
+    {
+      "id": "T4",
+      "order": "WO-42",
+      "consultant": "JM",
+      "date": "2026-06-03",
+      "start": "08:30",
+      "end": "09:45",
+      "activity": "INT",
+      "approval": "E4"
+    },
+    {
+      "id": "T5",
+      "order": "WO-42",
+      "consultant": "JM",
+      "date": "2026-06-04",
+      "start": "13:00",
+      "end": "14:00",
+      "activity": "TRN",
+      "approval": null
+    },
+    {
+      "id": "T6",
+      "order": "WO-42",
+      "consultant": "JM",
+      "date": "2026-06-05",
+      "start": "14:00",
+      "end": "14:30",
+      "activity": "MAP",
+      "approval": "E6"
+    }
+  ],
+  "approvals": [
+    {
+      "id": "E1",
+      "order": "WO-42",
+      "entry": "T1",
+      "activity": "INT",
+      "consultant": "JM",
+      "date": "2026-06-01",
+      "hours": "2.00",
+      "status": "signed",
+      "work_record": "Notes N1"
+    },
+    {
+      "id": "E2",
+      "order": "WO-42",
+      "entry": "T2",
+      "activity": "MAP",
+      "consultant": "JM",
+      "date": "2026-06-02",
+      "hours": "1.50",
+      "status": "signed",
+      "work_record": "Map M2"
+    },
+    {
+      "id": "E4",
+      "order": "WO-42",
+      "entry": "T4",
+      "activity": "INT",
+      "consultant": "JM",
+      "date": "2026-06-03",
+      "hours": "1.25",
+      "status": "draft",
+      "work_record": "Notes N4"
+    },
+    {
+      "id": "E6",
+      "order": "WO-42",
+      "entry": "T6",
+      "activity": "MAP",
+      "consultant": "JM",
+      "date": "2026-06-05",
+      "hours": "0.50",
+      "status": "signed",
+      "work_record": null
+    }
+  ]
+}

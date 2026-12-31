@@ -1,5 +1,5 @@
 import { settings, headings, invalid } from '@/lib/site/reading-settings'
-import { USECASE_EXAMPLES, libraryCover } from '@/lib/site/usecase-library-examples'
+import { USECASE_CATALOG, libraryCover } from '@/lib/site/usecase-library-examples'
 import catalog from '@/lib/site/free-library-catalog.json'
 import proposals from '@/lib/site/proposal-edition.json'
 import { pathFor, assetFor } from '@/lib/site/free-library-paths'
@@ -210,7 +210,7 @@ export const BlogPosts: CollectionConfig = {
           Field: {
             path: '/components/admin/ReadingEditor#ReadingEditor',
             clientProps: {
-              cases: USECASE_EXAMPLES.map((x) => ({
+              cases: USECASE_CATALOG.map((x) => ({
                 title: x.name,
                 url: '/use-cases-library/' + (x.publicSlug || x.slug),
                 description: x.summary,

@@ -3,7 +3,7 @@
     {
       "id": 1,
       "title": "RFP clarification & compliance matrix",
-      "html": "<div class=\"page\"><article class=\"showcase\"><div class=\"conversation\"><div class=\"user-label\">User</div><div class=\"prompt\"><p>Review AsterVale’s RFP and Checklist against Noumi’s product materials. Produce an <mark class=\"deliverable-mark\">Excel requirements matrix</mark> covering both the RFP body and Checklist, plus a <mark class=\"deliverable-mark\">Word list of questions</mark> for the customer; distinguish product gaps from points needing clarification.</p></div><div class=\"agent\"><p class=\"agent-label\">Noumi</p><div class=\"completion-reply\"><details class=\"completion-status\"><summary><span aria-hidden=\"true\">✓</span> Completed in ~9m 20s <span aria-hidden=\"true\" class=\"completion-chevron\"></span></summary><div class=\"completion-detail\">Estimated time for this example. 7 source files selected · 2 deliverables shown. Previews below are rendered from the supplied files.</div></details> <p>Mapped all <b>77 requirements</b> across the RFP and Checklist, separating product gaps from <b>12 customer questions (Q-01 to Q-12)</b>. Get written answers back before locking the bid position.</p></div></div></div><div class=\"draft-outputs selector\"><div class=\"output-choices output-count-2\"><div class=\"output-card\"><button aria-pressed=\"true\" class=\"output-file\" data-choose=\"0\" title=\"AsterVale_Requirements_Matrix_Case01_Initial.xlsx\"><img alt=\"EXCEL\" class=\"file-icon\" height=\"20\" src=\"/assets/se-use-cases/assets/icons/excel.svg\" width=\"20\" loading=\"lazy\" decoding=\"async\"><span><strong>AsterVale_Requirements_Matrix_Case01_Initial.xlsx</strong><small title=\"Initial requirements analysis · product fit, gaps and Q-01–Q-12 questions\"><span>Initial requirements analysis · product fit, gaps and Q-01–Q-12 questions</span></small></span></button><a aria-label=\"Download AsterVale_Requirements_Matrix_Case01_Initial.xlsx\" class=\"output-download\" download=\"\" href=\"/assets/se-use-cases/files/AsterVale_Requirements_Matrix_Case01_Initial.xlsx\" title=\"Download AsterVale_Requirements_Matrix_Case01_Initial.xlsx\"><svg aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" viewBox=\"0 0 24 24\"><path d=\"M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5\"></path></svg></a></div><div class=\"output-card\"><button aria-pressed=\"false\" class=\"output-file\" data-choose=\"1\" title=\"AsterVale_Questions_for_Customer.docx\"><img alt=\"WORD\" class=\"file-icon\" height=\"20\" src=\"/assets/se-use-cases/assets/icons/word.svg\" width=\"20\" loading=\"lazy\" decoding=\"async\"><span><strong>AsterVale_Questions_for_Customer.docx</strong><small title=\"Customer clarifications, contract questions and product disclosures\"><span>Customer clarifications, contract questions and product disclosures</span></small></span></button><a aria-label=\"Download AsterVale_Questions_for_Customer.docx\" class=\"output-download\" download=\"\" href=\"/assets/se-use-cases/files/AsterVale_Questions_for_Customer.docx\" title=\"Download AsterVale_Questions_for_Customer.docx\"><svg aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" viewBox=\"0 0 24 24\"><path d=\"M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5\"></path></svg></a></div></div><div class=\"preview-carousel\"><div aria-label=\"Output page previews\" class=\"preview-rail\" id=\"se-preview-rail\" role=\"region\" tabindex=\"0\"><figure class=\"preview-page\"><button aria-label=\"Enlarge page 1\" class=\"page-image\" style=\"--page-ratio:2.029520295202952\" type=\"button\"><img alt=\"PAGE 1 · Initial analysis (excerpt)\" height=\"1355\" src=\"/assets/se-use-cases/assets/previews/case01-case06-versions/case01-requirements-matrix-v2.png\" width=\"2750\" loading=\"lazy\" decoding=\"async\"></button><figcaption class=\"page-caption\"><span>PAGE 1 · </span><strong>Initial analysis (excerpt)</strong></figcaption></figure><figure class=\"preview-page\"><button aria-label=\"Enlarge page 2\" class=\"page-image\" style=\"--page-ratio:2.410958904109589\" type=\"button\"><img alt=\"PAGE 2 · Proposed questions Q-01 to Q-12\" height=\"876\" src=\"/assets/se-use-cases/assets/previews/case01-case06-versions/initial-questions.png\" width=\"2112\" loading=\"lazy\" decoding=\"async\"></button><figcaption class=\"page-caption\"><span>PAGE 2 · </span><strong>Proposed questions Q-01 to Q-12</strong></figcaption></figure></div><button aria-label=\"Previous preview page\" class=\"rail-arrow rail-previous\" disabled=\"\" id=\"se-rail-previous\" type=\"button\"><svg aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" viewBox=\"0 0 24 24\"><path d=\"m14 6-6 6 6 6\"></path></svg></button><button aria-label=\"Next preview page\" class=\"rail-arrow rail-next\" id=\"se-rail-next\" type=\"button\"><svg aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" viewBox=\"0 0 24 24\"><path d=\"m10 6 6 6-6 6\"></path></svg></button></div></div></article></div><dialog aria-labelledby=\"se-modal-title\" id=\"se-preview-dialog\"><div class=\"modal-head\"><div class=\"modal-heading\"><strong id=\"se-modal-title\"></strong><span id=\"se-modal-caption\"></span></div><div class=\"modal-controls\"><button aria-label=\"Previous enlarged page\" id=\"se-modal-previous\" type=\"button\"><svg aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" viewBox=\"0 0 24 24\"><path d=\"m14 6-6 6 6 6\"></path></svg></button><button aria-label=\"Next enlarged page\" id=\"se-modal-next\" type=\"button\"><svg aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" viewBox=\"0 0 24 24\"><path d=\"m10 6 6 6-6 6\"></path></svg></button><button aria-label=\"Close preview\" id=\"se-close-preview\" type=\"button\">×</button></div></div><div class=\"modal-body\"><img alt=\"\" id=\"se-modal-image\"></div><a download=\"\" id=\"se-modal-original\">Download original file</a></dialog>",
+      "html": "<div class=\"page\"><article class=\"showcase\"><div class=\"conversation\"><div class=\"user-label\">User</div><div class=\"prompt\"><p>Review AsterVale’s RFP and Checklist against Noumi’s product materials. Produce an <mark class=\"deliverable-mark\">Excel requirements matrix</mark> covering both the RFP body and Checklist, plus a <mark class=\"deliverable-mark\">Word list of questions</mark> for the customer; distinguish product gaps from points needing clarification.</p></div><div class=\"agent\"><p class=\"agent-label\">Noumi</p><div class=\"completion-reply\"><details class=\"completion-status\"><summary><span aria-hidden=\"true\">✓</span> Completed in ~9m 20s <span aria-hidden=\"true\" class=\"completion-chevron\"></span></summary><div class=\"completion-detail\">Estimated time for this example. 7 source files selected · 2 original deliverables and 1 sample follow-up email. Previews below are rendered from the supplied files.</div></details> <p>Mapped all <b>77 requirements</b> across the RFP and Checklist, separating product gaps from <b>12 customer questions (Q-01 to Q-12)</b>. Get written answers back before locking the bid position.</p></div></div></div><div class=\"draft-outputs selector\"><div class=\"output-choices output-count-3\"><div class=\"output-card\"><button aria-pressed=\"true\" class=\"output-file\" data-choose=\"0\" title=\"AsterVale_Requirements_Matrix_Case01_Initial.xlsx\"><img alt=\"EXCEL\" class=\"file-icon\" height=\"20\" src=\"/assets/se-use-cases/assets/icons/excel.svg\" width=\"20\" loading=\"lazy\" decoding=\"async\"><span><strong>AsterVale_Requirements_Matrix_Case01_Initial.xlsx</strong><small title=\"Initial requirements analysis · product fit, gaps and Q-01–Q-12 questions\"><span>Initial requirements analysis · product fit, gaps and Q-01–Q-12 questions</span></small></span></button><a aria-label=\"Download AsterVale_Requirements_Matrix_Case01_Initial.xlsx\" class=\"output-download\" download=\"\" href=\"/assets/se-use-cases/files/AsterVale_Requirements_Matrix_Case01_Initial.xlsx\" title=\"Download AsterVale_Requirements_Matrix_Case01_Initial.xlsx\"><svg aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" viewBox=\"0 0 24 24\"><path d=\"M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5\"></path></svg></a></div><div class=\"output-card\"><button aria-pressed=\"false\" class=\"output-file\" data-choose=\"1\" title=\"AsterVale_Questions_for_Customer.docx\"><img alt=\"WORD\" class=\"file-icon\" height=\"20\" src=\"/assets/se-use-cases/assets/icons/word.svg\" width=\"20\" loading=\"lazy\" decoding=\"async\"><span><strong>AsterVale_Questions_for_Customer.docx</strong><small title=\"Customer clarifications, contract questions and product disclosures\"><span>Customer clarifications, contract questions and product disclosures</span></small></span></button><a aria-label=\"Download AsterVale_Questions_for_Customer.docx\" class=\"output-download\" download=\"\" href=\"/assets/se-use-cases/files/AsterVale_Questions_for_Customer.docx\" title=\"Download AsterVale_Questions_for_Customer.docx\"><svg aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" viewBox=\"0 0 24 24\"><path d=\"M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5\"></path></svg></a></div><div class=\"output-card\"><button aria-pressed=\"false\" class=\"output-file\" data-choose=\"2\" title=\"AsterVale_Clarification_Email.docx\"><img alt=\"WORD\" class=\"file-icon\" height=\"20\" src=\"/assets/se-use-cases/assets/icons/word.svg\" width=\"20\" loading=\"lazy\" decoding=\"async\"><span><strong>AsterVale_Clarification_Email.docx</strong><small title=\"Sample email with a proposed reply deadline\"><span>Sample email with a proposed reply deadline</span></small></span></button><a aria-label=\"Download AsterVale_Clarification_Email.docx\" class=\"output-download\" download=\"\" href=\"/assets/se-use-cases/files/AsterVale_Clarification_Email.docx\" title=\"Download AsterVale_Clarification_Email.docx\"><svg aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" viewBox=\"0 0 24 24\"><path d=\"M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5\"></path></svg></a></div></div><div class=\"preview-carousel\"><div aria-label=\"Output page previews\" class=\"preview-rail\" id=\"se-preview-rail\" role=\"region\" tabindex=\"0\"><figure class=\"preview-page\"><button aria-label=\"Enlarge page 1\" class=\"page-image\" style=\"--page-ratio:2.029520295202952\" type=\"button\"><img alt=\"PAGE 1 · Initial analysis (excerpt)\" height=\"1355\" src=\"/assets/se-use-cases/assets/previews/case01-case06-versions/case01-requirements-matrix-v2.png\" width=\"2750\" loading=\"lazy\" decoding=\"async\"></button><figcaption class=\"page-caption\"><span>PAGE 1 · </span><strong>Initial analysis (excerpt)</strong></figcaption></figure><figure class=\"preview-page\"><button aria-label=\"Enlarge page 2\" class=\"page-image\" style=\"--page-ratio:2.410958904109589\" type=\"button\"><img alt=\"PAGE 2 · Proposed questions Q-01 to Q-12\" height=\"876\" src=\"/assets/se-use-cases/assets/previews/case01-case06-versions/initial-questions.png\" width=\"2112\" loading=\"lazy\" decoding=\"async\"></button><figcaption class=\"page-caption\"><span>PAGE 2 · </span><strong>Proposed questions Q-01 to Q-12</strong></figcaption></figure><figure class=\"preview-page\"><button aria-label=\"Enlarge page 3\" class=\"page-image\" style=\"--page-ratio:1.4140987758547912\" type=\"button\"><img alt=\"PAGE 3 · Reply deadlines, pricing impact and owners\" height=\"2369\" src=\"/assets/se-use-cases/assets/previews/case01-case06-versions/initial-reply-tracker.png\" width=\"3350\" loading=\"lazy\" decoding=\"async\"></button><figcaption class=\"page-caption\"><span>PAGE 3 · </span><strong>Reply deadlines, pricing impact and owners</strong></figcaption></figure></div><button aria-label=\"Previous preview page\" class=\"rail-arrow rail-previous\" disabled=\"\" id=\"se-rail-previous\" type=\"button\"><svg aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" viewBox=\"0 0 24 24\"><path d=\"m14 6-6 6 6 6\"></path></svg></button><button aria-label=\"Next preview page\" class=\"rail-arrow rail-next\" id=\"se-rail-next\" type=\"button\"><svg aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" viewBox=\"0 0 24 24\"><path d=\"m10 6 6 6-6 6\"></path></svg></button></div></div></article></div><dialog aria-labelledby=\"se-modal-title\" id=\"se-preview-dialog\"><div class=\"modal-head\"><div class=\"modal-heading\"><strong id=\"se-modal-title\"></strong><span id=\"se-modal-caption\"></span></div><div class=\"modal-controls\"><button aria-label=\"Previous enlarged page\" id=\"se-modal-previous\" type=\"button\"><svg aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" viewBox=\"0 0 24 24\"><path d=\"m14 6-6 6 6 6\"></path></svg></button><button aria-label=\"Next enlarged page\" id=\"se-modal-next\" type=\"button\"><svg aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" viewBox=\"0 0 24 24\"><path d=\"m10 6 6 6-6 6\"></path></svg></button><button aria-label=\"Close preview\" id=\"se-close-preview\" type=\"button\">×</button></div></div><div class=\"modal-body\"><img alt=\"\" id=\"se-modal-image\"></div><a download=\"\" id=\"se-modal-original\">Download original file</a></dialog>",
       "data": {
         "id": 1,
         "title": "RFP clarification & compliance matrix",
@@ -31,7 +31,7 @@
             "download": "/assets/se-use-cases/files/AsterVale_Requirements_Matrix_Case01_Initial.xlsx",
             "preview_url": "/assets/se-use-cases/assets/previews/case01-case06-versions/case01-requirements-matrix-v2.png",
             "full_preview_url": "/assets/se-use-cases/assets/previews/case01-case06-versions/case01-requirements-matrix-v2.png",
-            "sha256": "17f42d1790dea148b75528b36535ea2d90ebdc180ef5f98b48bed5c90fa57ad7",
+            "sha256": "8fd6160449997decec63658714ceae2ee5c015d8f36995abf273c9d3d5dd7c58",
             "preview_pages": [
               {
                 "src": "/assets/se-use-cases/assets/previews/case01-case06-versions/case01-requirements-matrix-v2.png",
@@ -40,7 +40,7 @@
                 "height": 1355,
                 "page": 1,
                 "caption": "Initial analysis (excerpt)",
-                "source_sha256": "17f42d1790dea148b75528b36535ea2d90ebdc180ef5f98b48bed5c90fa57ad7",
+                "source_sha256": "8fd6160449997decec63658714ceae2ee5c015d8f36995abf273c9d3d5dd7c58",
                 "sheet": "Requirements Matrix"
               },
               {
@@ -50,9 +50,20 @@
                 "height": 876,
                 "page": 2,
                 "caption": "Proposed questions Q-01 to Q-12",
-                "source_sha256": "17f42d1790dea148b75528b36535ea2d90ebdc180ef5f98b48bed5c90fa57ad7",
+                "source_sha256": "8fd6160449997decec63658714ceae2ee5c015d8f36995abf273c9d3d5dd7c58",
                 "sheet": "Clarifications",
                 "range": "A2:F14"
+              },
+              {
+                "src": "/assets/se-use-cases/assets/previews/case01-case06-versions/initial-reply-tracker.png",
+                "full_src": "/assets/se-use-cases/assets/previews/case01-case06-versions/initial-reply-tracker.png",
+                "width": 3350,
+                "height": 2369,
+                "page": 3,
+                "caption": "Reply deadlines, pricing impact and owners",
+                "source_sha256": "8fd6160449997decec63658714ceae2ee5c015d8f36995abf273c9d3d5dd7c58",
+                "sheet": "Clarifications",
+                "range": "A1:M16"
               }
             ],
             "purpose": "Initial requirements analysis · product fit, gaps and Q-01–Q-12 questions",
@@ -98,11 +109,33 @@
               }
             ],
             "purpose": "Customer clarifications, contract questions and product disclosures"
+          },
+          {
+            "path": "AsterVale_Clarification_Email.docx",
+            "preview": "astervale_clarification_email-page-01.png",
+            "full_preview": "astervale_clarification_email-page-01.png",
+            "caption": "Sample email requesting written answers to Q-01 through Q-12",
+            "download": "/assets/se-use-cases/files/AsterVale_Clarification_Email.docx",
+            "preview_url": "/assets/se-use-cases/assets/previews/pages/astervale_clarification_email-page-01.png",
+            "full_preview_url": "/assets/se-use-cases/assets/previews/pages/astervale_clarification_email-page-01.png",
+            "sha256": "d49020fffcbf890a4a423becda9385801e74e2491a252d203b316eae06622fa8",
+            "preview_pages": [
+              {
+                "src": "/assets/se-use-cases/assets/previews/pages/astervale_clarification_email-page-01.png",
+                "page": 1,
+                "caption": "Clarify AV-026 before pricing the bid",
+                "source_page": 1,
+                "source_sha256": "d49020fffcbf890a4a423becda9385801e74e2491a252d203b316eae06622fa8",
+                "width": 1800,
+                "height": 2330
+              }
+            ],
+            "purpose": "Sample email with a proposed reply deadline"
           }
         ],
         "memory": null,
         "result": "Prepared the initial Excel requirements matrix and Word customer question list, covering all 77 mapped requirements. Focus: initial product fit, disclosed gaps and the Q-01–Q-12 questions that need clarification. Response locations and draft follow-up are added in the later Case 06 response update. Next: obtain written answers and agree the bid position before preparing the full response.",
-        "artifact_revision": "case01-initial-case06-response-update-20261009",
+        "artifact_revision": "case01-clarification-follow-up-20261231",
         "workspace": {
           "case": 1,
           "root_counts": [
@@ -114,7 +147,8 @@
           "total": 314,
           "new_files": [
             "AsterVale_Requirements_Matrix_Case01_Initial.xlsx",
-            "AsterVale_Questions_for_Customer.docx"
+            "AsterVale_Questions_for_Customer.docx",
+            "AsterVale_Clarification_Email.docx"
           ],
           "selected": 7
         },

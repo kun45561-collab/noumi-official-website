@@ -1,3 +1,4 @@
+import { useMemo } from 'react'
 import type { ReactNode } from 'react'
 import Link from 'next/link'
 import { libraryPath } from '@/lib/site/usecase-library-routes'
@@ -106,9 +107,18 @@ export function Transcript({
   example: WorkspaceExample
   stage: WorkspaceStage
 }) {
-  const { attachments, connectors, inputs, memory, outputs } = example
+  const { attachments, connectors, inputs, memory, outputs, originals } = example
+  const visibleFiles = useMemo(
+    () =>
+      stage === 'result' && (originals.length || example.supporting.length)
+        ? [...outputs, ...originals, ...example.supporting]
+        : outputs,
+    [stage, outputs, originals, example.supporting],
+  )
   const readingAttachments = stage === 'attachments'
   const findingSources = stage === 'search'
+  const followUp = example.followUp
+  const showDraft = !['message', 'thinking', 'attachments', 'search', 'memory'].includes(stage)
   const prompt = example.prompt.replace(/’\s+s\b/g, '’s')
   const excerptEnd = prompt.length > 500 ? prompt.lastIndexOf(' ', 480) : -1
   const promptText = (text: string) =>
@@ -176,7 +186,7 @@ export function Transcript({
                         <span className="case-workspace-used-check" aria-hidden="true">
                           ✓
                         </span>
-                        Related files found:{' '}
+                        {example.notes ? 'Notes used:' : 'Related files found:'}{' '}
                         <b className="case-workspace-complete-count">{inputs.length}</b>
                         <b
                           className="case-workspace-live-count"
@@ -186,7 +196,7 @@ export function Transcript({
                           0
                         </b>
                       </span>
-                      <ul aria-label="Source files">
+                      <ul aria-label={example.notes ? 'Source notes' : 'Source files'}>
                         {inputs.map((name) => (
                           <li
                             data-workspace-target={name}
@@ -213,7 +223,29 @@ export function Transcript({
                 </div>
               )}
               {memory?.mode === 'recall' && <Memory memory={memory} />}
-              <div className="agent">
+              {followUp && showDraft && (
+                <>
+                  <div className="agent" data-workspace-first-answer>
+                    <p className="agent-label">Noumi</p>
+                    <div className="completion-reply">
+                      <p>{followUp.firstReply}</p>
+                    </div>
+                  </div>
+                  {stage !== 'first-answer' && (
+                    <div className="case-workspace-message" data-workspace-follow-up>
+                      <div className="user-label">User</div>
+                      <div className="prompt">
+                        <p>{followUp.request}</p>
+                      </div>
+                    </div>
+                  )}
+                </>
+              )}
+              <div
+                className="agent"
+                data-workspace-reply
+                hidden={stage === 'first-answer' || stage === 'follow-up'}
+              >
                 <p className="agent-label">Noumi</p>
                 <div className="completion-reply">
                   <details className="completion-status">
@@ -224,9 +256,17 @@ export function Transcript({
                     </summary>
                     <div className="completion-detail">
                       {example.duration && 'Estimated time for this example. '}
-                      {inputs.length} {inputs.length === 1 ? 'source file' : 'source files'}{' '}
-                      selected · {outputs.length}{' '}
-                      {outputs.length === 1 ? 'deliverable' : 'deliverables'} shown.
+                      {example.notes ? (
+                        <>
+                          {inputs.length} interview note · {outputs.length} replies shown.
+                        </>
+                      ) : (
+                        <>
+                          {inputs.length} {inputs.length === 1 ? 'source file' : 'source files'}{' '}
+                          selected · {outputs.length}{' '}
+                          {outputs.length === 1 ? 'deliverable' : 'deliverables'} shown.
+                        </>
+                      )}
                     </div>
                   </details>{' '}
                   <p>
@@ -238,7 +278,7 @@ export function Transcript({
               </div>
               {memory?.mode === 'record' && <Memory memory={memory} />}
             </div>
-            <CaseArtifactRail files={outputs} />
+            <CaseArtifactRail files={visibleFiles} />
           </article>
         </div>
       </div>

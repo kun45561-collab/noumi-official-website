@@ -1,0 +1,54 @@
+[
+  {
+    "case": "A1",
+    "command": "python3 interviews.py inputs/A.json",
+    "python": "3.9.6",
+    "scriptVersion": "1.0",
+    "startedUTC": "2026-12-30T17:23:39+00:00",
+    "exitCode": 0,
+    "stderr": "",
+    "stdout": "results/A1/report.txt",
+    "inputSHA256": "c8571c96c025e42486b4c0fa733d8e8c414caa0cb2a506067eb7cd03df7a0d0a",
+    "scriptSHA256": "45be03cd5e0dec7a53a1688c90849df09ceae811ee7f76a0a44cfca539b75b65",
+    "stdoutSHA256": "0182cb31a258e32ecfd8abba41ebca92e3f3c08b9cb56f62aabe60b48c8fd501"
+  },
+  {
+    "case": "A2",
+    "command": "python3 interviews.py inputs/A.json",
+    "python": "3.9.6",
+    "scriptVersion": "1.0",
+    "startedUTC": "2026-12-30T17:23:39+00:00",
+    "exitCode": 0,
+    "stderr": "",
+    "stdout": "results/A2/report.txt",
+    "inputSHA256": "c8571c96c025e42486b4c0fa733d8e8c414caa0cb2a506067eb7cd03df7a0d0a",
+    "scriptSHA256": "45be03cd5e0dec7a53a1688c90849df09ceae811ee7f76a0a44cfca539b75b65",
+    "stdoutSHA256": "0182cb31a258e32ecfd8abba41ebca92e3f3c08b9cb56f62aabe60b48c8fd501"
+  },
+  {
+    "case": "B1",
+    "command": "python3 interviews.py inputs/B.json",
+    "python": "3.9.6",
+    "scriptVersion": "1.0",
+    "startedUTC": "2026-12-30T17:23:39+00:00",
+    "exitCode": 0,
+    "stderr": "",
+    "stdout": "results/B1/report.txt",
+    "inputSHA256": "b5ca93851e31aa423aeb886a89c6a55d9766df8647abc3198948180d44ff1393",
+    "scriptSHA256": "45be03cd5e0dec7a53a1688c90849df09ceae811ee7f76a0a44cfca539b75b65",
+    "stdoutSHA256": "e0b8c7ac83a1a066700679dcb8c3f6622003bfea0230f26e2f774c5e181c9e6f"
+  },
+  {
+    "case": "B2",
+    "command": "python3 interviews.py inputs/B.json",
+    "python": "3.9.6",
+    "scriptVersion": "1.0",
+    "startedUTC": "2026-12-30T17:23:39+00:00",
+    "exitCode": 0,
+    "stderr": "",
+    "stdout": "results/B2/report.txt",
+    "inputSHA256": "b5ca93851e31aa423aeb886a89c6a55d9766df8647abc3198948180d44ff1393",
+    "scriptSHA256": "45be03cd5e0dec7a53a1688c90849df09ceae811ee7f76a0a44cfca539b75b65",
+    "stdoutSHA256": "e0b8c7ac83a1a066700679dcb8c3f6622003bfea0230f26e2f774c5e181c9e6f"
+  }
+]

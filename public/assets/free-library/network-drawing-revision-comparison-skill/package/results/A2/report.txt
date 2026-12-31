@@ -1,0 +1,10 @@
+Fictional warehouse | Drawing N-17
+B to C | Physical links | Direction ignored
+L-01 | Unchanged | B row 1 SW1/01 / PP1/01 | C row 1 PP1/01 / SW1/01
+L-02 | Moved | B row 2 SW1/02 / PP1/02 | C row 2 SW1/06 / PP1/02
+L-03 | Removed | B row 3 SW1/03 / PP1/03 | C absent
+L-04 | Added | B absent | C row 3 SW1/04 / PP1/04
+L-07 | Review | B row 4 SW2/07 / PP2/07 | C row 4 SW2/07 / PP2/07, row 5 SW2/08 / PP2/08 | duplicate ID
+
+ID groups | Moved 1 | Added 1 | Removed 1 | Unchanged 1 | Review 1
+Confirm held IDs with the drawing owner before issuing any work order.

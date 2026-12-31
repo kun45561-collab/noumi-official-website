@@ -1,0 +1,18 @@
+{
+  "entry": "SKILL.md",
+  "source": "https://docs.camunda.io/docs/next/components/best-practices/modeling/choosing-the-dmn-hit-policy/",
+  "license": "Method reference only",
+  "sha256": {
+    "LICENSE": "a7435c368757d9c38c11a4aab9ba6ed1e0b5ba130e503a41e59b96de8c33c9a0",
+    "SKILL.md": "d389cf859662b503257df3946dd6d0d3e7e99c4f9320a8ad1578cb5d96f1a954",
+    "START.md": "ebac61bd2bd321e7bf23684bce659a6acc3a37318accb3c264ff32f923f4bccb",
+    "inputs/A.json": "fc04a964263c0e0bdc4a1e1d8db3401039a5eb3244385949e73c82621c435048",
+    "inputs/B.json": "5aa6bea355269006e1b0ef41b568ddf67997bf45010bae381160f9026aa4fc4a",
+    "results/A1/report.txt": "2d348a8a2cc8f699c35952b37c2079d427026cb6ec7104f0fa2a9765f8d1ba40",
+    "results/A2/report.txt": "2d348a8a2cc8f699c35952b37c2079d427026cb6ec7104f0fa2a9765f8d1ba40",
+    "results/B1/report.txt": "abe9bb1e7c5ab157f9225311aaddaed7488c83fd36952bca13847e1ce2d1d886",
+    "results/B2/report.txt": "abe9bb1e7c5ab157f9225311aaddaed7488c83fd36952bca13847e1ce2d1d886",
+    "results/runs.json": "6095ab84a66e19d016ea64f56181bbf2b8773afde5888fe1a939a7988cb7e41a",
+    "rules.py": "22e98ce2bca90cb49b94e9ef057f5b53ac4a2b01443d5cbd70ba087567ce215b"
+  }
+}

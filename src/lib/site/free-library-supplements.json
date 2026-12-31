@@ -1,0 +1,870 @@
+{
+ "api-integration-interview-worksheet": {
+  "files": [
+   {
+    "path": "api-integration-interview-worksheet/supplements/requirements-interview-and-decision-log.xlsx",
+    "format": "XLSX",
+    "label": "Download the interview and decision log (XLSX)",
+    "role": "template",
+    "summary": "Track each customer statement through analysis, written decisions and open actions.",
+    "pages": [
+     "api-integration-interview-worksheet/supplements/requirements-interview-and-decision-log-xlsx/page-1.webp",
+     "api-integration-interview-worksheet/supplements/requirements-interview-and-decision-log-xlsx/page-2.webp",
+     "api-integration-interview-worksheet/supplements/requirements-interview-and-decision-log-xlsx/page-3.webp",
+     "api-integration-interview-worksheet/supplements/requirements-interview-and-decision-log-xlsx/page-4.webp",
+     "api-integration-interview-worksheet/supplements/requirements-interview-and-decision-log-xlsx/page-5.webp",
+     "api-integration-interview-worksheet/supplements/requirements-interview-and-decision-log-xlsx/page-6.webp"
+    ],
+    "pageAlts": [
+     "Interview prep worksheet in requirements interview and decision log.",
+     "Questions worksheet in requirements interview and decision log.",
+     "Client quotes worksheet in requirements interview and decision log.",
+     "Analysis worksheet in requirements interview and decision log.",
+     "Requirements worksheet in requirements interview and decision log.",
+     "Open questions worksheet in requirements interview and decision log."
+    ],
+    "pageSizes": [
+     [
+      1440,
+      1019
+     ],
+     [
+      1440,
+      1019
+     ],
+     [
+      1440,
+      1019
+     ],
+     [
+      1440,
+      1019
+     ],
+     [
+      1440,
+      1019
+     ],
+     [
+      1440,
+      1019
+     ]
+    ],
+    "pageLabels": [
+     "Workbook · Interview prep",
+     "Workbook · Questions",
+     "Workbook · Client quotes",
+     "Workbook · Analysis",
+     "Workbook · Requirements",
+     "Workbook · Open questions"
+    ]
+   }
+  ]
+ },
+ "competitive-battlecard-and-objection-playbook": {
+  "files": [
+   {
+    "path": "competitive-battlecard-and-objection-playbook/supplements/customer-evaluation-brief.docx",
+    "format": "DOCX",
+    "label": "Download the customer brief (DOCX)",
+    "role": "guide",
+    "summary": "Compare a lower first-year quote with the full cost of the same service.",
+    "pages": [
+     "competitive-battlecard-and-objection-playbook/supplements/customer-evaluation-brief-docx/page-1.webp"
+    ],
+    "pageAlts": [
+     "Customer brief comparing first-year quotes and the full term of service."
+    ],
+    "pageSizes": [
+     [
+      1440,
+      1864
+     ]
+    ],
+    "pageLabels": [
+     "Page"
+    ]
+   }
+  ]
+ },
+ "vendor-ai-security-review-skill": {
+  "files": [
+   {
+    "path": "vendor-ai-security-review-skill/supplements/ai-vendor-governance-questionnaire.docx",
+    "format": "DOCX",
+    "label": "Download the procurement questionnaire (DOCX)",
+    "role": "template",
+    "summary": "Request evidence for data use, retention, access and human review.",
+    "pages": [
+     "vendor-ai-security-review-skill/supplements/ai-vendor-governance-questionnaire-docx/page-1.webp",
+     "vendor-ai-security-review-skill/supplements/ai-vendor-governance-questionnaire-docx/page-2.webp"
+    ],
+    "pageAlts": [
+     "Vendor questions on AI systems and data use.",
+     "Access controls and permission checks."
+    ],
+    "pageSizes": [
+     [
+      1440,
+      1864
+     ],
+     [
+      1440,
+      1864
+     ]
+    ],
+    "pageLabels": [
+     "Page 1",
+     "Page 2"
+    ]
+   }
+  ]
+ },
+ "commercial-proposal-drafting-from-discovery-notes": {
+  "files": [
+   {
+    "path": "commercial-proposal-drafting-from-discovery-notes/supplements/technical-proposal-template.docx",
+    "format": "DOCX",
+    "label": "Download the blank technical proposal (DOCX)",
+    "role": "template",
+    "summary": "Trace discovery notes to deliverables, evidence, acceptance tests and three pricing options.",
+    "pages": [
+     "commercial-proposal-drafting-from-discovery-notes/supplements/technical-proposal-template-docx/page-1.webp",
+     "commercial-proposal-drafting-from-discovery-notes/supplements/technical-proposal-template-docx/page-2.webp",
+     "commercial-proposal-drafting-from-discovery-notes/supplements/technical-proposal-template-docx/page-3.webp"
+    ],
+    "pageAlts": [
+     "Technical proposal cover and editable contents.",
+     "Delivery plan and scope of work.",
+     "Investment and commercial options."
+    ],
+    "pageSizes": [
+     [
+      1440,
+      1864
+     ],
+     [
+      1440,
+      1864
+     ],
+     [
+      1440,
+      1864
+     ]
+    ],
+    "pageLabels": [
+     "Page 1",
+     "Page 2",
+     "Page 3"
+    ]
+   }
+  ]
+ },
+ "enterprise-it-and-cloud-rfp-response-template": {
+  "files": [
+   {
+    "path": "enterprise-it-and-cloud-rfp-response-template/supplements/it-rfp-response-blank.docx",
+    "format": "DOCX",
+    "label": "Download the blank RFP response (DOCX)",
+    "role": "template",
+    "summary": "Draft a bid in eight sections, from the project overview to signed submission.",
+    "pages": [
+     "enterprise-it-and-cloud-rfp-response-template/supplements/it-rfp-response-blank-docx/page-1.webp",
+     "enterprise-it-and-cloud-rfp-response-template/supplements/it-rfp-response-blank-docx/page-2.webp",
+     "enterprise-it-and-cloud-rfp-response-template/supplements/it-rfp-response-blank-docx/page-3.webp",
+     "enterprise-it-and-cloud-rfp-response-template/supplements/it-rfp-response-blank-docx/page-4.webp"
+    ],
+    "pageAlts": [
+     "IT bid cover and response contents.",
+     "Solution architecture and technical response.",
+     "Implementation stages and limits of acceptance.",
+     "Commercial offer and validity period."
+    ],
+    "pageSizes": [
+     [
+      1440,
+      1864
+     ],
+     [
+      1440,
+      1864
+     ],
+     [
+      1440,
+      1864
+     ],
+     [
+      1440,
+      1864
+     ]
+    ],
+    "pageLabels": [
+     "Page 1",
+     "Page 2",
+     "Page 3",
+     "Page 4"
+    ]
+   }
+  ]
+ },
+ "buyer-review-agenda-for-a-software-proposal": {
+  "files": [
+   {
+    "path": "buyer-review-agenda-for-a-software-proposal/supplements/seller-proposal-approval-log.xlsx",
+    "format": "XLSX",
+    "label": "Download the seller approval log (XLSX)",
+    "role": "template",
+    "summary": "Follow a returned price exception through revision, re-review and final approval.",
+    "pages": [
+     "buyer-review-agenda-for-a-software-proposal/supplements/seller-proposal-approval-log-xlsx/page-1.webp",
+     "buyer-review-agenda-for-a-software-proposal/supplements/seller-proposal-approval-log-xlsx/page-2.webp"
+    ],
+    "pageAlts": [
+     "Approval history worksheet in seller proposal approval log.",
+     "Blank approval worksheet in seller proposal approval log."
+    ],
+    "pageSizes": [
+     [
+      1440,
+      1019
+     ],
+     [
+      1440,
+      1019
+     ]
+    ],
+    "pageLabels": [
+     "Workbook · Approval history",
+     "Workbook · Blank approval"
+    ]
+   }
+  ]
+ },
+ "sales-demo-environment-checklist": {
+  "files": [
+   {
+    "path": "sales-demo-environment-checklist/supplements/rfp-demo-evidence-map.xlsx",
+    "format": "XLSX",
+    "label": "Download the RFP demo map (XLSX)",
+    "role": "template",
+    "summary": "Map three RFP clauses to live actions, evidence, backup clips and retests.",
+    "pages": [
+     "sales-demo-environment-checklist/supplements/rfp-demo-evidence-map-xlsx/page-1.webp",
+     "sales-demo-environment-checklist/supplements/rfp-demo-evidence-map-xlsx/page-2.webp"
+    ],
+    "pageAlts": [
+     "Demo map worksheet in rfp demo evidence map.",
+     "Blank map worksheet in rfp demo evidence map."
+    ],
+    "pageSizes": [
+     [
+      1440,
+      1019
+     ],
+     [
+      1440,
+      1019
+     ]
+    ],
+    "pageLabels": [
+     "Workbook · Demo map",
+     "Workbook · Blank map"
+    ]
+   },
+   {
+    "path": "sales-demo-environment-checklist/supplements/demo-rehearsal-and-recovery.docx",
+    "format": "DOCX",
+    "label": "Download the rehearsal guide (DOCX)",
+    "role": "guide",
+    "summary": "Check permissions, reset the workspace and rehearse the switch to a recording.",
+    "pages": [
+     "sales-demo-environment-checklist/supplements/demo-rehearsal-and-recovery-docx/page-1.webp"
+    ],
+    "pageAlts": [
+     "Check permissions, reset the workspace and rehearse the switch to a recording."
+    ],
+    "pageSizes": [
+     [
+      1440,
+      1864
+     ]
+    ],
+    "pageLabels": [
+     "Page"
+    ]
+   }
+  ]
+ },
+ "it-equipment-bill-of-materials-template": {
+  "files": [
+   {
+    "path": "it-equipment-bill-of-materials-template/supplements/installation-boq.xlsx",
+    "format": "XLSX",
+    "label": "Installation BOQ",
+    "role": "example",
+    "summary": "Check camera and bracket labor, a measured fiber run and handover costs separately from hardware.",
+    "pages": [
+     "it-equipment-bill-of-materials-template/supplements/installation-boq-xlsx/page-1.webp"
+    ],
+    "pageAlts": [
+     "Work worksheet in installation boq."
+    ],
+    "pageSizes": [
+     [
+      1440,
+      1019
+     ]
+    ],
+    "pageLabels": [
+     "Workbook · Work"
+    ]
+   }
+  ]
+ },
+ "swimlane-diagram-template": {
+  "files": [
+   {
+    "path": "swimlane-diagram-template/supplements/three-team-handoff.png",
+    "format": "PNG",
+    "label": "Blank swimlane diagram",
+    "role": "example",
+    "summary": "Print the template for a workshop and sketch the steps in each lane.",
+    "pages": [
+     "swimlane-diagram-template/supplements/three-team-handoff-png/page-1.webp"
+    ],
+    "pageAlts": [
+     "Print the template for a workshop and sketch the steps in each lane."
+    ],
+    "pageSizes": [
+     [
+      2203,
+      1703
+     ]
+    ],
+    "pageLabels": [
+     "Diagram"
+    ]
+   },
+   {
+    "path": "swimlane-diagram-template/supplements/installation-handoff.png",
+    "format": "PNG",
+    "label": "Completed installation handoff",
+    "role": "example",
+    "summary": "Follow the dashed return path when the brief omits the East site.",
+    "pages": [
+     "swimlane-diagram-template/supplements/installation-handoff-png/page-1.webp"
+    ],
+    "pageAlts": [
+     "Follow the dashed return path when the brief omits the East site."
+    ],
+    "pageSizes": [
+     [
+      2203,
+      1703
+     ]
+    ],
+    "pageLabels": [
+     "Diagram"
+    ]
+   },
+   {
+    "path": "swimlane-diagram-template/supplements/network-tree-original.png",
+    "format": "PNG",
+    "label": "Original network tree",
+    "role": "original",
+    "summary": "Public domain image by Conspiritech, via Wikimedia Commons. Compare its branches with the editable drawing.",
+    "pages": [
+     "swimlane-diagram-template/supplements/network-tree-original-png/page-1.webp"
+    ],
+    "pageAlts": [
+     "Public domain image by Conspiritech, via Wikimedia Commons. Compare its branches with the editable drawing."
+    ],
+    "pageSizes": [
+     [
+      433,
+      409
+     ]
+    ],
+    "pageLabels": [
+     "Original"
+    ]
+   },
+   {
+    "path": "swimlane-diagram-template/supplements/network-tree-redraw.drawio",
+    "format": "DRAWIO",
+    "label": "Editable network tree",
+    "role": "example",
+    "summary": "Move node 20 and check its connections to nodes 14, 21 and 22.",
+    "pages": [
+     "swimlane-diagram-template/supplements/network-tree-redraw-drawio/page-1.webp"
+    ],
+    "pageAlts": [
+     "Move node 20 and check its connections to nodes 14, 21 and 22."
+    ],
+    "pageSizes": [
+     [
+      2246,
+      1775
+     ]
+    ],
+    "pageLabels": [
+     "Diagram"
+    ]
+   },
+   {
+    "path": "swimlane-diagram-template/supplements/network-tree-redraw.png",
+    "format": "PNG",
+    "label": "Numbered network tree",
+    "role": "example",
+    "summary": "Follow the highlighted branch from node 01 to node 23.",
+    "pages": [
+     "swimlane-diagram-template/supplements/network-tree-redraw-png/page-1.webp"
+    ],
+    "pageAlts": [
+     "Follow the highlighted branch from node 01 to node 23."
+    ],
+    "pageSizes": [
+     [
+      2246,
+      1775
+     ]
+    ],
+    "pageLabels": [
+     "Diagram"
+    ]
+   }
+  ]
+ },
+ "one-page-project-status-report": {
+  "files": [
+   {
+    "path": "one-page-project-status-report/supplements/vendor-issues.xlsx",
+    "format": "XLSX",
+    "label": "Vendor issue register",
+    "role": "example",
+    "summary": "Trace V-01 through the missed deadline, escalation and serial check on receipt.",
+    "pages": [
+     "one-page-project-status-report/supplements/vendor-issues-xlsx/page-1.webp"
+    ],
+    "pageAlts": [
+     "Log worksheet in vendor issues."
+    ],
+    "pageSizes": [
+     [
+      1440,
+      1019
+     ]
+    ],
+    "pageLabels": [
+     "Workbook · Log"
+    ]
+   }
+  ]
+ },
+ "project-meeting-minutes-template": {
+  "copyEmail": {
+   "to": "Iris Moon",
+   "subject": "Northlake pilot: launch date and data history",
+   "body": "Hi Iris,\n\nThanks for confirming West and East and the use of synthetic records. I’ll update the test plan by 11 March. Jo will send the cost comparison that day.\n\nCould you confirm or revise the proposed 1 April launch by 12 March? Please also let us know by 13 March whether to include one or five years of history. Both items are still open.\n\nThanks,\nSam"
+  }
+ },
+ "software-request-for-proposal-template": {
+  "files": [
+   {
+    "path": "software-request-for-proposal-template/supplements/evaluation.xlsx",
+    "format": "XLSX",
+    "label": "Panel scoring workbook",
+    "role": "example",
+    "summary": "Score two fictional offers against the published criteria and check eligibility separately.",
+    "pages": [
+     "software-request-for-proposal-template/supplements/evaluation-xlsx/page-1.webp"
+    ],
+    "pageAlts": [
+     "Panel worksheet in evaluation."
+    ],
+    "pageSizes": [
+     [
+      1440,
+      1019
+     ]
+    ],
+    "pageLabels": [
+     "Workbook · Panel"
+    ]
+   }
+  ],
+  "copyEmail": {
+   "to": "Invited software vendors",
+   "subject": "HL-27-04: depot maintenance software proposals due 23 February",
+   "body": "Hello,\n\nHarbor Lane Transit invites proposals for maintenance software for three depots. The specification and price schedule instructions are in the supplier portal under HL-27-04.\n\nPlease post questions there by noon ET on 9 February 2027. We’ll publish answers on 12 February.\n\nUpload the technical response and a separate USD price schedule by 3 pm ET on 23 February 2027. Include the cross-depot role test with your response.\n\nThank you,\nHarbor Lane Procurement"
+  }
+ },
+ "consulting-proposal-template": {
+  "files": [
+   {
+    "path": "consulting-proposal-template/supplements/consulting-fees.xlsx",
+    "format": "XLSX",
+    "label": "Consulting fee estimate",
+    "role": "example",
+    "summary": "Switch between a day rate and a fixed fee, then reconcile the two invoices.",
+    "pages": [
+     "consulting-proposal-template/supplements/consulting-fees-xlsx/page-1.webp"
+    ],
+    "pageAlts": [
+     "Estimate worksheet in consulting fees."
+    ],
+    "pageSizes": [
+     [
+      1440,
+      1019
+     ]
+    ],
+    "pageLabels": [
+     "Workbook · Estimate"
+    ]
+   }
+  ]
+ },
+ "software-proposal-template": {
+  "files": [
+   {
+    "path": "software-proposal-template/supplements/subscription.docx",
+    "format": "DOCX",
+    "label": "SaaS proposal template",
+    "role": "template",
+    "summary": "Specify billing units, service limits, subscription terms and renewal for two plans.",
+    "pages": [
+     "software-proposal-template/supplements/subscription-docx/page-1.webp"
+    ],
+    "pageAlts": [
+     "Specify billing units, service limits, subscription terms and renewal for two plans."
+    ],
+    "pageSizes": [
+     [
+      1440,
+      1864
+     ]
+    ],
+    "pageLabels": [
+     "Page"
+    ]
+   },
+   {
+    "path": "software-proposal-template/supplements/store-pricing.xlsx",
+    "format": "XLSX",
+    "label": "Two-plan pricing workbook",
+    "role": "example",
+    "summary": "Change the store count, monthly fees or setup cost to recalculate both years.",
+    "pages": [
+     "software-proposal-template/supplements/store-pricing-xlsx/page-1.webp"
+    ],
+    "pageAlts": [
+     "Plans worksheet in store pricing."
+    ],
+    "pageSizes": [
+     [
+      1440,
+      1019
+     ]
+    ],
+    "pageLabels": [
+     "Workbook · Plans"
+    ]
+   },
+   {
+    "path": "software-proposal-template/supplements/quote-check.pdf",
+    "format": "PDF",
+    "label": "Pre-submission checklist",
+    "role": "guide",
+    "summary": "Check access, scope, test data, recurring fees and the buyer’s decision before sending.",
+    "pages": [
+     "software-proposal-template/supplements/quote-check-pdf/page-1.webp"
+    ],
+    "pageAlts": [
+     "Check access, scope, test data, recurring fees and the buyer’s decision before sending."
+    ],
+    "pageSizes": [
+     [
+      1440,
+      1864
+     ]
+    ],
+    "pageLabels": [
+     "Page"
+    ]
+   }
+  ]
+ },
+ "consulting-diagnostic-report-example": {
+  "jumpLabel": "Get the Word template and example",
+  "files": [
+   {
+    "path": "consulting-diagnostic-report-example/supplements/consulting-report-template.docx",
+    "format": "DOCX",
+    "label": "Consulting report template",
+    "role": "template",
+    "summary": "Describe the problem, cite the evidence and rank the proposed actions by priority. Give each action an owner and a review date.",
+    "pages": [
+     "consulting-diagnostic-report-example/supplements/consulting-report-template-docx/page-1.webp",
+     "consulting-diagnostic-report-example/supplements/consulting-report-template-docx/page-2.webp"
+    ],
+    "pageAlts": [
+     "Consulting report template showing the scope, repair records and diagnosis.",
+     "Consulting report template showing action priorities and a plan to review the trial."
+    ],
+    "pageSizes": [
+     [
+      1440,
+      1864
+     ],
+     [
+      1440,
+      1864
+     ]
+    ],
+    "pageLabels": [
+     "Template 1",
+     "Template 2"
+    ]
+   },
+   {
+    "path": "consulting-diagnostic-report-example/supplements/consulting-report-example.docx",
+    "format": "DOCX",
+    "label": "Editable consulting report",
+    "role": "example",
+    "summary": "See why one repair logged at 31 minutes could change the decision to run a 20-job trial.",
+    "pages": [
+     "consulting-diagnostic-report-example/supplements/consulting-report-example-docx/page-1.webp",
+     "consulting-diagnostic-report-example/supplements/consulting-report-example-docx/page-2.webp"
+    ],
+    "pageAlts": [
+     "Editable consulting report showing the scope, repair records and diagnosis.",
+     "Editable consulting report showing action priorities and a plan to review the trial."
+    ],
+    "pageSizes": [
+     [
+      1440,
+      1864
+     ],
+     [
+      1440,
+      1864
+     ]
+    ],
+    "pageLabels": [
+     "Example 1",
+     "Example 2"
+    ]
+   }
+  ]
+ },
+ "requirements-workshop-readout-example": {
+  "jumpLabel": "Get the Word template and example",
+  "files": [
+   {
+    "path": "requirements-workshop-readout-example/supplements/requirements-workshop-report-template.docx",
+    "format": "DOCX",
+    "label": "Requirements workshop report template",
+    "role": "template",
+    "summary": "Record who attended, what the teams agreed on and which questions still need a decision. Leave room for the client to confirm the report.",
+    "pages": [
+     "requirements-workshop-readout-example/supplements/requirements-workshop-report-template-docx/page-1.webp",
+     "requirements-workshop-readout-example/supplements/requirements-workshop-report-template-docx/page-2.webp"
+    ],
+    "pageAlts": [
+     "Requirements workshop report template showing the participants, decisions and competing alert rules.",
+     "Requirements workshop report template showing the visit replay, assigned actions and customer confirmation."
+    ],
+    "pageSizes": [
+     [
+      1440,
+      1864
+     ],
+     [
+      1440,
+      1864
+     ]
+    ],
+    "pageLabels": [
+     "Template 1",
+     "Template 2"
+    ]
+   },
+   {
+    "path": "requirements-workshop-readout-example/supplements/requirements-workshop-report-example.docx",
+    "format": "DOCX",
+    "label": "Completed workshop report",
+    "role": "example",
+    "summary": "Compare the 15-minute and 30-minute alert rules against four visits. The teams agree on a shared alert history but leave the alert threshold to the sponsor.",
+    "pages": [
+     "requirements-workshop-readout-example/supplements/requirements-workshop-report-example-docx/page-1.webp",
+     "requirements-workshop-readout-example/supplements/requirements-workshop-report-example-docx/page-2.webp"
+    ],
+    "pageAlts": [
+     "Completed workshop report showing the participants, decisions and competing alert rules.",
+     "Completed workshop report showing the visit replay, assigned actions and customer confirmation."
+    ],
+    "pageSizes": [
+     [
+      1440,
+      1864
+     ],
+     [
+      1440,
+      1864
+     ]
+    ],
+    "pageLabels": [
+     "Example 1",
+     "Example 2"
+    ]
+   }
+  ]
+ },
+ "how-to-write-acceptance-criteria-in-given-when-then": {
+  "jumpLabel": "Get the Excel template and example",
+  "files": [
+   {
+    "path": "how-to-write-acceptance-criteria-in-given-when-then/supplements/acceptance-criteria-template.xlsx",
+    "format": "XLSX",
+    "label": "Acceptance criteria template",
+    "role": "template",
+    "summary": "Write one Given, When, Then scenario per row. Record the actual result and test status alongside the expected outcome.",
+    "pages": [
+     "how-to-write-acceptance-criteria-in-given-when-then/supplements/acceptance-criteria-template-xlsx/page-1.webp"
+    ],
+    "pageAlts": [
+     "Acceptance criteria template in Excel. Write one Given, When, Then scenario per row. Record the actual result and test status alongside the expected outcome."
+    ],
+    "pageSizes": [
+     [
+      1440,
+      1019
+     ]
+    ],
+    "pageLabels": [
+     "Workbook · Test cases"
+    ]
+   },
+   {
+    "path": "how-to-write-acceptance-criteria-in-given-when-then/supplements/acceptance-criteria-example.xlsx",
+    "format": "XLSX",
+    "label": "Acceptance criteria examples",
+    "role": "example",
+    "summary": "Check bookings for an eight-seat workshop. Compare a request that fills the last two seats with one that exceeds capacity or runs twice.",
+    "pages": [
+     "how-to-write-acceptance-criteria-in-given-when-then/supplements/acceptance-criteria-example-xlsx/page-1.webp"
+    ],
+    "pageAlts": [
+     "Acceptance criteria examples in Excel. Check bookings for an eight-seat workshop. Compare a request that fills the last two seats with one that exceeds capacity or runs twice."
+    ],
+    "pageSizes": [
+     [
+      1440,
+      1019
+     ]
+    ],
+    "pageLabels": [
+     "Workbook · Test cases"
+    ]
+   }
+  ]
+ },
+ "phased-software-rollout-proposal-example": {
+  "jumpLabel": "Get the Excel template and example",
+  "files": [
+   {
+    "path": "phased-software-rollout-proposal-example/supplements/phased-rollout-plan-template.xlsx",
+    "format": "XLSX",
+    "label": "Phased rollout plan template",
+    "role": "template",
+    "summary": "Assign sites to rollout phases and track readiness, launch conditions and rollback tests. The budget updates as you change costs or move sites between phases.",
+    "pages": [
+     "phased-software-rollout-proposal-example/supplements/phased-rollout-plan-template-xlsx/page-1.webp"
+    ],
+    "pageAlts": [
+     "Phased rollout plan template in Excel. Assign sites to rollout phases and track readiness, launch conditions and rollback tests. The budget updates as you change costs or move sites between phases."
+    ],
+    "pageSizes": [
+     [
+      1440,
+      1019
+     ]
+    ],
+    "pageLabels": [
+     "Workbook · Rollout"
+    ]
+   },
+   {
+    "path": "phased-software-rollout-proposal-example/supplements/phased-rollout-plan-example.xlsx",
+    "format": "XLSX",
+    "label": "Four-site rollout plan",
+    "role": "example",
+    "summary": "Harbor and South serve 310 dispatches a day for $16,000. Change the rollback result for Mill to see which pair to deploy first.",
+    "pages": [
+     "phased-software-rollout-proposal-example/supplements/phased-rollout-plan-example-xlsx/page-1.webp"
+    ],
+    "pageAlts": [
+     "Four-site rollout plan in Excel. Harbor and South serve 310 dispatches a day for $16,000. Change the rollback result for Mill to see which pair to deploy first."
+    ],
+    "pageSizes": [
+     [
+      1440,
+      1019
+     ]
+    ],
+    "pageLabels": [
+     "Workbook · Rollout"
+    ]
+   }
+  ]
+ },
+ "how-to-choose-between-fixed-fee-and-time-and-materials": {
+  "jumpLabel": "Get the Excel calculator and example",
+  "files": [
+   {
+    "path": "how-to-choose-between-fixed-fee-and-time-and-materials/supplements/fixed-fee-vs-time-and-materials-calculator.xlsx",
+    "format": "XLSX",
+    "label": "Fixed fee vs. time and materials calculator",
+    "role": "template",
+    "summary": "Enter the fixed price, hourly rates and estimated hours by role. Compare the quotes as hours change and find the break-even point.",
+    "pages": [
+     "how-to-choose-between-fixed-fee-and-time-and-materials/supplements/fixed-fee-vs-time-and-materials-calculator-xlsx/page-1.webp"
+    ],
+    "pageAlts": [
+     "Fixed fee vs. time and materials calculator in Excel. Enter the fixed price, hourly rates and estimated hours by role. Compare the quotes as hours change and find the break-even point."
+    ],
+    "pageSizes": [
+     [
+      1440,
+      1019
+     ]
+    ],
+    "pageLabels": [
+     "Workbook · Fee comparison"
+    ]
+   },
+   {
+    "path": "how-to-choose-between-fixed-fee-and-time-and-materials/supplements/fixed-fee-vs-time-and-materials-example.xlsx",
+    "format": "XLSX",
+    "label": "Consulting fee comparison",
+    "role": "example",
+    "summary": "The fixed fee saves $300 on four reports. Adding a fifth brings the fixed quote to $6,200 and the hourly estimate to $6,000.",
+    "pages": [
+     "how-to-choose-between-fixed-fee-and-time-and-materials/supplements/fixed-fee-vs-time-and-materials-example-xlsx/page-1.webp"
+    ],
+    "pageAlts": [
+     "Consulting fee comparison in Excel. The fixed fee saves $300 on four reports. Adding a fifth brings the fixed quote to $6,200 and the hourly estimate to $6,000."
+    ],
+    "pageSizes": [
+     [
+      1440,
+      1019
+     ]
+    ],
+    "pageLabels": [
+     "Workbook · Fee comparison"
+    ]
+   }
+  ]
+ }
+}

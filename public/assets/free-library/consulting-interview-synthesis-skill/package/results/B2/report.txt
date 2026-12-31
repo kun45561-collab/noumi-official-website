@@ -1,0 +1,26 @@
+Fictional service study | Repairs on 4 June
+Interview themes | distinct respondents per theme
+approval | 3
+  I1 | Wharf | Coordinator | P1 | "Most slow jobs wait for approval." | phrase wait for approval
+  I2 | Wharf | Dispatcher | P2 | "I see a long approval queue." | phrase approval queue
+  I3 | Ridge | Coordinator | P3 | "We lose time waiting for approval." | phrase waiting for approval
+dispatch | 2
+  I4 | Ridge | Approver | P4 | "The dispatch queue holds approved jobs." | phrase dispatch queue
+  I5 | Ridge | Dispatcher | P5 | "Jobs wait in the dispatch queue until route sheets print." | phrase dispatch queue
+Review by hand
+  No matching excerpts
+Most frequently cited stage | approval
+
+Transactions | Late when total time exceeds 60 minutes
+Wharf | Missing roles | Approver
+  W17 | 2026-06-04T08:10 / 2026-06-04T09:08 / 2026-06-04T09:17 | 58 min to approval | 9 min to dispatch | late, longer in approval
+  W18 | 2026-06-04T11:20 / 2026-06-04T12:20 / 2026-06-04T12:28 | 60 min to approval | 8 min to dispatch | late, longer in approval
+  W19 | 2026-06-04T14:00 / 2026-06-04T14:15 / 2026-06-04T15:00 | 15 min to approval | 45 min to dispatch | within target
+Ridge | Missing roles | None
+  R21 | 2026-06-04T08:00 / 2026-06-04T08:08 / 2026-06-04T09:13 | 8 min to approval | 65 min to dispatch | late, longer in dispatch | contrary to leading theme
+  R22 | 2026-06-04T09:10 / 2026-06-04T09:22 / 2026-06-04T10:27 | 12 min to approval | 65 min to dispatch | late, longer in dispatch | contrary to leading theme
+  R23 | 2026-06-04T11:30 / 2026-06-04T12:28 / 2026-06-04T12:39 | 58 min to approval | 11 min to dispatch | late, longer in approval
+
+Next interview | Wharf | Approver | W17, W18
+Ask what happened during the longer approval interval and request the event record.
+Interview counts and interval lengths guide the next question. Neither establishes cause.

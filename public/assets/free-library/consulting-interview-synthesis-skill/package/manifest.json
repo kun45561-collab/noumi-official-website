@@ -1,0 +1,18 @@
+{
+  "entry": "SKILL.md",
+  "source": "https://www.gov.uk/service-manual/user-research/analyse-a-research-session",
+  "license": "Method reference only",
+  "sha256": {
+    "LICENSE": "a7435c368757d9c38c11a4aab9ba6ed1e0b5ba130e503a41e59b96de8c33c9a0",
+    "SKILL.md": "92be896f8556ab552664e2a21f5e294b2a60649a9917f60242e02a6a269cd106",
+    "START.md": "f50ef49a921b10a7fb38af12e53bbdf0156b30c7d32ff2f68661f0ebdfdbadae",
+    "inputs/A.json": "c8571c96c025e42486b4c0fa733d8e8c414caa0cb2a506067eb7cd03df7a0d0a",
+    "inputs/B.json": "b5ca93851e31aa423aeb886a89c6a55d9766df8647abc3198948180d44ff1393",
+    "interviews.py": "45be03cd5e0dec7a53a1688c90849df09ceae811ee7f76a0a44cfca539b75b65",
+    "results/A1/report.txt": "0182cb31a258e32ecfd8abba41ebca92e3f3c08b9cb56f62aabe60b48c8fd501",
+    "results/A2/report.txt": "0182cb31a258e32ecfd8abba41ebca92e3f3c08b9cb56f62aabe60b48c8fd501",
+    "results/B1/report.txt": "e0b8c7ac83a1a066700679dcb8c3f6622003bfea0230f26e2f774c5e181c9e6f",
+    "results/B2/report.txt": "e0b8c7ac83a1a066700679dcb8c3f6622003bfea0230f26e2f774c5e181c9e6f",
+    "results/runs.json": "c41ebe6fe1e9ff837a62472b0857aec40cf1f44a43d871ddaee57fffd140d44b"
+  }
+}

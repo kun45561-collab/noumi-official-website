@@ -1,0 +1,54 @@
+[
+  {
+    "case": "A1",
+    "command": "python3 criteria.py inputs/A.json",
+    "python": "3.9.6",
+    "scriptVersion": "1.0",
+    "startedUTC": "2026-12-30T17:22:13+00:00",
+    "exitCode": 0,
+    "stderr": "",
+    "stdout": "results/A1/report.txt",
+    "inputSHA256": "165585183bc3bfbbb3c71837d70575519c543d1a29e3600c2fcfe2fffb0788c8",
+    "scriptSHA256": "47b80b85b48fad554a5bdef96ba034b67eb53a961b1be2f094f6037a1a7c6012",
+    "stdoutSHA256": "4e5fa3abf0f03db82220af1d521f76542e4a67b43a3600ef297520ecf8530bf8"
+  },
+  {
+    "case": "A2",
+    "command": "python3 criteria.py inputs/A.json",
+    "python": "3.9.6",
+    "scriptVersion": "1.0",
+    "startedUTC": "2026-12-30T17:22:13+00:00",
+    "exitCode": 0,
+    "stderr": "",
+    "stdout": "results/A2/report.txt",
+    "inputSHA256": "165585183bc3bfbbb3c71837d70575519c543d1a29e3600c2fcfe2fffb0788c8",
+    "scriptSHA256": "47b80b85b48fad554a5bdef96ba034b67eb53a961b1be2f094f6037a1a7c6012",
+    "stdoutSHA256": "4e5fa3abf0f03db82220af1d521f76542e4a67b43a3600ef297520ecf8530bf8"
+  },
+  {
+    "case": "B1",
+    "command": "python3 criteria.py inputs/B.json",
+    "python": "3.9.6",
+    "scriptVersion": "1.0",
+    "startedUTC": "2026-12-30T17:22:13+00:00",
+    "exitCode": 0,
+    "stderr": "",
+    "stdout": "results/B1/report.txt",
+    "inputSHA256": "6813bdc5d549de088c3dbcad85d8e4f4ad8f33ccb2413dc97f0950b7953db2f5",
+    "scriptSHA256": "47b80b85b48fad554a5bdef96ba034b67eb53a961b1be2f094f6037a1a7c6012",
+    "stdoutSHA256": "35a3e85fa9bb97f52b254e552257aeea939a2f79d7019ab4599d9455609f7bfc"
+  },
+  {
+    "case": "B2",
+    "command": "python3 criteria.py inputs/B.json",
+    "python": "3.9.6",
+    "scriptVersion": "1.0",
+    "startedUTC": "2026-12-30T17:22:13+00:00",
+    "exitCode": 0,
+    "stderr": "",
+    "stdout": "results/B2/report.txt",
+    "inputSHA256": "6813bdc5d549de088c3dbcad85d8e4f4ad8f33ccb2413dc97f0950b7953db2f5",
+    "scriptSHA256": "47b80b85b48fad554a5bdef96ba034b67eb53a961b1be2f094f6037a1a7c6012",
+    "stdoutSHA256": "35a3e85fa9bb97f52b254e552257aeea939a2f79d7019ab4599d9455609f7bfc"
+  }
+]

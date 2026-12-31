@@ -2,8 +2,18 @@
   --line: #e2dedb;
   color: var(--ink);
   background:
-    radial-gradient(ellipse min(640px, 56vw) 400px at 6% -36px, #f5e1db 0%, #ede6f18c 54%, transparent 100%),
-    radial-gradient(ellipse min(590px, 56vw) 420px at 94% 0, #e0dcfa 0%, #dfe9fdad 49%, transparent 100%),
+    radial-gradient(
+      ellipse min(640px, 56vw) 400px at 6% -36px,
+      #f5e1db 0%,
+      #ede6f18c 54%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse min(590px, 56vw) 420px at 94% 0,
+      #e0dcfa 0%,
+      #dfe9fdad 49%,
+      transparent 100%
+    ),
     var(--bg);
   padding: var(--official-header-height, 70px) clamp(20px, 4vw, 64px) clamp(56px, 6vw, 100px);
   font-family: var(--ff-body, system-ui, sans-serif);
@@ -83,7 +93,9 @@
   box-shadow: var(--sh-control-hover);
 }
 .search:focus-within {
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent), var(--sh-control-hover);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent),
+    var(--sh-control-hover);
 }
 .search svg {
   color: var(--ink-3);
@@ -296,7 +308,8 @@
   color: var(--ink-2);
   font-weight: 550;
 }
-.output, .views {
+.output,
+.views {
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -316,19 +329,36 @@
   color: #706d79;
 }
 @container (max-width: 336px) {
-  .outputs { column-gap: 8px; }
-  .output { gap: 3px; }
+  .outputs {
+    column-gap: 8px;
+  }
+  .output {
+    gap: 3px;
+  }
 }
 @container (max-width: 310px) {
-  .outputs, .views { font-size: 12px; }
-  .output :is(svg, img), .views svg { width: 16px; height: 16px; }
-  .outputs { column-gap: 6px; }
+  .outputs,
+  .views {
+    font-size: 12px;
+  }
+  .output :is(svg, img),
+  .views svg {
+    width: 16px;
+    height: 16px;
+  }
+  .outputs {
+    column-gap: 6px;
+  }
 }
 @media (max-width: 375px) {
-  .tags > span { padding-inline: 6px; }
+  .tags > span {
+    padding-inline: 6px;
+  }
 }
 @media (max-width: 340px) {
-  .tags { font-size: 12px; }
+  .tags {
+    font-size: 12px;
+  }
 }
 .empty {
   padding: 32px 0 42px;
@@ -385,8 +415,13 @@
   max-width: 26ch;
   color: var(--ink-2);
 }
-.playbook h2 svg { display: none; }
-.playbookAction svg { display: inline; vertical-align: -.2em; }
+.playbook h2 svg {
+  display: none;
+}
+.playbookAction svg {
+  display: inline;
+  vertical-align: -0.2em;
+}
 .playbookAction {
   font-size: 15px;
   color: var(--accent);
@@ -684,6 +719,39 @@
 .editorial :global(.case-table) {
   overflow-x: auto;
 }
+/* Keep the row name beside the figures and repeat the appropriate heading on a phone. */
+.reviewGuide :global(.case-table) td > span {
+  display: none;
+}
+@media (max-width: 639px) {
+  .reviewGuide :global(.case-table) thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .reviewGuide :global(.case-table) :is(table, tbody, tr, th[scope='row']) {
+    display: block;
+  }
+  .reviewGuide :global(.case-table) tr {
+    padding-block: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .reviewGuide :global(.case-table) :is(td, th[scope='row']) {
+    padding: 3px 0;
+    border: 0;
+  }
+  .reviewGuide :global(.case-table) td {
+    display: grid;
+    grid-template-columns: minmax(6rem, 30%) minmax(0, 1fr);
+    column-gap: 12px;
+  }
+  .reviewGuide :global(.case-table) td > span {
+    display: block;
+    color: var(--ink-2);
+  }
+}
 .related {
   margin-top: clamp(40px, 5vw, 76px);
   border-top: 1px solid var(--line);
@@ -720,7 +788,7 @@
   .playbook h2 svg {
     display: inline;
     margin-inline-start: 0.35em;
-    vertical-align: -.05em;
+    vertical-align: -0.05em;
     color: var(--accent);
   }
   .playbook .playbookCopy p {
@@ -990,4 +1058,31 @@
       grid-row: 5;
     }
   }
+}
+
+.reviewGuide :global(.case-table) + p {
+  margin-top: 14px;
+}
+
+.reviewEvidence {
+  margin-top: 18px;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.reviewEvidence summary {
+  color: var(--accent, #4937a5);
+  cursor: pointer;
+  font-weight: 600;
+  padding: 8px 0;
+}
+.reviewEvidence figure {
+  margin: 20px 0 0;
+}
+.reviewEvidence img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.reviewEvidence figcaption {
+  margin-top: 8px;
 }

@@ -1,0 +1,60 @@
+{
+  "drawing": "Fictional warehouse | Drawing N-17",
+  "before": {
+    "revision": "B",
+    "complete": true,
+    "links": [
+      {
+        "id": "L-01",
+        "a": "SW1/01",
+        "b": "PP1/01"
+      },
+      {
+        "id": "L-02",
+        "a": "SW1/02",
+        "b": "PP1/02"
+      },
+      {
+        "id": "L-03",
+        "a": "SW1/03",
+        "b": "PP1/03"
+      },
+      {
+        "id": "L-07",
+        "a": "SW2/07",
+        "b": "PP2/07"
+      }
+    ]
+  },
+  "after": {
+    "revision": "C",
+    "complete": true,
+    "links": [
+      {
+        "id": "L-01",
+        "a": "PP1/01",
+        "b": "SW1/01"
+      },
+      {
+        "id": "L-02",
+        "a": "SW1/06",
+        "b": "PP1/02"
+      },
+      {
+        "id": "L-04",
+        "a": "SW1/04",
+        "b": "PP1/04"
+      },
+      {
+        "id": "L-07",
+        "a": "SW2/07",
+        "b": "PP2/07"
+      },
+      {
+        "id": "L-07",
+        "a": "SW2/08",
+        "b": "PP2/08"
+      }
+    ]
+  }
+}

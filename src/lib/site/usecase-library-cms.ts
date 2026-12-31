@@ -3,10 +3,10 @@ import { draftMode } from 'next/headers'
 import type { UseCaseLibraryEntry } from '@/payload-types'
 import { createOfficialSnapshotKey, readOfficialSnapshot } from './official-snapshot-store'
 import { getSitePayloadClient } from './payload-client'
-import { exampleBySlug, USECASE_EXAMPLES } from './usecase-library-examples'
+import { exampleBySlug, USECASE_CATALOG } from './usecase-library-examples'
 import { libraryPath, USECASE_FILTERS } from './usecase-library-routes'
 
-export const useCaseLibrarySnapshotKey = createOfficialSnapshotKey('use-case-library-v2')
+export const useCaseLibrarySnapshotKey = createOfficialSnapshotKey('use-case-library-v3')
 
 export async function readPublishedUseCaseLibrary() {
   const payload = await getSitePayloadClient()
@@ -49,7 +49,7 @@ export function getPrimaryUseCaseCategory(entry: UseCaseLibraryEntry) {
 }
 
 export function getCategoryExamples(entries: UseCaseLibraryEntry[], category: string) {
-  return USECASE_EXAMPLES.flatMap<UseCaseLibraryEntry>(
+  return USECASE_CATALOG.flatMap<UseCaseLibraryEntry>(
     ({ slug }) => entries.find((entry) => entry.slug === slug) ?? [],
   )
     .filter((entry) => {

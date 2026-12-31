@@ -440,6 +440,9 @@ const questionWords = new Set([
   'got',
   'go',
   'out',
+  'across',
+  'during',
+  'goes',
 ])
 
 function rootWord(w: string) {
@@ -451,10 +454,11 @@ function rootWord(w: string) {
     .replace(/([^siu])s$/, '$1')
   if (word.length <= 4) return word
   const stem = word
+    .replace(/(ent|ant)ly$/, '$1')
     .replace(/iz(?:ation|ed|ing)$/, 'iz')
     .replace(/ifi(?:cation|ed|es)$/, 'ify')
     .replace(/(.{3})(?:ing|ed)$/, '$1')
-    .replace(/([lmntp])\1$/, '$1')
+    .replace(/([glmntp])\1$/, '$1')
   return stem.length > 4 ? stem.replace(/e$/, '') : stem
 }
 
@@ -488,6 +492,11 @@ type SearchEntry = {
 const unsupported = '!unsupported-operation!'
 const exactTerms = new Set(['client', 'customer', 'late', 'delay', 'overdue'])
 const relatedWords = new Map<string, Set<string>>()
+// Spelled-out quantities can refer to digits. Explicit numeric identifiers
+// must still match literally, so these aliases only work in one direction.
+const counts = 'zero one two three four five six seven eight nine ten eleven twelve'.split(' ')
+counts.forEach((word, i) => relatedWords.set(rootWord(word), new Set([String(i)])))
+
 for (const group of [
   'client customer buyer',
   'late delay overdue',
@@ -585,6 +594,19 @@ for (const group of [
   'offer quotation quote',
   'determine identify detect',
   'seat license user',
+  'workflow process flowchart',
+  'begin start proceed commence',
+  'disconnect unplug',
+  'message communication correspondence',
+  'status update',
+  'photo photograph',
+  'deadline cutoff',
+  'score rate rating',
+  'request ask',
+  'bidder vendor supplier',
+  'qualify eligible eligibility',
+  'previous prior earlier',
+  'bid response submission',
 ]) {
   const variants = roots(group)
   for (const word of variants) {
@@ -602,6 +624,8 @@ type Vocabulary = {
   normalized: Map<string, string>
   ready: Uint8Array
 }
+const titleWeight = 3
+const aliasDiscount = 0.49
 const vocabularies = new WeakMap<SearchEntry[], Vocabulary>()
 function vocabularyFor(rows: SearchEntry[]) {
   let index = vocabularies.get(rows)
@@ -636,7 +660,8 @@ function indexRow(row: SearchEntry, position: number, index: Vocabulary) {
   for (const term of row.extra.split(' ')) record(term, 0.9)
   recordText(row.haystack, 1.35)
   recordText(row.topics || '', 2.7)
-  recordText(row.title, 3)
+  // A heading can use the short form of a full document name.
+  recordText(resourceIndex([row.title]), titleWeight)
   index.ready[position] = 1
 }
 
@@ -828,7 +853,7 @@ export function rankResources<T extends SearchEntry>(
     if (editable) {
       const diagram =
         terms.some((t) => t === 'diagram' || t === 'draw') && row.formats.includes(' drawio ')
-      if (!diagram && (row.type !== 'template' || !/ (?:docx|xlsx|pptx) /.test(row.formats)))
+      if (!diagram && (row.type !== 'template' || !/ (?:docx|xlsx|pptx|drawio) /.test(row.formats)))
         return false
     }
     if (!requested.size) return true
@@ -968,17 +993,21 @@ function findResources<T extends SearchEntry>(rows: T[], terms: string[], type: 
         if (!related) continue
         for (let i = 0; i < related.length; i += 2) {
           const position = related[i]
-          weights[position] = Math.max(weights[position], related[i + 1] * 0.49)
+          weights[position] = Math.max(weights[position], related[i + 1] * aliasDiscount)
         }
       }
-    // A literal title, topic or keyword always wins. Only a body-text
-    // mention may be outweighed by an alias in a more prominent field.
+    // A literal mention backed by a title synonym is stronger than the
+    // same mention in isolation. Keep it below a literal topic or title.
     if (direct)
       for (let i = 0; i < direct.length; i += 2) {
         const position = direct[i]
         const weight = direct[i + 1]
         if (!type || matchesResourceType(rows[position].type, type)) frequency++
-        weights[position] = weight >= 1.35 ? weight : Math.max(weight, weights[position])
+        const alias = weights[position]
+        weights[position] = Math.max(
+          weight,
+          alias === titleWeight * aliasDiscount ? titleWeight * 0.8 : alias,
+        )
       }
     idf.push(Math.log(1 + scoped.length / Math.max(2, frequency)))
     return weights

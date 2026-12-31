@@ -2801,7 +2801,8 @@ html:has(main[data-free-library]) {
   line-height: 1.55;
   color: #3b3946;
 }
-.fl-companion-bridge {
+.fl-page .fl-companion-bridge {
+  font-family: var(--sans);
   margin-top: 24px;
 }
 .fl-companion-bridge a {
@@ -3755,4 +3756,123 @@ dialog.fl-download-dialog {
   body:has(main[data-free-library='detail']) {
     min-width: 0;
   }
+}
+
+/* Additional files use the same preview window and download flow as the main document. */
+.fl-supplements {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.fl-supplement + .fl-supplement {
+  padding-top: 24px;
+  border-top: 1px solid rgb(38 30 19 / 10%);
+}
+.fl-supplement {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 10px 16px;
+}
+.fl-supplement h3 {
+  grid-area: 1 / 1;
+  align-self: center;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.fl-page .fl-supplement .fl-btn {
+  grid-area: 1 / 2;
+  min-height: 44px;
+  height: auto;
+  padding: 10px 16px;
+  font-size: 0.9375rem;
+}
+.fl-supplement > p {
+  grid-area: 2 / 1 / auto / -1;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.fl-supplement details {
+  grid-area: 3 / 1 / auto / -1;
+  min-width: 0;
+}
+.fl-supplement summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 6px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.fl-supplement summary::-webkit-details-marker {
+  display: none;
+}
+.fl-supplement details[open] summary .fl-icon {
+  transform: rotate(90deg);
+}
+.fl-supplement .fl-window-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Keep long worksheet names and both ends of the thumbnail list reachable. */
+.fl-thumbs:not(.mail-nav) .fl-thumb-caption {
+  max-width: 84px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 921px) {
+  .fl-thumbs:not(.mail-nav) {
+    contain: size;
+    align-self: stretch;
+    min-height: 0;
+    margin-inline: -16px;
+    scroll-padding-block: 108px;
+  }
+  .fl-thumbs:not(.mail-nav):has(.fl-thumb:nth-child(5)) {
+    gap: 8px;
+  }
+  .fl-thumbs:not(.mail-nav):has(.fl-thumb:nth-child(7)) {
+    max-height: min(410px, calc(100dvh - var(--head) - 36px));
+  }
+}
+@media (max-width: 920px) {
+  .fl-thumbs:not(.mail-nav) {
+    flex-wrap: wrap;
+    justify-content: safe center;
+    scroll-padding-inline: 81px;
+    align-items: flex-start;
+    padding: 6px 5px;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+  }
+  .fl-thumbs:not(.mail-nav) .fl-thumb-caption {
+    max-width: 80px;
+  }
+}
+
+@media (max-width: 600px) {
+  .fl-supplement h3 {
+    grid-column: 1 / -1;
+  }
+  .fl-page .fl-supplement .fl-btn {
+    grid-area: 3 / 2;
+    z-index: 1;
+    padding-inline: 12px;
+    font-size: 0.875rem;
+  }
+  .fl-supplement .fl-gallery {
+    margin-top: 12px;
+  }
+}
+
+.fl-detail-head .fl-jump-file {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
 }

@@ -1,0 +1,18 @@
+{
+  "entry": "SKILL.md",
+  "source": "https://www.acquisition.gov/node/30694/printable/pdf",
+  "license": "Method reference only",
+  "sha256": {
+    "LICENSE": "a7435c368757d9c38c11a4aab9ba6ed1e0b5ba130e503a41e59b96de8c33c9a0",
+    "SKILL.md": "21987c0a5c5b52cc2ba95e6d73b967871707ff881678982c5b141949a014a4f7",
+    "START.md": "16112031e51b2e6e6999d83c0591ff03f78bddd8bbeb7096dfa58785ab1cd13e",
+    "inputs/A.json": "83feee4cec63b6c14327151ff3af11d7611eb4ab318a6e58ad8f33733eb43f97",
+    "inputs/B.json": "3f722f46e9adea714c7e890b31a4e80047651a1f2859bfeb5304ec46fcca044d",
+    "results/A1/report.txt": "d6f4a6d9a2bb07f17d49be8a8bfb819daf34556592710f69cd4daba4f105cb37",
+    "results/A2/report.txt": "d6f4a6d9a2bb07f17d49be8a8bfb819daf34556592710f69cd4daba4f105cb37",
+    "results/B1/report.txt": "890b84951700f66dc973511f028799a4bddbdd6ec0b56d7f540b8a385d8a74a5",
+    "results/B2/report.txt": "890b84951700f66dc973511f028799a4bddbdd6ec0b56d7f540b8a385d8a74a5",
+    "results/runs.json": "5e21c6336c56fc0f36a00f2d38cd3e4c41c78ffb9f8bf954339a4ac94b7f2897",
+    "timecheck.py": "c2c3feb2522da522d1746119474d3d73690b5971c25076e0ebb50a60c1570a09"
+  }
+}

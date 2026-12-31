@@ -1,0 +1,22 @@
+flowchart TD
+R1["R1: Sales submits a request"]
+R2{"R2: Presales checks scope"}
+R3["R3: Delivery accepts request"]
+R4["R4: Hold for manual assignment"]
+R1 -->|Request submitted| R2
+R2 -->|Incomplete scope| R1
+R2 -->|Complete scope, owner known| R3
+R2 -->|Complete scope, owner unknown| R4
+R4 -->|Owner assigned| R3
+
+%% Fictional PRD. Noumi returned the four nodes and five edges above.
+%% Only the display styles below were added for the published diagram.
+classDef review fill:#eff4ff,stroke:#315eaa,color:#183967,stroke-width:2px
+classDef start fill:#f7f9fc,stroke:#53687e,color:#18273b,stroke-width:1.5px
+classDef hold fill:#fff3db,stroke:#b7680b,color:#713900,stroke-width:1.5px
+classDef accept fill:#e7faf2,stroke:#087c63,color:#0b5343,stroke-width:1.5px
+class R1 start
+class R2 review
+class R3 accept
+class R4 hold
+%% https://noumi.ai/use-cases-library/ai-flowchart-generator?src=companion_file&utm_source=free_library_share&utm_medium=companion_file&utm_content=example

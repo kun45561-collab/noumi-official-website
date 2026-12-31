@@ -139,8 +139,7 @@ async function status(): Promise<number> {
 
 function setupLocal(): number {
   const env = { ...testEnv('local'), NODE_ENV: 'production' as const }
-  const code = run(['bun', 'run', 'payload', 'migrate'], { env })
-  return code || run(['bunx', 'tsx', 'tooling/infra/seed.ts', 'local'], { env })
+  return run(['bunx', 'tsx', 'tooling/infra/seed.ts', 'local'], { env })
 }
 
 async function stopAndWait(target: Mode): Promise<boolean> {

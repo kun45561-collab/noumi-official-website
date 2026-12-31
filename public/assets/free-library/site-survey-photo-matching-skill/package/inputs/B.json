@@ -1,0 +1,50 @@
+{
+  "survey": "East Yard | Fictional site survey",
+  "points": [
+    {
+      "id": "R-01",
+      "location": "West rack",
+      "references": [
+        "R-01_front.jpg"
+      ]
+    },
+    {
+      "id": "R-02",
+      "location": "East rack",
+      "references": [
+        "R-02_side.jpg"
+      ]
+    },
+    {
+      "id": "R-03",
+      "location": "Gate box",
+      "references": []
+    },
+    {
+      "id": "R-04",
+      "location": "Roof riser",
+      "references": [
+        "R-04_roof.jpg",
+        "R-05_tag.jpg"
+      ]
+    },
+    {
+      "id": "R-05",
+      "location": "Pump panel",
+      "references": []
+    },
+    {
+      "id": "R-10",
+      "location": "Dock switch",
+      "references": []
+    }
+  ],
+  "photos": [
+    "R-01_front.jpg",
+    "R-02_side.jpg",
+    "R-03_R-04.jpg",
+    "IMG_2041.jpg",
+    "R-05_tag.jpg",
+    "R-10_dock.jpg"
+  ]
+}

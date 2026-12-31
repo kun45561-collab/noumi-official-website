@@ -22,6 +22,7 @@ export function DownloadDialog({ resource, placement, href, saveAs, onTrack, onC
   const download = useRef<HTMLAnchorElement>(null)
   const viewed = useRef(false)
   const started = useRef(false)
+  const submitting = useRef(false)
   const [state, setState] = useState<'idle' | 'saving' | 'saved' | 'failed'>('idle')
   const id = useId()
   const filename = saveAs ?? href.split(/[?#]/)[0].split('/').pop()
@@ -48,7 +49,8 @@ export function DownloadDialog({ resource, placement, href, saveAs, onTrack, onC
 
   async function subscribe(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (state === 'saving' || state === 'saved') return
+    if (submitting.current || state === 'saved') return
+    submitting.current = true
     const address = email.current!.value.trim()
     // Use the original file URL during the user gesture, even when the API is unavailable.
     if (!started.current) {
@@ -74,6 +76,8 @@ export function DownloadDialog({ resource, placement, href, saveAs, onTrack, onC
       }
     } catch {
       setState('failed')
+    } finally {
+      submitting.current = false
     }
   }
 

@@ -1,0 +1,96 @@
+{
+  "tender": "Fictional records platform | Bid comparison",
+  "requirements": [
+    {
+      "id": "E1",
+      "question": "Can users export both CSV and JSON files?",
+      "terms": [
+        "CSV",
+        "JSON"
+      ]
+    },
+    {
+      "id": "E2",
+      "question": "Does each change log the actor and timestamp?",
+      "terms": [
+        "actor",
+        "timestamp"
+      ]
+    },
+    {
+      "id": "E3",
+      "question": "Can administrators schedule a weekly export by email?",
+      "terms": [
+        "weekly",
+        "email"
+      ]
+    }
+  ],
+  "bids": [
+    {
+      "id": "Alder",
+      "pages": [
+        {
+          "page": "p. 3",
+          "lines": [
+            "E1. Both CSV and JSON exports are available [A1].",
+            "E2. Each log entry shows the actor and timestamp [A2]."
+          ]
+        },
+        {
+          "page": "p. 4",
+          "lines": [
+            "E3. Weekly email delivery is planned [A3]."
+          ]
+        }
+      ],
+      "exhibits": [
+        {
+          "id": "A1",
+          "page": "p. 8",
+          "requirement": "E1",
+          "excerpt": "Choose CSV or JSON for the export."
+        },
+        {
+          "id": "A2",
+          "page": "p. 9",
+          "requirement": "E2",
+          "excerpt": "The history table lists actor and timestamp per change."
+        },
+        {
+          "id": "A3",
+          "page": "p. 10",
+          "requirement": "E3",
+          "excerpt": "The roadmap lists weekly email delivery."
+        }
+      ]
+    },
+    {
+      "id": "Bay",
+      "pages": [
+        {
+          "page": "p. 2",
+          "lines": [
+            "E1. Users can download a CSV file [B1].",
+            "E2. The log includes actor and timestamp [B2].",
+            "E3. To be confirmed."
+          ]
+        }
+      ],
+      "exhibits": [
+        {
+          "id": "B1",
+          "page": "p. 6",
+          "requirement": "E1",
+          "excerpt": "Export as CSV."
+        },
+        {
+          "id": "B2",
+          "page": "p. 7",
+          "requirement": "E2",
+          "excerpt": "Change history includes the actor and timestamp."
+        }
+      ]
+    }
+  ]
+}

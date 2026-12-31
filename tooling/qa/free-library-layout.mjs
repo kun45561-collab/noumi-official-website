@@ -33,7 +33,11 @@ async function align(page, label, columns) {
       [...grid.querySelectorAll('.fl-card')].map((card) => {
         const rect = (sel) => card.querySelector(sel).getBoundingClientRect()
         const preview = rect('.fl-cover'),
-          primary = rect('[data-resource-action="download"],[data-resource-action="copy"]'),
+          primary = rect(
+            card.dataset.resourceSlug === 'vendor-escalation-email-template'
+              ? 'a[data-resource-action="preview"][href="/resources/vendor-escalation-email-template#email-template"]'
+              : '[data-resource-action="download"],[data-resource-action="copy"]',
+          ),
           share = rect('[data-resource-action="share"]')
         // Measure underlying row tracks. Hover raises the quick actions by 6px.
         const transform = getComputedStyle(card.querySelector('.fl-quick')).transform

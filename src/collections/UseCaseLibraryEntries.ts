@@ -1,9 +1,6 @@
 import type { CollectionConfig } from 'payload'
 
-import {
-  contentCreateAccess,
-  contentUpdateAccess,
-} from '@/access/cms'
+import { contentCreateAccess, contentUpdateAccess } from '@/access/cms'
 import {
   buildPreviewURL,
   contentDocumentReadAccess,
@@ -11,16 +8,16 @@ import {
   PUBLIC_COLLECTION_VERSIONS,
 } from '@/lib/site/publishing'
 import { USECASE_CATEGORIES, USECASE_FILTERS } from '@/lib/site/usecase-library-routes'
-import { USECASE_EXAMPLES } from '@/lib/site/usecase-library-examples'
+import { USECASE_CATALOG } from '@/lib/site/usecase-library-examples'
 
 const entryIds = [
   ...USECASE_FILTERS.map(({ slug, label }) => ({ label, value: slug })),
-  ...USECASE_EXAMPLES.map(({ name, slug }) => ({ label: name, value: slug })),
+  ...USECASE_CATALOG.map(({ name, slug }) => ({ label: name, value: slug })),
 ]
 
 const categories = USECASE_CATEGORIES.map(({ slug, label }) => ({ label, value: slug }))
 const caseFieldsOnly = (_data: unknown, siblings: { slug?: string }) =>
-  USECASE_EXAMPLES.some(({ slug }) => slug === siblings.slug)
+  USECASE_CATALOG.some(({ slug }) => slug === siblings.slug)
 
 export const UseCaseLibraryEntries: CollectionConfig = {
   slug: 'use-case-library-entries',

@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { flushSync } from 'react-dom'
 import { CaseDemoHeader, type CaseDemoIntro } from '../CaseDemoHeader'
 import { SourceTree } from './SourceTree'
@@ -8,6 +8,8 @@ import { Transcript } from './Transcript'
 import { replayWorkspace, showWorkspaceResult, type WorkspaceStage } from './motion'
 import type { FileLocation, WorkspaceExample } from './workspace-data'
 import './workspace.css'
+
+const subscribe = () => () => {}
 
 export function CaseWorkspace({
   example,
@@ -17,6 +19,13 @@ export function CaseWorkspace({
   intro: CaseDemoIntro
 }) {
   const demoId = useId()
+  // On a slow connection the server-rendered result is readable before Play
+  // has a click handler. Enable the button only once the workspace is interactive.
+  const ready = useSyncExternalStore(
+    subscribe,
+    () => true,
+    () => false,
+  )
   const root = useRef<HTMLElement>(null)
   const panel = useRef<HTMLDivElement>(null)
   const cancelReplay = useRef<(() => void) | null>(null)
@@ -26,7 +35,17 @@ export function CaseWorkspace({
   const playing = stage !== 'result'
   const showOutputs = stage === 'result' || stage === 'artifacts' || stage === 'preview'
   const showSelection =
-    showOutputs || stage === 'memory' || stage === 'answer' || stage === 'memory-record'
+    showOutputs ||
+    stage === 'memory' ||
+    stage === 'first-answer' ||
+    stage === 'follow-up' ||
+    stage === 'answer' ||
+    stage === 'memory-record'
+  const tree = showOutputs
+    ? example.completedTree
+    : showSelection && example.draftTree
+      ? example.draftTree
+      : example.tree
 
   useEffect(() => () => cancelReplay.current?.(), [])
   useLayoutEffect(() => {
@@ -77,6 +96,7 @@ export function CaseWorkspace({
       sourcesByScope: example.sourcesByScope,
       attachments: example.attachments,
       hasConnectors: example.connectors.length > 0,
+      hasFollowUp: Boolean(example.followUp),
       memoryMode: example.memory?.mode,
       setStage: (next) => flushSync(() => setStage(next)),
       setScope: (next) => flushSync(() => setScope(next)),
@@ -106,6 +126,7 @@ export function CaseWorkspace({
         demoId={demoId}
         onPlay={replay}
         playLabel={playing ? 'Playing…' : 'Play'}
+        playReady={ready}
         playDisabled={playing}
       />
       <section
@@ -113,6 +134,7 @@ export function CaseWorkspace({
         className="case-workspace"
         ref={root}
         data-workspace-stage={stage}
+        data-workspace-review={example.followUp ? '' : undefined}
         aria-label="Noumi workspace example"
       >
         <div className="case-workspace-shell" ref={panel}>
@@ -121,8 +143,8 @@ export function CaseWorkspace({
             onScopeChange={setScope}
             playing={playing}
             showSelection={showSelection}
-            tree={showOutputs ? example.completedTree : example.tree}
-            outputs={example.outputs}
+            tree={tree}
+            outputs={playing ? example.outputs : [...example.outputs, ...example.originals]}
             sources={example.sources}
             attachments={example.attachments}
           />

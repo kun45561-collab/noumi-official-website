@@ -1,3 +1,4 @@
+import { supplementFor } from './free-library-supplements'
 import { presalesRevisions } from './presales-revisions'
 import { listingGraph, type ListingContext } from './free-library-browse'
 import { SITE_ENTITIES } from './json-ld'
@@ -560,7 +561,11 @@ export type ResourceCompanion = {
   items: CompanionExampleItem[]
 }
 
+type Letter = { to: string; cc?: string; subject: string; body: string }
 export type Resource = {
+  contextLinks?: { label: string; slug: string }[]
+  messages?: { title: string; trigger: string; example: Letter; template: Letter }[]
+  emailExample?: { summary: string; workedTitle: string; bridgePrompt: string; bridgeCta: string }
   slug: string
   title: string
   kind: 'template' | 'prompt' | 'skill' | 'guide' | 'example'
@@ -699,7 +704,7 @@ export const kindLabels: Record<Resource['kind'], string> = {
 }
 export const credit = (item: Resource) =>
   item.edition
-    ? item.kind === 'skill'
+    ? item.kind === 'skill' && !item.source?.license.startsWith('Method ')
       ? item.source!.by.split(' · Copyright')[0]
       : resourceAuthor
     : item.source?.by || resourceAuthor
@@ -771,17 +776,64 @@ const revisedPaths = new Set([
 // The December 28 URL and title changes also changed cards on these specific pages.
 const pageRevisions = new Map<string, string>([
   ['/resources/demo-storytelling', '2026-12-18'],
-  ['/resources/sales-demo-environment-checklist', '2026-12-18'],
-  ['/open-source-notices', '2026-12-28'],
-  ['/resources/ai-skills?page=4', '2026-12-28'],
-  ['/resources/architecture-diagrams', '2026-12-28'],
-  ['/resources/business-case-roi', '2026-12-28'],
-  ['/resources/proposal-sow-handoff', '2026-12-28'],
-  ['/resources/templates?page=5', '2026-12-28'],
-  ['/resources?page=10', '2026-12-28'],
-  ['/resources?page=4', '2026-12-28'],
-  ['/resources?page=8', '2026-12-28'],
-  ['/resources?page=9', '2026-12-28'],
+  ['/resources/sales-demo-environment-checklist', '2026-12-31'],
+  ['/open-source-notices', '2026-12-31'],
+  ['/resources/ai-skills?page=4', '2026-12-31'],
+  ['/resources/architecture-diagrams', '2026-12-31'],
+  ['/resources/business-case-roi', '2026-12-31'],
+  ['/resources/proposal-sow-handoff', '2026-12-31'],
+  ['/resources/templates?page=5', '2026-12-31'],
+  ['/resources?page=10', '2026-12-31'],
+  ['/resources?page=4', '2026-12-31'],
+  ['/resources?page=8', '2026-12-31'],
+  ['/resources?page=9', '2026-12-31'],
+  ['/resources', '2026-12-31'],
+  ['/resources/ai-skills', '2026-12-31'],
+  ['/resources/ai-skills?page=2', '2026-12-31'],
+  ['/resources/ai-skills?page=3', '2026-12-31'],
+  ['/resources/ai-skills?page=5', '2026-12-31'],
+  ['/resources/api-integration-interview-worksheet', '2026-12-31'],
+  ['/resources/buyer-review-agenda-for-a-software-proposal', '2026-12-31'],
+  ['/resources/commercial-proposal-drafting-from-discovery-notes', '2026-12-31'],
+  ['/resources/competitive-battlecard-and-objection-playbook', '2026-12-31'],
+  ['/resources/competitive-battlecards', '2026-12-31'],
+  ['/resources/custom-development-work-package-estimator', '2026-12-31'],
+  ['/resources/customer-reference-and-past-performance-brief', '2026-12-31'],
+  ['/resources/deliverable-expectations-and-acceptance-criteria', '2026-12-31'],
+  ['/resources/delivery-raci-and-phase-schedule-workbook', '2026-12-31'],
+  ['/resources/discovery-qualification', '2026-12-31'],
+  ['/resources/enterprise-it-and-cloud-rfp-response-template', '2026-12-31'],
+  ['/resources/integration-api-migration', '2026-12-31'],
+  ['/resources/it-request-for-quotation-pricing-schedule', '2026-12-31'],
+  ['/resources/presales-implementation-handoff', '2026-12-31'],
+  ['/resources/presales-ops-qbr', '2026-12-31'],
+  ['/resources/proposal-content-audit-register', '2026-12-31'],
+  ['/resources/rfp-amendment-acknowledgment-tracker', '2026-12-31'],
+  ['/resources/rfp-security-compliance', '2026-12-31'],
+  ['/resources/rfp-volume-and-file-checklist', '2026-12-31'],
+  ['/resources/software-implementation-kickoff-roadmap-deck', '2026-12-31'],
+  ['/resources/software-implementation-statement-of-work', '2026-12-31'],
+  ['/resources/templates', '2026-12-31'],
+  ['/resources/templates?page=10', '2026-12-31'],
+  ['/resources/templates?page=2', '2026-12-31'],
+  ['/resources/templates?page=3', '2026-12-31'],
+  ['/resources/templates?page=4', '2026-12-31'],
+  ['/resources/templates?page=6', '2026-12-31'],
+  ['/resources/templates?page=7', '2026-12-31'],
+  ['/resources/templates?page=8', '2026-12-31'],
+  ['/resources/templates?page=9', '2026-12-31'],
+  ['/resources/vendor-ai-security-review-skill', '2026-12-31'],
+  ['/resources/weighted-it-vendor-evaluation-scorecard', '2026-12-31'],
+  ['/resources?page=11', '2026-12-31'],
+  ['/resources?page=12', '2026-12-31'],
+  ['/resources?page=13', '2026-12-31'],
+  ['/resources?page=14', '2026-12-31'],
+  ['/resources?page=15', '2026-12-31'],
+  ['/resources?page=2', '2026-12-31'],
+  ['/resources?page=3', '2026-12-31'],
+  ['/resources?page=5', '2026-12-31'],
+  ['/resources?page=6', '2026-12-31'],
+  ['/resources?page=7', '2026-12-31'],
 ])
 for (const item of proposals) {
   if (item.edition?.modified) pageRevisions.set(pathFor(item.slug), item.edition.modified)
@@ -822,105 +874,140 @@ const collectionMeta: Record<Collection, { title: string; description: string }>
 
 // Indexed by collection and page so the browser and search result describe the visible slice.
 const pageMeta: Record<string, { title: string; description: string }> = {
-  'all-2': {
-    title: 'Demo planning and PoC resources',
+  'ai-skills-5': {
+    title: 'Plan Limits and Project Update Skills',
     description:
-      'Plan the opening of a customer demo, set success criteria for a SaaS pilot and use a mutual action plan to work back from the go-live date.',
+      'Check the wording of a software plan, compare weekly status updates and review account decisions. Open the sample outputs and local instructions.',
+  },
+  'templates-10': {
+    title: 'Project Reporting and Decision Logs',
+    description:
+      'Prepare a one-page report, record risks and decisions and write a request for the steering committee. Track assigned licenses by product and plan.',
+  },
+  'templates-9': {
+    title: 'Proposal Forms and Consulting Work Plans',
+    description:
+      'Choose between consulting and software proposal templates. Check a weekly plan, assign project hours or collect client comments on a draft.',
+  },
+  'templates-8': {
+    title: 'Technical Scope and Proposal Guides',
+    description:
+      'Draft a software scope, document the limits of a commitment and explain migration risks. Use examples to prepare a technical offer for review.',
+  },
+  'all-15': {
+    title: 'Status Reports and Project Decisions',
+    description:
+      'Track project issues, record decisions and check changes since last week. Prepare a steering request or verify seat coverage before renewal.',
+  },
+  'all-14': {
+    title: 'Consulting Projects and Market Analysis',
+    description:
+      'Check workloads and client approvals, compare consulting fee options and read rollout examples. Explore tools for reviewing competing offers.',
+  },
+  'all-13': {
+    title: 'Site Reports and Client Proposals',
+    description:
+      'Write up a site visit, record installation issues and price a consulting or software offer. Explore acceptance tests and delivery impact guides.',
+  },
+  'all-2': {
+    title: 'Requirements Workshops and Interviews',
+    description:
+      'Plan a workshop, identify gaps in business rules and compare interview accounts. See how to turn a discussion into a decision and assigned actions.',
   },
   'all-3': {
-    title: 'System diagrams and design decisions',
+    title: 'Technical Demos, Trials and Buyer Reviews',
     description:
-      'Compare architecture options, draw an AWS network, record a design trade-off and check your data flows against a worked STRIDE threat model.',
+      'Prepare a technical demo and agree on evidence for a pilot. Compare buyer review agendas, trial criteria and mutual action plans.',
   },
   'all-4': {
-    title: 'Migration planning and RFP qualification',
+    title: 'System Architecture and Cloud Diagrams',
     description:
-      'Review an Azure landing zone, map data to the target system and check cutover readiness. Use the bid checklist to decide whether to pursue an RFP.',
+      'Choose an architecture diagram for a design review. Explore C4 views, editable drawings and cloud deployment examples across AWS and Azure.',
   },
   'all-5': {
-    title: 'RFP compliance and security reviews',
+    title: 'Network Surveys, Rack Layouts and Cabling',
     description:
-      'Match RFP requirements to evidence in a compliance matrix, answer a security questionnaire and check which product capabilities still need proof.',
+      'Inspect a rack, record panel ports and verify cable routes. Use the survey workbook, rack elevation and drawing guides to document the installation.',
   },
   'all-6': {
-    title: 'Bid evidence and proposal reviews',
+    title: 'Site Readiness and Integration Checks',
     description:
-      'Trace product claims to sources, model a joint bid and test how a score changes with the weights. Check the submission for missing signatures.',
+      'Verify site access, trace a cable or reconcile a sample data import. Find practical checks for problems that can hold up a deployment.',
   },
   'all-7': {
-    title: 'Bid pricing and software cost models',
+    title: 'Privacy, AI Risk and Security Evidence',
     description:
-      'Explain a low software bid, compare lifecycle costs or calculate support fees. Inspect the assumptions behind each quote before choosing an option.',
+      'Review subprocessors and security controls, examine AI risk and organize evidence for an RFP with privacy templates and assessment tools.',
   },
   'all-8': {
-    title: 'Pilot approvals, quotes and handoffs',
+    title: 'Software RFP Planning and Bid Documents',
     description:
-      'Write a pilot approval brief, check the claims in an executive summary and price extra seats. Record what the delivery team needs from sales.',
+      'Prepare a software RFP, schedule bid reviews and write a cover letter. Find the forms buyers use to clarify questions and disclose conflicts.',
   },
   'all-9': {
-    title: 'Technical proposals and sign-off',
+    title: 'Vendor Evaluation and Business Cases',
     description:
-      'Define API capacity, set a review date and ask engineering to sign off on a technical proposal. Check whether past work qualifies as a reference.',
+      'Compare responses, check references and plan a vendor debrief. Explore evaluation examples alongside workbooks for assessing investment costs.',
   },
   'all-10': {
-    title: 'Scope changes and change orders',
+    title: 'Project Costs, Equipment and Service Fees',
     description:
-      'Allocate space in a technical proposal, log a revised requirement and price a scope change. Record which terms still need the customer’s approval.',
+      'Check equipment quantities, compare supplier quotes and estimate consulting expenses. Find examples of how costs change when the scope moves.',
   },
   'all-11': {
-    title: 'SOWs and competitor comparisons',
+    title: 'Service Rates, Work Orders and Handoffs',
     description:
-      'Check a deployment statement of work, estimate the cost of restarting a project and compare competing offers using annual cost and feature weights.',
+      'Review billable time against a work order, check the applicable rates and see how to document deliverables before handing work to implementation.',
   },
   'all-12': {
-    title: 'Account reviews and renewal planning',
+    title: 'Technical Offers and Scope Commitments',
     description:
-      'Review seat adoption across sites, flag renewal risks for the next 90 days and map possible expansion opportunities in an enterprise account.',
+      'Trace delivery promises to the technical scope, explain migration work to the buyer and check a proposal before asking for acceptance.',
   },
   'templates-2': {
-    title: 'Architecture and migration templates',
+    title: 'Pilot Plans and Architecture Drawings',
     description:
-      'Document open design questions, check a Microsoft Entra ID integration and plan a migration cutover. Review the pricing schedule for an IT quote.',
+      'Agree on pilot success criteria, map system responsibilities and sketch a rack layout. Compare editable drawings, project plans and diagram guides.',
   },
   'templates-3': {
-    title: 'RFP and security review templates',
+    title: 'Network Site Survey and Installation Forms',
     description:
-      'Record customer security answers, document a product gap and check a joint bid. Test how a change in scoring weights affects the bid decision.',
+      'Document ports and fiber splices, check power and camera storage, and record site access. Use the worked sheets to prepare an installation.',
   },
   'templates-4': {
-    title: 'Bid review and business case templates',
+    title: 'IT Procurement and Security Questionnaires',
     description:
-      'Check signatures and file versions before submitting a bid. Compare the cost of SaaS over three years or choose a service tier for implementation.',
+      'Prepare an RFQ price schedule, map software requirements and compare vendors. Review sample RFP responses, security evidence and privacy terms.',
   },
   'templates-5': {
-    title: 'Pricing, SLA and handoff templates',
+    title: 'RFP Schedules, Letters and Review Forms',
     description:
-      'Calculate optional maintenance costs, fill out an RFQ price schedule or assign an owner to each delivery milestone in a project RACI matrix.',
+      'Work back from a bid deadline, check requirements and draft a submission letter. Find forms for evaluator disclosures and vendor reference calls.',
   },
   'templates-6': {
-    title: 'Technical scope and handover templates',
+    title: 'Evaluation Guides and Cost Workbooks',
     description:
-      'Set API limits, estimate space for a proposal and list client dependencies. Check the signed commitments before handing a project to delivery.',
+      'Set minimum RFP requirements, prepare evaluator training and request a final offer. Compare cloud costs and review a project investment case.',
   },
   'templates-7': {
-    title: 'Service SOW and account review files',
+    title: 'Cost Estimates and Consulting Rate Cards',
     description:
-      'Draft an hourly services SOW, respond to a client delay and estimate restart costs. Prepare for an account review with a competitor comparison.',
+      'Estimate travel, review a monthly retainer or check a consulting rate. Use spreadsheets to document equipment, service costs and payment terms.',
   },
   'ai-skills-2': {
-    title: 'PoC and architecture AI skills',
+    title: 'Demo, Pilot and Architecture Skills',
     description:
-      'Draft an MCP specification, present a proof of concept and build an editable Draw.io diagram. Compare the output with the included examples.',
+      'Prepare for technical objections, review a pilot and create an architecture diagram. Inspect each skill’s output before running it in your tools.',
   },
   'ai-skills-3': {
-    title: 'AI skills for bids and deal review',
+    title: 'Drawing Reviews and Bid Analysis Skills',
     description:
-      'Check an RFP response against the evidence, review claims from a prior offer and mark up a statement of work with downloadable AI skills.',
+      'Compare network revisions, match survey photos to locations and review vendor answers. Explore tools for finding duplicate bidder questions.',
   },
   'ai-skills-4': {
-    title: 'AI skills for contracts and renewals',
+    title: 'Pricing and Commercial Review Skills',
     description:
-      'Review an NDA, compare proposal commitments and prepare a battlecard. Use a portfolio review to spot renewal risks over the next 90 days.',
+      'Normalize equipment quotes and verify consulting charges against a work order. See sample cost comparisons and commercial proposal drafts.',
   },
 }
 
@@ -1303,6 +1390,7 @@ export function searchRow(item: Resource) {
     item.companion?.file,
     item.skill?.zip,
     ...(item.skill?.outputs.map((output) => output.href) ?? []),
+    ...(supplementFor(item.slug)?.files?.map((file) => file.path) ?? []),
   ]
   const formats = new Set(
     files.filter(Boolean).map((file) => file!.split(/[?#]/)[0].split('.').pop()!.toLowerCase()),
@@ -1425,6 +1513,7 @@ export function detailSchema(item: Resource) {
   const id = url(pathFor(item.slug))
   const scenario = scenarioFor(item)
   const download = item.skill?.zip || item.file
+  const attachments = supplementFor(item.slug)?.files ?? []
   const pageParts: { '@id': string }[] = []
   if (item.companion) pageParts.push({ '@id': id + '#worked-example' })
   if (item.steps.length) pageParts.push({ '@id': id + '#fl-how' })
@@ -1511,7 +1600,32 @@ export function detailSchema(item: Resource) {
               },
             }
           : {}),
-        ...(item.companion ? { hasPart: { '@id': id + '#worked-example' } } : {}),
+        ...(attachments.length
+          ? {
+              hasPart: [
+                ...(item.companion ? [{ '@id': id + '#worked-example' }] : []),
+                ...attachments.map((file) => ({
+                  '@type': 'MediaObject',
+                  name: file.path.split('/').pop(),
+                  description: file.summary,
+                  contentUrl: url(assetFor(file.path)),
+                  encodingFormat: fileFormat(file.format).mime,
+                })),
+              ],
+            }
+          : item.companion
+            ? { hasPart: { '@id': id + '#worked-example' } }
+            : {}),
+        ...(item.messages
+          ? {
+              hasPart: item.messages.map((message) => ({
+                '@type': 'CreativeWork',
+                name: message.title,
+                description: message.trigger,
+                text: message.example.subject + '\n' + message.example.body,
+              })),
+            }
+          : {}),
       },
       ...(item.companion
         ? [

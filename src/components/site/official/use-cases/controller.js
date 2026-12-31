@@ -88,15 +88,20 @@ export function initializeCaseLayout(root, data) {
     modalImage.alt = `PAGE ${page.page} · ${page.caption}`
     root.querySelector('#se-modal-caption').textContent = modalImage.alt
     modalPrev.hidden = modalNext.hidden = modalPages.length === 1
+    const focused = document.activeElement
     modalPrev.disabled = i === 0
     modalNext.disabled = i === modalPages.length - 1
+    if (modalPages.length > 1 && dialog.open) {
+      if (focused === modalNext && modalNext.disabled) modalPrev.focus({ preventScroll: true })
+      if (focused === modalPrev && modalPrev.disabled) modalNext.focus({ preventScroll: true })
+    }
     dialog.scrollTop = 0
   }
   function openPreview(output, from, i) {
     opener = from
     modalPages = pages(output)
     const title = output.title ?? basename(output)
-    root.querySelector('#se-modal-title').textContent = title
+    root.querySelector('#se-modal-title').textContent = output.shortTitle ?? title
     root.querySelector('#se-modal-title').title = title
     const original = root.querySelector('#se-modal-original')
     original.hidden = Boolean(output.previewOnly)

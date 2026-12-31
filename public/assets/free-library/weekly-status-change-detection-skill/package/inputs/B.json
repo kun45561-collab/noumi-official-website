@@ -1,0 +1,97 @@
+{
+  "project": "Fictional annex move",
+  "previous": {
+    "as_of": "2026-05-01",
+    "issues": [
+      {
+        "id": "I-17",
+        "summary": "Badge list",
+        "owner": "Mina",
+        "status": "open",
+        "due": "2026-05-07"
+      },
+      {
+        "id": "I-18",
+        "summary": "Lift access",
+        "owner": "Jo",
+        "status": "blocked",
+        "due": "2026-05-06"
+      },
+      {
+        "id": "I-20",
+        "summary": "Training room",
+        "owner": "Tess",
+        "status": "open",
+        "due": "2026-05-12"
+      },
+      {
+        "id": "I-24",
+        "summary": "Key return",
+        "owner": "Rob",
+        "status": "open",
+        "due": "2026-05-05"
+      },
+      {
+        "id": "I-25",
+        "summary": "Dock slot",
+        "owner": "Uma",
+        "status": "open",
+        "due": "2026-05-07"
+      }
+    ]
+  },
+  "current": {
+    "as_of": "2026-05-08",
+    "issues": [
+      {
+        "id": "I-17",
+        "summary": "Badge list",
+        "owner": "Mina",
+        "status": "blocked",
+        "due": "2026-05-12"
+      },
+      {
+        "id": "I-20",
+        "summary": "Training room",
+        "owner": "Tess",
+        "status": "open",
+        "due": null
+      },
+      {
+        "id": "I-23",
+        "summary": "Scanner loan",
+        "owner": "Lee",
+        "status": "blocked",
+        "due": "2026-05-11"
+      },
+      {
+        "id": "I-24",
+        "summary": "Key return",
+        "owner": "Rob",
+        "status": "closed",
+        "due": "2026-05-05"
+      },
+      {
+        "id": "I-25",
+        "summary": "Dock slot",
+        "owner": "Uma",
+        "status": "closed",
+        "due": "2026-05-07"
+      }
+    ]
+  },
+  "closures": [
+    {
+      "id": "I-25",
+      "date": "2026-05-07",
+      "reference": "D-9",
+      "resolution": "Dock slot confirmed by facilities."
+    },
+    {
+      "id": "I-18",
+      "date": "2026-05-06",
+      "reference": "F-31",
+      "resolution": "Facilities confirmed lift access for move day."
+    }
+  ]
+}

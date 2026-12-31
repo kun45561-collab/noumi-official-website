@@ -2,6 +2,7 @@ import { randomBytes } from 'node:crypto'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { localInfraDir } from './shared'
+import { orderLocalMigrations } from './order-local-migrations'
 import { testConfig, testEnv, type TestEnvironment } from './environment'
 
 const target = process.argv[2] as TestEnvironment
@@ -15,11 +16,16 @@ if (target === 'staging') {
   proxy.env.D1 = stagingD1()
 }
 ;(globalThis as Record<symbol, unknown>)[Symbol.for('__cloudflare-context__')] = proxy
-const { getPayload } = await import('payload')
+const { getPayload, readMigrationFiles } = await import('payload')
 const { default: config } = await import('../../src/payload.config')
 const payload = await getPayload({ config })
 try {
-  if (target === 'staging') await payload.db.migrate()
+  if (target === 'local') {
+    const migrations = orderLocalMigrations(await readMigrationFiles({ payload }))
+    await payload.db.migrate({ migrations })
+  } else {
+    await payload.db.migrate()
+  }
   // Intentional administrative bootstrap, restricted to validated test resources.
   const users = await payload.count({ collection: 'users' })
   if (users.totalDocs === 0) {

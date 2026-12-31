@@ -1,0 +1,34 @@
+{
+  "policy": "Fictional returns policy | Depot 3",
+  "definitions": {
+    "promptly": "Within 30 minutes of a scan."
+  },
+  "rules": [
+    {
+      "id": "R1",
+      "decision": "route",
+      "wording": "Send returns with at most 5 parcels to the counter.",
+      "exceptions": []
+    },
+    {
+      "id": "R2",
+      "decision": "route",
+      "wording": "Send returns with at least 6 parcels to the dock.",
+      "exceptions": []
+    },
+    {
+      "id": "R3",
+      "decision": "notify",
+      "wording": "Notify a supervisor about large returns by close of business.",
+      "exceptions": [
+        "chilled goods"
+      ]
+    },
+    {
+      "id": "R4",
+      "decision": "scan",
+      "wording": "Log the return promptly.",
+      "exceptions": []
+    }
+  ]
+}

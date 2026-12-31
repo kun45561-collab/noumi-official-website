@@ -7,6 +7,8 @@ export type WorkspaceStage =
   | 'attachments'
   | 'search'
   | 'memory'
+  | 'first-answer'
+  | 'follow-up'
   | 'answer'
   | 'memory-record'
   | 'artifacts'
@@ -17,6 +19,7 @@ type MotionOptions = {
   sourcesByScope: Record<FileLocation, string[]>
   attachments: string[]
   hasConnectors: boolean
+  hasFollowUp?: boolean
   memoryMode?: string
   setStage: (stage: WorkspaceStage) => void
   setScope: (scope: FileLocation) => void
@@ -47,6 +50,7 @@ export function replayWorkspace({
   sourcesByScope,
   attachments,
   hasConnectors,
+  hasFollowUp,
   memoryMode,
   setStage,
   setScope,
@@ -100,7 +104,9 @@ export function replayWorkspace({
   }
 
   function animate(element: Element, keyframes: Keyframe[], timing: KeyframeAnimationOptions) {
-    effects.add(element.animate(keyframes, timing))
+    const animation = element.animate(keyframes, timing)
+    effects.add(animation)
+    return animation
   }
 
   async function reveal(element: Element | null, visibleHeight = Infinity) {
@@ -188,16 +194,19 @@ export function replayWorkspace({
     flightLayer.appendChild(clone)
 
     try {
-      animate(
+      const flight = animate(
         clone,
         [
           { opacity: 0.65, transform: 'translate(0, 0) scale(.8)', offset: 0 },
           { opacity: 1, transform: 'translate(0, 0) scale(1)', offset: 0.12 },
           { opacity: 0.35, transform: 'translate(' + dx + 'px, ' + dy + 'px) scale(.8)' },
         ],
-        { duration: flightTime, easing: 'cubic-bezier(.25,.07,.22,1)' },
+        { duration: flightTime, easing: 'cubic-bezier(.25,.07,.22,1)', fill: 'forwards' },
       )
-      await delay(flightTime)
+      // The first animation frame can start after a timer would. Keep the icon at
+      // its destination until the counter is updated, even on a busy frame.
+      await flight.finished
+      signal.throwIfAborted()
       arrive(name)
     } finally {
       clone.remove()
@@ -231,6 +240,24 @@ export function replayWorkspace({
     )
     await reveal(root.querySelector('.case-workspace-retrieval'))
 
+    // A tall tree can reach its scroll limit while the last files are still below the
+    // window. Keep the scrollport inside the visible area until the icons have landed.
+    const room = Math.floor(viewport().bottom - tree.getBoundingClientRect().top)
+    if (followPlayback && room >= 34 && tree.clientHeight > room) {
+      tree.style.minHeight = '0'
+      tree.style.maxHeight = room + 'px'
+      try {
+        await scan(tree, rows)
+      } finally {
+        tree.style.removeProperty('min-height')
+        tree.style.removeProperty('max-height')
+      }
+    } else {
+      await scan(tree, rows)
+    }
+  }
+
+  async function scan(tree: HTMLElement, rows: HTMLElement[]) {
     const sweep = tree.querySelector<HTMLElement>('[data-workspace-scan]')
     if (sweep && rows.length) {
       sweep.style.top = tree.scrollTop + 'px'
@@ -284,6 +311,8 @@ export function replayWorkspace({
 
   async function findSources() {
     setStage('search')
+    const panel = root.querySelector<HTMLElement>('.case-workspace-workspace')
+    if (panel && getComputedStyle(panel).position !== 'sticky') await reveal(panel)
     for (const scope of searchOrder) {
       const names = sourcesByScope[scope]
       if (names.length) await search(scope, names)
@@ -317,7 +346,11 @@ export function replayWorkspace({
     if (memoryMode === 'recall') {
       await showMemory('recall')
     }
-    await beat('answer', '.agent', 610)
+    if (hasFollowUp) {
+      await beat('first-answer', '[data-workspace-first-answer]', 1250)
+      await beat('follow-up', '[data-workspace-follow-up]', 1200)
+    }
+    await beat('answer', '[data-workspace-reply]', hasFollowUp ? 1200 : 610)
     if (memoryMode === 'record') {
       await showMemory('record')
     }

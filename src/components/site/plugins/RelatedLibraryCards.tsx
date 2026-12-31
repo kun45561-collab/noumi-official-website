@@ -11,7 +11,7 @@ import {
   scenarioResources,
 } from '@/lib/site/free-library'
 import type { CrossClusterLink } from '@/lib/site/plugins-catalog'
-import { exampleBySlug, libraryCover, USECASE_EXAMPLES } from '@/lib/site/usecase-library-examples'
+import { exampleBySlug, libraryCover, USECASE_CATALOG } from '@/lib/site/usecase-library-examples'
 import { PRESALES_PLAYBOOK_PATH, USECASE_LIBRARY_PATH } from '@/lib/site/usecase-library-routes'
 
 import { coverCandidates } from '../usecase-library/LibraryCardGrid'
@@ -63,7 +63,7 @@ function previewFor(href: string, destinations: string[]): Preview | undefined {
     const slug = href.slice(USECASE_LIBRARY_PATH.length + 1)
     const example =
       exampleBySlug(slug) ??
-      USECASE_EXAMPLES.find(
+      USECASE_CATALOG.find(
         (candidate) =>
           (!slug || candidate.category === slug || candidate.alsoIn.includes(slug)) &&
           !destinations.includes(USECASE_LIBRARY_PATH + '/' + candidate.publicSlug),

@@ -1,0 +1,17 @@
+Fictional pilot review | 2026-04-13
+
+Commitments (3)
+Line | Action | Owner | Due date | Follow-up
+L1 | send the revised checklist | Maya | 2026-04-15 | 
+  Source L1 | Maya | "I'll send the revised checklist by April 15, 2026."
+L2 | reserve the test room |  | 2026-04-16 | Confirm owner
+  Source L2 | Ravi | "We will reserve the test room by April 16, 2026."
+L3 | verify the sample file | Lena |  | Confirm due date
+  Source L3 | Lena | "I agree to verify the sample file."
+
+Outside the action list (3)
+L4 | Maya | "Could you publish the roster today?" | No direct first-person commitment
+L5 | Ravi | "I will request a spare unit if the trial slips." | Check the condition, polarity or additional clause
+L6 | Lena | "We should update the training notes." | No direct first-person commitment
+
+Check the source lines for corrections or withdrawals before circulation.

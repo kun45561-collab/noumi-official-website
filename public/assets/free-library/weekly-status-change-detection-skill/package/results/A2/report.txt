@@ -1,0 +1,40 @@
+Fictional annex move
+2026-05-01 to 2026-05-08 | Changes by issue ID
+
+I-17 | Badge list | Mina
+  2026-05-01 | open | Due 2026-05-07
+  2026-05-08 | blocked | Due 2026-05-12
+  New blocker
+  open to blocked
+  Slipped 5 calendar days | 2026-05-07 to 2026-05-12
+
+I-18 | Lift access | Jo
+  2026-05-01 | blocked | Due 2026-05-06
+  2026-05-08 | absent
+  Absent this week | No usable closure evidence
+
+I-20 | Training room | Tess
+  2026-05-01 | open | Due 2026-05-12
+  2026-05-08 | open | Due unset
+  Date removed | 2026-05-12 to unset
+
+I-23 | Scanner loan | Lee
+  2026-05-01 | absent
+  2026-05-08 | blocked | Due 2026-05-11
+  New issue
+  New blocker
+
+I-24 | Key return | Rob
+  2026-05-01 | open | Due 2026-05-05
+  2026-05-08 | closed | Due 2026-05-05
+  Marked closed | No usable closure evidence
+  open to closed
+
+I-25 | Dock slot | Uma
+  2026-05-01 | open | Due 2026-05-07
+  2026-05-08 | closed | Due 2026-05-07
+  Marked closed | Closure cited in D-9 on 2026-05-07 | Dock slot confirmed by facilities.
+  open to closed
+
+Verify closure or restore to the report | I-18, I-24
+A reference identifies where to check. Read the underlying record before signing off.

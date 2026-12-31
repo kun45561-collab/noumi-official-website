@@ -889,7 +889,9 @@ export interface UseCaseLibraryEntry {
     | 'polish-technical-diagrams'
     | 'translate-diagram-text'
     | 'interactive-prototype-from-frd'
-    | 'use-cases-gallery-website';
+    | 'use-cases-gallery-website'
+    | 'consulting-proposal-example'
+    | 'security-questionnaire-response';
   heading: string;
   intro: string;
   primaryCategory?:

@@ -732,13 +732,15 @@
 
 .case-workspace-transcript[data-stage='message'] .case-workspace-message,
 .case-workspace-transcript[data-stage='thinking'] .case-workspace-thinking,
-.case-workspace-transcript[data-stage='answer'] .agent-label,
+.case-workspace-transcript[data-stage='first-answer'] [data-workspace-first-answer],
+.case-workspace-transcript[data-stage='follow-up'] [data-workspace-follow-up],
+.case-workspace-transcript[data-stage='answer'] [data-workspace-reply] .agent-label,
 .case-workspace-transcript[data-stage='artifacts'] .output-choices,
 .case-workspace-transcript[data-stage='preview'] .preview-carousel {
   animation: case-workspace-arrive 0.28s cubic-bezier(0.2, 0.78, 0.26, 1) both;
 }
 
-.case-workspace-transcript[data-stage='answer'] .completion-reply {
+.case-workspace-transcript[data-stage='answer'] [data-workspace-reply] .completion-reply {
   animation: case-workspace-arrive 0.32s cubic-bezier(0.2, 0.78, 0.26, 1) 0.09s both;
 }
 
@@ -844,6 +846,28 @@
   max-height: min(56svh, 28rem);
   object-fit: cover;
   object-position: top;
+}
+
+[data-workspace-follow-up] {
+  margin-top: 18px;
+}
+
+/* Keep the entire excerpt legible, including the last line beneath the zoom control. */
+[data-workspace-review] .se-gallery.case-workspace-transcript #se-case-view .page-image {
+  box-sizing: border-box;
+  padding: 6px 8px 38px;
+  background: #fff;
+}
+
+[data-workspace-review] .se-gallery.case-workspace-transcript #se-case-view .page-image > img {
+  object-fit: contain;
+  object-position: center;
+}
+
+[data-workspace-review] .case-workspace-tree-name,
+[data-workspace-short-name] .case-workspace-tree-name {
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .case-workspace-flights {
@@ -981,6 +1005,18 @@
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+}
+
+@media (max-width: 420px) {
+  [data-workspace-review]
+    .se-gallery.case-workspace-transcript
+    #se-case-view
+    .output-file
+    :is(strong, small > span) {
+    display: block;
     overflow-wrap: anywhere;
     white-space: normal;
   }

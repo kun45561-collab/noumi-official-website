@@ -38,7 +38,7 @@
   box-shadow: 0 2px 6px #34203c20;
 }
 @media (max-width: 760px) {
-  .native-use-cases-page .se-gallery .showcase-sidebar { top: auto; max-height: none; }
+  .native-use-cases-page .se-gallery .showcase-sidebar { top: var(--gallery-header-height, 70px); max-height: none; }
   .native-use-cases-page .se-gallery .showcase-stage { border-radius: 16px; }
   .native-use-cases-page .showcase-header-inner { padding-inline: 8px; }
 }

@@ -1,0 +1,18 @@
+{
+  "entry": "SKILL.md",
+  "source": "https://www.nps.gov/subjects/nationalregister/upload/NR-NHL-photo-policy-2024-01-02.pdf",
+  "license": "Method reference only",
+  "sha256": {
+    "LICENSE": "a7435c368757d9c38c11a4aab9ba6ed1e0b5ba130e503a41e59b96de8c33c9a0",
+    "SKILL.md": "255d741066baf9860dde237ffc6642d1fb945fb701320a599b63b248ed335d75",
+    "START.md": "558dcbeb41c06e0dbc039cd51072f1b97c99f7861fee4b28a63a0f13aef44619",
+    "inputs/A.json": "461a574b6a4ef281e79133bd9c4ace3d671f99a2bd88ac7cc397e561f5b9f984",
+    "inputs/B.json": "fb0c5c15084f22d6b3f9ba092cdff862e60fa216942f3084fe0fd2765879b972",
+    "match.py": "2b02c4169b68d0ed958ed48d15f918425daf5f508dc8a09ec187b63a0a1d3f7a",
+    "results/A1/report.txt": "1f6cae7532604d9272470a4b46159242861fe57a0ba587e3cfb75b28ccde4d50",
+    "results/A2/report.txt": "1f6cae7532604d9272470a4b46159242861fe57a0ba587e3cfb75b28ccde4d50",
+    "results/B1/report.txt": "58b635dab3c4874410c879d9589bcb2fae068266be9a437a306b70d8eff736e2",
+    "results/B2/report.txt": "58b635dab3c4874410c879d9589bcb2fae068266be9a437a306b70d8eff736e2",
+    "results/runs.json": "0f16ee9fdb71ba21c97d634e54041052f4fc24ea7cb5b2727ce6186a525583c4"
+  }
+}
